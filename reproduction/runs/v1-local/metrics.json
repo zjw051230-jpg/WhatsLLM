@@ -1,0 +1,37 @@
+{
+  "validation": "Five-fold GroupKFold by prompt_id with validation grouping inferred within each held-out fold",
+  "balanced_accuracy": {
+    "balanced_accuracy": 0.46936117325379073,
+    "fold_scores": [
+      0.4592592592592592,
+      0.4666666666666667,
+      0.48148148148148145,
+      0.46851851851851856,
+      0.47075351213282246
+    ],
+    "fold_mean": 0.46933588761174966,
+    "fold_std": 0.007195225936322878
+  },
+  "training_rows": 2699,
+  "training_prompts": 150,
+  "external_pool_rows": 0,
+  "example_prediction_rows": 3,
+  "input_sha256": {
+    "04_v1_control.ipynb": "e14d090e8df2933e7bb2a9364a51a1df54a8c0c83ede11936dcfd821e7801e07",
+    "train.csv": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "test.csv": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "sample_submission.parquet": "ccf86796b80fd7f83d8463664603fd1208e17559abcf416f198776b819646188"
+  },
+  "submission_sha256": "734f0970e04af161f14ae9c7bb160dc7637a8cb9240761a1d4986b6321bf4f44",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "cell_seconds": {
+    "cell_2": 3.859,
+    "cell_3": 0.0,
+    "cell_4": 0.0,
+    "cell_5": 0.017,
+    "cell_6": 73.323,
+    "cell_7": 25.071,
+    "cell_8": 0.003
+  }
+}
