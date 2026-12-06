@@ -20,5 +20,10 @@
   "scoring_status": "NO_SCORE; prefit assets may have seen these train rows",
   "private_kernel_slug": "zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200",
   "private": true,
-  "metadata_slug_warning_on_initial_push": "Kaggle derived this canonical slug from the title; local metadata now matches the remote URL slug."
+  "metadata_slug_warning_on_initial_push": "Kaggle derived this canonical slug from the title; local metadata now matches the remote URL slug.",
+  "pushed": true,
+  "pushed_at": "2026-12-06 09:40 CST",
+  "remote_version": 1,
+  "remote_status": "QUEUED",
+  "remote_readback": "Pulled v1 source and verified cell 10=200; other 55 cell sources match local package"
 }

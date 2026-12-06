@@ -27,5 +27,9 @@
   "scoring_status": "NO_SCORE; queries are sampled from official train and prefitted assets may have seen them",
   "private_kernel_slug": "zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200",
   "private": true,
-  "pushed": false
+  "pushed": true,
+  "pushed_at": "2026-12-06 11:10 CST",
+  "remote_version": 1,
+  "remote_status": "QUEUED",
+  "remote_readback": "GetKernel returned 403; no retry; source SHA retained locally"
 }
