@@ -1,0 +1,149 @@
+{
+  "scope": "exploratory external evaluation only; five prompt groups, 90 rows, five per class",
+  "n_rows": 90,
+  "n_prompt_groups": 5,
+  "n_classes": 18,
+  "accuracy": 0.5333333333333333,
+  "balanced_accuracy": 0.5333333333333334,
+  "macro_f1": 0.5246632996632995,
+  "per_prompt_accuracy": {
+    "n296": 0.6111111111111112,
+    "n297": 0.6111111111111112,
+    "n298": 0.4444444444444444,
+    "n299": 0.4444444444444444,
+    "n300": 0.5555555555555556
+  },
+  "per_class": {
+    "claude-fable-5": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
+    },
+    "claude-opus-4-6": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "claude-opus-4-8": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "claude-opus-5": {
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1-score": 0.6666666666666666,
+      "support": 5.0
+    },
+    "claude-sonnet-5": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "gemini-3.1-pro-preview": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "gemini-3.6-flash": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "gemini-3.7-flash": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
+    },
+    "gemini-3.8-flash": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
+    },
+    "glm-5.3": {
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1-score": 0.25,
+      "support": 5.0
+    },
+    "glm-5.3-flash": {
+      "precision": 0.25,
+      "recall": 0.2,
+      "f1-score": 0.2222222222222222,
+      "support": 5.0
+    },
+    "gpt-5.5": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1-score": 0.6666666666666666,
+      "support": 5.0
+    },
+    "gpt-5.6-luna": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1-score": 0.4444444444444444,
+      "support": 5.0
+    },
+    "gpt-5.6-sol": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "gpt-5.6-terra": {
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1-score": 0.6666666666666666,
+      "support": 5.0
+    },
+    "gpt-6-astra": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "kimi-k3": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "qwen3.8-max": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 5.0
+    }
+  },
+  "prediction_counts": {
+    "claude-fable-5": 5,
+    "claude-opus-4-6": 5,
+    "claude-opus-4-8": 5,
+    "claude-opus-5": 7,
+    "claude-sonnet-5": 5,
+    "gemini-3.1-pro-preview": 5,
+    "gemini-3.6-flash": 5,
+    "gemini-3.7-flash": 5,
+    "gemini-3.8-flash": 5,
+    "glm-5.3": 3,
+    "glm-5.3-flash": 4,
+    "gpt-5.5": 4,
+    "gpt-5.6-luna": 4,
+    "gpt-5.6-sol": 5,
+    "gpt-5.6-terra": 7,
+    "gpt-6-astra": 5,
+    "kimi-k3": 5,
+    "qwen3.8-max": 6
+  },
+  "pred_sha256": "c978f8e99fa1b11404d12e95036c203eb27c6c7a76d7b91adfe62f186fd74bd8",
+  "test_sha256": "abed5eb45e5515c0f1cad38a83cd83718aa00319c8ba8266aa08025209e131b3",
+  "truth_sha256": "f4d3ddb17cd41632443357b66d4d9b27d002f784cdf7780a0c71f509c84e24bc"
+}

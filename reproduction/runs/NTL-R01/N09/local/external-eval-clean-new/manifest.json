@@ -1,0 +1,70 @@
+{
+  "dataset": "RohanExploit repository ref_dataset/passages_clean.csv, split=new",
+  "source_sha256": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+  "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "n09_pool_sha256": "a24588c1d78660077d53b93af4829206ac8e6d5362639d0f2dfcb0d5177e425d",
+  "source_rows_in_split": 4158,
+  "source_prompt_groups_in_split": 231,
+  "prompt_group_filter": "exclude an entire prompt if any normalized answer overlaps official train or N09 pool",
+  "clean_prompt_ids": [
+    "n296",
+    "n297",
+    "n298",
+    "n299",
+    "n300"
+  ],
+  "rows": 90,
+  "prompt_groups": 5,
+  "labels": [
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-fable-5",
+    "qwen3.8-max",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "kimi-k3"
+  ],
+  "per_class_rows": {
+    "gpt-5.5": 5,
+    "gpt-5.6-luna": 5,
+    "gpt-5.6-sol": 5,
+    "gpt-5.6-terra": 5,
+    "gpt-6-astra": 5,
+    "gemini-3.1-pro-preview": 5,
+    "gemini-3.6-flash": 5,
+    "gemini-3.7-flash": 5,
+    "gemini-3.8-flash": 5,
+    "claude-opus-4-6": 5,
+    "claude-opus-4-8": 5,
+    "claude-opus-5": 5,
+    "claude-sonnet-5": 5,
+    "claude-fable-5": 5,
+    "qwen3.8-max": 5,
+    "glm-5.3": 5,
+    "glm-5.3-flash": 5,
+    "kimi-k3": 5
+  },
+  "test_input_columns": [
+    "id",
+    "text"
+  ],
+  "truth_columns": [
+    "id",
+    "prompt_id",
+    "model"
+  ],
+  "test_input_sha256": "abed5eb45e5515c0f1cad38a83cd83718aa00319c8ba8266aa08025209e131b3",
+  "truth_sha256": "f4d3ddb17cd41632443357b66d4d9b27d002f784cdf7780a0c71f509c84e24bc",
+  "scope": "Exploratory external check only: 5 prompts, 5 passages per class; not a stable competition score."
+}

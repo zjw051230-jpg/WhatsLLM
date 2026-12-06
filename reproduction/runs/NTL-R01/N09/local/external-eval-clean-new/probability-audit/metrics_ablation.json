@@ -1,0 +1,256 @@
+{
+  "n_rows": 90,
+  "n_prompts": 5,
+  "classes": 18,
+  "runtime_seconds": 180,
+  "raw": {
+    "accuracy": 0.5444444444444444,
+    "balanced_accuracy": 0.5444444444444445,
+    "macro_f1": 0.5228925395592062,
+    "log_loss": 1.3949359866008182
+  },
+  "balanced": {
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.5333333333333334,
+    "macro_f1": 0.5246632996632995,
+    "log_loss": 1.3040213391130195
+  },
+  "prompt_accuracy": {
+    "n296": {
+      "raw": 0.5555555555555556,
+      "balanced": 0.6111111111111112
+    },
+    "n297": {
+      "raw": 0.6111111111111112,
+      "balanced": 0.6111111111111112
+    },
+    "n298": {
+      "raw": 0.5555555555555556,
+      "balanced": 0.4444444444444444
+    },
+    "n299": {
+      "raw": 0.4444444444444444,
+      "balanced": 0.4444444444444444
+    },
+    "n300": {
+      "raw": 0.5555555555555556,
+      "balanced": 0.5555555555555556
+    }
+  },
+  "first_vs_second_balanced_prediction_mismatches": 0,
+  "raw_vs_balanced_label_flips": 21,
+  "mean_abs_probability_change": 0.015536974733320753,
+  "max_abs_probability_change": 0.33094021501641785,
+  "raw_row_sum_max_error": 4.440892098500626e-16,
+  "balanced_row_sum_max_error": 2.220446049250313e-16,
+  "balanced_probability_column_mass": {
+    "gpt-5.5": 5.000069453949817,
+    "gpt-5.6-luna": 5.0000835076430095,
+    "gpt-5.6-sol": 5.000087249500763,
+    "gpt-5.6-terra": 5.000081275829811,
+    "gpt-6-astra": 5.000092641542241,
+    "gemini-3.1-pro-preview": 4.999774380538968,
+    "gemini-3.6-flash": 4.999801449889419,
+    "gemini-3.7-flash": 4.999788449084103,
+    "gemini-3.8-flash": 4.999785469703636,
+    "claude-opus-4-6": 5.000031806425349,
+    "claude-opus-4-8": 5.000029459444493,
+    "claude-opus-5": 5.0000607783610045,
+    "claude-sonnet-5": 5.000041508896348,
+    "claude-fable-5": 5.000048944910772,
+    "qwen3.8-max": 5.00006637541018,
+    "glm-5.3": 5.000050868108841,
+    "glm-5.3-flash": 5.000054244508745,
+    "kimi-k3": 5.0000521362525046
+  },
+  "raw_argmax_counts": {
+    "claude-fable-5": 9,
+    "claude-opus-4-6": 3,
+    "claude-opus-4-8": 6,
+    "claude-opus-5": 7,
+    "claude-sonnet-5": 3,
+    "gemini-3.1-pro-preview": 7,
+    "gemini-3.6-flash": 6,
+    "gemini-3.8-flash": 7,
+    "glm-5.3": 3,
+    "glm-5.3-flash": 4,
+    "gpt-5.5": 10,
+    "gpt-5.6-luna": 3,
+    "gpt-5.6-sol": 8,
+    "gpt-5.6-terra": 6,
+    "gpt-6-astra": 3,
+    "kimi-k3": 2,
+    "qwen3.8-max": 3
+  },
+  "balanced_argmax_counts": {
+    "claude-fable-5": 5,
+    "claude-opus-4-6": 5,
+    "claude-opus-4-8": 5,
+    "claude-opus-5": 7,
+    "claude-sonnet-5": 5,
+    "gemini-3.1-pro-preview": 5,
+    "gemini-3.6-flash": 5,
+    "gemini-3.7-flash": 5,
+    "gemini-3.8-flash": 5,
+    "glm-5.3": 3,
+    "glm-5.3-flash": 4,
+    "gpt-5.5": 4,
+    "gpt-5.6-luna": 4,
+    "gpt-5.6-sol": 5,
+    "gpt-5.6-terra": 7,
+    "gpt-6-astra": 5,
+    "kimi-k3": 5,
+    "qwen3.8-max": 6
+  },
+  "flips": [
+    {
+      "id": "n296__gpt-5.6-sol__a0",
+      "prompt_id": "n296",
+      "truth": "gpt-5.6-sol",
+      "raw_prediction": "gpt-5.6-sol",
+      "balanced_prediction": "gpt-6-astra"
+    },
+    {
+      "id": "n296__gpt-5.6-terra__a0",
+      "prompt_id": "n296",
+      "truth": "gpt-5.6-terra",
+      "raw_prediction": "gpt-5.6-sol",
+      "balanced_prediction": "gpt-5.6-terra"
+    },
+    {
+      "id": "n296__gemini-3.1-pro-preview__a0",
+      "prompt_id": "n296",
+      "truth": "gemini-3.1-pro-preview",
+      "raw_prediction": "gemini-3.6-flash",
+      "balanced_prediction": "gemini-3.7-flash"
+    },
+    {
+      "id": "n296__qwen3.8-max__a0",
+      "prompt_id": "n296",
+      "truth": "qwen3.8-max",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "qwen3.8-max"
+    },
+    {
+      "id": "n297__gpt-5.6-luna__a0",
+      "prompt_id": "n297",
+      "truth": "gpt-5.6-luna",
+      "raw_prediction": "gpt-5.6-sol",
+      "balanced_prediction": "gpt-6-astra"
+    },
+    {
+      "id": "n297__gemini-3.6-flash__a0",
+      "prompt_id": "n297",
+      "truth": "gemini-3.6-flash",
+      "raw_prediction": "gemini-3.1-pro-preview",
+      "balanced_prediction": "gemini-3.6-flash"
+    },
+    {
+      "id": "n297__gemini-3.7-flash__a0",
+      "prompt_id": "n297",
+      "truth": "gemini-3.7-flash",
+      "raw_prediction": "gemini-3.8-flash",
+      "balanced_prediction": "gemini-3.7-flash"
+    },
+    {
+      "id": "n297__gemini-3.8-flash__a0",
+      "prompt_id": "n297",
+      "truth": "gemini-3.8-flash",
+      "raw_prediction": "gemini-3.8-flash",
+      "balanced_prediction": "gemini-3.7-flash"
+    },
+    {
+      "id": "n297__claude-fable-5__a0",
+      "prompt_id": "n297",
+      "truth": "claude-fable-5",
+      "raw_prediction": "claude-fable-5",
+      "balanced_prediction": "claude-sonnet-5"
+    },
+    {
+      "id": "n298__gpt-5.5__a0",
+      "prompt_id": "n298",
+      "truth": "gpt-5.5",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "qwen3.8-max"
+    },
+    {
+      "id": "n298__gpt-5.6-luna__a0",
+      "prompt_id": "n298",
+      "truth": "gpt-5.6-luna",
+      "raw_prediction": "gpt-5.6-luna",
+      "balanced_prediction": "qwen3.8-max"
+    },
+    {
+      "id": "n298__gpt-6-astra__a0",
+      "prompt_id": "n298",
+      "truth": "gpt-6-astra",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "gpt-5.6-luna"
+    },
+    {
+      "id": "n298__gemini-3.7-flash__a0",
+      "prompt_id": "n298",
+      "truth": "gemini-3.7-flash",
+      "raw_prediction": "gemini-3.6-flash",
+      "balanced_prediction": "gemini-3.7-flash"
+    },
+    {
+      "id": "n298__claude-fable-5__a0",
+      "prompt_id": "n298",
+      "truth": "claude-fable-5",
+      "raw_prediction": "claude-fable-5",
+      "balanced_prediction": "claude-opus-4-6"
+    },
+    {
+      "id": "n298__glm-5.3-flash__a0",
+      "prompt_id": "n298",
+      "truth": "glm-5.3-flash",
+      "raw_prediction": "claude-fable-5",
+      "balanced_prediction": "kimi-k3"
+    },
+    {
+      "id": "n299__gemini-3.6-flash__a0",
+      "prompt_id": "n299",
+      "truth": "gemini-3.6-flash",
+      "raw_prediction": "gemini-3.1-pro-preview",
+      "balanced_prediction": "gemini-3.7-flash"
+    },
+    {
+      "id": "n299__claude-opus-4-8__a0",
+      "prompt_id": "n299",
+      "truth": "claude-opus-4-8",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "gpt-5.6-luna"
+    },
+    {
+      "id": "n299__claude-fable-5__a0",
+      "prompt_id": "n299",
+      "truth": "claude-fable-5",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "kimi-k3"
+    },
+    {
+      "id": "n299__glm-5.3-flash__a0",
+      "prompt_id": "n299",
+      "truth": "glm-5.3-flash",
+      "raw_prediction": "gpt-5.5",
+      "balanced_prediction": "kimi-k3"
+    },
+    {
+      "id": "n300__claude-opus-4-6__a0",
+      "prompt_id": "n300",
+      "truth": "claude-opus-4-6",
+      "raw_prediction": "claude-fable-5",
+      "balanced_prediction": "claude-opus-4-6"
+    },
+    {
+      "id": "n300__claude-opus-4-8__a0",
+      "prompt_id": "n300",
+      "truth": "claude-opus-4-8",
+      "raw_prediction": "claude-opus-4-8",
+      "balanced_prediction": "claude-sonnet-5"
+    }
+  ],
+  "probabilities_sha256": "6c8f10179da5593cd718c13f01359afb8077b26dac01261ad68474ed54b8b8b0",
+  "submission_sha256": "c978f8e99fa1b11404d12e95036c203eb27c6c7a76d7b91adfe62f186fd74bd8"
+}

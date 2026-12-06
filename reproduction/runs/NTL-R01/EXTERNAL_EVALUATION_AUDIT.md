@@ -32,3 +32,7 @@
 本次摘要用 N09 MPS Python 环境只读加载 CSV/Parquet；规范化仅做 `casefold`、首尾去空格与连续空白折叠。prompt 代理把公开新 prompt 与已重建训练 prompt 一起拟合 word `(1,2)` TF-IDF，再取每个新提示的最大 cosine。文件路径、行数、每 split 的 prompt 完整度、重合行数和摘要数值已写在此处；没有对官方源数据作任何修改。
 
 接下来不把这些公开外部数据包装成“官方独立验证分数”。可继续做的有限用途是：N09 对 5 组 clean `new` 做明确标为 `exploratory / n=5 prompts / per-class n=5` 的小样本方向检查；所有方案完成完整候选后走官方隐藏测试评分；若要用全量外部集，需要先证明该方案训练、校准、缓存和参数选择未接触相应样本，并逐 prompt 过滤任何源池重合。
+
+## N09 本机完整推理：clean `new` 子集
+
+2026-12-06 在 M3 Max / MPS 上，使用上述 5 个 clean prompt（90 行，每类 5 行）跑完 N09 的本地完整推理链。首轮 balanced accuracy 为 0.5333、macro-F1 为 0.5247；5 个 prompt 的准确率为 0.444–0.611。第二轮 180 秒复跑与首轮 90 个预测完全一致。平衡前/后消融显示 accuracy 从 0.5444 变为 0.5333，macro-F1 从 0.5229 变为 0.5247，log loss 从 1.3949 降为 1.3040，并改写 21/90 个 argmax；只有 5 个 prompt，不能作为稳定外部成绩或官方分数。输入、标签、预测的 SHA-256 与逐类结果见 [N09 外部推理报告](N09/local/external-eval-clean-new/REPORT.md)。
