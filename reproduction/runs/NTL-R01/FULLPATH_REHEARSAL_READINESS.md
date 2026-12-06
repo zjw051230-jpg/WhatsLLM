@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 17:20 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。17:20 状态查询未见变化；17:20 logs 无正文、output 快照无文件。两者分别从首次观测运行约 106/224 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
+状态快照最后更新：2026-12-06 17:30 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。17:30 状态查询未见变化；17:30 logs 无正文、output 快照无文件。两者分别从首次观测运行约 116/234 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
 
 ## 逐项启动门槛
 
@@ -60,3 +60,4 @@ N07 已完成验收；N08 compfix 与 N10 当前占用两批次 GPU 槽位。其
 - 17:00 CST 补充：17:00 状态仍为 `RUNNING`；16:59 logs 和 output 均空，距首次观测约 86/204 分钟。现有接口仍不给阶段遥测，尚无明确失败信号，继续保留两个运行。
 - 17:10 CST 补充：17:10 状态查询 N08 compfix、N10 仍 `RUNNING`；17:09 logs 和 output 仍无内容，已运行约 96/214 分钟。无阶段证据或明确失败状态，继续等待。
 - 17:20 CST 补充：17:20 状态查询仍为 `RUNNING`；logs 无正文、output 无文件；距首次观测约 106/224 分钟。未获阶段遥测或失败信号，继续等待终态。
+- 17:30 CST 补充：17:30 状态查询两项仍 `RUNNING`；logs/output 均无内容，运行约 116/234 分钟。暂无新证据，保留会话继续等待。
