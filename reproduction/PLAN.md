@@ -98,3 +98,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 10:47 CST：N07 `/1` 私有源码回拉请求返回 `GetKernel` 403；按边界停止重试，push 已成功且本机候选 hash 留存。只读状态刷新时 N07、N08 两个 rehearsal 均仍 `QUEUED`，对应日志查询为空。
 - 2026-12-06 11:07 CST：N07 与 N08 rehearsal 再次只读刷新仍 `QUEUED`，两份 logs 均为空；N08 自 09:40 入队约 87 分钟，N07 自 10:43 入队约 24 分钟。暂无阶段运行或失败证据，未取消或重推。
 - 2026-12-06 11:10 CST：对 N02/N03/N05/N06/N07/N08/N10 七个 rehearsal 候选复核 Notebook SHA、Private/GPU metadata 与 V1 最低 50 行门槛，全部通过。N06 只能用 400 行候选（200 行版只有 30 行容量）；N05 只能称为 latest fallback（历史 V12 403）。清单和后续顺序见 [rehearsal 就绪核对](runs/NTL-R01/FULLPATH_REHEARSAL_READINESS.md)。
+- 2026-12-06 11:15 CST：尝试对 N07/N08 使用 `kaggle kernels logs -f` 跟随实时日志，两次请求均返回 `500 Internal Server Error`；普通 `status` 仍可用且两者继续 `QUEUED`。停止调用日志流接口，改为定时状态与普通日志快照查询。

@@ -139,3 +139,4 @@
 - N10 日志还出现 GGML loader 的 CUDA driver/runtime mismatch，但独立 `ntl-segrun` + CUDA 13 的单段 smoke 随后通过；完整 GLM 分段执行仍未验证。该错误保留为兼容性风险。
 - N07 rehearsal v1 的 Kaggle `GetKernel` 远端回拉返回 403，停止重试；这只让 push 后的源码回读比对不可用，本地候选 SHA 已记录，远端 kernel 已成功接受并保持排队。
 - 11:07 CST 状态复查：N08 rehearsal 入队约 87 分钟、N07 rehearsal 约 24 分钟，两个仍为 `QUEUED`，logs 为空。没有可证明 GPU 推理已经开始的证据；保持两个任务原样等待。
+- 11:15 CST 日志流接口限制：N07、N08 的 `kaggle kernels logs -f` 均返回 HTTP 500；普通 `kaggle kernels status` 仍成功且两者仍排队，普通 logs 无正文。未取消任务，也不重试 stream endpoint；以周期状态查询监控。
