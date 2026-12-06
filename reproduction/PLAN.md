@@ -110,3 +110,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 12:20 CST：Kaggle 复查仍为 N08 `RUNNING`（约 26 分钟，无普通日志）和 N07 `QUEUED`（从 10:43 起约 97 分钟）；无实际 GPU 遥测或推理阶段产物。同步更新 full-path 队列、N08 audit 与 blockers；不把 RUNNING 当成成功，不重推/取消。
 - 2026-12-06 12:23 CST：源码核对发现 N08 cell 13 的 `Residual` 与 N03 cell 7 完全一致（仅末尾换行不同）。N03 已有的 1.6.1 分组 OOF 显示此组件在 char-SVC logits 上 accuracy +1.85pp、macro-F1 +1.60pp；仅作组件旁证，不外推到 N08 S10/GLM 全链。证据与复核脚本在 `N08/RESIDUAL_COMPONENT_EVIDENCE.md`。
 - 2026-12-06 12:30 CST：N08 自首次观察 `RUNNING` 起约 36 分钟，普通日志仍空；N07 仍 `QUEUED`。无阶段/输出/实际 GPU 遥测，不能判断初始化或推理进度。同步状态到队列、N08 audit 与 blockers，继续保留原运行。
+- 2026-12-06 12:40 CST：N08 已 `RUNNING` 约 46 分钟、普通日志为空；N07 已排队约 117 分钟。将当前标记为“进度不可观测”，不作失败推断、不重启；终态后先验收 N08，再推 N10 full-path rehearsal。
