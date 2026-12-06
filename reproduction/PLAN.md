@@ -154,3 +154,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 16:50 CST：N08 compfix、N10 于 16:50 查询仍 `RUNNING`；16:50 logs 无正文、output 无文件，运行约 76/194 分钟。没有阶段证据或明确失败信号，维持运行并持续等终态。
 - 2026-12-06 17:00 CST：N08 compfix 与 N10 于 17:00 仍 `RUNNING`；16:59 logs/output 无内容，运行约 86/204 分钟。两个 GPU 槽仍被占用，暂无阶段证据或终态；继续等并维持 NO_SCORE rehearsal 边界。
 - 2026-12-06 17:10 CST：N08 compfix、N10 于 17:10 查询仍 `RUNNING`；17:09 logs/output 无内容，运行约 96/214 分钟。没有终态或可读阶段遥测，继续保留两个会话并等待。
+- 2026-12-06 17:20 CST：N08 compfix 和 N10 于 17:20 状态查询仍 `RUNNING`；logs/output 仍空，运行约 106/224 分钟。无可读阶段遥测或失败状态，继续保留远端会话。
