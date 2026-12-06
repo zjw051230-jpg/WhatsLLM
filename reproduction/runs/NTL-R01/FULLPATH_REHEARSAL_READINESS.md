@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 16:30 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。16:30 状态查询未见变化；16:28 logs 查询无正文、output 快照无文件。两者分别从首次观测运行约 56/174 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
+状态快照最后更新：2026-12-06 16:36 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。16:36 状态查询未见变化；16:33 logs 查询无正文、output 快照无文件。两者分别从首次观测运行约 62/180 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
 
 ## 逐项启动门槛
 
@@ -54,3 +54,4 @@ N07 已完成验收；N08 compfix 与 N10 当前占用两批次 GPU 槽位。其
 - 16:20 CST 补充：16:20 状态查询二者仍 `RUNNING`；16:16 logs 和 output 均为空，距首次观测约 46/164 分钟。新增 N08 compfix 专用验收脚本，严格要求实际 comp_stack 成功产出有限 200×18 logits、未被主推理跳过，并通过 V1/最终输出门槛；脚本已语法编译通过，终态后再运行。
 - 16:25 CST 补充：16:25 状态查询 N08 compfix 与 N10 仍 `RUNNING`；16:22 logs 和 output 均无内容。验收器针对本地 compfix 候选复核到 SHA `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`，源码实际保留 `--comp_w 0.15`；暂无远端文件验证该权重已执行。
 - 16:30 CST 补充：16:30 状态查询两项仍 `RUNNING`；16:28 logs 无正文、output 目录无文件，运行约 56/174 分钟。暂无可读阶段信息或失败信号，不重推、不取消，继续保留现有会话。
+- 16:36 CST 补充：16:36 状态仍 `RUNNING`；16:33 logs/output 无正文和文件，运行约 62/180 分钟。N10 源码阅读确认其实际 Stage 1 为五个 LoRA backbone + DeBERTa + Native Q8 + GSQ，Stage 2 使用 GLM V1；活跃命令的 complementary stack 权重为 0.0，此边界已记在 N10 README。
