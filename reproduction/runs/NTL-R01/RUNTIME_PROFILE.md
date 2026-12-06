@@ -1,12 +1,22 @@
 # NTL-R01 运行时间与资源观察
 
-整理时间：2026-12-06 17:45 CST。依据已经完成的 N07、N08 Kaggle rehearsal 日志整理；N08 compfix 和 N10 当前仍在运行，尚无新阶段日志。本文件用于区分 smoke、单组件时间与整条 Notebook 的时间，不能当作竞赛分数。
+整理时间：2026-12-06 18:12 CST。依据已完成的 N07、N08 Kaggle rehearsal、N02 公共 Notebook 的 v79/v111 页面与输出，以及当前活跃的 N02/N10 rehearsal。用于区分单段 smoke、Notebook 保存运行和 competition rerun 全流程；本地 200 行 rehearsal 仍标为 `NO_SCORE`。
 
 ## N07 的“约 34 秒”实际覆盖范围
 
 N07 full-path rehearsal 的主日志包含一段约 33 秒的启动 smoke：输入 3 条文本，只跑一个模型的 `[0, 8)` 层分段（该模型共 45 层），记录的模型载入时间为 29.5 秒、计算时间为 3.4 秒。它验证分段推理二进制、CUDA 库与基础 GPU 路径能启动；它不是 200 行 full-path，也没有运行全部模型或两阶段融合。
 
-这个事件很可能对应“2 张 T4、约 34 秒”的短时展示，但目前没有拿到该展示的确切链接或运行编号，因此只记录为高度相似的本地证据，不断言二者为同一任务。若要精确对齐，还需要比较 Notebook 版本、输入行数、实际执行的成员、是否含模型下载/解包和最终输出。
+N07 的 32.9 秒与用户提到的“2 张 T4、约 34 秒”很接近，但目前仍没有那条展示的确切链接或运行编号，所以不能把它们认作同一运行。对照 N02 的公开历史版本后，可以确认这种几十秒的数字适合描述单段启动 smoke，不能据此推断完整推理完成。
+
+## N02 公共 Notebook 的短时运行范围
+
+公开 Notebook [0.730+ | Residual Sibling Gating + PB115 Hybrid](https://www.kaggle.com/code/ozertuu/0-730-residual-sibling-gating-pb115-hybrid) 的页面显示：历史最佳版本 v79 标注 Public Score `0.730`，该版本日志为 `285.8s`、`GPU T4 x2`，输出 21 个文件、共约 425 KB。它不是页面上显示的 34 秒。
+
+v79 保存的 Notebook 输出显示 `FAST_COMMIT=True`，跑的是 3 条文本的交互 smoke：Stage 2 的 `ntl-segrun` 只处理一个 `[0,8)` 层段（日志给出的总层数为 45），报告 load `26.3s`、compute `3.3s`；PB115 用合成分数做 `(5,18)` 形状检查，Stage 3 与最终 schema 也只检查 3 行占位输出。该约 30 秒属于单个小范围 smoke，不是整份预测；全 Notebook 保存运行的日志总时长是 285.8 秒。
+
+v79 的说明写明：交互/公开保存走 `FAST_COMMIT=True` 快速检查，`FAST_COMMIT=False` 的 competition rerun 才走完整 Dual-T4 路径。当前公开页 v111/112 的 Logs 则显示 9.0 秒、`Accelerator None`、输出 0 B，同样只是普通提交运行，不能作为 GPU 全流程计时。页面历史最佳分数、普通保存运行日志和隐藏 competition rerun 是不同证据，需要分开记录。
+
+因此，目前没有证据证明完整 0.730 Notebook 能在 34 秒内完成。接近 30–34 秒的输出对应 3 条文本和一个层段 smoke；更可靠的完整工程时间证据仍是 N07 的 200 行全路径 `6,778s`，N02 自己的 200 行 rehearsal 还在运行。
 
 ## 完整路径的实测时间
 
@@ -40,7 +50,7 @@ N07 同一候选随后用固定的 200 条官方训练文本完成了全路径 r
 
 1. 约 34 秒的 smoke 不能替代完整推理验收；逐次记录行数、执行成员/层范围、模型和依赖是否已缓存、阶段耗时、输出覆盖及最终状态。
 2. 完整 rehearsal 的训练样本与预拟合资产可能重叠，因此即使推理、parity 和输出契约全通过也仍标 `NO_SCORE`。
-3. 当前活跃的 `N08 compfix` 与 `N10 fullpath` 在 17:43 CST 查询均为 `RUNNING`；17:40 CST 的普通日志与 output 查询仍为空。等终态后用返回工件按各自验收门处理，不把静默日志或运行时长当作失败。
+3. 2026-12-06 18:12 CST，N02 与 N10 fullpath rehearsal 均为 `RUNNING`；普通日志仍无正文，18:08 output 快照无文件。等终态后用返回工件按各自验收门处理，不把静默日志或运行时长当作失败。
 
 ## 可复核来源
 
@@ -50,3 +60,4 @@ N07 同一候选随后用固定的 200 条官方训练文本完成了全路径 r
 - N07 完整验收：`N07/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md`。
 - N08 完整验收：`N08/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md`。
 - N02 磁盘资产规模与分段执行设计：`N02/REPORT.md`。
+- N02 公共版本 smoke 与双卡 UI 证据：`N02/kaggle-v1/PUBLIC_RUN_TIMING_AUDIT.md`。
