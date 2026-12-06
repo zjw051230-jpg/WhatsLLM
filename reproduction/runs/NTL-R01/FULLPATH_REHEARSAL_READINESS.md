@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 16:50 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。16:50 状态查询未见变化、logs 无正文；16:50 output 快照无文件。两者分别从首次观测运行约 76/194 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
+状态快照最后更新：2026-12-06 17:00 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前仍 `RUNNING`，占用两个 GPU 槽。17:00 状态查询未见变化；16:59 logs 无正文、output 快照无文件。两者分别从首次观测运行约 86/204 分钟；账户 GPU 配额最近一次可核验读数仍为 15:05 的 `4.88/30.00h`。
 
 ## 逐项启动门槛
 
@@ -57,3 +57,4 @@ N07 已完成验收；N08 compfix 与 N10 当前占用两批次 GPU 槽位。其
 - 16:36 CST 补充：16:36 状态仍 `RUNNING`；16:33 logs/output 无正文和文件，运行约 62/180 分钟。N10 源码阅读确认其实际 Stage 1 为五个 LoRA backbone + DeBERTa + Native Q8 + GSQ，Stage 2 使用 GLM V1；活跃命令的 complementary stack 权重为 0.0，此边界已记在 N10 README。
 - 16:40 CST 补充：16:40 查询 N08 compfix、N10 仍 `RUNNING`，普通 logs 无正文；16:38 output 无文件，运行约 66/184 分钟。已有 N07/N08 full-path 成功运行约 113/95 分钟可作耗时参考，但不据此判断当前任务失败；继续等终态。
 - 16:50 CST 补充：16:50 查询 N08 compfix、N10 仍 `RUNNING`；同一时点 logs 无正文、output 无文件，运行约 76/194 分钟。暂无阶段遥测或可判定的失败信号，保持任务运行并继续等待。
+- 17:00 CST 补充：17:00 状态仍为 `RUNNING`；16:59 logs 和 output 均空，距首次观测约 86/204 分钟。现有接口仍不给阶段遥测，尚无明确失败信号，继续保留两个运行。

@@ -152,3 +152,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 16:36 CST：N08 compfix/N10 在 16:36 状态查询仍 `RUNNING`，16:33 logs/output 空，已运行约 62/180 分钟。再次梳理 N10 具体链路与执行参数：5 个 LoRA backbone、DeBERTa、Native Q8、GSQ、GLM V1；实际 `--comp_w=0.0`，不能把 complementary stack 记为已运行。细节记录在 N10 README，等待远端证据。
 - 2026-12-06 16:40 CST：N08 compfix、N10 于 16:40 仍 `RUNNING`，logs 无正文、16:38 output 无文件，运行约 66/184 分钟。两个会话仍占用；N07/N08 已完成运行时只能作参考，不将 N10 的更长等待判为失败，继续等终态。
 - 2026-12-06 16:50 CST：N08 compfix、N10 于 16:50 查询仍 `RUNNING`；16:50 logs 无正文、output 无文件，运行约 76/194 分钟。没有阶段证据或明确失败信号，维持运行并持续等终态。
+- 2026-12-06 17:00 CST：N08 compfix 与 N10 于 17:00 仍 `RUNNING`；16:59 logs/output 无内容，运行约 86/204 分钟。两个 GPU 槽仍被占用，暂无阶段证据或终态；继续等并维持 NO_SCORE rehearsal 边界。
