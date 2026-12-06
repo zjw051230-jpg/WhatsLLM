@@ -1,0 +1,371 @@
+{
+  "experiment": "N03 original 52-feature family Residual applied to exact FAST_COMMIT SVC logits; prompt-group OOF",
+  "data": {
+    "rows": 2699,
+    "classes": 18,
+    "prompt_ids": 150,
+    "train_csv_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+    "residual_source_sha256": "352e81d972308d30e0484ff81482efb26775e5da7e557f8284d50f90e04de22f",
+    "n03_residual_cell_sha256_without_writefile_header": "4f4c943dcd098ab4e833a4108388697b932b12b2878dcb4c50c6911956d1d3a0"
+  },
+  "method": {
+    "split": "StratifiedGroupKFold(n_splits=5, shuffle=True) by prompt_id",
+    "repeat_seeds": [
+      42,
+      123,
+      2026
+    ],
+    "base": "N03 exact FAST_COMMIT char TF-IDF + LinearSVC(C=1, random_state=113); decision scores converted to row log-softmax",
+    "residual": "original pngy_residual.Residual; C=0.03, class_weight=balanced, random_state=166, strength=0.10",
+    "family_mass": "verified on each held-out row by comparing per-family logsumexp before/after"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1"
+  },
+  "runs": {
+    "42": {
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.29444444444444445,
+            "macro_f1": 0.28538758967287037
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.30925925925925923,
+            "macro_f1": 0.29857990814879143
+          },
+          "changed_rows": 94
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.30925925925925923,
+            "macro_f1": 0.29492962340855
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.3314814814814815,
+            "macro_f1": 0.3175926590387651
+          },
+          "changed_rows": 105
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.3148148148148148,
+            "macro_f1": 0.29727032744131787
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.3296296296296296,
+            "macro_f1": 0.3108155369723516
+          },
+          "changed_rows": 106
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.2894248608534323,
+            "macro_f1": 0.2830929214160996
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31539888682745826,
+            "macro_f1": 0.30670271226340823
+          },
+          "changed_rows": 82
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.2777777777777778,
+            "macro_f1": 0.263595775507442
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31296296296296294,
+            "macro_f1": 0.2956703892899776
+          },
+          "changed_rows": 84
+        }
+      ],
+      "base_svc_oof": {
+        "accuracy": 0.29714709151537605,
+        "macro_f1": 0.28663987210938147
+      },
+      "svc_plus_residual_oof": {
+        "accuracy": 0.31974805483512414,
+        "macro_f1": 0.30761106280801903
+      },
+      "changed_rows": 471,
+      "changed_fraction": 0.17450907743608743,
+      "max_family_logmass_abs_error": 4.440892098500626e-16
+    },
+    "123": {
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.28888888888888886,
+            "macro_f1": 0.28167617346108836
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.29259259259259257,
+            "macro_f1": 0.2840662931101978
+          },
+          "changed_rows": 97
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.3,
+            "macro_f1": 0.2862366684168949
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31851851851851853,
+            "macro_f1": 0.2996216760870824
+          },
+          "changed_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.3111111111111111,
+            "macro_f1": 0.29445325650265564
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31851851851851853,
+            "macro_f1": 0.2983037629189169
+          },
+          "changed_rows": 115
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.29313543599257885,
+            "macro_f1": 0.28449521473087436
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31910946196660483,
+            "macro_f1": 0.3095283821123807
+          },
+          "changed_rows": 88
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.28888888888888886,
+            "macro_f1": 0.2769071476315549
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.3111111111111111,
+            "macro_f1": 0.2895942671282494
+          },
+          "changed_rows": 88
+        }
+      ],
+      "base_svc_oof": {
+        "accuracy": 0.29640607632456467,
+        "macro_f1": 0.2861711272918551
+      },
+      "svc_plus_residual_oof": {
+        "accuracy": 0.3119673953316043,
+        "macro_f1": 0.29861875981967245
+      },
+      "changed_rows": 477,
+      "changed_fraction": 0.17673212300852167,
+      "max_family_logmass_abs_error": 4.440892098500626e-16
+    },
+    "2026": {
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.3277777777777778,
+            "macro_f1": 0.32368078772961456
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.34074074074074073,
+            "macro_f1": 0.3342130887319651
+          },
+          "changed_rows": 89
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.30185185185185187,
+            "macro_f1": 0.28464523057492463
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.32037037037037036,
+            "macro_f1": 0.3034636862740223
+          },
+          "changed_rows": 96
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.3037037037037037,
+            "macro_f1": 0.28607028817916447
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.31851851851851853,
+            "macro_f1": 0.29838641609211847
+          },
+          "changed_rows": 94
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.2949907235621521,
+            "macro_f1": 0.29284939613411004
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.3098330241187384,
+            "macro_f1": 0.3063502828916618
+          },
+          "changed_rows": 97
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "base_svc": {
+            "accuracy": 0.2851851851851852,
+            "macro_f1": 0.2733770239608345
+          },
+          "svc_plus_residual": {
+            "accuracy": 0.3111111111111111,
+            "macro_f1": 0.29161092032640934
+          },
+          "changed_rows": 91
+        }
+      ],
+      "base_svc_oof": {
+        "accuracy": 0.30270470544646166,
+        "macro_f1": 0.29269550649437054
+      },
+      "svc_plus_residual_oof": {
+        "accuracy": 0.32011856243052983,
+        "macro_f1": 0.30730157875740644
+      },
+      "changed_rows": 467,
+      "changed_fraction": 0.17302704705446462,
+      "max_family_logmass_abs_error": 4.440892098500626e-16
+    }
+  },
+  "summary": {
+    "base_accuracy": {
+      "mean": 0.2987526244288008,
+      "std": 0.003442598459865721
+    },
+    "base_macro_f1": {
+      "mean": 0.288502168631869,
+      "std": 0.0036390922285380344
+    },
+    "residual_accuracy": {
+      "mean": 0.3172780041990861,
+      "std": 0.004602851711395404
+    },
+    "residual_macro_f1": {
+      "mean": 0.304510467128366,
+      "std": 0.0051047141303779565
+    },
+    "changed_fraction": {
+      "mean": 0.17475608249969124,
+      "std": 0.0018648473348822409
+    },
+    "max_family_logmass_abs_error": {
+      "mean": 4.440892098500626e-16,
+      "std": 0.0
+    }
+  },
+  "runtime_seconds": 48.471,
+  "analysis_script_sha256": "817cf9eac8d269e82e81c316ee5724c16aea9aa36c72c96a8489f7bd63690df7",
+  "artifacts": {
+    "oof_predictions": {
+      "path": "svc_residual_group_cv_oof_sklearn161.csv",
+      "sha256": "3afaab08c3a908deed71dc76a7614ef2acec2f4b68a1c667c736165bf7c5759a"
+    },
+    "class_metrics": {
+      "path": "svc_residual_group_cv_class_metrics_sklearn161.csv",
+      "sha256": "1b8eb1687c2396610110f54d77f6e315029966a44c1a873ef2a9fed7c90de9d2"
+    }
+  },
+  "scope_note": "This measures the N03 family Residual on a weak CPU SVC base, not the real N03 S10/full reader logits. It is an isolated component ablation, not a full reproduction or Kaggle score."
+}

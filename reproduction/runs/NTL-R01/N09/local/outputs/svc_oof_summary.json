@@ -1,0 +1,47 @@
+{
+  "method": "N09 SVC member only; five-fold grouped by prompt",
+  "fold_seed": 0,
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.45185185185185184,
+      "balanced_accuracy": 0.45185185185185195
+    },
+    {
+      "fold": 1,
+      "n_train": 2160,
+      "n_valid": 539,
+      "accuracy": 0.44341372912801486,
+      "balanced_accuracy": 0.442911877394636
+    },
+    {
+      "fold": 2,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.3925925925925926,
+      "balanced_accuracy": 0.39259259259259255
+    },
+    {
+      "fold": 3,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.44814814814814813,
+      "balanced_accuracy": 0.44814814814814813
+    },
+    {
+      "fold": 4,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.4462962962962963,
+      "balanced_accuracy": 0.4462962962962963
+    }
+  ],
+  "overall_accuracy": 0.43645794738792143,
+  "overall_balanced_accuracy": 0.43637832463335813,
+  "n_rows": 2699,
+  "n_unique_prompts": 150,
+  "n_pool_rows": 34940,
+  "elapsed_seconds": 426.038
+}

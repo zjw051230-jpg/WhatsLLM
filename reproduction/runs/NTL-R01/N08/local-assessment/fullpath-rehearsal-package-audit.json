@@ -1,0 +1,24 @@
+{
+  "purpose": "Private full-path runtime rehearsal; not a labeled score",
+  "source_notebook_sha256": "6747d8b91a01d17a28bfb33cf42982aa6fe9e087447e785e6a2bd96d6bbc00d8",
+  "rehearsal_notebook_sha256": "315e812e6c902e48665b8b8e59d35503a2b4e231301488e2feba67b1f6742bf0",
+  "changed_cells": [
+    10
+  ],
+  "only_source_change": {
+    "cell": 10,
+    "setting": "V1_REHEARSAL_N",
+    "from": 0,
+    "to": 200
+  },
+  "original_model_and_prediction_cells_unchanged": true,
+  "rehearsal_input": "200 deterministic official train texts; labels are not used as queries or scoring targets",
+  "fullpath_trigger": "The existing rehearsal branch sets FAST_COMMIT=False and points DATA to a temporary test.csv",
+  "expected_stage2_minimum": 50,
+  "v1_max_cover": 0.3,
+  "expected_v1_candidate_capacity": 60,
+  "scoring_status": "NO_SCORE; prefit assets may have seen these train rows",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200",
+  "private": true,
+  "metadata_slug_warning_on_initial_push": "Kaggle derived this canonical slug from the title; local metadata now matches the remote URL slug."
+}

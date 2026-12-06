@@ -1,0 +1,54 @@
+{
+  "purpose": "Private retry of the input-path preflight using current namespaced Dataset mounts",
+  "failed_v1": "zhangjiaweii/ntl-r01-n07-compat",
+  "source_deploy_sha256": "c25a842d5f8c1808c314dde3b2967e8d5ea3a9f2bd62d30b1a0d2968dac5b5be",
+  "pathfix_notebook_sha256": "7d84beb42fce02a820ac6d5404049b22b7ec6cdcec03b5f6452f8a35aeb0b0df",
+  "changed_cells": [
+    8,
+    13,
+    53,
+    54,
+    59
+  ],
+  "path_root_mapping": {
+    "/kaggle/input/nlm-l24-adapters": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters",
+    "/kaggle/input/ntl-olmo2-native24-final-inference-assets": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets",
+    "/kaggle/input/ntl-atlas-qwen3-8b-v1": "/kaggle/input/datasets/josephadamski91/ntl-atlas-qwen3-8b-v1",
+    "/kaggle/input/ntl-q14-lora": "/kaggle/input/datasets/nuridudak/ntl-q14-lora",
+    "/kaggle/input/ntl-q14-lora-v4": "/kaggle/input/datasets/nuridudak/ntl-q14-lora-v4",
+    "/kaggle/input/ntl-spectral-style-heads-paired-4404": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404",
+    "/kaggle/input/ntl-svc-prefit-pool-v4n": "/kaggle/input/datasets/nuridudak/ntl-svc-prefit-pool-v4n",
+    "/kaggle/input/nlm-enc-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5",
+    "/kaggle/input/ntl-two-stage-encoders": "/kaggle/input/datasets/nuridudak/ntl-two-stage-encoders",
+    "/kaggle/input/ntl-handwriting-blend": "/kaggle/input/datasets/nishantdahal/ntl-handwriting-blend",
+    "/kaggle/input/nlm-l24-adapters-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters-v5"
+  },
+  "replacement_counts": {
+    "/kaggle/input/ntl-olmo2-native24-final-inference-assets": 93,
+    "/kaggle/input/ntl-spectral-style-heads-paired-4404": 1,
+    "/kaggle/input/ntl-svc-prefit-pool-v4n": 1,
+    "/kaggle/input/ntl-two-stage-encoders": 1,
+    "/kaggle/input/ntl-atlas-qwen3-8b-v1": 5,
+    "/kaggle/input/ntl-handwriting-blend": 9,
+    "/kaggle/input/nlm-l24-adapters-v5": 40,
+    "/kaggle/input/nlm-l24-adapters": 3,
+    "/kaggle/input/ntl-q14-lora-v4": 1,
+    "/kaggle/input/ntl-q14-lora": 1,
+    "/kaggle/input/nlm-enc-v5": 13
+  },
+  "after_reverse_normalization_matches_original_cells": [
+    8,
+    13,
+    53,
+    54,
+    59
+  ],
+  "model_parameters_weights_prediction_logic_changed": false,
+  "source_dataset_manifests_cover_all_82_failed_preflight_paths": true,
+  "limitations": [
+    "Current manifests may differ from the exact v1 attachment snapshot.",
+    "Passing preflight does not prove full inference or score.",
+    "This candidate has not been pushed or run."
+  ],
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n07-path-fix"
+}

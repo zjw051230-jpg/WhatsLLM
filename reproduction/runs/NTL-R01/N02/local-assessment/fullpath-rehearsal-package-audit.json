@@ -1,0 +1,20 @@
+{
+  "purpose": "Private Stage1 + PB115 GLM + Stage3 runtime rehearsal; not a score",
+  "source_notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+  "rehearsal_notebook_sha256": "a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b",
+  "changed_cells": [
+    3
+  ],
+  "only_source_change": "cell 3 inserts a deterministic 200-row train-text query before the original FAST_COMMIT gate",
+  "model_weights_parameters_and_prediction_logic_changed": false,
+  "input": "200 official training texts; no labels in test.csv",
+  "v1_thresholds": {
+    "minimum_selected_texts": 50,
+    "max_cover": 0.4,
+    "capacity_at_200": 80
+  },
+  "scoring_status": "NO_SCORE; prefit assets may have seen train rows",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n02-fullpath-rehearsal-200",
+  "private": true,
+  "pushed": false
+}

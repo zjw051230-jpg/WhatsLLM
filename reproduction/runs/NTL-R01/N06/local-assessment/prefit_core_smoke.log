@@ -1,0 +1,41 @@
+/Users/zhangjiawei/Documents/项目文档/WhatsLLM/reproduction/.venv/lib/python3.12/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/Users/zhangjiawei/Documents/项目文档/WhatsLLM/reproduction/.venv/lib/python3.12/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+{
+  "prefit_archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+  "core_votes": {
+    "svc4": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "tfidf": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "distort": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    }
+  },
+  "residual_family_errors": {
+    "claude": 2.220446049250313e-16,
+    "gpt": 0.0,
+    "gemini": 2.220446049250313e-16,
+    "glm": 0.0
+  }
+}

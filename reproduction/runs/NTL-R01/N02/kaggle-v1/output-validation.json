@@ -1,0 +1,139 @@
+{
+  "checked_at_local": "2026-12-06T08:01:55+08:00",
+  "remote": {
+    "kernel": "zhangjiaweii/ntl-r01-n02-repro",
+    "version": "v1"
+  },
+  "evaluation": {
+    "visible_preview_artifact_gate": "PASS",
+    "component_smoke_gate": "PASS_WITH_KNOWN_RISK",
+    "full_n02_reproduction": "INCONCLUSIVE",
+    "scope": "FAST_COMMIT produced three gpt-5.5 placeholders. Separate GPU and synthetic component smokes ran; full 25-segment likelihood and final model inference did not run."
+  },
+  "checks": {
+    "schema_id_model": true,
+    "row_count_matches_public_test": true,
+    "unique_ids": true,
+    "id_order_matches_public_test": true,
+    "no_nulls": true,
+    "labels_in_official_train_classes": true,
+    "matches_local_fast_commit_placeholder": true,
+    "all_three_predictions_are_gpt_5_5_placeholder": true
+  },
+  "artifact": {
+    "path": "reproduction/runs/NTL-R01/N02/kaggle-v1/output/submission.parquet",
+    "sha256": "ef94c7669e36a465bbd3e2dd8cf4905b5e1c2e51e18053a588cb56623086170a",
+    "bytes": 1682,
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "predictions": [
+      {
+        "id": "00353fb1c541",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "005f5a9a6139",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "0062a53d5487",
+        "model": "gpt-5.5"
+      }
+    ],
+    "local_placeholder_parquet_sha256": "3aa69c1f90f17f3199dd5bb4e1637ee6ae89fbfc895c723af13905d863cc5d74",
+    "values_match_local_placeholder": true,
+    "parquet_byte_hashes_equal": false
+  },
+  "gpu_environment": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu_count": 2,
+    "gpu_name": "Tesla T4",
+    "bitsandbytes": "0.50.2",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "transformers": "5.16.1",
+    "gsq_wheels": "GSQ_WHEELS_OK 5.14.1"
+  },
+  "component_smokes": {
+    "v1_glm_flash_segment": {
+      "reported": [
+        "~llama_context:  CUDA_Host compute buffer size is 222.6764 MiB, matches expectation of 222.6764 MiB",
+        "ntl-segrun: state max |x| = 17.2, values beyond f16 range (or NaN): 0",
+        "ntl-segrun: done. load 103.7 s, compute 3.1 s"
+      ],
+      "summary": "3 unlabeled texts / 397 token rows; first [0,8) segment path; load 103.7s, compute 3.1s; finite fp16-range state; not all 25 GLM segments."
+    },
+    "pb115": "Synthetic-likelihood smoke returned a finite (5,18) output; not held-out scoring.",
+    "stage3": "Synthetic Residual/Guard/Canonical Typo/GPTTrio smoke ran on 3 synthetic rows; not the final submission path."
+  },
+  "evidence": {
+    "official_test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+    "commit_diag_sha256": "80de5e3cf37458dec2a80fdef7475ecaa24c71a1bf299808e32ae85714add73f",
+    "kaggle_log_sha256": "2831fb090763435547077b29f31c00d94a836ddec9638cf2da8539bd4b35dd35",
+    "log_max_event_seconds": 407.965738453,
+    "selected_log_events": [
+      {
+        "seconds": 13.02697545,
+        "stream": "stdout",
+        "message": "FAST_COMMIT True"
+      },
+      {
+        "seconds": 296.789528636,
+        "stream": "stdout",
+        "message": "ntl-segrun: split-mid: layers [0, 8) -> boundary at layer 4 (f0 = 0.0745, slots 47)"
+      },
+      {
+        "seconds": 296.789535673,
+        "stream": "stdout",
+        "message": "ntl-segrun: segment layers [0, 8) of 45"
+      },
+      {
+        "seconds": 296.789540937,
+        "stream": "stdout",
+        "message": "ntl-segrun: 3 texts, 397 rows, max len 173; n_embd 4096, in tokens (4096), out state (16384), n_vocab 154880"
+      },
+      {
+        "seconds": 296.789551313,
+        "stream": "stdout",
+        "message": "ntl-segrun: 3/3 texts, 397 rows (+0 padding), 3.0 s, 132 rows/s"
+      },
+      {
+        "seconds": 296.78956326,
+        "stream": "stdout",
+        "message": "ntl-segrun: done. load 103.7 s, compute 3.1 s"
+      },
+      {
+        "seconds": 296.790427818,
+        "stream": "stdout",
+        "message": "V1 checks OK: ntl-glm-prefix-ab binary + CUDA 13 libs, 6 + 19 segments, GPU smoke test"
+      },
+      {
+        "seconds": 358.244232781,
+        "stream": "stdout",
+        "message": "PB115 Calibrated (55LR0.020+45LGB5, alpha=0.45->0.60, marg_w=1.1) + glm_mass smoke ok: (5, 18) {'tp18': 10.01406814786672, 'w18': 0.14978927423412258, 'tp3': 5.238420570060362, 'w3': 0.20998695795578798, 'hybrid_alpha': 0.45}"
+      },
+      {
+        "seconds": 359.451823097,
+        "stream": "stdout",
+        "message": "Residual, Guard, Canonical Typo & GPTTrio smoke ok: 3"
+      },
+      {
+        "seconds": 398.39130313,
+        "stream": "stdout",
+        "message": "[PASS] Schema  | /kaggle/working/submission.parquet -> rows=3, unique_ids=True, cols=['id', 'model']"
+      }
+    ],
+    "local_validation_environment": {
+      "python": "3.12.13",
+      "pandas": "2.3.3",
+      "pyarrow": "22.0.0"
+    }
+  }
+}

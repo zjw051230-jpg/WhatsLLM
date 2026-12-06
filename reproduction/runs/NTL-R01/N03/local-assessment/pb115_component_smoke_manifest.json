@@ -1,0 +1,67 @@
+{
+  "target": "N03",
+  "variant": "active cell26 PB115 head with synthetic likelihood component smoke",
+  "timestamp_local": "2026-12-06T07:11:30+08:00",
+  "executed_notebook": false,
+  "source_notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+  "active_stage_cell": 26,
+  "active_stage_cell_code_sha256": "a8dc5658bb45c360747b79eb80a3031fd06f72165869d61784decb7abe7063e5",
+  "active_stage_code_sha256": "a8dc5658bb45c360747b79eb80a3031fd06f72165869d61784decb7abe7063e5",
+  "inputs": {
+    "official_train_rows": 2699,
+    "pb115_spec_sha256": "8b9513abdd1c07497a7a11daa3fbaa0c551bf22f120b51a974e8129124521488",
+    "flash_features_sha256": "35c2b383fb45d4797091d401f7e9d951051d68dbed8cb8eb6fd2c66ee5394f36",
+    "glm53_features_sha256": "882b695788b06fdd5717bcab1cce663ea26628cecc6dcca237c3255f92a9817b",
+    "paired_token_features_sha256": "55860b37a488c5a94533524973666b25b2474df1649a86ba11f1c62f1d61210a",
+    "synthetic_likelihood_seed": 7,
+    "synthetic_likelihood_ids": [
+      "0018b3765972",
+      "0041ac86ee93",
+      "005a19083eae",
+      "009319596f10",
+      "00d3e8c92596"
+    ]
+  },
+  "method": {
+    "features": "54 aligned GLM features + 61 paired-token features = 115",
+    "18_class_head": "55% LogisticRegression(C=0.025) + 45% 3 LightGBM seeds (42, 1042, 2042)",
+    "three_way_head": "marginal odds derived from the 18-class probabilities; local variable y3 is computed but unused",
+    "blend_alpha": 0.5,
+    "ramp": "source adds up to 0.10 marginal share over queue positions 30%-40%"
+  },
+  "outputs": {
+    "ll18_shape": [
+      5,
+      18
+    ],
+    "ll18_finite": true,
+    "ll_m3_shape": [
+      5,
+      18
+    ],
+    "ll_m3_finite": true,
+    "hybrid_delta_shape": [
+      5,
+      18
+    ],
+    "hybrid_delta_finite": true,
+    "calibration": {
+      "tp18": 5.330931243462631,
+      "w18": 0.28137672978608824,
+      "tp3": 3.2861990478875986,
+      "w3": 0.365163516425267,
+      "hybrid_alpha": 0.5
+    },
+    "npz_sha256": "2a34d97d1a5cd9bf8eab51142be6408778131e7ba7d9ec0ae65c8f41e10e209d"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.8.0",
+    "lightgbm": "4.6.0"
+  },
+  "score_available": false,
+  "scope_note": "Original N03 PB115 training/prediction functions run on real PB115 features and official train, but the token score arrays are synthetic and may correspond to IDs in train. This is numerical component validation only, not a held-out score or the full N03 inference."
+}

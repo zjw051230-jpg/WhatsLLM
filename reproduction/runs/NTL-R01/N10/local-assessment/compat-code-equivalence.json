@@ -1,0 +1,34 @@
+{
+  "source_path": "reproduction/runs/NTL-R01/N10/original/0-689-dual-svc-residual-refinement-apex.ipynb",
+  "deployment_path": "reproduction/runs/NTL-R01/N10/deploy-compat/0-689-dual-svc-residual-refinement-apex.ipynb",
+  "source_notebook_sha256": "4548fd995a2344f59b5c77a0012bc9d76f018898e238a25ec2361943177f2402",
+  "deployment_notebook_sha256": "f47433285119d8fb0b1e1987ce63c96405e1a1dbd3174f0fbf81c65684f2a53b",
+  "source_cells": 38,
+  "deployment_cells": 38,
+  "changed_cell_indices": [
+    2,
+    21,
+    33
+  ],
+  "path_replacements": [
+    {
+      "from": "jamesliebel",
+      "to": "jinghengwu"
+    },
+    {
+      "from": "glm53-iq3xxs-segs-a-mirror",
+      "to": "ntl-glm53-iq3xxs-segs-a"
+    },
+    {
+      "from": "glm53-iq3xxs-segs-b-mirror",
+      "to": "ntl-glm53-iq3xxs-segs-b"
+    },
+    {
+      "from": "glm53-flash-iq3xxs-segs-mirror",
+      "to": "ntl-flash-iq3xxs-segs"
+    }
+  ],
+  "cells_differ_after_path_normalization": [],
+  "all_cells_equivalent_after_path_normalization": true,
+  "interpretation": "The deployment notebook changes only the three GLM dataset owner/slug names in mount resolution and segment lookup; all cell source matches after those substitutions."
+}

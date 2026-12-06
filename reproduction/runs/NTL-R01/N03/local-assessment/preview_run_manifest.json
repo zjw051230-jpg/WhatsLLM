@@ -1,0 +1,52 @@
+{
+  "target_id": "N03",
+  "variant": "FAST_COMMIT final char-TFIDF LinearSVC preview",
+  "executed_notebook": false,
+  "source_notebook": "reproduction/runs/NTL-R01/source/N03/latest/0-730-the-model-lineup.ipynb",
+  "source_notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+  "source_cells": {
+    "31_sha256": "b16c7e451386d1f7a2f67e2db080b59bb55d771eea03d6f5a6733e23e1114707",
+    "32_sha256_original": "c1e7ad715c383e881d5ed1cd9cc64663c2c755cf54c755b912aaba3bfad487e7",
+    "32_sha256_executed_path_only_redirect": "9343cb23699205f36d52e03608ac0b6402d4b0197cd3cae65d5356803269dc04",
+    "32_output_path_redirect_count": 1
+  },
+  "input_files": {
+    "train_csv": "reproduction/data/official/train.csv",
+    "train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "train_rows": 2699,
+    "test_csv": "reproduction/data/official/test.csv",
+    "test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "test_rows": 3
+  },
+  "preflight": {
+    "cell3_unconditional_KaggleInputs_check_executed": false,
+    "reason": "Local environment lacks the 47 declared Kaggle mounts and all 25 GGUF segments."
+  },
+  "estimator": {
+    "vectorizer": "TfidfVectorizer(analyzer='char', ngram_range=(3,5), min_df=2, max_features=24000, sublinear_tf=True)",
+    "classifier": "LinearSVC(C=1, random_state=113)",
+    "fit_rows": 2699,
+    "prediction_rows": 3
+  },
+  "output": {
+    "path": "reproduction/runs/NTL-R01/N03/local-assessment/preview_submission.parquet",
+    "sha256": "e060bab6fd9a6d18f29b1c3a9ae2ed49434f2efce8297a5e11d28901e7dfed98",
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "id_unique": true,
+    "id_order_matches_test": true,
+    "all_labels_in_train": true,
+    "prediction_counts": {
+      "gemini-3.6-flash": 1,
+      "gpt-5.6-sol": 1,
+      "gemini-3.7-flash": 1
+    },
+    "cell32_variant_proof_path": "reproduction/runs/NTL-R01/N03/local-assessment/preview_variant-proof.json",
+    "cell32_variant_proof_sha256": "6aab3f2b15b5ba04a2a4160b5eda4de7d12704abeb64c6b42d9545f451df6e73"
+  },
+  "score_available": false,
+  "scope_note": "Only original cells 31-32 were executed; this is the simplified visible-sample classifier, not the N03 model lineup or a Kaggle full-path run."
+}

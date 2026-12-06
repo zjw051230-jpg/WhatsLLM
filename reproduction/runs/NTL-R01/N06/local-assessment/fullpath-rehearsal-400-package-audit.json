@@ -1,0 +1,20 @@
+{
+  "purpose": "Private full inference runtime rehearsal; no score",
+  "source_notebook_sha256": "dc5bcdacfc8b0a87c806fb86aa14250dc712d8ccbcf7a01602d351f3b8481d57",
+  "rehearsal_notebook_sha256": "c5d56f8c3a04ec4fbabb62802e82a8098da19777b15997ead239482d76c5094f",
+  "changed_cells": [
+    7
+  ],
+  "only_source_change": "cell 7 adds deterministic 400-row train-text query input before original FAST_COMMIT gate",
+  "model_weights_parameters_and_prediction_logic_changed": false,
+  "input": "400 official train texts, no labels in test.csv",
+  "v1_thresholds": {
+    "minimum_selected_texts": 50,
+    "max_cover": 0.15,
+    "capacity_at_400": 60
+  },
+  "scoring_status": "NO_SCORE; assets may have seen train rows",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n06-fullpath-rehearsal-400",
+  "private": true,
+  "pushed": false
+}

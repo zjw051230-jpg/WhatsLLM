@@ -1,0 +1,120 @@
+{
+  "comparison": "N10 44/36/20 LR+3-seed-LGB+RBF-SVC vs N03 55/45 LR+3-seed-LGB",
+  "data_hashes_match": true,
+  "same_group_splits": [
+    {
+      "seed": 42,
+      "checks": {
+        "same_ids": true,
+        "same_prompt_ids": true,
+        "same_y_true": true,
+        "same_fold_assignments": true,
+        "n03_zero_prompt_overlap": true,
+        "n10_zero_prompt_overlap": true
+      }
+    },
+    {
+      "seed": 123,
+      "checks": {
+        "same_ids": true,
+        "same_prompt_ids": true,
+        "same_y_true": true,
+        "same_fold_assignments": true,
+        "n03_zero_prompt_overlap": true,
+        "n10_zero_prompt_overlap": true
+      }
+    },
+    {
+      "seed": 2026,
+      "checks": {
+        "same_ids": true,
+        "same_prompt_ids": true,
+        "same_y_true": true,
+        "same_fold_assignments": true,
+        "n03_zero_prompt_overlap": true,
+        "n10_zero_prompt_overlap": true
+      }
+    }
+  ],
+  "metrics": {
+    "accuracy": {
+      "n03_mean": 0.24465851549956774,
+      "n03_std": 0.0051915152666379425,
+      "n10_mean": 0.24515252562677536,
+      "n10_std": 0.006159050334588967,
+      "n10_minus_n03": 0.0004940101272076225
+    },
+    "balanced_accuracy": {
+      "n03_mean": 0.24465987240036458,
+      "n03_std": 0.005203341204234308,
+      "n10_mean": 0.2451536995608584,
+      "n10_std": 0.006170600907225576,
+      "n10_minus_n03": 0.0004938271604938149
+    },
+    "macro_f1": {
+      "n03_mean": 0.2316098551298954,
+      "n03_std": 0.004265637047166279,
+      "n10_mean": 0.23039113830338387,
+      "n10_std": 0.005149871822091095,
+      "n10_minus_n03": -0.0012187168265115345
+    },
+    "log_loss": {
+      "n03_mean": 2.293262156778854,
+      "n03_std": 0.004050856371169525,
+      "n10_mean": 2.280020233381276,
+      "n10_std": 0.0031505453282004987,
+      "n10_minus_n03": -0.013241923397577793
+    },
+    "glm_vs_non_glm_roc_auc": {
+      "n03_mean": 0.9121986012690474,
+      "n03_std": 0.002495484358481096,
+      "n10_mean": 0.9135348061692371,
+      "n10_std": 0.002615588591414402,
+      "n10_minus_n03": 0.001336204900189708
+    },
+    "glm_vs_non_glm_average_precision": {
+      "n03_mean": 0.7565226329631778,
+      "n03_std": 0.00044248391820366856,
+      "n10_mean": 0.7577717118778696,
+      "n10_std": 0.0007368487297814832,
+      "n10_minus_n03": 0.0012490789146918369
+    }
+  },
+  "per_seed_metric_deltas": {
+    "42": {
+      "accuracy": -0.0007410151908114337,
+      "macro_f1": -0.0022203045321248227,
+      "log_loss": -0.014746109086208214,
+      "glm_vs_non_glm_roc_auc": 0.0013213839099626146,
+      "glm_vs_non_glm_average_precision": 0.0007501022724272222
+    },
+    "123": {
+      "accuracy": 0.0011115227862171229,
+      "macro_f1": -0.0010008717291869473,
+      "log_loss": -0.012679400309318023,
+      "glm_vs_non_glm_roc_auc": 0.0014644990968457616,
+      "glm_vs_non_glm_average_precision": 0.00200019899196735
+    },
+    "2026": {
+      "accuracy": 0.0011115227862171229,
+      "macro_f1": -0.00043497421822283333,
+      "log_loss": -0.012300260797206697,
+      "glm_vs_non_glm_roc_auc": 0.001222731693761303,
+      "glm_vs_non_glm_average_precision": 0.0009969354796811603
+    }
+  },
+  "glm_class_recall": {
+    "glm-5.3": {
+      "n03_mean_recall": 0.7466666666666667,
+      "n10_mean_recall": 0.748888888888889,
+      "n10_minus_n03": 0.0022222222222223476
+    },
+    "glm-5.3-flash": {
+      "n03_mean_recall": 0.7355555555555555,
+      "n10_mean_recall": 0.7422222222222222,
+      "n10_minus_n03": 0.00666666666666671
+    }
+  },
+  "interpretation": "N10 differs from the N03 PB115 head by adding a 20% RBF-SVC probability component: renormalizing N10's 0.44 LR and 0.36 LGB weights gives N03's 0.55/0.45 blend. Inputs, feature hashes, software versions, prompt-group splits, LR settings, and LightGBM settings/seeds match by artifact and source review. Across all three split seeds log loss and GLM-vs-other AUC/AP improve; accuracy improves in two of three while macro-F1 drops in all three. This supports a small probability-ranking/calibration effect from SVC, not a robust 18-class accuracy gain or a full N10 gain without Stage1 logits and test likelihoods.",
+  "scope": "Three repeated five-fold prompt-group OOF runs on official train; no test labels, Stage1 logits, or test-row GLM decoding."
+}

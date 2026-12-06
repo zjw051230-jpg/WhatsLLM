@@ -1,0 +1,27 @@
+{
+  "experiment": "N03 Stage 3 synthetic invariant smoke; selected cell-30 logic reproduced on constructed rows",
+  "scope": "Synthetic logic checks only; no Notebook execution, model prediction, score, Kaggle data, or hidden test labels.",
+  "analysis_script_sha256": "b6fe506cae208ea9c03d998c83bfc4b817895503a76278417ec74fe7fd9af46e",
+  "source": {
+    "notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+    "cell30_sha256": "00c3648d40fbce99261919e6777902add312f105c92848a236836b44624aeffb",
+    "train_csv_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+  },
+  "cases": {
+    "composite_spaced_em_dash_plus_curly_quote": {
+      "all_joint_masks_zero_probability": true,
+      "fallback_label": "glm-5.3",
+      "fallback_violates_curly_quote_rule": true
+    },
+    "glm_guard_direction": {
+      "current_label": "gpt-5.5",
+      "residual_label": "glm-5.3",
+      "non_glm_to_glm_update_allowed": true
+    },
+    "sibling_rerank_probability_consistency": {
+      "residual_probability_argmax": "gpt-5.5",
+      "sibling_hard_label": "gpt-5.6-luna",
+      "hard_label_differs_from_probability_argmax": true
+    }
+  }
+}

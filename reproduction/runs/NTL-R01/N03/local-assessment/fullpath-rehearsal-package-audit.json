@@ -1,0 +1,22 @@
+{
+  "purpose": "Private Stage1 + PB115 GLM + Stage3 runtime rehearsal; no score",
+  "source_notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+  "rehearsal_notebook_sha256": "849f66667d4b5ab605603e89c77c7fe04cf7c19ca29d41113e8e52f41bc7de4a",
+  "changed_cells": [
+    2,
+    6
+  ],
+  "cell2_change": "force FAST_COMMIT=False so the guarded full path is entered",
+  "cell6_change": "V1_REHEARSAL_N 0 -> 200; the existing hook supplies deterministic official training texts",
+  "normalized_cells_recover_original_source": true,
+  "model_weights_parameters_and_prediction_logic_changed": false,
+  "v1_thresholds": {
+    "minimum_selected_texts": 50,
+    "max_cover": 0.4,
+    "candidate_capacity_at_200": 80
+  },
+  "scoring_status": "NO_SCORE; rehearsal queries are official training texts and prefitted assets may have seen them",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n03-fullpath-rehearsal-200",
+  "private": true,
+  "pushed": false
+}

@@ -1,0 +1,54 @@
+{
+  "target": "N03",
+  "variant": "original NTL666 core_votes component inference",
+  "timestamp_local": "2026-12-06T07:04:25+08:00",
+  "executed_notebook": false,
+  "source_notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+  "source_cell": 12,
+  "source_cell_code_sha256": "c7bce874bacc8ba4eae457a6b8cc3a31f33a8531ece0548fb624da0b6c977ad3",
+  "shared_core_cache": "reproduction/data/n02-fast-smoke/asset-audits/ntl666-prefit",
+  "prefit_archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+  "shared_readout_ast_equal_to_n02_after_docstring_removal": true,
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1"
+  },
+  "official_test_rows": 3,
+  "outputs": {
+    "svc4": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    },
+    "tfidf": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    },
+    "distort": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    }
+  },
+  "npz_sha256": "1ccb5f863f1bf1430c65b27733c923a0cbd7a0f70f81d8aa25daa5247967ae11",
+  "csv_sha256": "167938f934cf4f99d6099c31469c2dba6f6875278940103aa303aebc11519ad0",
+  "exact_array_equality_to_n02": {
+    "ids": true,
+    "labels": true,
+    "svc4": true,
+    "tfidf": true,
+    "distort": true
+  },
+  "score_available": false,
+  "scope_note": "Component only: original N03 NTL660 reader logic on public unlabeled test rows; not the complete N03 ensemble or a Kaggle score."
+}

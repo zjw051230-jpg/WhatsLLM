@@ -1,0 +1,79 @@
+[
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora14b_v1/adapter/README.md",
+    "local_bytes": 5284,
+    "kaggle_listed_bytes": 5284,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora14b_v1/adapter/adapter_config.json",
+    "local_bytes": 1394,
+    "kaggle_listed_bytes": 1394,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora14b_v1/adapter/adapter_model.safetensors",
+    "local_bytes": 173456688,
+    "kaggle_listed_bytes": 173456688,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora14b_v1/heads.safetensors",
+    "local_bytes": 6227664,
+    "kaggle_listed_bytes": 6227664,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora14b_v1/meta.json",
+    "local_bytes": 931,
+    "kaggle_listed_bytes": 931,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora8b_v1/adapter/README.md",
+    "local_bytes": 5282,
+    "kaggle_listed_bytes": 5282,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora8b_v1/adapter/adapter_config.json",
+    "local_bytes": 1393,
+    "kaggle_listed_bytes": 1393,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora8b_v1/adapter/adapter_model.safetensors",
+    "local_bytes": 116434760,
+    "kaggle_listed_bytes": 116434760,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora8b_v1/heads.safetensors",
+    "local_bytes": 4982480,
+    "kaggle_listed_bytes": 4982480,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "lora8b_v1/meta.json",
+    "local_bytes": 958,
+    "kaggle_listed_bytes": 958,
+    "matches": true
+  },
+  {
+    "dataset": "nishantdahal/ntl-two-stage-lora",
+    "file": "pool_v1.parquet",
+    "local_bytes": 16611425,
+    "kaggle_listed_bytes": 16611425,
+    "matches": true
+  }
+]

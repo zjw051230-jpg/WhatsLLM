@@ -1,0 +1,31 @@
+{
+  "purpose": "Private full S10 + GLM V1 runtime rehearsal; not a labeled score",
+  "source_pathfix_sha256": "7d84beb42fce02a820ac6d5404049b22b7ec6cdcec03b5f6452f8a35aeb0b0df",
+  "rehearsal_notebook_sha256": "7742796e8e9cddef6de5f05727fac15d2157f00deeea6ac65f93958d885aba62",
+  "changed_cells": [
+    8,
+    10,
+    13,
+    53,
+    54,
+    59
+  ],
+  "path_fix": "flat Dataset roots -> /kaggle/input/datasets/<owner>/<slug>",
+  "rehearsal": {
+    "cell": 10,
+    "setting": "V1_REHEARSAL_N",
+    "from": 0,
+    "to": 200
+  },
+  "after_reversing_path_and_rehearsal_edits_matches_original": true,
+  "model_parameters_weights_and_prediction_logic_changed": false,
+  "v1_thresholds": {
+    "minimum_selected_texts": 50,
+    "maximum_coverage": 0.3,
+    "capacity_at_200_rows": 60
+  },
+  "scoring_status": "NO_SCORE; queries are sampled from official train and prefitted assets may have seen them",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200",
+  "private": true,
+  "pushed": false
+}

@@ -1,0 +1,110 @@
+{
+  "n07_kernel": "zhangjiaweii/ntl-r01-n07-compat",
+  "n08_kernel": "zhangjiaweii/ntl-r01-n08-compat",
+  "n07_preflight_missing_path_count": 82,
+  "n07_preflight_input_roots_checked": 33,
+  "n07_preflight_literal_paths_checked": 101,
+  "missing_paths_by_flat_root": [
+    {
+      "slug": "nlm-enc-v5",
+      "missing_path_count": 7,
+      "flat_prefix": "/kaggle/input/nlm-enc-v5",
+      "metadata_source": "dhruvtibarewal/nlm-enc-v5",
+      "namespaced_prefix": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5"
+    },
+    {
+      "slug": "nlm-l24-adapters",
+      "missing_path_count": 2,
+      "flat_prefix": "/kaggle/input/nlm-l24-adapters",
+      "metadata_source": "dhruvtibarewal/nlm-l24-adapters",
+      "namespaced_prefix": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters"
+    },
+    {
+      "slug": "nlm-l24-adapters-v5",
+      "missing_path_count": 20,
+      "flat_prefix": "/kaggle/input/nlm-l24-adapters-v5",
+      "metadata_source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "namespaced_prefix": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters-v5"
+    },
+    {
+      "slug": "ntl-atlas-qwen3-8b-v1",
+      "missing_path_count": 3,
+      "flat_prefix": "/kaggle/input/ntl-atlas-qwen3-8b-v1",
+      "metadata_source": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "namespaced_prefix": "/kaggle/input/datasets/josephadamski91/ntl-atlas-qwen3-8b-v1"
+    },
+    {
+      "slug": "ntl-handwriting-blend",
+      "missing_path_count": 5,
+      "flat_prefix": "/kaggle/input/ntl-handwriting-blend",
+      "metadata_source": "nishantdahal/ntl-handwriting-blend",
+      "namespaced_prefix": "/kaggle/input/datasets/nishantdahal/ntl-handwriting-blend"
+    },
+    {
+      "slug": "ntl-olmo2-native24-final-inference-assets",
+      "missing_path_count": 40,
+      "flat_prefix": "/kaggle/input/ntl-olmo2-native24-final-inference-assets",
+      "metadata_source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "namespaced_prefix": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets"
+    },
+    {
+      "slug": "ntl-q14-lora",
+      "missing_path_count": 1,
+      "flat_prefix": "/kaggle/input/ntl-q14-lora",
+      "metadata_source": "nuridudak/ntl-q14-lora",
+      "namespaced_prefix": "/kaggle/input/datasets/nuridudak/ntl-q14-lora"
+    },
+    {
+      "slug": "ntl-q14-lora-v4",
+      "missing_path_count": 1,
+      "flat_prefix": "/kaggle/input/ntl-q14-lora-v4",
+      "metadata_source": "nuridudak/ntl-q14-lora-v4",
+      "namespaced_prefix": "/kaggle/input/datasets/nuridudak/ntl-q14-lora-v4"
+    },
+    {
+      "slug": "ntl-spectral-style-heads-paired-4404",
+      "missing_path_count": 1,
+      "flat_prefix": "/kaggle/input/ntl-spectral-style-heads-paired-4404",
+      "metadata_source": "kirilltym/ntl-spectral-style-heads-paired-4404",
+      "namespaced_prefix": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404"
+    },
+    {
+      "slug": "ntl-svc-prefit-pool-v4n",
+      "missing_path_count": 1,
+      "flat_prefix": "/kaggle/input/ntl-svc-prefit-pool-v4n",
+      "metadata_source": "nuridudak/ntl-svc-prefit-pool-v4n",
+      "namespaced_prefix": "/kaggle/input/datasets/nuridudak/ntl-svc-prefit-pool-v4n"
+    },
+    {
+      "slug": "ntl-two-stage-encoders",
+      "missing_path_count": 1,
+      "flat_prefix": "/kaggle/input/ntl-two-stage-encoders",
+      "metadata_source": "nuridudak/ntl-two-stage-encoders",
+      "namespaced_prefix": "/kaggle/input/datasets/nuridudak/ntl-two-stage-encoders"
+    }
+  ],
+  "unmatched_roots": [],
+  "source_set_coverage": {
+    "dataset_sources": {
+      "n07_count": 23,
+      "n08_count": 26,
+      "n07_not_in_n08": []
+    },
+    "kernel_sources": {
+      "n07_count": 9,
+      "n08_count": 10,
+      "n07_not_in_n08": []
+    },
+    "model_sources": {
+      "n07_count": 6,
+      "n08_count": 9,
+      "n07_not_in_n08": []
+    }
+  },
+  "n08_observed_preflight": "sources checked: 35 absent: [] models checked: 9 missing: [] files under /kaggle/input: 1783",
+  "n07_log_sha256": "9d7d9e0bc02daca133e2b437491f5e0e04e6b223daeee0b7197a0af159056413",
+  "n08_log_sha256": "17cd9ab62162a5bdc52c4cf4231c8119a661fc0b99b9d78bb4cdcfcb577b9eac",
+  "n07_deploy_notebook_sha256": "c25a842d5f8c1808c314dde3b2967e8d5ea3a9f2bd62d30b1a0d2968dac5b5be",
+  "interpretation": "All N07 declared dataset/kernel/model sources are included in N08 metadata; N08's completed run reported zero absent sources and zero missing model roots. All 82 N07 missing file paths group under 11 flat dataset slugs that each map uniquely to a declared dataset source. This strongly supports a flat-versus-namespaced path mismatch. It does not prove every individual file exists at the mapped path because N08's preflight does not check every N07 file.",
+  "next_local_step": "Test the path alias resolver against a local fixture for all 82 expected paths. Keep the failed remote run unchanged; do not push a retry until the user resumes N07 after reviewing this evidence."
+}

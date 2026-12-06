@@ -1,0 +1,38 @@
+{
+  "method": "TfidfVectorizer(stop_words=english, sublinear_tf=True), exact cosine via L2-normalized sparse dot products",
+  "train_rows": 2699,
+  "pool_rows": 34940,
+  "vocab_size": 44105,
+  "train_max_sim_quantiles": {
+    "0": 0.07097224146127701,
+    "0.5": 0.14163127541542053,
+    "0.9": 0.2742219865322113,
+    "0.95": 0.32213470339775085,
+    "0.99": 0.45599591732025146,
+    "1": 0.6599376797676086
+  },
+  "pool_max_sim_quantiles": {
+    "0": 0.032322902232408524,
+    "0.5": 0.08848246932029724,
+    "0.9": 0.13138553500175476,
+    "0.95": 0.15335224568843842,
+    "0.99": 0.22425618767738342,
+    "1": 0.6599376797676086
+  },
+  "train_rows_with_max_similarity_ge_threshold": {
+    "0.3": 176,
+    "0.5": 20,
+    "0.7": 0,
+    "0.9": 0,
+    "0.99": 0
+  },
+  "pool_rows_with_max_similarity_ge_threshold": {
+    "0.3": 132,
+    "0.5": 19,
+    "0.7": 0,
+    "0.9": 0,
+    "0.99": 0
+  },
+  "pool_fraction_at_0_3": 0.0037779049799656554,
+  "limitations": "Answer-text similarity is only a proxy; it does not prove same prompt or label leakage."
+}

@@ -1,0 +1,21 @@
+{
+  "method": "paired cluster bootstrap by prompt_id on fixed OOF prediction rows",
+  "seed": 20261206,
+  "replicates": 2000,
+  "clusters": 150,
+  "point_delta_filtered_minus_baseline": {
+    "accuracy": -0.0011115227862170673,
+    "macro_f1": -0.0011714409140339832
+  },
+  "bootstrap_95pct_ci": {
+    "accuracy": [
+      -0.005557613931085559,
+      0.002962962962962945
+    ],
+    "macro_f1": [
+      -0.005759892380473738,
+      0.0029501037166166848
+    ]
+  },
+  "limitations": "Intervals condition on these two fixed OOF prediction sets; they do not include refitting or fold/split selection uncertainty."
+}

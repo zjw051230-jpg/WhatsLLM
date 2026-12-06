@@ -1,0 +1,94 @@
+{
+  "target_id": "N05",
+  "variant": "NTL666 prefitted core_votes + source residual synthetic smoke",
+  "executed_notebook": false,
+  "official_csv_read": false,
+  "score_available": false,
+  "source_notebook": "reproduction/runs/NTL-R01/N05/original/name-that-llm-0-730-what-moved-the-board.ipynb",
+  "source_notebook_sha256": "c96bc8755c8e96d3bb6d77b9e5db1dac085e22496805f3f01745ed2a1373c3b3",
+  "source_cells": {
+    "readout_cell": 21,
+    "readout_body_sha256": "c7bce874bacc8ba4eae457a6b8cc3a31f33a8531ece0548fb624da0b6c977ad3",
+    "residual_cell": 16,
+    "residual_body_sha256": "4f4c943dcd098ab4e833a4108388697b932b12b2878dcb4c50c6911956d1d3a0",
+    "infer_label_cell": 29,
+    "infer_labels_match_readout": true
+  },
+  "prefit_asset": {
+    "manifest_path": "reproduction/data/n02-fast-smoke/asset-audits/ntl666-cache-parts.json",
+    "source_dataset": "crtproduction/name-that-llm-open-pool",
+    "source_dataset_version": 13,
+    "source_dataset_license": "CC BY-SA 4.0",
+    "method_source": "areebbb/ntl-we-back-0-666 V14 script364706277",
+    "format": "ntl666-cache-parts-v1",
+    "parts": {
+      "ntl666-prefit.part000.bin": "eabd58431f888395ebadb36e1585b1435504db3bc7a3fbac64bda9b89b23ae8c",
+      "ntl666-prefit.part001.bin": "7b55766b47bbf8a7328c5ab0658647602f0485f0ef84bdfed7664a5a899bfb93",
+      "ntl666-prefit.part002.bin": "3fb78715edb887c477349c691a3ceaf5f2410b7cfefe5f777df03a5389e86e2d",
+      "ntl666-prefit.part003.bin": "f2a66dcd1609659d52820935411c37dc322843c9903e37c3a5b70c653d4f51b8",
+      "ntl666-prefit.part004.bin": "2bc76d3e10d1b4b5bc16b5ca0d9ad2e26adedd068d696276f853f871e43f4022"
+    },
+    "archive_bytes": 107625395,
+    "archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+    "archive_members": 22,
+    "prefit_status": "COMPLETE",
+    "prefit_pool_rows": 190588,
+    "labels_match_source": true,
+    "extracted_to_temporary_directory": true
+  },
+  "synthetic_query_rows": 4,
+  "core_votes": {
+    "svc4": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "tfidf": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "distort": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    }
+  },
+  "core_vote_output_sha256": {
+    "svc4": "fd0301ad794ef15f1494ee80d670d05eec53186a1cb78826b589f1c903630145",
+    "tfidf": "21c0cde6c7ee0f33d6f86333c2de045dd8cc373e270b83ca5bfe04646201ed79",
+    "distort": "adeaedccdbfbe827453c3220eed80a141714fe235fc8c933fabb3845e1d21811"
+  },
+  "synthetic_residual": {
+    "fit_rows": 72,
+    "score_computed": false,
+    "shape": [
+      4,
+      18
+    ],
+    "finite": true,
+    "family_log_mass_max_abs_error": {
+      "claude": 2.220446049250313e-16,
+      "gpt": 0.0,
+      "gemini": 2.220446049250313e-16,
+      "glm": 0.0
+    },
+    "output_sha256": "c696db7a18b1bcefc050ff8d0e0ced1a5a7165f3447f900b0705698b594d262d"
+  },
+  "package_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.5.2"
+  },
+  "scope_note": "Verified the embedded core readout with the local source-matched v13 fitted cache and the residual module with synthetic text/labels. This is a component smoke only, not N05 full inference or a held-out score."
+}

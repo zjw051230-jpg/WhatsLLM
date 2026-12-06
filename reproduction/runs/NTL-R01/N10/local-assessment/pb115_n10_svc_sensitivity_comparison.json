@@ -1,0 +1,84 @@
+{
+  "experiment": "Paired N03 vs N10 PB115 head sensitivity on two additional prompt-group split seeds",
+  "seeds": [
+    31415,
+    27182
+  ],
+  "same_split_data_and_labels": [
+    {
+      "seed": 31415,
+      "same_ids": true,
+      "same_prompt_ids": true,
+      "same_labels": true,
+      "same_folds": true,
+      "prompt_overlap": 0
+    },
+    {
+      "seed": 27182,
+      "same_ids": true,
+      "same_prompt_ids": true,
+      "same_labels": true,
+      "same_folds": true,
+      "prompt_overlap": 0
+    }
+  ],
+  "metrics": {
+    "accuracy": {
+      "n03_mean": 0.23731011485735456,
+      "n03_sd_between_two_splits": 0.00183391903234747,
+      "n10_mean": 0.2391626528343831,
+      "n10_sd_between_two_splits": 0.00550175709704243,
+      "paired_delta_mean": 0.0018525379770285427,
+      "paired_delta_by_seed": {
+        "31415": 0.0044460911448684914,
+        "27182": -0.000741015190811406
+      }
+    },
+    "macro_f1": {
+      "n03_mean": 0.22368229653677169,
+      "n03_sd_between_two_splits": 0.0011983617792354299,
+      "n10_mean": 0.22381622755478514,
+      "n10_sd_between_two_splits": 0.004256969922400902,
+      "paired_delta_mean": 0.0001339310180134834,
+      "paired_delta_by_seed": {
+        "31415": 0.0022966935770381836,
+        "27182": -0.0020288315410112168
+      }
+    },
+    "log_loss": {
+      "n03_mean": 2.2961941915403488,
+      "n03_sd_between_two_splits": 0.0010007514866297714,
+      "n10_mean": 2.282316825856279,
+      "n10_sd_between_two_splits": 0.0013170016152529585,
+      "paired_delta_mean": -0.013877365684069609,
+      "paired_delta_by_seed": {
+        "31415": -0.013653743073569036,
+        "27182": -0.014100988294570183
+      }
+    },
+    "glm_vs_non_glm_roc_auc": {
+      "n03_mean": 0.9138703626511047,
+      "n03_sd_between_two_splits": 0.001193740084954419,
+      "n10_mean": 0.9156829234403223,
+      "n10_sd_between_two_splits": 0.00025152054464879485,
+      "paired_delta_mean": 0.0018125607892176543,
+      "paired_delta_by_seed": {
+        "31415": 0.001146310962901076,
+        "27182": 0.0024788106155342327
+      }
+    },
+    "glm_vs_non_glm_average_precision": {
+      "n03_mean": 0.756596727724613,
+      "n03_sd_between_two_splits": 0.005891648426286206,
+      "n10_mean": 0.7594111918505988,
+      "n10_sd_between_two_splits": 0.004033552552987008,
+      "paired_delta_mean": 0.002814464125985905,
+      "paired_delta_by_seed": {
+        "31415": 0.0015005919338813012,
+        "27182": 0.004128336318090509
+      }
+    }
+  },
+  "interpretation": "This adds two paired group splits beyond the original three. SVC changes may vary across prompt partitions; treat the two-split deltas as sensitivity evidence, not an independent test score. It still evaluates only the PB115 head using cached GLM features, not full N10.",
+  "scope": "115-feature classifier head only; no Stage1 logits, test-row GLM decoding, Stage3, or hidden leaderboard labels."
+}

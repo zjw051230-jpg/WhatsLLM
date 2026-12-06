@@ -1,0 +1,52 @@
+Train Typographic Invariant Audit (2,699 passages): {
+  "Spaced em-dash total": 86,
+  "Spaced em-dash violations": 0,
+  "Curly quotes total": 607,
+  "Curly quotes in Claude+GLM": 0,
+  "Em-dash total": 1052,
+  "Em-dash in Gemini": 1,
+  "Em-dash + Curly overlap": 132
+}
+5-fold GroupKFold(prompt_id) LR54  BA18=0.1997, GLM_bin_BA=0.6673
+5-fold GroupKFold(prompt_id) LR115 BA18=0.2319, GLM_bin_BA=0.7567
+{
+  "scope": "N05 embedded LR54/LR115 diagnostic only; not N05 full inference",
+  "original_notebook_executed": false,
+  "source_cell_index": 15,
+  "source_body_lines": "6-56; plotting import and chart-only lines omitted",
+  "guard_condition": "(not FAST_COMMIT) and FAST_COMMIT; unreachable for either boolean value",
+  "rows": 2699,
+  "prompt_groups": 150,
+  "labels": 18,
+  "features": {
+    "LR54": 54,
+    "LR115": 115
+  },
+  "LR54_BA18": 0.1997216007954263,
+  "LR54_GLM_binary_BA": 0.6672898429901347,
+  "LR115_BA18": 0.23193388018891373,
+  "LR115_GLM_binary_BA": 0.7566645824649159,
+  "fold_sizes": [
+    {
+      "train_rows": 2159,
+      "valid_rows": 540
+    },
+    {
+      "train_rows": 2159,
+      "valid_rows": 540
+    },
+    {
+      "train_rows": 2159,
+      "valid_rows": 540
+    },
+    {
+      "train_rows": 2159,
+      "valid_rows": 540
+    },
+    {
+      "train_rows": 2160,
+      "valid_rows": 539
+    }
+  ],
+  "max_prompt_group_overlap": 0
+}

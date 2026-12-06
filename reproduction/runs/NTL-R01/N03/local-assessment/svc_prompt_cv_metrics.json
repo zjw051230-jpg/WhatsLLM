@@ -1,0 +1,461 @@
+{
+  "experiment": "N03 exact FAST_COMMIT char-TFIDF + LinearSVC; 5-fold CV protocol comparison",
+  "data": {
+    "path": "reproduction/data/official/train.csv",
+    "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "rows": 2699,
+    "classes": 18,
+    "prompt_ids": 150,
+    "notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+    "cell_31_sha256": "b16c7e451386d1f7a2f67e2db080b59bb55d771eea03d6f5a6733e23e1114707"
+  },
+  "model": {
+    "vectorizer": {
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_features": 24000,
+      "sublinear_tf": true
+    },
+    "classifier": "LinearSVC(C=1, random_state=113)"
+  },
+  "protocols": {
+    "stratified_row_5fold_seed42": {
+      "protocol": "stratified_row_5fold",
+      "seed": 42,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 148,
+          "prompt_overlap": 148,
+          "accuracy": 0.18518518518518517,
+          "balanced_accuracy": 0.1851851851851852,
+          "macro_f1": 0.18365318672700107
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 149,
+          "prompt_overlap": 149,
+          "accuracy": 0.18518518518518517,
+          "balanced_accuracy": 0.18518518518518517,
+          "macro_f1": 0.1768143899572857
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 147,
+          "prompt_overlap": 147,
+          "accuracy": 0.17407407407407408,
+          "balanced_accuracy": 0.1740740740740741,
+          "macro_f1": 0.16864414190838778
+        },
+        {
+          "fold": 4,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 149,
+          "prompt_overlap": 149,
+          "accuracy": 0.14814814814814814,
+          "balanced_accuracy": 0.14814814814814817,
+          "macro_f1": 0.14730208744276024
+        },
+        {
+          "fold": 5,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 147,
+          "prompt_overlap": 147,
+          "accuracy": 0.150278293135436,
+          "balanced_accuracy": 0.15006385696040866,
+          "macro_f1": 0.14725064568722307
+        }
+      ],
+      "mean_fold_accuracy": 0.16857417714560569,
+      "std_fold_accuracy": 0.018262407253181904,
+      "mean_fold_balanced_accuracy": 0.16853128991060026,
+      "pooled_oof_accuracy": 0.16858095590959615,
+      "pooled_oof_balanced_accuracy": 0.168530947054437,
+      "pooled_oof_macro_f1": 0.1656223772400155
+    },
+    "stratified_prompt_group_5fold_seed42": {
+      "protocol": "stratified_prompt_group_5fold",
+      "seed": 42,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.29444444444444445,
+          "balanced_accuracy": 0.2944444444444445,
+          "macro_f1": 0.28538758967287037
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.30925925925925923,
+          "balanced_accuracy": 0.3092592592592593,
+          "macro_f1": 0.29492962340855
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.3148148148148148,
+          "balanced_accuracy": 0.3148148148148148,
+          "macro_f1": 0.29727032744131787
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.2894248608534323,
+          "balanced_accuracy": 0.28901660280970626,
+          "macro_f1": 0.2830929214160996
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.2777777777777778,
+          "balanced_accuracy": 0.2777777777777778,
+          "macro_f1": 0.263595775507442
+        }
+      ],
+      "mean_fold_accuracy": 0.2971442314299457,
+      "std_fold_accuracy": 0.015008001827299038,
+      "mean_fold_balanced_accuracy": 0.2970625798212006,
+      "pooled_oof_accuracy": 0.29714709151537605,
+      "pooled_oof_balanced_accuracy": 0.29707183693760875,
+      "pooled_oof_macro_f1": 0.28663987210938147
+    },
+    "stratified_row_5fold_seed123": {
+      "protocol": "stratified_row_5fold",
+      "seed": 123,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 147,
+          "prompt_overlap": 147,
+          "accuracy": 0.1648148148148148,
+          "balanced_accuracy": 0.16481481481481483,
+          "macro_f1": 0.15893436395366242
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 150,
+          "prompt_overlap": 150,
+          "accuracy": 0.16111111111111112,
+          "balanced_accuracy": 0.1611111111111111,
+          "macro_f1": 0.15568323498158831
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 149,
+          "prompt_overlap": 149,
+          "accuracy": 0.1648148148148148,
+          "balanced_accuracy": 0.16481481481481483,
+          "macro_f1": 0.15995009612780034
+        },
+        {
+          "fold": 4,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 146,
+          "prompt_overlap": 146,
+          "accuracy": 0.17407407407407408,
+          "balanced_accuracy": 0.17407407407407408,
+          "macro_f1": 0.1703099827214602
+        },
+        {
+          "fold": 5,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 146,
+          "prompt_overlap": 146,
+          "accuracy": 0.16883116883116883,
+          "balanced_accuracy": 0.16871008939974458,
+          "macro_f1": 0.16072454876208803
+        }
+      ],
+      "mean_fold_accuracy": 0.16672919672919675,
+      "std_fold_accuracy": 0.004930976378191419,
+      "mean_fold_balanced_accuracy": 0.16670498084291188,
+      "pooled_oof_accuracy": 0.16672841793256762,
+      "pooled_oof_balanced_accuracy": 0.1666865523241362,
+      "pooled_oof_macro_f1": 0.16276452474401207
+    },
+    "stratified_prompt_group_5fold_seed123": {
+      "protocol": "stratified_prompt_group_5fold",
+      "seed": 123,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.28888888888888886,
+          "balanced_accuracy": 0.2888888888888889,
+          "macro_f1": 0.28167617346108836
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.3,
+          "balanced_accuracy": 0.30000000000000004,
+          "macro_f1": 0.2862366684168949
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.3111111111111111,
+          "balanced_accuracy": 0.3111111111111111,
+          "macro_f1": 0.29445325650265564
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.29313543599257885,
+          "balanced_accuracy": 0.2927203065134099,
+          "macro_f1": 0.28449521473087436
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.28888888888888886,
+          "balanced_accuracy": 0.2888888888888889,
+          "macro_f1": 0.2769071476315549
+        }
+      ],
+      "mean_fold_accuracy": 0.2964048649762935,
+      "std_fold_accuracy": 0.00939238561533955,
+      "mean_fold_balanced_accuracy": 0.2963218390804598,
+      "pooled_oof_accuracy": 0.29640607632456467,
+      "pooled_oof_balanced_accuracy": 0.2963286104896843,
+      "pooled_oof_macro_f1": 0.2861711272918551
+    },
+    "stratified_row_5fold_seed2026": {
+      "protocol": "stratified_row_5fold",
+      "seed": 2026,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 148,
+          "prompt_overlap": 148,
+          "accuracy": 0.17037037037037037,
+          "balanced_accuracy": 0.1703703703703704,
+          "macro_f1": 0.16317098307427708
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 144,
+          "prompt_overlap": 144,
+          "accuracy": 0.1537037037037037,
+          "balanced_accuracy": 0.1537037037037037,
+          "macro_f1": 0.1476925035062092
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 147,
+          "prompt_overlap": 147,
+          "accuracy": 0.16296296296296298,
+          "balanced_accuracy": 0.16296296296296298,
+          "macro_f1": 0.16080120064317238
+        },
+        {
+          "fold": 4,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 148,
+          "prompt_overlap": 148,
+          "accuracy": 0.17037037037037037,
+          "balanced_accuracy": 0.1703703703703704,
+          "macro_f1": 0.17027836799466778
+        },
+        {
+          "fold": 5,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 150,
+          "valid_prompt_ids": 148,
+          "prompt_overlap": 148,
+          "accuracy": 0.16326530612244897,
+          "balanced_accuracy": 0.16296296296296295,
+          "macro_f1": 0.1587328660785339
+        }
+      ],
+      "mean_fold_accuracy": 0.16413454270597128,
+      "std_fold_accuracy": 0.006868436265696824,
+      "mean_fold_balanced_accuracy": 0.1640740740740741,
+      "pooled_oof_accuracy": 0.1641348647647277,
+      "pooled_oof_balanced_accuracy": 0.16408401690280883,
+      "pooled_oof_macro_f1": 0.1605628325801246
+    },
+    "stratified_prompt_group_5fold_seed2026": {
+      "protocol": "stratified_prompt_group_5fold",
+      "seed": 2026,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.3277777777777778,
+          "balanced_accuracy": 0.3277777777777777,
+          "macro_f1": 0.32368078772961456
+        },
+        {
+          "fold": 2,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.30185185185185187,
+          "balanced_accuracy": 0.30185185185185187,
+          "macro_f1": 0.28464523057492463
+        },
+        {
+          "fold": 3,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.3037037037037037,
+          "balanced_accuracy": 0.30370370370370364,
+          "macro_f1": 0.28607028817916447
+        },
+        {
+          "fold": 4,
+          "train_rows": 2160,
+          "valid_rows": 539,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.2949907235621521,
+          "balanced_accuracy": 0.2945083014048531,
+          "macro_f1": 0.29284939613411004
+        },
+        {
+          "fold": 5,
+          "train_rows": 2159,
+          "valid_rows": 540,
+          "train_prompt_ids": 120,
+          "valid_prompt_ids": 30,
+          "prompt_overlap": 0,
+          "accuracy": 0.2851851851851852,
+          "balanced_accuracy": 0.28518518518518515,
+          "macro_f1": 0.2733770239608345
+        }
+      ],
+      "mean_fold_accuracy": 0.3027018484161341,
+      "std_fold_accuracy": 0.01578625492942232,
+      "mean_fold_balanced_accuracy": 0.3026053639846743,
+      "pooled_oof_accuracy": 0.30270470544646166,
+      "pooled_oof_balanced_accuracy": 0.30263236390753173,
+      "pooled_oof_macro_f1": 0.29269550649437054
+    }
+  },
+  "summary_by_protocol": {
+    "stratified_row_5fold": {
+      "repeat_count": 3,
+      "mean_pooled_oof_accuracy": 0.1664814128689638,
+      "std_pooled_oof_accuracy": 0.0022333137359546867,
+      "mean_pooled_oof_macro_f1": 0.16298324485471738,
+      "std_pooled_oof_macro_f1": 0.002536853741640976
+    },
+    "stratified_prompt_group_5fold": {
+      "repeat_count": 3,
+      "mean_pooled_oof_accuracy": 0.2987526244288008,
+      "std_pooled_oof_accuracy": 0.003442598459865721,
+      "mean_pooled_oof_macro_f1": 0.288502168631869,
+      "std_pooled_oof_macro_f1": 0.0036390922285380344
+    }
+  },
+  "runtime_seconds": 87.263,
+  "artifacts": {
+    "oof_predictions": {
+      "path": "svc_prompt_cv_oof.csv",
+      "sha256": "742adaed2a57b15fafb0520d5218bc3ecd49955bbcecf36a8ea48fb8e904762d"
+    },
+    "class_metrics": {
+      "path": "svc_prompt_cv_class_metrics.csv",
+      "sha256": "6deed776df1f7cea1eade614c08a27f9709b846cbd94f258335f2304aa93089b"
+    },
+    "confusions": {
+      "path": "svc_prompt_cv_confusions.csv",
+      "sha256": "cf5a7f07331eb6d8586f00840462d76e8aec207a188d32dae7c9a8dc5c4a07c3"
+    }
+  },
+  "interpretation": "Row-random CV allows the same prompt_id in train and validation; prompt-group CV holds out all answers for each validation prompt. Compare these as different generalization tasks, not as universally optimistic versus conservative estimates. Neither protocol is an official Kaggle score."
+}

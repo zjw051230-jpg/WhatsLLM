@@ -1,0 +1,11 @@
+{
+  "source_sha256": "12e1e65bbc48a2839842d439fd7ae3846b9bf0d9913c4cdc308ebc698974b3fb",
+  "candidate_sha256": "c469b6333c4894167be35b8caff92f1f924719cd4b1baa23ed0a2bd10e2fc38e",
+  "candidate_slug": "zhangjiaweii/ntl-r01-n09-eos-audit",
+  "changed_cells": [
+    5
+  ],
+  "change": "one print of tokenizer eos_token and eos_token_id immediately after AutoTokenizer load",
+  "prediction_logic_changed": false,
+  "is_private": true
+}

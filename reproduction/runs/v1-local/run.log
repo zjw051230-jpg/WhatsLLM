@@ -1,0 +1,56 @@
+Running Notebook cell 2
+Running Notebook cell 3
+data locations:
+  competition_dirs: (not found)
+  attached_datasets: (not found)
+  local_data_dir: /Users/zhangjiawei/Documents/项目文档/WhatsLLM/reproduction/data/official
+Running Notebook cell 4
+v1  hash=63096e69f6
+views  : ('char', 'word', 'funcon')
+facets : (none)
+weight : 1.0
+
+Reference point. The three n-gram views with prompt centring and within-group assignment, no numeric block at all.
+Running Notebook cell 5
+raw pool: {'rows': 0, 'models': {}, 'label_coverage': 0.0}
+usable pool: 0 rows
+training on 2699 passages (2699 train + 0 pool)
+labels: {'claude-fable-5': 149, 'claude-opus-4-6': 150, 'claude-opus-4-8': 150, 'claude-opus-5': 150, 'claude-sonnet-5': 150, 'gemini-3.1-pro-preview': 150, 'gemini-3.6-flash': 150, 'gemini-3.7-flash': 150, 'gemini-3.8-flash': 150, 'glm-5.3': 150, 'glm-5.3-flash': 150, 'gpt-5.5': 150, 'gpt-5.6-luna': 150, 'gpt-5.6-sol': 150, 'gpt-5.6-terra': 150, 'gpt-6-astra': 150, 'kimi-k3': 150, 'qwen3.8-max': 150}
+Running Notebook cell 6
+local grouped CV (5 folds): 0.4694
+folds: [0.4593, 0.4667, 0.4815, 0.4685, 0.4708]
+chance: 0.0556
+Running Notebook cell 7
+predicted 3 passages (object)
+validation problems: none
+NOTE: the local test.csv is a 3-row stub — this file is not a real submission.
+written: outputs/submission_v1.parquet
+
+model
+claude-opus-4-8     1
+gemini-3.6-flash    1
+gemini-3.7-flash    1
+Running Notebook cell 8
+TRACKER_JSON {"config_hash": "63096e69f6", "facet_weight": 1.0, "facets": "-", "local_cv": 0.469361, "local_folds": 5, "n_pool": 0, "n_train": 2699, "notes": "control", "public_lb": null, "run_at": "2026-12-05T18:27:33Z", "variant": "v1", "views": "char+word+funcon"}
+
+After submitting, record the public score locally with:
+  uv run python scripts/track.py add --variant v1 --views char,word,funcon --facets  --local-cv 0.4694 --public-lb <score>
+Local validation passed. Artifacts: /Users/zhangjiawei/Documents/项目文档/WhatsLLM/reproduction/runs/v1-local
+      124.69 real        97.81 user         1.69 sys
+          2375467008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              275449  page reclaims
+                 730  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1501  voluntary context switches
+               46148  involuntary context switches
+       1164865452084  instructions retired
+        368730700512  cycles elapsed
+          2666564416  peak memory footprint

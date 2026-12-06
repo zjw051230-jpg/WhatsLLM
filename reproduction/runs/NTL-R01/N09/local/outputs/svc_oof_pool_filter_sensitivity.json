@@ -1,0 +1,63 @@
+{
+  "method": "N09 SVC prompt-grouped five-fold OOF after excluding pool rows whose max cosine to any official train text is >= 0.3",
+  "filter_uses_labels": false,
+  "similarity_method": "TfidfVectorizer(stop_words=english, sublinear_tf=True) on official train plus pool answer text",
+  "fold_seed": 0,
+  "threshold": 0.3,
+  "removed_pool_rows": 132,
+  "retained_pool_rows": 34808,
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.45185185185185184,
+      "balanced_accuracy": 0.45185185185185184
+    },
+    {
+      "fold": 1,
+      "n_train": 2160,
+      "n_valid": 539,
+      "accuracy": 0.4452690166975881,
+      "balanced_accuracy": 0.44482758620689655
+    },
+    {
+      "fold": 2,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.39444444444444443,
+      "balanced_accuracy": 0.3944444444444445
+    },
+    {
+      "fold": 3,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.44074074074074077,
+      "balanced_accuracy": 0.44074074074074077
+    },
+    {
+      "fold": 4,
+      "n_train": 2159,
+      "n_valid": 540,
+      "accuracy": 0.4444444444444444,
+      "balanced_accuracy": 0.4444444444444444
+    }
+  ],
+  "overall_accuracy": 0.43534642460170436,
+  "overall_balanced_accuracy": 0.4352696992294307,
+  "macro_f1": 0.4237590096371297,
+  "n_rows": 2699,
+  "n_unique_prompts": 150,
+  "elapsed_seconds": 384.754,
+  "limitations": "A sensitivity run for text-only pool filtering, not a reproduction of N09's submitted CV or a score for the full ensemble.",
+  "baseline_unfiltered": {
+    "accuracy": 0.43645794738792143,
+    "balanced_accuracy": 0.43637832463335813,
+    "macro_f1": 0.4249304505511637
+  },
+  "delta_filtered_minus_unfiltered": {
+    "accuracy": -0.0011115227862170673,
+    "balanced_accuracy": -0.0011086254039274213,
+    "macro_f1": -0.0011714409140339832
+  }
+}

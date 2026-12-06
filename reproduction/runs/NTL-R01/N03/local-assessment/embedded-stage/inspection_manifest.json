@@ -1,0 +1,141 @@
+{
+  "target": "N03",
+  "timestamp_local": "2026-12-06T07:09:45+08:00",
+  "source_notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+  "source_cell": 27,
+  "source_cell_sha256": "43eef2154b6d7a7671f15641cfa3c92303b464a90f29d088b31d2a19dcab3087",
+  "active_stage_source_cell": 26,
+  "active_stage_source_cell_sha256": "88253a531132841547dcf339ed40602f38cade34bebed796fe887322ed162388",
+  "active_stage_code_sha256": "a8dc5658bb45c360747b79eb80a3031fd06f72165869d61784decb7abe7063e5",
+  "active_stage_lines": 364,
+  "active_stage_top_level_functions": [
+    "entropy",
+    "match_temperature",
+    "build_54_matrix",
+    "member_logp",
+    "marginal_logodds",
+    "marginal_logodds_from_p3",
+    "fit_and_predict_pb115",
+    "compute_hybrid_delta",
+    "main"
+  ],
+  "active_stage_written_over_verified_base_v1_stage": true,
+  "embedded_tar": {
+    "bytes": 26304,
+    "sha256": "8e955eb2ef8056a6994ea6ed9ae184f33646f8f50dee037117122c62f0d52b27",
+    "members": {
+      "features.py": {
+        "bytes": 1744,
+        "sha256": "e22615ef548eab2bbc8fc8276d3e2fb5e7bf88331fe06322cc11a3df4896641f"
+      },
+      "ll_model.json": {
+        "bytes": 25427,
+        "sha256": "655cc452b8ef217ec0100245747bfe484698c010158ed532542ae654455ec0a5"
+      },
+      "run_pipeline.py": {
+        "bytes": 23154,
+        "sha256": "a00d3f9978f360ab87ecaec055b5ebfff17b1b01a4fad2c10ab0fc3da07da1ce"
+      },
+      "segio.py": {
+        "bytes": 1998,
+        "sha256": "a3ed5a0e7557a8dad1a1af343f502cc306293b5393fb36f62e13c7f654c8e7d2"
+      },
+      "v1_stage.py": {
+        "bytes": 15419,
+        "sha256": "d88b0834a751770a2c250151b683701309cc66316a1b8af396e5c33e8eed5fff"
+      }
+    },
+    "static_parse_results": {
+      "run_pipeline.py": {
+        "lines": 452,
+        "top_level_functions": [
+          "seg_index",
+          "gguf_kv_u32",
+          "prefetch",
+          "run",
+          "main",
+          "user_prefix_tokens",
+          "_user_prefix_pieces",
+          "project_rest",
+          "main_run"
+        ]
+      },
+      "segio.py": {
+        "lines": 60,
+        "top_level_functions": [
+          "write_texts",
+          "write_tokens",
+          "read_tokens",
+          "read_scores",
+          "read_state"
+        ]
+      },
+      "features.py": {
+        "lines": 41,
+        "top_level_functions": [
+          "one",
+          "text_features"
+        ]
+      },
+      "v1_stage.py": {
+        "lines": 261,
+        "top_level_functions": [
+          "entropy",
+          "match_temperature",
+          "member_logp",
+          "main"
+        ]
+      },
+      "ll_model.json": {
+        "keys": [
+          "C",
+          "W",
+          "classes",
+          "coef",
+          "diff_features",
+          "entropy_ref",
+          "features",
+          "format",
+          "intercept",
+          "max_text_tokens",
+          "mean",
+          "prefix",
+          "prefix_rows",
+          "scale",
+          "source",
+          "tok_per_char",
+          "train_changed_in_sample",
+          "train_rows",
+          "user_template"
+        ]
+      }
+    },
+    "note": "Each Python member was parsed as AST; ll_model.json was parsed as JSON. Nothing was imported or executed."
+  },
+  "embedded_stage": {
+    "bytes": 15419,
+    "sha256": "d88b0834a751770a2c250151b683701309cc66316a1b8af396e5c33e8eed5fff",
+    "lines": 261,
+    "top_level_functions": [
+      "entropy",
+      "match_temperature",
+      "member_logp",
+      "main"
+    ],
+    "path": "reproduction/runs/NTL-R01/N03/local-assessment/embedded-stage/v1_stage.py"
+  },
+  "embedded_token_features": {
+    "bytes": 6403,
+    "sha256": "6c82f4e6cf4b8b1eb236d8485e47c15f82254813a528687b39105fb04b84c200",
+    "lines": 154,
+    "top_level_functions": [
+      "_single_extra",
+      "_paired_token_features",
+      "extract_paired_score_features"
+    ],
+    "path": "reproduction/runs/NTL-R01/N03/local-assessment/embedded-stage/v1_token_features.py"
+  },
+  "active_stage_path": "reproduction/runs/NTL-R01/N03/local-assessment/embedded-stage/prefix_variant_stage.py",
+  "executed": false,
+  "note": "Payload bytes and source-declared hashes verified. Decoded Python was only parsed as AST; neither source was imported or executed."
+}

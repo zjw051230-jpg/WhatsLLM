@@ -1,8 +1,41 @@
 # Name That LLM 本地复现计划
 
+## 当前任务 NTL-R01
+
+按用户提供的 NTL-R01 目标，准备并逐项复现 10 份 Kaggle Notebook（N01–N09 为 NTL-R01 原定目标，N10 为 Dual-SVC），保留原 Notebook、模型和预测逻辑。优先并行推进能启动的任务；明确遇到 403 私有附件或历史版本不可取时记录证据并转向下一个可做项目。逐项完成原始推理、输出校验和可获得的可信有标签评分；预览路径、作者声称分数和正式竞赛分数分别记录。不要把完整隐藏测试集的提交当成本地验证；正式竞赛提交另需用户明确授权。
+
+运行记录、依赖清单和当前障碍见 [NTL-R01 记录](runs/NTL-R01/06_BLOCKERS.md)。先前 10 份本地复现计划保留作历史参考。
+
+### 当前执行状态（2026-12-06）
+
+- N02/N03 Kaggle T4 v1（07:59 CST 状态）：均为 `COMPLETE`，当时累计 GPU 用量 `0.12/30h`。两份输出已下载；N03 三行 char-SVC 预览、N02 三行 `gpt-5.5` 占位均通过格式与本机值核验。N02 另有一个 Flash `[0,8)` 分段的双 T4 GPU smoke（加载 103.7 秒、计算 3.1 秒）和 PB115/Stage3 合成 smoke，但没有跑完整 25 段推理。完整方案仍未获得 Kaggle 分数。
+- 关于看到的“2×T4、34 秒”：本次公开 3 行 Notebook 运行的证据说明短时长对应预览/Smoke，而非完整评分。N03 Kaggle 日志事件到 37.54 秒，走可见 FAST_COMMIT SVC；N02 日志到 407.97 秒，走 FAST_COMMIT，运行一个 Flash 层段 GPU smoke 和合成阶段 smoke，最终仍输出占位标签。Kaggle 官方说明 Code Competition 会另行私下以隐藏数据端到端重跑 notebook，再校验/评分；普通 Notebook 文档列出可用 2 张 T4、Save & Run All 最长 12 小时。两次普通 kernel 完成状态都不等于隐藏评分路径完成。参见 [Kaggle Code Competition 调试说明](https://www.kaggle.com/code-competition-debugging)、[Notebook 硬件与运行说明](https://www.kaggle.com/docs/notebooks)、[N02 Kaggle 验收](runs/NTL-R01/N02/kaggle-v1/VALIDATION.md) 与 [N03 Kaggle 验收](runs/NTL-R01/N03/kaggle-v1/VALIDATION.md)。
+- N02 已在本机跑通 PB115 synthetic-likelihood 校准头、Residual、原 NTL666 `core_votes`（官方 3 行 test，非评分）、QwenTrio 数据选择/去重，以及替代特征 TF-IDF 诊断；TF-IDF 的分组五折 balanced accuracy 为普通 `0.4844`、prompt-centering `0.4500`，锁定 panel 上 `0.3519`。这个专家原本使用 Qwen3-8B q8v5 hidden states，TF-IDF 结果不能算 N02 分数。预拟合 cache provenance 显示读者用过官方 train，故不能在官方 train 上评估。Kaggle v1 已完成：最终 3 条占位标签与本机逐行一致；单 Flash 段双 T4 smoke 与 synthetic PB115/Stage3 通过，但完整推理仍 INCONCLUSIVE。详见 `runs/NTL-R01/N02/kaggle-v1/VALIDATION.md` 与本机组件报告。
+- N09 已在 M3 Max MPS 跑通两支 LoRA + SVC 完整融合路径，对 3 条公开无标签样例重复运行一致；SVC 成员 prompt 五折 OOF accuracy 为 0.43646。base 模型所需 10 个 shard、checkpoint/pool 11 个文件的名称和大小与 Kaggle 当前清单匹配，但远端清单不提供内容 hash，且 checkpoint dataset 版本未锁定。完整集成可信 OOF 仍需 fold 专用 LoRA 权重或无泄漏 fold 重训；见 [N09 目录](runs/NTL-R01/N09/local/)。
+- N05 的原 FAST_COMMIT 最终 cell40–41 简化 char-SVC 预览在本机 CPU 跑通，3 行输出通过原 ID/顺序/标签检查；cell15 的 LR54/LR115 prompt 五折诊断也已跑出 18 类 balanced accuracy `0.1997/0.2319`。这些不是 N05 完整集成评分。N06 仅完成输入契约与资产核验，无完整模型预测；见各自 `local-assessment/REPORT.md`。
+- N03 的 cell31–32 简化 char-SVC 预览、原 NTL666 `core_votes` 和 cell26 PB115 头的合成 likelihood smoke 均在本机跑通；共享 NTL666 输出与 N02 逐元素一致。Stage2 内嵌载荷已安全解包并静态审阅，发现实际使用 cell26 覆盖后的脚本；PB115 头为 LR(C=.025)+3-seed LightGBM，三家族边缘从 18 类概率导出，FAST_COMMIT 的 Stage2 smoke 分支不可达。Kaggle v1 已完成并通过 3 行可见预览验收，远端预览值与本机逐行一致；完整 GLM 推理和可信评分仍未完成。详见 `N03/kaggle-v1/VALIDATION.md` 与 `N03/local-assessment/REPORT.md`。
+- N01 cell34、N03 cell31、N05 cell40 的 FAST_COMMIT SVC 源码 SHA 完全相同；三者公开 3 行预测的 `id/model` 也逐行相同。多个 notebook 的同样预览产物应视为一个共享回退基线，而非独立方案复现；N01 的 Parquet 文件字节 hash 不同，但行值相同。
+- N01/N04 的 latest 源码流水线审计和最小组件运行已完成：N01 原 cell34 CPU char-SVC 在官方 2,699 行训练集上拟合并对 3 行公开样例预测，格式检查通过；N04 原 54 特征 `member_logp` 在训练特征上生成有限 2699×18 in-sample 输出。二者完整路径均仍 INCONCLUSIVE；快速路径不能验证 reader/GLM，且受限的历史 V22/V52 分别不可得。没有推送到 Kaggle；报告在各自 `PIPELINE-AUDIT.md` 与 `LOCAL-REMOTE-READINESS.md`。
+- 早期远端状态 sweep（已由后续查询更新）：N01/N04 当时未推送；N02/N03 后续已完成 v1 预览；此前对 N07/N08/N10 用错 owner 的查询无法判定状态。N06 有过 push 无 run ID 记录。当前 N07/N08/N10 状态见本节最新时间戳及矩阵。
+- N03 FAST_COMMIT char-SVC 三随机种子五折诊断：按行 OOF accuracy `0.1665±0.0022`，按 `prompt_id` 分组 `0.2988±0.0034`。本数据 grouped 更高，说明两种划分是不同泛化任务。Stage2 PB115 原 115 维 LR+3-seed LGB 头另做三随机种子 prompt-group OOF：18类 blend accuracy `0.2447±0.0052`；合并 GLM binary AUC `0.9122`，0.5 threshold recall `0.551`；三分类 balanced accuracy `0.695`，高 accuracy `0.937` 被多数类主导。源码未训练其计算出的 `y3` 三类头。另发现 Stage3 typo/sibling 硬标签与概率可能不一致、GLM guard 覆盖不完整等风险；审阅见 `N03/POSTPROCESSING-AUDIT.md`。两组指标都只是组件结果，不是完整 N03 分数。
+- N03 原始 52 特征 Residual 已在 sklearn 1.6.1 下对 FAST_COMMIT SVC 做配对 prompt-group OOF 消融：三个 split 与已有基线逐行一致；accuracy `0.2988→0.3173`、macro-F1 `0.2885→0.3045`，18 类中 13 类 F1 上升，但两类 GLM recall 各下降约 2.7–2.9 个百分点；家族 log-mass 误差仅 `4.44e-16`。只说明该组件能改善弱 SVC 的一部分类内区分，不能替代完整 N03 / GLM logits 的验证。另保留 sklearn 1.8.0 独立运行，因折分不同不做跨版本增益比较。详见 `N03/local-assessment/REPORT.md` 和版本化 metrics/OOF 文件。
+- N03 Stage 3 的 3 个合成逻辑检查复现了静态风险：复合标点无可行交集时 fallback 仍可能违反弯引号规则；“All-GLM-Out” guard 未阻止非 GLM→GLM；sibling 硬标签可能与后续概率 argmax 不一致。脚本和结果保存在 `N03/local-assessment/stage3_synthetic_smoke.*`；它们证明源代码控制流边界，不代表真实 test 发生率或分数影响。
+- 在相同 prompt-group split 下，简化 char-SVC standalone accuracy `0.2988` 高于 PB115 的 18 类头 `0.2447`；但 PB115 主要作为 GLM 似然证据与 S10 prior 混合，且 GLM-vs-other AUC `0.9122`，不能用 standalone argmax 判断它对完整集成的价值。
+- N01/N04 历史版本/附件存在 403；N07/N08/N10 所需 GLM 分段权重在本机未缓存，且依赖 CUDA 13 `ntl-segrun`。N08/N10 的 sibling residual 组件已用合成数据通过 CPU 数值 smoke，N07 只有静态核验；这些都不替代完整推理。报告分别在各自 `LOCAL_FEASIBILITY.md`，FAST_COMMIT 预览不能算完整预测。
+- 2026-12-06 07:47 CST：N02/N03 仍为 `QUEUED`；日志正文与输出列表为空，GPU/TPU 用量分别为 0.00/30h、0.00/20h。按 `lastRunTime` 估算已排队约 3.5–4 小时（平台没有返回独立 queued_at，故只是近似值）。未取消或重推远端任务。
+- 2026-12-06 07:53 CST：N02 已转 `RUNNING`、N03 仍 `QUEUED`；GPU 用量 `0.04/30h`，两份日志/输出查询当时仍为空。没有改动远端任务。
+- 2026-12-06 07:54 CST：N02 与 N03 均已转 `RUNNING`；GPU 用量 `0.07/30h`，日志和输出列表仍为空。没有改动远端任务。
+- 2026-12-06 07:55 CST：N03 转 `COMPLETE`，日志显示挂载预检通过并输出 3 行 FAST_COMMIT proof；Kaggle 预览 artifact 已下载，ID/schema/标签/proof 与本机值核验通过。N02 仍运行中。
+- 2026-12-06 07:59 CST：N02 转 `COMPLETE`，下载的日志/commit_diag 证明 FAST_COMMIT 与单段双 T4 GPU smoke；提交为 3 条 `gpt-5.5` 占位，和本机占位表逐行相同。N03 保持 `COMPLETE`。GPU 总用量 `0.12/30h`，远端未修改。
+- 2026-12-06 08:14 CST：开始 N07/N08/N10 Kaggle v1。本人账号 slug 查询确认 N07 `ERROR`、N08 `RUNNING`、N10 `QUEUED`；早先用错 owner 的权限错误已由正确 slug 查询纠正。N07 在首个输入预检单元因 33 个输入根/101 个路径有 82 项找不到而失败，约 9 秒时尚未加载模型或使用 GPU。N08 的兼容检查支持平铺和 namespaced 挂载，运行日志暂时为空；N10 日志暂时为空且仍排队。N07 不自动重推，先做路径映射审计；N08/N10 独立监控继续。状态与证据见各自 `kaggle-v1/` 和 [当前阻塞记录](runs/NTL-R01/06_BLOCKERS.md)。
+- 2026-12-06 08:20 CST：N08 已 `COMPLETE` 并下载输出。其 35 个来源、9 个模型均通过预检；跑了三条公开文本的预拟合读出 smoke 和一个 Flash `[0,8)` 双 CUDA 分片 smoke，后者加载 177 秒、计算 3.3 秒。FAST_COMMIT 仍生成 3 行固定 `gpt-5.5` 占位，逐行和本机从原分支生成的占位一致；无完整 N08 推理、PB115/Stage3 运行或有标签评分。N10 继续排队；N07 不重试，先做本机路径映射审计。详见 `runs/NTL-R01/N08/kaggle-v1/VALIDATION.md`。
+- 2026-12-06 08:26 CST：N07 本机路径映射审计完成：82 个缺失路径全部归入 11 个 metadata Dataset slug；N07 的 23 个 Dataset、9 个 Kernel、6 个 Model 来源都包含在 N08 metadata 内，N08 实际运行预检为 35 个来源缺失 0、9 个模型缺失 0。路径层级错配的判断进一步增强，但 82 个确切文件尚未逐项核验；N07 仍保持 ERROR，不重推。N10 仍为 QUEUED，N08 为 COMPLETE。当前矩阵与证据在 [阻塞记录](runs/NTL-R01/06_BLOCKERS.md) 及各 notebook 的 `kaggle-v1/`。
+
+- 2026-12-06 08:42 CST：N07 `ERROR`、N08 `COMPLETE`、N10 `QUEUED`（只读刷新）。N10 无新日志/输出，也未重推。其 PB115 原头已完成 3×5 prompt-group OOF，并与 N03 用完全相同折分比较：18 类 accuracy 0.2452 对 0.2447（+0.0005），macro-F1 略低，GLM-vs-other AUC 略高；这只验证局部分类头，不能代表完整 N10。无 Stage 1 logits、测试似然、Stage 3 或完整评分。见 runs/NTL-R01/N10/local-assessment/REPORT.md。
+
 以已下载的公开 Notebook 为起点，跑通数据、预测和校验，用有标签的留出样本解释结果。计划和成果均存放在本地项目目录。
 
-当前工作范围是 [10 份 Kaggle Notebook 的全量复现](FULL_REPRODUCTION_PLAN.md)。该计划记录逐份执行顺序、允许的本地适配和评分标准。以下保留首轮基线与重跑记录。
+此前的 [10 份 Kaggle Notebook 本地复现计划](FULL_REPRODUCTION_PLAN.md) 及以下首轮基线与重跑记录保留作为历史资料。
 
 ## 首轮复现
 
@@ -13,7 +46,7 @@
 
 ## 运行方式
 
-首轮由 Mac M3 Max（36 GB）单机跑完。Windows RTX 2080 Ti（22 GB）也可以独立运行可移植的 CPU 流程。若后续加入需要 CUDA 的阶段，可在 Windows 单机完成，或让 Mac 准备输入与评分、Windows 生成特征，通过数据版本、ID、折号和类别顺序交接。
+首轮由 Mac M3 Max（36 GB）单机跑完。用户报告另有 Windows RTX 2080 Ti（22 GB）可协同运行；22 GB 改装版确实存在，但标准版参考规格为 11 GB。当前会话没有连接该主机，因此实际显存、驱动、CUDA/WSL 和 `ntl-segrun` 尚未验证；后续以这台机器的 `nvidia-smi` 为准。[22 GB 改装资料](https://www.tomshardware.com/news/nvidia-geforce-rtx-2080-ti-22gb-mod)。若加入 CUDA 阶段，可在 Windows 单机完成，或让 Mac 准备输入与评分、Windows 生成特征，通过数据版本、ID、折号和类别顺序交接。
 
 标称 0.730 的 Areebbb 下载件含写死的双卡步骤，完整 GLM 路径涉及约 396 GB 权重分片。若后续选这一目标，先确认兼容性、实际可用显存、磁盘和预算。首轮结果对应 v1 control。
 
@@ -36,3 +69,27 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 首轮已经通过本地验证。[首轮报告](runs/v1-local/REPORT.md)
 
 后续已复现 PB115 特征的五折诊断，结果和未核实项记录在 [PB115 报告](runs/pb115/REPORT.md)。完整 GLM 特征生成路径仍待复现。
+- 2026-12-06 08:46 CST：补做 N10 PB115 同折 SVC 增量分析。N10 去掉 SVC 并归一化后的 LR/LGB 权重与 N03 完全相同（.55/.45）；数据与特征 hash、软件版本、训练参数和三组 prompt 折分一致。三组中 log loss/AUC 均改善，accuracy 两升一降、macro-F1 三次均下降；更像小幅概率排序增益，不能说明完整 N10 精度提升。Kaggle 状态最后一次只读查询仍为 N07 `ERROR`、N08 `COMPLETE`、N10 `QUEUED`（09:30 CST）。详见 runs/NTL-R01/N10/local-assessment/REPORT.md。
+- 2026-12-06 08:54 CST：对已保存的 N03/N10 OOF 概率按 150 个 `prompt_id` 做 2,000 次配对 cluster bootstrap。accuracy CI [−0.00222,+0.00321] 与 macro-F1 CI [−0.00390,+0.00143] 跨 0；log-loss CI [−0.01550,−0.01122]、GLM AUC CI [+0.00058,+0.00212] 不跨 0。只适用于已保存的三组 OOF 预测，不含重新训练和 split 不确定性。详见 N10/local-assessment/REPORT.md 与 `pb115_n10_svc_prompt_bootstrap.json`。
+
+- 2026-12-06 09:37 CST：N07 路径根因审计补齐：失败日志 82 个缺失路径均在 11 个已声明 Dataset 的当前清单中（32 个精确文件、50 个目录前缀）；将 flat 根改为 namespaced 挂载后，cell 8/13/53/54/59 反向还原与原码逐字节一致。证明修复范围仅是挂载路径，尚未证明历史挂载快照或完整推理。N08 完整路径审计确认 `V1_REHEARSAL_N=200` 可绕过 50 行门槛和 30% 覆盖上限，运行 Stage1/2/3；样本来自官方训练集，只能做运行验证，不能计分。N09 审计确认 MPS 已执行完整三行融合预测，SVC OOF 0.43646；LoRA Stage2 用过全量训练集，可信分数需按 prompt 组折内重训。N10 Kaggle v1 09:35 仍 `QUEUED`，日志/输出为空。详见 N07 `kaggle-v1/INPUT_PATH_AUDIT.md`、N08 `FULLPATH_AUDIT.md`、N09 `local/REPRODUCTION_PATH_AUDIT.md`。
+
+- 2026-12-06 09:40 CST：N10 在同一数据与 prompt 组下新增 split seeds 31415/27182 的 N03/N10 成对 OOF：N10−N03 accuracy 均值 +0.00185（逐 seed +0.00445、−0.00074），macro-F1 +0.00013（逐 seed +0.00230、−0.00203）；log-loss −0.01388、GLM AUC +0.00181，两个 split 均同方向改善。与原三 split 合看，SVC 对概率损失/GLM 排序较稳定，对 18 类 hard accuracy/macro-F1 不稳定。N08 `V1_REHEARSAL_N=200` 私有完整路径包已推 v1，远端 `QUEUED`；pull 回来的 cell 源码仅 cell 10 与本地有差异且设置为 200。N10 v1 仍 `QUEUED`。N07 pathfix 包已在本机审计通过，但 Kaggle 第三次推送因 `Maximum batch GPU session count of 2 reached` 被拒，未创建运行；等一个会话位释放后重推。详见 N10 sensitivity comparison、N08 rehearsal audit、N07 pathfix audit。
+
+- 2026-12-06 09:46 CST：已为 N07、N10 构建不计分的完整路径候选：N07 200 行训练 rehearsal 同时包含路径兼容修复，stage2 最多可选 60 行；N10 200 行训练 rehearsal 最多可选 80 行。N08 200 行完整路径 rehearsal 已在 Kaggle v1 队列。N10 原兼容 v1 仍 `QUEUED`；当前两个 GPU batch session 位被 N10 与 N08 任务占满，Kaggle 拒绝第三个 N07 push（未创建运行）。当前策略是保留三份本地候选并轮询状态，不重复发起第三个任务；任一任务释放 session 后，先排 N07 combined rehearsal，再按 N10 v1 结果决定是否排 N10 rehearsal。训练 rehearsal 只验完整推理链与资源日志，不计可信分数。
+
+- 2026-12-06 09:50 CST：等待 GPU session 释放期间又为 N02/N03 准备了私有 200 行全路径候选。N02 只在 cell3 插入 query rehearsal；N03 改 cell2 快速路径门控并将 cell6 既有 rehearsal N 设 200。两份都经源码 diff 核验，不改模型/融合参数，stage2 最多覆盖 80/200 行，足以超过 50 行门槛；两份都未推送。至此 N02/N03/N07/N08/N10 的独立 full-path rehearsal 包都已本地准备，其中 N08 已推且排队，其余四份等 Kaggle 两批 GPU session 释放后安排。完整输入的回归与速度仍待远端日志验证。
+
+- 2026-12-06 09:50 CST：N05/N06 也准备了私有全路径候选。N05 V1 `max-cover=0.40`、`min-texts=50`，200 行足够（最多 80 行）；N06 实际 `max-cover=0.15`，200 行最多 30、会 fallback，因此原 200 行仅保留作 Stage1 draft，完整候选已调至 400 行（最多 60 行）。N05/N06 都未推送；N06 400 行包和 N05 200 行包的生成脚本/hash 均在各自 local-assessment。当前 N10/N08 仍排队，第三 GPU batch session push 被平台拒绝。
+
+
+当前可运行全路径候选、Stage2 覆盖门槛和等待状态集中在 [FULLPATH_REHEARSAL_QUEUE.csv](runs/NTL-R01/FULLPATH_REHEARSAL_QUEUE.csv)。
+
+- 2026-12-06 09:56 CST：N10 compat v1 与 N08 full-path rehearsal v1 两次只读查询仍均为 `QUEUED`，两份日志和输出均为空。Kaggle 拒绝第三个 GPU batch push（`Maximum batch GPU session count of 2 reached`）；候选包仍留在本地，未发起重复推送。当前完整路径候选清单见 `runs/NTL-R01/FULLPATH_REHEARSAL_QUEUE.csv`。
+
+- 2026-12-06 10:06 CST：只读刷新 N10 compat v1、N08 full-path rehearsal v1 仍为 `QUEUED`；N07 compat v1 `ERROR`；N02/N03/N08 preview v1 `COMPLETE`。两份排队任务日志/输出没有新证据，batch GPU 名额仍满；没有重推、取消或修改远端任务。
+- 2026-12-06 10:07 CST：为 N09 下载同一作者的 `two-stage-lora-part-two` 作为独立后续版本资料（SHA 在 `N09/REPRODUCTION_PREPARATION.md`），确认它不是 N09 的训练脚本或目标版本，不将其 0.620/0.642 作者自报分数混入 N09。按其后续版本描述的 TF-IDF cosine 方法审计 N09 `pool_v1`：132/34,940 pool 文本与某条官方 train 答案最高相似度 ≥0.3，19 条 ≥0.5；这只提示内容相似候选，不能证明 prompt 重叠或标签泄漏。脚本/数值见 `N09/local/audit_pool_similarity.py` 和 outputs。N09 原始 Kaggle 部署副本与原始 Notebook 完全一致，但尚未推送；N10/N08 仍排队，故优先本机准备并继续只读监控。
+- 2026-12-06 10:12 CST：N09 本机 Qwen3-14B tokenizer 为 `<|endoftext|>` / ID `151643`，旧版 checkpoint meta 没保存 EOS ID；Kaggle 14B tokenizer 暂未能从 model-file listing API 核验（该只读接口返回 404）。已准备私有 EOS 诊断副本，只增加 cell 5 一行日志，源码 diff 审计证明预测逻辑未变；SHA 与运行顺序写入 `N09/REPRODUCTION_PREPARATION.md`。N08/N10 两个任务在 10:12 的状态刷新仍是 `QUEUED`，诊断副本未推送。
+- 2026-12-06 10:27 CST：N09 对 pool-v1 近似文本过滤做配对五折 SVC OOF。按官方 train 文本相似度 ≥0.3 过滤 132 条 pool 后，accuracy 差 −0.00111，macro-F1 差 −0.00117；按 150 个 prompt 的 2,000 次 bootstrap 区间都跨 0，未见稳定影响。该结果只针对 SVC 固定 OOF 预测，不判定 prompt 重叠，也不代表完整 N09 集成。报告和产物见 `N09/local/SVC_OOF.md` 与输出 JSON。N08/N10 10:27 仍 `QUEUED`。
+- 2026-12-06 10:28 CST：补充 N09 过滤前后误差流：110/2,699 行预测类别改变，20 条错转对、23 条对转错、正确数净 −3；最大 Gemini 混淆仅减 1，GLM 主混淆加 3。仅描述固定 OOF 的变动，不作逐类效果推断。见 `N09/local/outputs/svc_oof_pool_filter_error_analysis.json`。
+- 2026-12-06 10:30 CST：尝试获取 N09 引用的 LightningV08 LoRA24 五折训练 Notebook，Kaggle 拉取返回 403，按无法获取先跳过；本地已有 Lucas Boesen 的 8B 单阶段五折脚本可参考，但不等同 N09 的 pool-only Stage A + 8B/14B Stage B。记录见 `N09/REPRODUCTION_PREPARATION.md`。N08/N10 队列仍无状态变化。

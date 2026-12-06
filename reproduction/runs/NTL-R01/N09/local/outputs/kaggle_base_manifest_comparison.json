@@ -1,0 +1,72 @@
+[
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "file": "model-00001-of-00005.safetensors",
+    "local_bytes": 3996250744,
+    "kaggle_bytes": 3996250744,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "file": "model-00002-of-00005.safetensors",
+    "local_bytes": 3993160032,
+    "kaggle_bytes": 3993160032,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "file": "model-00003-of-00005.safetensors",
+    "local_bytes": 3959604768,
+    "kaggle_bytes": 3959604768,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "file": "model-00004-of-00005.safetensors",
+    "local_bytes": 3187841392,
+    "kaggle_bytes": 3187841392,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00001-of-00008.safetensors",
+    "local_bytes": 3841788544,
+    "kaggle_bytes": 3841788544,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00002-of-00008.safetensors",
+    "local_bytes": 3963750816,
+    "kaggle_bytes": 3963750816,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00003-of-00008.safetensors",
+    "local_bytes": 3963750880,
+    "kaggle_bytes": 3963750880,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00004-of-00008.safetensors",
+    "local_bytes": 3963750880,
+    "kaggle_bytes": 3963750880,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00005-of-00008.safetensors",
+    "local_bytes": 3963750880,
+    "kaggle_bytes": 3963750880,
+    "matches": true
+  },
+  {
+    "model_source": "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "file": "model-00008-of-00008.safetensors",
+    "local_bytes": 1912371880,
+    "kaggle_bytes": 1912371880,
+    "matches": true
+  }
+]

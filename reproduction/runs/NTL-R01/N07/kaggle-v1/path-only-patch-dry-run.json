@@ -1,0 +1,83 @@
+{
+  "scope": "Dry-run only; no Notebook modified",
+  "dataset_path_roots": {
+    "/kaggle/input/nlm-l24-adapters": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters",
+    "/kaggle/input/ntl-olmo2-native24-final-inference-assets": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets",
+    "/kaggle/input/ntl-atlas-qwen3-8b-v1": "/kaggle/input/datasets/josephadamski91/ntl-atlas-qwen3-8b-v1",
+    "/kaggle/input/ntl-q14-lora": "/kaggle/input/datasets/nuridudak/ntl-q14-lora",
+    "/kaggle/input/ntl-q14-lora-v4": "/kaggle/input/datasets/nuridudak/ntl-q14-lora-v4",
+    "/kaggle/input/ntl-spectral-style-heads-paired-4404": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404",
+    "/kaggle/input/ntl-svc-prefit-pool-v4n": "/kaggle/input/datasets/nuridudak/ntl-svc-prefit-pool-v4n",
+    "/kaggle/input/nlm-enc-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5",
+    "/kaggle/input/ntl-two-stage-encoders": "/kaggle/input/datasets/nuridudak/ntl-two-stage-encoders",
+    "/kaggle/input/ntl-handwriting-blend": "/kaggle/input/datasets/nishantdahal/ntl-handwriting-blend",
+    "/kaggle/input/nlm-l24-adapters-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters-v5"
+  },
+  "current_kaggle_manifest_results": {
+    "DIR_PREFIX": 50,
+    "FILE_EXACT": 32
+  },
+  "manifest_paths_checked": 82,
+  "rewritten_occurrences_in_deploy": {
+    "/kaggle/input/ntl-olmo2-native24-final-inference-assets": 93,
+    "/kaggle/input/ntl-spectral-style-heads-paired-4404": 1,
+    "/kaggle/input/ntl-svc-prefit-pool-v4n": 1,
+    "/kaggle/input/ntl-two-stage-encoders": 1,
+    "/kaggle/input/ntl-atlas-qwen3-8b-v1": 5,
+    "/kaggle/input/ntl-handwriting-blend": 9,
+    "/kaggle/input/nlm-l24-adapters-v5": 40,
+    "/kaggle/input/nlm-l24-adapters": 3,
+    "/kaggle/input/ntl-q14-lora-v4": 1,
+    "/kaggle/input/ntl-q14-lora": 1,
+    "/kaggle/input/nlm-enc-v5": 13
+  },
+  "candidate_patch_changed_cells": [
+    {
+      "cell": 8,
+      "source_equals_current_deploy": true,
+      "source_sha256": "8b6626bdfc7b6da882d33f97fa7e0805d2996837fc64990adb9131fd107e8fc2",
+      "current_deploy_sha256": "8b6626bdfc7b6da882d33f97fa7e0805d2996837fc64990adb9131fd107e8fc2",
+      "candidate_rewrite_reverts_to_source": true,
+      "candidate_root_replacements": 103
+    },
+    {
+      "cell": 13,
+      "source_equals_current_deploy": true,
+      "source_sha256": "a7b6e04f2196435aee71d6cced894f4daeb56b9a2c3c625607439231c7452fcd",
+      "current_deploy_sha256": "a7b6e04f2196435aee71d6cced894f4daeb56b9a2c3c625607439231c7452fcd",
+      "candidate_rewrite_reverts_to_source": true,
+      "candidate_root_replacements": 103
+    },
+    {
+      "cell": 53,
+      "source_equals_current_deploy": true,
+      "source_sha256": "8c451b4c9dc4bf348daad3d89725a05371f78d606a4067f459b7c41643a37c06",
+      "current_deploy_sha256": "8c451b4c9dc4bf348daad3d89725a05371f78d606a4067f459b7c41643a37c06",
+      "candidate_rewrite_reverts_to_source": true,
+      "candidate_root_replacements": 1
+    },
+    {
+      "cell": 54,
+      "source_equals_current_deploy": true,
+      "source_sha256": "86d9c511d4a62fd47698925f4921afe07b485855e10beb4e6f0ec5d08a6fb66b",
+      "current_deploy_sha256": "86d9c511d4a62fd47698925f4921afe07b485855e10beb4e6f0ec5d08a6fb66b",
+      "candidate_rewrite_reverts_to_source": true,
+      "candidate_root_replacements": 1
+    },
+    {
+      "cell": 59,
+      "source_equals_current_deploy": true,
+      "source_sha256": "be761cd6a52156b784f5cca59cf156dbeac6eac40969681450d9d27d6961f89b",
+      "current_deploy_sha256": "be761cd6a52156b784f5cca59cf156dbeac6eac40969681450d9d27d6961f89b",
+      "candidate_rewrite_reverts_to_source": true,
+      "candidate_root_replacements": 1
+    }
+  ],
+  "all_changed_cells_equal_original_after_proposed_path_rewrite": true,
+  "candidate_patch_summary": "Replace declared flat Dataset path roots with /kaggle/input/datasets/<owner>/<slug> in code cells, longest roots first. The resulting cell code is compared with the original after reversing only this path change. Leave all predictions, model parameters, weights, model and competition mounts untouched. Apply to a copy only after review.",
+  "limitations": [
+    "Kaggle file manifests list current public files, not byte hashes or the precise snapshot mounted in N07 v1.",
+    "The failed run does not expose the actual namespaced mount tree. N08 run plus file manifests support it but do not prove the mount of each path in the failed N07 execution.",
+    "This only resolves the current preflight failure. Full N07 inference still has to pass model runner checks and fit Kaggle time/device limits."
+  ]
+}

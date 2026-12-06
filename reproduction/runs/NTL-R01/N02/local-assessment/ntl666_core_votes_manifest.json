@@ -1,0 +1,282 @@
+{
+  "target": "N02",
+  "variant": "original NTL666 core_votes component inference",
+  "timestamp_local": "2026-12-06T06:58:15+08:00",
+  "executed_notebook": false,
+  "source_notebook": "reproduction/runs/NTL-R01/source/N02/latest/0-730-residual-sibling-gating-pb115-hybrid.ipynb",
+  "source_notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+  "source_cell": 10,
+  "source_cell_code_sha256": "7e9fbe6739e3bddcf7b35ad9a1618a55bd06f8c91fb73bf56710e369389dbaee",
+  "asset_manifest": "reproduction/data/n02-fast-smoke/asset-audits/ntl666-cache-parts.json",
+  "asset_manifest_sha256": "95d2fa07b4bcf56c3d258caf3a6c3db1a2fd5ef4bec7b059ba7aff9ccf8898bf",
+  "asset_archive_bytes": 107625395,
+  "asset_archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+  "provenance": {
+    "status": "COMPLETE",
+    "pool_rows": 190588,
+    "selected_rows": 24443,
+    "dataset": "crtproduction/name-that-llm-open-pool",
+    "dataset_version": 13,
+    "method_source": "areebbb/ntl-we-back-0-666 V14 script364706277",
+    "paths": {
+      "train": "/kaggle/input/competitions/name-that-llm/train.csv",
+      "matched": "/kaggle/input/datasets/dhruvtibarewal/nlm-matched-clean/nlm_matched_clean.parquet",
+      "pool": "/kaggle/input/name-that-llm-open-pool/ntl_open_pool.parquet"
+    },
+    "selection_ids_sha256": "280cb92e160e12376317c04d2f675a605b803fdb49bff500ae63b142400d28d4",
+    "core": {
+      "tfidf_and_distort": {
+        "rows": 27142,
+        "class_counts": {
+          "claude-fable-5": 1776,
+          "claude-opus-4-6": 2068,
+          "claude-opus-4-8": 2074,
+          "claude-opus-5": 1920,
+          "claude-sonnet-5": 2077,
+          "gemini-3.1-pro-preview": 1361,
+          "gemini-3.6-flash": 1877,
+          "gemini-3.7-flash": 1277,
+          "gemini-3.8-flash": 2005,
+          "glm-5.3": 859,
+          "glm-5.3-flash": 863,
+          "gpt-5.5": 1411,
+          "gpt-5.6-luna": 1625,
+          "gpt-5.6-sol": 1532,
+          "gpt-5.6-terra": 1628,
+          "gpt-6-astra": 1153,
+          "kimi-k3": 823,
+          "qwen3.8-max": 813
+        },
+        "sources": {
+          "official": {
+            "rows": 2699,
+            "weight_values": [
+              1.0
+            ],
+            "sample_weight_sum": 2699.0
+          },
+          "matched_clean": {
+            "rows": 24443,
+            "weight_values": [
+              0.5
+            ],
+            "sample_weight_sum": 12221.5
+          }
+        }
+      },
+      "svc4": {
+        "rows": 193287,
+        "class_counts": {
+          "claude-fable-5": 9743,
+          "claude-opus-4-6": 6949,
+          "claude-opus-4-8": 7657,
+          "claude-opus-5": 6438,
+          "claude-sonnet-5": 8686,
+          "gemini-3.1-pro-preview": 9514,
+          "gemini-3.6-flash": 17092,
+          "gemini-3.7-flash": 3428,
+          "gemini-3.8-flash": 21700,
+          "glm-5.3": 11497,
+          "glm-5.3-flash": 11807,
+          "gpt-5.5": 11905,
+          "gpt-5.6-luna": 16019,
+          "gpt-5.6-sol": 13011,
+          "gpt-5.6-terra": 13747,
+          "gpt-6-astra": 10097,
+          "kimi-k3": 9576,
+          "qwen3.8-max": 4421
+        },
+        "sources": {
+          "official": {
+            "rows": 2699,
+            "weight_values": [
+              1.0
+            ],
+            "sample_weight_sum": 2699.0
+          },
+          "matched_clean": {
+            "rows": 24443,
+            "weight_values": [
+              0.5
+            ],
+            "sample_weight_sum": 12221.5
+          },
+          "pool": {
+            "rows": 166145,
+            "weight_values": [
+              0.35
+            ],
+            "sample_weight_sum": 58150.73828125
+          }
+        }
+      },
+      "matched_clean_rows_after_dedup": 24443,
+      "scored_reference_counts": {
+        "matched_clean": 24443,
+        "svc4": 123828
+      },
+      "observed_counts_match_reference": false,
+      "svc4_reload": {
+        "rows": 7,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "max_abs_error": 0.0,
+        "rtol": 1e-11,
+        "atol": 1e-11
+      },
+      "tfidf_reload": {
+        "rows": 7,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "max_abs_error": 0.0,
+        "rtol": 1e-11,
+        "atol": 1e-11
+      },
+      "distort_reload": {
+        "rows": 7,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "max_abs_error": 0.0,
+        "rtol": 1e-11,
+        "atol": 1e-11
+      }
+    },
+    "elapsed_seconds": 2521.2563240528107,
+    "sibling": {
+      "claude": {
+        "head_only_prompt_grouped_oof_bacc": 0.4216644295302013,
+        "chance": 0.2,
+        "reliability": 1.0,
+        "portable_maxabs": 0.0
+      },
+      "gemini": {
+        "head_only_prompt_grouped_oof_bacc": 0.48,
+        "chance": 0.25,
+        "reliability": 1.0,
+        "portable_maxabs": 0.0
+      },
+      "gpt": {
+        "head_only_prompt_grouped_oof_bacc": 0.41466666666666663,
+        "chance": 0.2,
+        "reliability": 1.0,
+        "portable_maxabs": 0.0
+      },
+      "glm": {
+        "head_only_prompt_grouped_oof_bacc": 0.5266666666666666,
+        "chance": 0.5,
+        "reliability": 0.17777777777777745,
+        "portable_maxabs": 0.0
+      }
+    }
+  },
+  "inputs": {
+    "official_test_rows": 3,
+    "official_test_text_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1"
+  },
+  "outputs": {
+    "svc4": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    },
+    "tfidf": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    },
+    "distort": {
+      "shape": [
+        3,
+        18
+      ],
+      "finite": true
+    }
+  },
+  "component_prediction_rows": [
+    {
+      "id": "00353fb1c541",
+      "svc4_top": "claude-opus-4-8",
+      "core_votes_top": "claude-opus-4-8"
+    },
+    {
+      "id": "005f5a9a6139",
+      "svc4_top": "gpt-5.5",
+      "core_votes_top": "gpt-5.5"
+    },
+    {
+      "id": "0062a53d5487",
+      "svc4_top": "gemini-3.1-pro-preview",
+      "core_votes_top": "gemini-3.1-pro-preview"
+    }
+  ],
+  "predictions_csv_sha256": "bed6a12917683d88df617e5e8d35eda7138166d2c19c194db32626bbc36ca75b",
+  "votes_npz_sha256": "1ccb5f863f1bf1430c65b27733c923a0cbd7a0f70f81d8aa25daa5247967ae11",
+  "score_available": false,
+  "training_overlap_note": "The embedded provenance says the official 2,699-row training set was included in fitting these cached readouts. Do not evaluate their predictions on official train as an unbiased score.",
+  "scope_note": "Runs the original NTL660 Readout/core_votes on official public test texts. This is one prefit component, not the full N02 ensemble or a scored submission."
+}

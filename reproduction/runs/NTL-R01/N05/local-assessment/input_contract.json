@@ -1,0 +1,164 @@
+{
+  "target_id": "N05",
+  "checked_at_utc": "2026-12-05T22:27:10+00:00",
+  "scope": "read-only local input and runtime feasibility; original notebook not run or changed",
+  "source_file": "reproduction/runs/NTL-R01/N05/original/name-that-llm-0-730-what-moved-the-board.ipynb",
+  "source_sha256": "c96bc8755c8e96d3bb6d77b9e5db1dac085e22496805f3f01745ed2a1373c3b3",
+  "host": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "hardware": "MacBook Pro Mac15,11; Apple M3 Max; 36 GB unified memory"
+  },
+  "python": "3.12.13",
+  "local_venv_packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "22.0.0",
+    "torch": "MISSING",
+    "transformers": "MISSING",
+    "safetensors": "MISSING",
+    "matplotlib": "MISSING",
+    "joblib": "1.6.0"
+  },
+  "local_gpu_runtime": "No NVIDIA CUDA on this Apple-silicon host; torch is missing, so CUDA/device probe and GPU inference are unavailable.",
+  "official_data": {
+    "train": {
+      "rows": 2699,
+      "columns": [
+        "id",
+        "prompt_id",
+        "text",
+        "model"
+      ],
+      "unique_id": true,
+      "missing_required": {
+        "id": 0,
+        "text": 0,
+        "model": 0,
+        "prompt_id": 0
+      },
+      "contract_ok": true,
+      "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+    },
+    "test": {
+      "rows": 3,
+      "columns": [
+        "id",
+        "text"
+      ],
+      "unique_id": true,
+      "missing": 0,
+      "sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57"
+    },
+    "label_count": 18,
+    "notebook_label_count": 18,
+    "label_set_matches_notebook": true,
+    "fast_commit_condition_on_local_sample": true,
+    "fast_commit_cell8_intermediate": "constant gpt-5.5; overwritten later by cell 40",
+    "fast_commit_final_behavior": "cell 40 fits character TF-IDF + LinearSVC on all train rows and predicts visible test; cell 41 validates output; this is a simplified preview, not the full ensemble",
+    "fast_commit_local_run": {
+      "ran": true,
+      "rows": 3,
+      "output_sha256": "e060bab6fd9a6d18f29b1c3a9ae2ed49434f2efce8297a5e11d28901e7dfed98",
+      "output_schema_and_ids_valid": true,
+      "has_test_labels": false
+    }
+  },
+  "notebook_metadata_refs": {
+    "dataset_sources_total": 27,
+    "dataset_sources_empty": 3,
+    "kernel_sources": 10,
+    "model_sources": 9,
+    "machine_shape": "NvidiaTeslaT4",
+    "internet_enabled": false,
+    "numeric_dataset_version_pins": "not present; metadata lists source slugs only"
+  },
+  "cached_model_prefixes": {
+    "qwen3-14b-base-trunk": {
+      "repo_id": "Qwen/Qwen3-14B-Base",
+      "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+      "kept_decoder_layers": 27,
+      "expected_shards": 6,
+      "missing_shards": [],
+      "index_expected_shards_complete": true,
+      "config_present": true
+    },
+    "qwen3-8b-base-trunk": {
+      "repo_id": "Qwen/Qwen3-8B-Base",
+      "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+      "kept_decoder_layers": 24,
+      "expected_shards": 4,
+      "missing_shards": [],
+      "index_expected_shards_complete": true,
+      "config_present": true
+    }
+  },
+  "local_related_dahal_assets": {
+    "pool_v1_parquet": true,
+    "lora8b_v1": true,
+    "lora14b_v1": true,
+    "note": "These are N09 two-stage LoRA assets; they are not the N05/N06 q8v5/q14v5/ll8v5/native/GSQ inputs and are not substituted."
+  },
+  "key_required_assets_missing_from_reproduction_data": {
+    "ntl_open_pool.parquet": true,
+    "nlm_matched_clean.parquet": true,
+    "ntl666-cache-parts.json": false,
+    "ntl-native-q8-multidepth-fivefold-0679/manifest.json": true,
+    "ntl-olmo2-native24-final-inference-assets/gsq3-base/qwen38-27b-gsq3/config.json": true,
+    "ntl-glm-likelihood-train/ntl-bin/ntl-segrun": true,
+    "GLM GGUF likelihood segments": true,
+    "NLM L24 q8v5_f0/heads.pt": true,
+    "NLM L24 q14v5_f0/heads.pt": true,
+    "NLM L24 ll8v5_f0/heads.pt": true,
+    "Nuri q14 base/checkpoint (not Dahal checkpoint)": true,
+    "Nuri q14 v4 checkpoint": true,
+    "Qwen2.5-14B base": true,
+    "Llama 3.1 8B base": true
+  },
+  "full_original_inference_ready_local": false,
+  "official_test_scoring_available_local": false,
+  "PB115_diagnostic_inputs": {
+    "feature_counts": {
+      "features_54": 54,
+      "features_61": 61,
+      "diff_features": 6
+    },
+    "flash_rows": 2699,
+    "glm53_rows": 2699,
+    "paired_rows": 2699,
+    "feature_ids_match_train": true,
+    "feature_ids_unique": true,
+    "all_features_finite": true,
+    "files_sha256": {
+      "spec.json": "8b9513abdd1c07497a7a11daa3fbaa0c551bf22f120b51a974e8129124521488",
+      "flash_features.csv": "35c2b383fb45d4797091d401f7e9d951051d68dbed8cb8eb6fd2c66ee5394f36",
+      "glm53_features.csv": "882b695788b06fdd5717bcab1cce663ea26628cecc6dcca237c3255f92a9817b",
+      "paired_token_features.parquet": "55860b37a488c5a94533524973666b25b2474df1649a86ba11f1c62f1d61210a"
+    }
+  },
+  "N05_cell15_guard_unreachable": true,
+  "local_prefit_cache": {
+    "available": true,
+    "path": "reproduction/data/n02-fast-smoke/asset-audits/ntl666-cache-parts.json",
+    "source_dataset": "crtproduction/name-that-llm-open-pool",
+    "source_dataset_version": 13,
+    "source_dataset_license": "CC BY-SA 4.0",
+    "format": "ntl666-cache-parts-v1",
+    "prefit_status": "COMPLETE",
+    "pool_rows": 190588,
+    "archive_bytes": 107625395,
+    "archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+    "archive_members": 22,
+    "matches_notebook_provenance_asserts": true,
+    "readout_labels_match_notebook": true,
+    "component_smoke": "reproduction/runs/NTL-R01/N05/local-assessment/prefit_core_smoke_manifest.json",
+    "sklearn_serialized_version": "1.6.1 (InconsistentVersionWarning on load)",
+    "local_sklearn_version": "1.8.0",
+    "version_compatibility_status": "exact sklearn 1.6.1 environment loads with no warning; synthetic core/residual output hashes match local sklearn 1.8.0 run; full inference numerical equivalence remains unverified",
+    "exact_sklearn_environment": "reproduction/.venvs/ntl-r01-n02-ntl666-sk16 (Python 3.12.13; scikit-learn 1.6.1; joblib 1.5.2)",
+    "synthetic_output_hashes_match_across_sklearn_versions": true
+  },
+  "cached_model_prefixes_note": "These truncated local HF Qwen3 caches have explicit revisions but are not hash-verified equivalents of the Kaggle qwen-lm model attachment paths; N05/N06 LoRA/native adapters are absent."
+}

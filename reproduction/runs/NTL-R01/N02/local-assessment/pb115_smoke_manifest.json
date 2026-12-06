@@ -1,0 +1,99 @@
+{
+  "target_id": "N02",
+  "variant": "FAST_COMMIT PB115 synthetic-likelihood component smoke",
+  "executed_notebook": false,
+  "source_notebook": "reproduction/runs/NTL-R01/source/N02/latest/0-730-residual-sibling-gating-pb115-hybrid.ipynb",
+  "source_notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+  "source_cells": {
+    "30_sha256_original": "7df4724d1e772fbe6af894b28f00d695a8d2d736c3266be5c782c9dbbf9614c6",
+    "31_sha256_original": "b4a0d135dd71582166d394a1fe6a561de7074da8eebe5a546b9bc375f6e0e04d",
+    "32_sha256_original": "a7dc681263f3287fd02f6b8eca6d9835f09345fbbb793f216535099ba739e6d1",
+    "34_sha256_original": "ae6fc0e91d7ff37e12aa289c169a2818d0d1fa8454431af2147c7a9c2634f699",
+    "30_magic_removed_to_materialize_module": true,
+    "31_magic_removed_to_materialize_module": true,
+    "32_kaggle_model_path_redirects": 2,
+    "34_synthetic_score_path_redirects": 1
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "lightgbm": "4.6.0"
+  },
+  "inputs": {
+    "train_rows": 2699,
+    "test_rows": 3,
+    "pb115": {
+      "spec.json": {
+        "bytes": 2555,
+        "sha256": "8b9513abdd1c07497a7a11daa3fbaa0c551bf22f120b51a974e8129124521488"
+      },
+      "flash_features.csv": {
+        "bytes": 650736,
+        "sha256": "35c2b383fb45d4797091d401f7e9d951051d68dbed8cb8eb6fd2c66ee5394f36"
+      },
+      "glm53_features.csv": {
+        "bytes": 649722,
+        "sha256": "882b695788b06fdd5717bcab1cce663ea26628cecc6dcca237c3255f92a9817b"
+      },
+      "paired_token_features.parquet": {
+        "bytes": 1434524,
+        "sha256": "55860b37a488c5a94533524973666b25b2474df1649a86ba11f1c62f1d61210a"
+      }
+    }
+  },
+  "synthetic_smoke": {
+    "rng_seed": 7,
+    "score_rows": 100,
+    "score_offsets": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "selected_ids": [
+      "0018b3765972",
+      "0041ac86ee93",
+      "005a19083eae",
+      "009319596f10",
+      "00d3e8c92596"
+    ],
+    "fit_and_predict_pb115_ll18_shape": [
+      5,
+      18
+    ],
+    "fit_and_predict_pb115_ll18_finite": true,
+    "marginal_logodds_shape": [
+      5,
+      18
+    ],
+    "hybrid_delta_shape": [
+      5,
+      18
+    ],
+    "hybrid_delta_finite": true,
+    "hybrid_calibration": {
+      "tp18": 10.014068147866716,
+      "w18": 0.14978927423412264,
+      "tp3": 5.238420570060362,
+      "w3": 0.20998695795578798,
+      "hybrid_alpha": 0.45
+    },
+    "no_heldout_score": true,
+    "reason": "Synthetic likelihood arrays are used and selected feature IDs may be in official train; this checks shapes/numerics only."
+  },
+  "output": {
+    "path": "reproduction/runs/NTL-R01/N02/local-assessment/fast-commit-placeholder.parquet",
+    "sha256": "3aa69c1f90f17f3199dd5bb4e1637ee6ae89fbfc895c723af13905d863cc5d74",
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "constant_placeholder_remains": true
+  },
+  "scope_note": "Validates N02's PB115 calibrated-head code path only; not GLM inference, N02 ensemble inference, or a score."
+}

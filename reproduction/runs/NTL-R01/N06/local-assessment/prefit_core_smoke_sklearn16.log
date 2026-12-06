@@ -1,0 +1,35 @@
+{
+  "prefit_archive_sha256": "aff636be64c9c9201c341d71227bddded09fead1547471ef5dc3c9a111561413",
+  "core_votes": {
+    "svc4": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "tfidf": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    },
+    "distort": {
+      "shape": [
+        4,
+        18
+      ],
+      "finite": true,
+      "unweighted_logsumexp_max_abs_error": 2.220446049250313e-16
+    }
+  },
+  "residual_family_errors": {
+    "claude": 2.220446049250313e-16,
+    "gpt": 0.0,
+    "gemini": 2.220446049250313e-16,
+    "glm": 0.0
+  }
+}

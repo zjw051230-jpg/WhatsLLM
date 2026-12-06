@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":6.471002775,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.471069361,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.471076099,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.471079763,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.005087382,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.005112845,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.005117404,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.00512107,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.665539889,"data":"sources checked: 35 absent: [] models checked: 9 missing: [] files under /kaggle/input: 1783\n"}
+,{"stream_name":"stdout","time":12.666808499,"data":"optional inputs: {'**/bitsandbytes-*.whl': 2, '**/ntl_extra_passages_claude.csv': 1, '**/gen_passages.csv': 1, '**/ntl_generations.csv': 1, '**/ntl_proxy_generations.csv': 1, '**/ntl_generated*.csv': 0, '**/passages_clean.csv': 1, '**/ntl_open_pool.parquet': 1, '**/lora24/final/COMPLETE.json': 1, '**/name-that-llm-train-lora24-s7/lora_out/job_final/COMPLETE.json': 1, '**/ntl-qwen3-8b-lora-claude-head/**/final/COMPLETE.json': 1, '**/ntl-train-lora-qwen25-instyle/lora_out/job_final/COMPLETE.json': 1, '**/tokattn_final.pt': 1, '**/tokattn_debl23_final.pt': 1, '**/deberta-v3-large/config.json': 1, '**/electra-large-discriminator/config.json': 1, '**/desklib-detector/config.json': 1, '**/ultrabert-380m-ntl/fold*/config.json': 5}\n"}
+,{"stream_name":"stdout","time":12.6675786,"data":"optional inputs with no hit: ['**/ntl_generated*.csv']\n"}
+,{"stream_name":"stdout","time":12.718613775,"data":"input roots checked: 35 missing: []\n"}
+,{"stream_name":"stdout","time":12.718633972,"data":"top-level: []\n"}
+,{"stream_name":"stdout","time":12.718638201,"data":"competition: ['/kaggle/input/competitions/name-that-llm']\n"}
+,{"stream_name":"stdout","time":12.718642011,"data":"model alexchilton/llama-3-1-8b-base/Transformers/default/1 ['/kaggle/input/models/alexchilton/llama-3-1-8b-base/transformers/default']\n"}
+,{"stream_name":"stdout","time":12.718646083,"data":"model qwen-lm/qwen-3-embedding/Transformers/8b/1 ['/kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b']\n"}
+,{"stream_name":"stdout","time":12.71865053,"data":"model qwen-lm/qwen-3/Transformers/14b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base']\n"}
+,{"stream_name":"stdout","time":12.718668352,"data":"model qwen-lm/qwen-3/Transformers/14b/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/14b']\n"}
+,{"stream_name":"stdout","time":12.718672043,"data":"model qwen-lm/qwen-3/Transformers/4b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base']\n"}
+,{"stream_name":"stdout","time":12.71867565,"data":"model qwen-lm/qwen-3/Transformers/8b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base']\n"}
+,{"stream_name":"stdout","time":12.71868001,"data":"model qwen-lm/qwen-3/Transformers/8b/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/8b']\n"}
+,{"stream_name":"stdout","time":12.718683691,"data":"model qwen-lm/qwen2.5/Transformers/14b/1 ['/kaggle/input/models/qwen-lm/qwen2.5/transformers/14b']\n"}
+,{"stream_name":"stdout","time":12.71868726,"data":"model qwen-lm/qwen2.5/Transformers/7b/1 ['/kaggle/input/models/qwen-lm/qwen2.5/transformers/7b']\n"}
+,{"stream_name":"stdout","time":18.32409303,"data":"FAST_COMMIT True\n"}
+,{"stream_name":"stdout","time":24.679845488,"data":"svc pool rows 245586\n"}
+,{"stream_name":"stdout","time":28.080790226,"data":"external rows 24443 matched_clean rows 24443\n"}
+,{"stream_name":"stdout","time":98.577676522,"data":"B8         /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1\n"}
+,{"stream_name":"stdout","time":98.577706316,"data":"B14        /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1\n"}
+,{"stream_name":"stdout","time":98.577712723,"data":"B25_14     /kaggle/input/models/qwen-lm/qwen2.5/transformers/14b/1\n"}
+,{"stream_name":"stdout","time":98.577717249,"data":"BL         /kaggle/input/models/alexchilton/llama-3-1-8b-base/transformers/default/1\n"}
+,{"stream_name":"stdout","time":98.577721545,"data":"N14B       /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen3_14b\n"}
+,{"stream_name":"stdout","time":98.577726061,"data":"Q25_14     /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen25_14b\n"}
+,{"stream_name":"stdout","time":98.57773049,"data":"OQ1        /kaggle/input/datasets/nuridudak/ntl-q14-lora\n"}
+,{"stream_name":"stdout","time":98.577734904,"data":"OQ4        /kaggle/input/datasets/nuridudak/ntl-q14-lora-v4\n"}
+,{"stream_name":"stdout","time":98.577744338,"data":"NATIVE     /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679\n"}
+,{"stream_name":"stdout","time":98.577747783,"data":"NATIVE_BASE /kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b/1\n"}
+,{"stream_name":"stdout","time":98.577750715,"data":"PREFIT     /kaggle/temp/ntl666-prefit\n"}
+,{"stream_name":"stdout","time":98.5777536,"data":"GSQ_ASSETS /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets\n"}
+,{"stream_name":"stdout","time":98.577756577,"data":"DEB        /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/deberta_v3_large\n"}
+,{"stream_name":"stdout","time":98.577759607,"data":"setup 85 s\n"}
+,{"stream_name":"stdout","time":98.676282268,"data":"Writing pngy_residual.py\n"}
+,{"stream_name":"stdout","time":98.740965721,"data":"Writing pipe.py\n"}
+,{"stream_name":"stdout","time":98.813854042,"data":"Writing gauss.py\n"}
+,{"stream_name":"stdout","time":98.886781285,"data":"Writing atlas_infer.py\n"}
+,{"stream_name":"stdout","time":98.958517917,"data":"Writing native_q8.py\n"}
+,{"stream_name":"stdout","time":99.027005677,"data":"Writing ntl660_readout.py\n"}
+,{"stream_name":"stdout","time":99.099216174,"data":"Writing gsq_infer_model.py\n"}
+,{"stream_name":"stdout","time":99.139124237,"data":"Writing gsq_infer_layers.py\n"}
+,{"stream_name":"stdout","time":99.178952155,"data":"Writing delta_turing.py\n"}
+,{"stream_name":"stdout","time":99.216350622,"data":"Writing adapter.py\n"}
+,{"stream_name":"stdout","time":99.256287403,"data":"Writing gsq_infer.py\n"}
+,{"stream_name":"stdout","time":99.295235951,"data":"Writing gsq_stage.py\n"}
+,{"stream_name":"stdout","time":99.366006909,"data":"Writing qwen_groups.py\n"}
+,{"stream_name":"stdout","time":99.44741025,"data":"Writing infer.py\n"}
+,{"stream_name":"stdout","time":99.534372746,"data":"Writing comp_stack.py\n"}
+,{"stream_name":"stdout","time":105.323868323,"data":"prefit core votes smoke ok {'svc4': (3, 18), 'tfidf': (3, 18), 'distort': (3, 18)}\n"}
+,{"stream_name":"stdout","time":105.409711924,"data":"model\n"}
+,{"stream_name":"stdout","time":105.409738752,"data":"gpt-5.5    3\n"}
+,{"stream_name":"stdout","time":105.409744685,"data":"total 92 s\n"}
+,{"stream_name":"stdout","time":105.526880218,"data":"Writing /kaggle/working/prefix_variant_stage.py\n"}
+,{"stream_name":"stderr","time":105.815320605,"data":"/tmp/ipykernel_23/167368803.py:7: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":105.815372216,"data":"  tarfile.open(fileobj=io.BytesIO(_raw), mode='r:gz').extractall(V1_DIR)\n"}
+,{"stream_name":"stderr","time":105.815378048,"data":"\n"}
+,{"stream_name":"stderr","time":105.815382382,"data":"/tmp/ipykernel_23/167368803.py:7: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":105.815386402,"data":"  tarfile.open(fileobj=io.BytesIO(_raw), mode='r:gz').extractall(V1_DIR)\n"}
+,{"stream_name":"stdout","time":458.532348325,"data":"ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens\n"}
+,{"stream_name":"stdout","time":458.532394666,"data":"ntl-segrun: load mode mmap\n"}
+,{"stream_name":"stdout","time":458.532400137,"data":"ntl-segrun: split-mid: layers [0, 8) -\u003e boundary at layer 4 (f0 = 0.0745, slots 47)\n"}
+,{"stream_name":"stdout","time":458.532405025,"data":"ntl-segrun: segment layers [0, 8) of 45\n"}
+,{"stream_name":"stdout","time":458.532409358,"data":"ntl-segrun: 3 texts, 397 rows, max len 173; n_embd 4096, in tokens (4096), out state (16384), n_vocab 154880\n"}
+,{"stream_name":"stdout","time":458.532419307,"data":"ntl-segrun: context ready (seq-batch 8, n_ctx 1384, n_ubatch 1384, max seqs 8, pack 0)\n"}
+,{"stream_name":"stdout","time":458.532422577,"data":"ntl-segrun: 3/3 texts, 397 rows (+0 padding), 3.2 s, 126 rows/s\n"}
+,{"stream_name":"stdout","time":458.53242556,"data":"ntl-segrun: state max |x| = 17.2, values beyond f16 range (or NaN): 0\n"}
+,{"stream_name":"stdout","time":458.532428699,"data":"ntl-segrun: done. load 177.0 s, compute 3.3 s\n"}
+,{"stream_name":"stdout","time":458.533152318,"data":"V1 checks OK: binary sha256 + CUDA libraries, 6 + 19 segments, GPU smoke test\n"}
+,{"stream_name":"stdout","time":458.725593071,"data":"Writing prefix_decisions.py\n"}
+,{"stream_name":"stderr","time":461.561752275,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":461.56179214,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":461.693529366,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":461.693554248,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":462.642504118,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":462.776666595,"data":"[NbConvertApp] Writing 1092037 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":465.714041199,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":467.312698133,"data":"[NbConvertApp] Writing 2450145 bytes to __results__.html\n"}
+]

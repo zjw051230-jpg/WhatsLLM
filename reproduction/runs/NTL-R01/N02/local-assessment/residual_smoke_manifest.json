@@ -1,0 +1,49 @@
+{
+  "target_id": "N02",
+  "variant": "FAST_COMMIT residual + GPTTrio component smoke",
+  "executed_notebook": false,
+  "source_notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+  "source_cells": {
+    "5_residual_module_sha256": "352e81d972308d30e0484ff81482efb26775e5da7e557f8284d50f90e04de22f",
+    "22_gpt_trio_module_sha256": "579a2770b3930699fa892fb85c273081226ebc13d28429efbf6a25c9f53d2f2e",
+    "36_source_cell_sha256": "4f67ceef74f2037e60d66d4f82227fa706110a6089e46cab0104d8290c86011f",
+    "36_executed_lines": "1-160; stopped before Kaggle CUDA/package diagnostics at line 161"
+  },
+  "input_rows": {
+    "train": 2699,
+    "test": 3
+  },
+  "residual_smoke": {
+    "log_probability_shape": [
+      3,
+      18
+    ],
+    "finite": true,
+    "family_log_mass_max_abs_error": {
+      "claude-": 2.220446049250313e-16,
+      "gpt-": 2.220446049250313e-16,
+      "gemini-": 0.0,
+      "glm-": 1.1102230246251565e-16
+    },
+    "fable_return_shape": [
+      3
+    ]
+  },
+  "gpt_trio_smoke": {
+    "uniform_score_rows": 4,
+    "mixed_output": [
+      "gpt-5.6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-luna",
+      "gpt-5.6-luna"
+    ],
+    "output_rows": 4
+  },
+  "output_unchanged_placeholder": {
+    "sha256": "3aa69c1f90f17f3199dd5bb4e1637ee6ae89fbfc895c723af13905d863cc5d74",
+    "rows": 3,
+    "all_gpt_5_5": true
+  },
+  "score_available": false,
+  "scope_note": "CPU post-processing smokes only; no N02 base logits, external GPTTrio panel/corpus, prefit core, or GLM inference was run."
+}

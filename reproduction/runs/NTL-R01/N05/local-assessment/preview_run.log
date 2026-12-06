@@ -1,0 +1,19 @@
+{
+  "path": "reproduction/runs/NTL-R01/N05/local-assessment/preview_submission.parquet",
+  "sha256": "e060bab6fd9a6d18f29b1c3a9ae2ed49434f2efce8297a5e11d28901e7dfed98",
+  "rows": 3,
+  "columns": [
+    "id",
+    "model"
+  ],
+  "id_unique": true,
+  "id_order_matches_test": true,
+  "all_labels_in_train": true,
+  "prediction_counts": {
+    "gemini-3.6-flash": 1,
+    "gpt-5.6-sol": 1,
+    "gemini-3.7-flash": 1
+  },
+  "cell41_variant_proof_path": "reproduction/runs/NTL-R01/N05/local-assessment/preview_variant-proof.json",
+  "cell41_variant_proof_sha256": "72abd691e40b23480faf05abf4054618eaff715dade745ecb7b856a61ae8ed40"
+}

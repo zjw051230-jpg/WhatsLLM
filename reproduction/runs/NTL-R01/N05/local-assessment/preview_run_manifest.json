@@ -1,0 +1,48 @@
+{
+  "target_id": "N05",
+  "variant": "FAST_COMMIT final calibration preview",
+  "executed_notebook": false,
+  "source_notebook": "reproduction/runs/NTL-R01/N05/original/name-that-llm-0-730-what-moved-the-board.ipynb",
+  "source_notebook_sha256": "c96bc8755c8e96d3bb6d77b9e5db1dac085e22496805f3f01745ed2a1373c3b3",
+  "source_cells": {
+    "40_sha256": "b16c7e451386d1f7a2f67e2db080b59bb55d771eea03d6f5a6733e23e1114707",
+    "41_sha256_original": "793f39164e6d09c9033470f437ef5c6ac9598d9ecbcd58c6cb9bafb22ced7fa2",
+    "41_sha256_executed_path_only_redirect": "9ff1be60151d0c229ffa11f13eb529fdd36a41b6fb9972cac8c13b19153b2b02",
+    "41_output_path_redirect_count": 1
+  },
+  "input_files": {
+    "train_csv": "reproduction/data/official/train.csv",
+    "train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "train_rows": 2699,
+    "test_csv": "reproduction/data/official/test.csv",
+    "test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "test_rows": 3
+  },
+  "estimator": {
+    "vectorizer": "TfidfVectorizer(analyzer='char', ngram_range=(3,5), min_df=2, max_features=24000, sublinear_tf=True)",
+    "classifier": "LinearSVC(C=1, random_state=113)",
+    "fit_rows": 2699,
+    "prediction_rows": 3
+  },
+  "output": {
+    "path": "reproduction/runs/NTL-R01/N05/local-assessment/preview_submission.parquet",
+    "sha256": "e060bab6fd9a6d18f29b1c3a9ae2ed49434f2efce8297a5e11d28901e7dfed98",
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "id_unique": true,
+    "id_order_matches_test": true,
+    "all_labels_in_train": true,
+    "prediction_counts": {
+      "gemini-3.6-flash": 1,
+      "gpt-5.6-sol": 1,
+      "gemini-3.7-flash": 1
+    },
+    "cell41_variant_proof_path": "reproduction/runs/NTL-R01/N05/local-assessment/preview_variant-proof.json",
+    "cell41_variant_proof_sha256": "72abd691e40b23480faf05abf4054618eaff715dade745ecb7b856a61ae8ed40"
+  },
+  "score_available": false,
+  "scope_note": "This is the original lightweight FAST_COMMIT calibration SVC preview, not the N05 full model ensemble; public test has no labels."
+}

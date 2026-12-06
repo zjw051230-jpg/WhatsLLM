@@ -1,0 +1,534 @@
+[{"stream_name":"stderr","time":5.710460924,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.710510218,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.4972041019999995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.497236938,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.497240554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.497243914,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.055968822,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.056001219,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.056004915,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.056007466,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.12280168,"data":"Writing pinned_assets.py\n"}
+,{"stream_name":"stdout","time":13.02697545,"data":"FAST_COMMIT True\n"}
+,{"stream_name":"stdout","time":16.655318933,"data":"svc pool rows 245586\n"}
+,{"stream_name":"stdout","time":16.946654317,"data":"external rows 24443 matched_clean rows 24443\n"}
+,{"stream_name":"stdout","time":24.172852915,"data":"PB115_DIR  /kaggle/input/datasets/lumibee/ntl-prefixb-full-115\n"}
+,{"stream_name":"stdout","time":24.172887681,"data":"B8         /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1\n"}
+,{"stream_name":"stdout","time":24.17289319,"data":"B14        /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1\n"}
+,{"stream_name":"stdout","time":24.17289736,"data":"B25_14     /kaggle/input/models/qwen-lm/qwen2.5/transformers/14b/1\n"}
+,{"stream_name":"stdout","time":24.172901343,"data":"BL         /kaggle/input/models/alexchilton/llama-3-1-8b-base/transformers/default/1\n"}
+,{"stream_name":"stdout","time":24.172905234,"data":"N14B       /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen3_14b\n"}
+,{"stream_name":"stdout","time":24.172909828,"data":"Q25_14     /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen25_14b\n"}
+,{"stream_name":"stdout","time":24.172914278,"data":"OQ1        /kaggle/input/datasets/nuridudak/ntl-q14-lora\n"}
+,{"stream_name":"stdout","time":24.172918144,"data":"OQ4        /kaggle/input/datasets/nuridudak/ntl-q14-lora-v4\n"}
+,{"stream_name":"stdout","time":24.172921756,"data":"NATIVE     /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679\n"}
+,{"stream_name":"stdout","time":24.172925836,"data":"NATIVE_BASE /kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b/1\n"}
+,{"stream_name":"stdout","time":24.172930185,"data":"PREFIT     /kaggle/temp/ntl666-prefit\n"}
+,{"stream_name":"stdout","time":24.172934136,"data":"GSQ_ASSETS /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets\n"}
+,{"stream_name":"stdout","time":24.172938341,"data":"DEB        /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/deberta_v3_large\n"}
+,{"stream_name":"stdout","time":24.172957532,"data":"setup 15 s\n"}
+,{"stream_name":"stdout","time":24.209813348,"data":"Writing pngy_residual.py\n"}
+,{"stream_name":"stdout","time":24.231900282,"data":"Writing pipe.py\n"}
+,{"stream_name":"stdout","time":24.254015074,"data":"Writing gauss.py\n"}
+,{"stream_name":"stdout","time":24.280392471,"data":"Writing atlas_infer.py\n"}
+,{"stream_name":"stdout","time":24.305918836,"data":"Writing native_q8.py\n"}
+,{"stream_name":"stdout","time":24.327616094,"data":"Writing ntl660_readout.py\n"}
+,{"stream_name":"stdout","time":24.351276284,"data":"Writing gsq_infer_model.py\n"}
+,{"stream_name":"stdout","time":24.372328437,"data":"Writing gsq_infer_layers.py\n"}
+,{"stream_name":"stdout","time":24.393588156,"data":"Writing delta_turing.py\n"}
+,{"stream_name":"stdout","time":24.413209344,"data":"Writing adapter.py\n"}
+,{"stream_name":"stdout","time":24.435226748,"data":"Writing gsq_infer.py\n"}
+,{"stream_name":"stdout","time":24.456444457,"data":"Writing gsq_stage.py\n"}
+,{"stream_name":"stdout","time":24.478499936,"data":"Writing qwen_groups.py\n"}
+,{"stream_name":"stdout","time":24.512204854,"data":"Writing infer.py\n"}
+,{"stream_name":"stdout","time":24.582905578,"data":"Writing comp_stack.py\n"}
+,{"stream_name":"stdout","time":30.630950523,"data":"prefit core votes smoke ok {'svc4': (3, 18), 'tfidf': (3, 18), 'distort': (3, 18)}\n"}
+,{"stream_name":"stdout","time":30.834686331,"data":"QwenTrio datasets smoke ok: panel= 54 clean_prompts= 300\n"}
+,{"stream_name":"stdout","time":30.869593493,"data":"model\n"}
+,{"stream_name":"stdout","time":30.869620555,"data":"gpt-5.5    3\n"}
+,{"stream_name":"stdout","time":30.86962419,"data":"total 22 s\n"}
+,{"stream_name":"stdout","time":30.92708688,"data":"Writing /kaggle/temp/v1/segio.py\n"}
+,{"stream_name":"stdout","time":30.948285109,"data":"Writing /kaggle/temp/v1/features.py\n"}
+,{"stream_name":"stdout","time":30.97816183,"data":"Writing /kaggle/temp/v1/run_pipeline.py\n"}
+,{"stream_name":"stdout","time":31.001080601,"data":"Writing /kaggle/temp/v1/v1_token_features.py\n"}
+,{"stream_name":"stdout","time":31.120174236,"data":"Writing /kaggle/temp/v1/v1_stage.py\n"}
+,{"stream_name":"stdout","time":31.153204605,"data":"ll_model_prefixB_L160 staged: W 1.5 C 0.05 prefix_rows 30 tok_per_char 0.1938\n"}
+,{"stream_name":"stderr","time":138.862734744,"data":"llama_model_loader: loaded meta data with 69 key-value pairs and 124 tensors from /kaggle/temp/v1-segs-glm53/glm53_iq3xxs-seg00-of-19-L0-6.gguf (version GGUF V3 (latest))\n"}
+,{"stream_name":"stderr","time":138.862786969,"data":"llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.\n"}
+,{"stream_name":"stderr","time":138.862793297,"data":"llama_model_loader: - kv   0:                       general.architecture str              = glm-dsa\n"}
+,{"stream_name":"stderr","time":138.862797879,"data":"llama_model_loader: - kv   1:                               general.type str              = model\n"}
+,{"stream_name":"stderr","time":138.862807934,"data":"llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000\n"}
+,{"stream_name":"stderr","time":138.862811119,"data":"llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000\n"}
+,{"stream_name":"stderr","time":138.862814067,"data":"llama_model_loader: - kv   4:                               general.name str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":138.862816939,"data":"llama_model_loader: - kv   5:                            general.version str              = 5.3\n"}
+,{"stream_name":"stderr","time":138.862829592,"data":"llama_model_loader: - kv   6:                           general.basename str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":138.862832624,"data":"llama_model_loader: - kv   7:                       general.quantized_by str              = Unsloth\n"}
+,{"stream_name":"stderr","time":138.86283502,"data":"llama_model_loader: - kv   8:                         general.size_label str              = 256x22B\n"}
+,{"stream_name":"stderr","time":138.862837442,"data":"llama_model_loader: - kv   9:                            general.license str              = other\n"}
+,{"stream_name":"stderr","time":138.862853985,"data":"llama_model_loader: - kv  10:                           general.repo_url str              = https://huggingface.co/unsloth\n"}
+,{"stream_name":"stderr","time":138.862857862,"data":"llama_model_loader: - kv  11:                               general.tags arr[str,1]       = [\"text-generation\"]\n"}
+,{"stream_name":"stderr","time":138.862862272,"data":"llama_model_loader: - kv  12:                          general.languages arr[str,2]       = [\"en\", \"zh\"]\n"}
+,{"stream_name":"stderr","time":138.862866452,"data":"llama_model_loader: - kv  13:                        glm-dsa.block_count u32              = 79\n"}
+,{"stream_name":"stderr","time":138.862870618,"data":"llama_model_loader: - kv  14:                     glm-dsa.context_length u32              = 1048576\n"}
+,{"stream_name":"stderr","time":138.862874478,"data":"llama_model_loader: - kv  15:                   glm-dsa.embedding_length u32              = 6144\n"}
+,{"stream_name":"stderr","time":138.862877901,"data":"llama_model_loader: - kv  16:                glm-dsa.feed_forward_length u32              = 12288\n"}
+,{"stream_name":"stderr","time":138.862882419,"data":"llama_model_loader: - kv  17:               glm-dsa.attention.head_count u32              = 64\n"}
+,{"stream_name":"stderr","time":138.862885824,"data":"llama_model_loader: - kv  18:            glm-dsa.attention.head_count_kv u32              = 1\n"}
+,{"stream_name":"stderr","time":138.862889254,"data":"llama_model_loader: - kv  19:                     glm-dsa.rope.freq_base f32              = 8000000.000000\n"}
+,{"stream_name":"stderr","time":138.862892569,"data":"llama_model_loader: - kv  20:   glm-dsa.attention.layer_norm_rms_epsilon f32              = 0.000010\n"}
+,{"stream_name":"stderr","time":138.862896023,"data":"llama_model_loader: - kv  21:                       glm-dsa.expert_count u32              = 256\n"}
+,{"stream_name":"stderr","time":138.862899659,"data":"llama_model_loader: - kv  22:                  glm-dsa.expert_used_count u32              = 8\n"}
+,{"stream_name":"stderr","time":138.862903078,"data":"llama_model_loader: - kv  23:                 glm-dsa.expert_group_count u32              = 1\n"}
+,{"stream_name":"stderr","time":138.862906495,"data":"llama_model_loader: - kv  24:            glm-dsa.expert_group_used_count u32              = 1\n"}
+,{"stream_name":"stderr","time":138.86290989,"data":"llama_model_loader: - kv  25:                 glm-dsa.expert_gating_func u32              = 2\n"}
+,{"stream_name":"stderr","time":138.862913295,"data":"llama_model_loader: - kv  26:               glm-dsa.attention.key_length u32              = 576\n"}
+,{"stream_name":"stderr","time":138.862916934,"data":"llama_model_loader: - kv  27:             glm-dsa.attention.value_length u32              = 512\n"}
+,{"stream_name":"stderr","time":138.862926396,"data":"llama_model_loader: - kv  28:          glm-dsa.leading_dense_block_count u32              = 3\n"}
+,{"stream_name":"stderr","time":138.86292904,"data":"llama_model_loader: - kv  29:                         glm-dsa.vocab_size u32              = 154880\n"}
+,{"stream_name":"stderr","time":138.862934587,"data":"llama_model_loader: - kv  30:              glm-dsa.attention.q_lora_rank u32              = 2048\n"}
+,{"stream_name":"stderr","time":138.862937402,"data":"llama_model_loader: - kv  31:             glm-dsa.attention.kv_lora_rank u32              = 512\n"}
+,{"stream_name":"stderr","time":138.86295214,"data":"llama_model_loader: - kv  32:           glm-dsa.attention.key_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":138.862956044,"data":"llama_model_loader: - kv  33:         glm-dsa.attention.value_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":138.862960167,"data":"llama_model_loader: - kv  34:         glm-dsa.expert_feed_forward_length u32              = 2048\n"}
+,{"stream_name":"stderr","time":138.862963687,"data":"llama_model_loader: - kv  35:                glm-dsa.expert_shared_count u32              = 1\n"}
+,{"stream_name":"stderr","time":138.862967807,"data":"llama_model_loader: - kv  36:               glm-dsa.expert_weights_scale f32              = 2.500000\n"}
+,{"stream_name":"stderr","time":138.862971555,"data":"llama_model_loader: - kv  37:                glm-dsa.expert_weights_norm bool             = true\n"}
+,{"stream_name":"stderr","time":138.862975416,"data":"llama_model_loader: - kv  38:               glm-dsa.rope.dimension_count u32              = 64\n"}
+,{"stream_name":"stderr","time":138.862978942,"data":"llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1\n"}
+,{"stream_name":"stderr","time":138.862982368,"data":"llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32\n"}
+,{"stream_name":"stderr","time":138.862985732,"data":"llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128\n"}
+,{"stream_name":"stderr","time":138.862989052,"data":"llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048\n"}
+,{"stream_name":"stderr","time":138.862992481,"data":"llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2\n"}
+,{"stream_name":"stderr","time":138.862995855,"data":"llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4\n"}
+,{"stream_name":"stderr","time":138.862999345,"data":"llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = [\"!\", \"\\\"\", \"#\", \"$\", \"%\", \"\u0026\", \"'\", ...\n"}
+,{"stream_name":"stderr","time":138.863003855,"data":"llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...\n"}
+,{"stream_name":"stderr","time":138.863007321,"data":"llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = [\"Ġ Ġ\", \"Ġ ĠĠĠ\", \"ĠĠ ĠĠ\", \"...\n"}
+,{"stream_name":"stderr","time":138.863011849,"data":"llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":138.863015242,"data":"llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821\n"}
+,{"stream_name":"stderr","time":138.863018692,"data":"llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822\n"}
+,{"stream_name":"stderr","time":138.86302208,"data":"llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827\n"}
+,{"stream_name":"stderr","time":138.863027102,"data":"llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":138.863034372,"data":"llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829\n"}
+,{"stream_name":"stderr","time":138.863052458,"data":"llama_model_loader: - kv  54:               general.quantization_version u32              = 2\n"}
+,{"stream_name":"stderr","time":138.863056776,"data":"llama_model_loader: - kv  55:                          general.file_type u32              = 23\n"}
+,{"stream_name":"stderr","time":138.863060852,"data":"llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf\n"}
+,{"stream_name":"stderr","time":138.863064962,"data":"llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt\n"}
+,{"stream_name":"stderr","time":138.863069079,"data":"llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065\n"}
+,{"stream_name":"stderr","time":138.863072624,"data":"llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209\n"}
+,{"stream_name":"stderr","time":138.863075972,"data":"llama_model_loader: - kv  60:                                   split.no u16              = 0\n"}
+,{"stream_name":"stderr","time":138.863079285,"data":"llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809\n"}
+,{"stream_name":"stderr","time":138.863082662,"data":"llama_model_loader: - kv  62:                    tokenizer.chat_template str              = [gMASK]\u003csop\u003e\\n{%- set effective_reason...\n"}
+,{"stream_name":"stderr","time":138.863086402,"data":"llama_model_loader: - kv  63:                                split.count u16              = 0\n"}
+,{"stream_name":"stderr","time":138.863089797,"data":"llama_model_loader: - kv  64:                            ntl.layer_start u32              = 0\n"}
+,{"stream_name":"stderr","time":138.863093177,"data":"llama_model_loader: - kv  65:                              ntl.layer_end u32              = 6\n"}
+,{"stream_name":"stderr","time":138.8630966,"data":"llama_model_loader: - kv  66:                          ntl.segment_index u32              = 0\n"}
+,{"stream_name":"stderr","time":138.863099935,"data":"llama_model_loader: - kv  67:                          ntl.segment_count u32              = 19\n"}
+,{"stream_name":"stderr","time":138.863103314,"data":"llama_model_loader: - kv  68:                            ntl.source_file str              = glm_merged.gguf\n"}
+,{"stream_name":"stderr","time":138.863106762,"data":"llama_model_loader: - type  f32:   48 tensors\n"}
+,{"stream_name":"stderr","time":138.863110041,"data":"llama_model_loader: - type q8_0:   36 tensors\n"}
+,{"stream_name":"stderr","time":138.863113372,"data":"llama_model_loader: - type q6_K:   31 tensors\n"}
+,{"stream_name":"stderr","time":138.863116657,"data":"llama_model_loader: - type iq3_s:    3 tensors\n"}
+,{"stream_name":"stderr","time":138.863120024,"data":"llama_model_loader: - type iq2_s:    6 tensors\n"}
+,{"stream_name":"stderr","time":138.863129012,"data":"print_info: file format = GGUF V3 (latest)\n"}
+,{"stream_name":"stderr","time":138.86314934,"data":"print_info: file type   = IQ3_XXS - 3.0625 bpw\n"}
+,{"stream_name":"stderr","time":138.863153942,"data":"print_info: file size   = 11.87 GiB (3.21 BPW) \n"}
+,{"stream_name":"stderr","time":139.073841155,"data":"llama_model_loader: loaded meta data with 69 key-value pairs and 124 tensors from /kaggle/temp/v1-segs-glm53/glm53_iq3xxs-seg00-of-19-L0-6.gguf (version GGUF V3 (latest))\n"}
+,{"stream_name":"stderr","time":139.073867573,"data":"llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.\n"}
+,{"stream_name":"stderr","time":139.073872719,"data":"llama_model_loader: - kv   0:                       general.architecture str              = glm-dsa\n"}
+,{"stream_name":"stderr","time":139.073884834,"data":"llama_model_loader: - kv   1:                               general.type str              = model\n"}
+,{"stream_name":"stderr","time":139.073890082,"data":"llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000\n"}
+,{"stream_name":"stderr","time":139.073895378,"data":"llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000\n"}
+,{"stream_name":"stderr","time":139.073900677,"data":"llama_model_loader: - kv   4:                               general.name str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":139.073905976,"data":"llama_model_loader: - kv   5:                            general.version str              = 5.3\n"}
+,{"stream_name":"stderr","time":139.073911375,"data":"llama_model_loader: - kv   6:                           general.basename str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":139.073916894,"data":"llama_model_loader: - kv   7:                       general.quantized_by str              = Unsloth\n"}
+,{"stream_name":"stderr","time":139.07392212,"data":"llama_model_loader: - kv   8:                         general.size_label str              = 256x22B\n"}
+,{"stream_name":"stderr","time":139.073927346,"data":"llama_model_loader: - kv   9:                            general.license str              = other\n"}
+,{"stream_name":"stderr","time":139.073932724,"data":"llama_model_loader: - kv  10:                           general.repo_url str              = https://huggingface.co/unsloth\n"}
+,{"stream_name":"stderr","time":139.073938024,"data":"llama_model_loader: - kv  11:                               general.tags arr[str,1]       = [\"text-generation\"]\n"}
+,{"stream_name":"stderr","time":139.073944884,"data":"llama_model_loader: - kv  12:                          general.languages arr[str,2]       = [\"en\", \"zh\"]\n"}
+,{"stream_name":"stderr","time":139.073950213,"data":"llama_model_loader: - kv  13:                        glm-dsa.block_count u32              = 79\n"}
+,{"stream_name":"stderr","time":139.073955658,"data":"llama_model_loader: - kv  14:                     glm-dsa.context_length u32              = 1048576\n"}
+,{"stream_name":"stderr","time":139.073961013,"data":"llama_model_loader: - kv  15:                   glm-dsa.embedding_length u32              = 6144\n"}
+,{"stream_name":"stderr","time":139.073966448,"data":"llama_model_loader: - kv  16:                glm-dsa.feed_forward_length u32              = 12288\n"}
+,{"stream_name":"stderr","time":139.073972637,"data":"llama_model_loader: - kv  17:               glm-dsa.attention.head_count u32              = 64\n"}
+,{"stream_name":"stderr","time":139.073977319,"data":"llama_model_loader: - kv  18:            glm-dsa.attention.head_count_kv u32              = 1\n"}
+,{"stream_name":"stderr","time":139.073982634,"data":"llama_model_loader: - kv  19:                     glm-dsa.rope.freq_base f32              = 8000000.000000\n"}
+,{"stream_name":"stderr","time":139.073988037,"data":"llama_model_loader: - kv  20:   glm-dsa.attention.layer_norm_rms_epsilon f32              = 0.000010\n"}
+,{"stream_name":"stderr","time":139.073993456,"data":"llama_model_loader: - kv  21:                       glm-dsa.expert_count u32              = 256\n"}
+,{"stream_name":"stderr","time":139.073998724,"data":"llama_model_loader: - kv  22:                  glm-dsa.expert_used_count u32              = 8\n"}
+,{"stream_name":"stderr","time":139.07400403,"data":"llama_model_loader: - kv  23:                 glm-dsa.expert_group_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074009454,"data":"llama_model_loader: - kv  24:            glm-dsa.expert_group_used_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074018167,"data":"llama_model_loader: - kv  25:                 glm-dsa.expert_gating_func u32              = 2\n"}
+,{"stream_name":"stderr","time":139.074023409,"data":"llama_model_loader: - kv  26:               glm-dsa.attention.key_length u32              = 576\n"}
+,{"stream_name":"stderr","time":139.074028816,"data":"llama_model_loader: - kv  27:             glm-dsa.attention.value_length u32              = 512\n"}
+,{"stream_name":"stderr","time":139.074034099,"data":"llama_model_loader: - kv  28:          glm-dsa.leading_dense_block_count u32              = 3\n"}
+,{"stream_name":"stderr","time":139.074039506,"data":"llama_model_loader: - kv  29:                         glm-dsa.vocab_size u32              = 154880\n"}
+,{"stream_name":"stderr","time":139.074044952,"data":"llama_model_loader: - kv  30:              glm-dsa.attention.q_lora_rank u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074050335,"data":"llama_model_loader: - kv  31:             glm-dsa.attention.kv_lora_rank u32              = 512\n"}
+,{"stream_name":"stderr","time":139.074055757,"data":"llama_model_loader: - kv  32:           glm-dsa.attention.key_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":139.07406104,"data":"llama_model_loader: - kv  33:         glm-dsa.attention.value_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":139.074066333,"data":"llama_model_loader: - kv  34:         glm-dsa.expert_feed_forward_length u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074071638,"data":"llama_model_loader: - kv  35:                glm-dsa.expert_shared_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074076926,"data":"llama_model_loader: - kv  36:               glm-dsa.expert_weights_scale f32              = 2.500000\n"}
+,{"stream_name":"stderr","time":139.074082344,"data":"llama_model_loader: - kv  37:                glm-dsa.expert_weights_norm bool             = true\n"}
+,{"stream_name":"stderr","time":139.074087924,"data":"llama_model_loader: - kv  38:               glm-dsa.rope.dimension_count u32              = 64\n"}
+,{"stream_name":"stderr","time":139.074093058,"data":"llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074098456,"data":"llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32\n"}
+,{"stream_name":"stderr","time":139.074103745,"data":"llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128\n"}
+,{"stream_name":"stderr","time":139.074109182,"data":"llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074114499,"data":"llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2\n"}
+,{"stream_name":"stderr","time":139.074119891,"data":"llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4\n"}
+,{"stream_name":"stderr","time":139.074125358,"data":"llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = [\"!\", \"\\\"\", \"#\", \"$\", \"%\", \"\u0026\", \"'\", ...\n"}
+,{"stream_name":"stderr","time":139.074130521,"data":"llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...\n"}
+,{"stream_name":"stderr","time":139.074135839,"data":"llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = [\"Ġ Ġ\", \"Ġ ĠĠĠ\", \"ĠĠ ĠĠ\", \"...\n"}
+,{"stream_name":"stderr","time":139.074142822,"data":"llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":139.074158458,"data":"llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821\n"}
+,{"stream_name":"stderr","time":139.074163517,"data":"llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822\n"}
+,{"stream_name":"stderr","time":139.07416891,"data":"llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827\n"}
+,{"stream_name":"stderr","time":139.074174318,"data":"llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":139.074179774,"data":"llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829\n"}
+,{"stream_name":"stderr","time":139.074185242,"data":"llama_model_loader: - kv  54:               general.quantization_version u32              = 2\n"}
+,{"stream_name":"stderr","time":139.074190596,"data":"llama_model_loader: - kv  55:                          general.file_type u32              = 23\n"}
+,{"stream_name":"stderr","time":139.074195958,"data":"llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf\n"}
+,{"stream_name":"stderr","time":139.074201348,"data":"llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt\n"}
+,{"stream_name":"stderr","time":139.074207084,"data":"llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065\n"}
+,{"stream_name":"stderr","time":139.07421196,"data":"llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209\n"}
+,{"stream_name":"stderr","time":139.074217353,"data":"llama_model_loader: - kv  60:                                   split.no u16              = 0\n"}
+,{"stream_name":"stderr","time":139.074233846,"data":"llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809\n"}
+,{"stream_name":"stderr","time":139.074239098,"data":"llama_model_loader: - kv  62:                    tokenizer.chat_template str              = [gMASK]\u003csop\u003e\\n{%- set effective_reason...\n"}
+,{"stream_name":"stderr","time":139.074244254,"data":"llama_model_loader: - kv  63:                                split.count u16              = 0\n"}
+,{"stream_name":"stderr","time":139.074249424,"data":"llama_model_loader: - kv  64:                            ntl.layer_start u32              = 0\n"}
+,{"stream_name":"stderr","time":139.074269841,"data":"llama_model_loader: - kv  65:                              ntl.layer_end u32              = 6\n"}
+,{"stream_name":"stderr","time":139.074274621,"data":"llama_model_loader: - kv  66:                          ntl.segment_index u32              = 0\n"}
+,{"stream_name":"stderr","time":139.074279696,"data":"llama_model_loader: - kv  67:                          ntl.segment_count u32              = 19\n"}
+,{"stream_name":"stderr","time":139.074284979,"data":"llama_model_loader: - kv  68:                            ntl.source_file str              = glm_merged.gguf\n"}
+,{"stream_name":"stderr","time":139.074290178,"data":"llama_model_loader: - type  f32:   48 tensors\n"}
+,{"stream_name":"stderr","time":139.074295411,"data":"llama_model_loader: - type q8_0:   36 tensors\n"}
+,{"stream_name":"stderr","time":139.074300758,"data":"llama_model_loader: - type q6_K:   31 tensors\n"}
+,{"stream_name":"stderr","time":139.074304526,"data":"llama_model_loader: - type iq3_s:    3 tensors\n"}
+,{"stream_name":"stderr","time":139.074309742,"data":"llama_model_loader: - type iq2_s:    6 tensors\n"}
+,{"stream_name":"stderr","time":139.074316926,"data":"print_info: file format = GGUF V3 (latest)\n"}
+,{"stream_name":"stderr","time":139.074322134,"data":"print_info: file type   = IQ3_XXS - 3.0625 bpw\n"}
+,{"stream_name":"stderr","time":139.074327387,"data":"print_info: file size   = 11.87 GiB (3.21 BPW) \n"}
+,{"stream_name":"stderr","time":139.074332679,"data":"\n"}
+,{"stream_name":"stderr","time":139.074338088,"data":"llama_model_loader: loaded meta data with 69 key-value pairs and 124 tensors from /kaggle/temp/v1-segs-glm53/glm53_iq3xxs-seg00-of-19-L0-6.gguf (version GGUF V3 (latest))\n"}
+,{"stream_name":"stderr","time":139.074343188,"data":"llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.\n"}
+,{"stream_name":"stderr","time":139.074348339,"data":"llama_model_loader: - kv   0:                       general.architecture str              = glm-dsa\n"}
+,{"stream_name":"stderr","time":139.074353629,"data":"llama_model_loader: - kv   1:                               general.type str              = model\n"}
+,{"stream_name":"stderr","time":139.074358907,"data":"llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000\n"}
+,{"stream_name":"stderr","time":139.074364669,"data":"llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000\n"}
+,{"stream_name":"stderr","time":139.074368844,"data":"llama_model_loader: - kv   4:                               general.name str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":139.074372537,"data":"llama_model_loader: - kv   5:                            general.version str              = 5.3\n"}
+,{"stream_name":"stderr","time":139.074376276,"data":"llama_model_loader: - kv   6:                           general.basename str              = Glm-5.3\n"}
+,{"stream_name":"stderr","time":139.074380057,"data":"llama_model_loader: - kv   7:                       general.quantized_by str              = Unsloth\n"}
+,{"stream_name":"stderr","time":139.074383793,"data":"llama_model_loader: - kv   8:                         general.size_label str              = 256x22B\n"}
+,{"stream_name":"stderr","time":139.074387594,"data":"llama_model_loader: - kv   9:                            general.license str              = other\n"}
+,{"stream_name":"stderr","time":139.074391427,"data":"llama_model_loader: - kv  10:                           general.repo_url str              = https://huggingface.co/unsloth\n"}
+,{"stream_name":"stderr","time":139.074395496,"data":"llama_model_loader: - kv  11:                               general.tags arr[str,1]       = [\"text-generation\"]\n"}
+,{"stream_name":"stderr","time":139.074400674,"data":"llama_model_loader: - kv  12:                          general.languages arr[str,2]       = [\"en\", \"zh\"]\n"}
+,{"stream_name":"stderr","time":139.074405026,"data":"llama_model_loader: - kv  13:                        glm-dsa.block_count u32              = 79\n"}
+,{"stream_name":"stderr","time":139.074408757,"data":"llama_model_loader: - kv  14:                     glm-dsa.context_length u32              = 1048576\n"}
+,{"stream_name":"stderr","time":139.074412432,"data":"llama_model_loader: - kv  15:                   glm-dsa.embedding_length u32              = 6144\n"}
+,{"stream_name":"stderr","time":139.074416325,"data":"llama_model_loader: - kv  16:                glm-dsa.feed_forward_length u32              = 12288\n"}
+,{"stream_name":"stderr","time":139.074419866,"data":"llama_model_loader: - kv  17:               glm-dsa.attention.head_count u32              = 64\n"}
+,{"stream_name":"stderr","time":139.074423942,"data":"llama_model_loader: - kv  18:            glm-dsa.attention.head_count_kv u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074430764,"data":"llama_model_loader: - kv  19:                     glm-dsa.rope.freq_base f32              = 8000000.000000\n"}
+,{"stream_name":"stderr","time":139.074446822,"data":"llama_model_loader: - kv  20:   glm-dsa.attention.layer_norm_rms_epsilon f32              = 0.000010\n"}
+,{"stream_name":"stderr","time":139.074451932,"data":"llama_model_loader: - kv  21:                       glm-dsa.expert_count u32              = 256\n"}
+,{"stream_name":"stderr","time":139.074457111,"data":"llama_model_loader: - kv  22:                  glm-dsa.expert_used_count u32              = 8\n"}
+,{"stream_name":"stderr","time":139.074463149,"data":"llama_model_loader: - kv  23:                 glm-dsa.expert_group_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074469057,"data":"llama_model_loader: - kv  24:            glm-dsa.expert_group_used_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074474346,"data":"llama_model_loader: - kv  25:                 glm-dsa.expert_gating_func u32              = 2\n"}
+,{"stream_name":"stderr","time":139.074479482,"data":"llama_model_loader: - kv  26:               glm-dsa.attention.key_length u32              = 576\n"}
+,{"stream_name":"stderr","time":139.074484781,"data":"llama_model_loader: - kv  27:             glm-dsa.attention.value_length u32              = 512\n"}
+,{"stream_name":"stderr","time":139.074489921,"data":"llama_model_loader: - kv  28:          glm-dsa.leading_dense_block_count u32              = 3\n"}
+,{"stream_name":"stderr","time":139.074495167,"data":"llama_model_loader: - kv  29:                         glm-dsa.vocab_size u32              = 154880\n"}
+,{"stream_name":"stderr","time":139.074500396,"data":"llama_model_loader: - kv  30:              glm-dsa.attention.q_lora_rank u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074505741,"data":"llama_model_loader: - kv  31:             glm-dsa.attention.kv_lora_rank u32              = 512\n"}
+,{"stream_name":"stderr","time":139.074510959,"data":"llama_model_loader: - kv  32:           glm-dsa.attention.key_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":139.074516113,"data":"llama_model_loader: - kv  33:         glm-dsa.attention.value_length_mla u32              = 256\n"}
+,{"stream_name":"stderr","time":139.074521466,"data":"llama_model_loader: - kv  34:         glm-dsa.expert_feed_forward_length u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074526637,"data":"llama_model_loader: - kv  35:                glm-dsa.expert_shared_count u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074530294,"data":"llama_model_loader: - kv  36:               glm-dsa.expert_weights_scale f32              = 2.500000\n"}
+,{"stream_name":"stderr","time":139.074535472,"data":"llama_model_loader: - kv  37:                glm-dsa.expert_weights_norm bool             = true\n"}
+,{"stream_name":"stderr","time":139.074540667,"data":"llama_model_loader: - kv  38:               glm-dsa.rope.dimension_count u32              = 64\n"}
+,{"stream_name":"stderr","time":139.074545861,"data":"llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1\n"}
+,{"stream_name":"stderr","time":139.074550982,"data":"llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32\n"}
+,{"stream_name":"stderr","time":139.074556261,"data":"llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128\n"}
+,{"stream_name":"stderr","time":139.074561564,"data":"llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048\n"}
+,{"stream_name":"stderr","time":139.074566864,"data":"llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2\n"}
+,{"stream_name":"stderr","time":139.074575819,"data":"llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4\n"}
+,{"stream_name":"stderr","time":139.074581342,"data":"llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = [\"!\", \"\\\"\", \"#\", \"$\", \"%\", \"\u0026\", \"'\", ...\n"}
+,{"stream_name":"stderr","time":139.074586224,"data":"llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...\n"}
+,{"stream_name":"stderr","time":139.074591329,"data":"llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = [\"Ġ Ġ\", \"Ġ ĠĠĠ\", \"ĠĠ ĠĠ\", \"...\n"}
+,{"stream_name":"stderr","time":139.074596479,"data":"llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":139.074601732,"data":"llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821\n"}
+,{"stream_name":"stderr","time":139.074606906,"data":"llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822\n"}
+,{"stream_name":"stderr","time":139.074612082,"data":"llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827\n"}
+,{"stream_name":"stderr","time":139.074617381,"data":"llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820\n"}
+,{"stream_name":"stderr","time":139.074622537,"data":"llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829\n"}
+,{"stream_name":"stderr","time":139.074627708,"data":"llama_model_loader: - kv  54:               general.quantization_version u32              = 2\n"}
+,{"stream_name":"stderr","time":139.074632856,"data":"llama_model_loader: - kv  55:                          general.file_type u32              = 23\n"}
+,{"stream_name":"stderr","time":139.074638172,"data":"llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf\n"}
+,{"stream_name":"stderr","time":139.074643345,"data":"llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt\n"}
+,{"stream_name":"stderr","time":139.074648679,"data":"llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065\n"}
+,{"stream_name":"stderr","time":139.074652097,"data":"llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209\n"}
+,{"stream_name":"stderr","time":139.074656911,"data":"llama_model_loader: - kv  60:                                   split.no u16              = 0\n"}
+,{"stream_name":"stderr","time":139.074661974,"data":"llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809\n"}
+,{"stream_name":"stderr","time":139.074667213,"data":"llama_model_loader: - kv  62:                    tokenizer.chat_template str              = [gMASK]\u003csop\u003e\\n{%- set effective_reason...\n"}
+,{"stream_name":"stderr","time":139.074672411,"data":"llama_model_loader: - kv  63:                                split.count u16              = 0\n"}
+,{"stream_name":"stderr","time":139.07467848,"data":"llama_model_loader: - kv  64:                            ntl.layer_start u32              = 0\n"}
+,{"stream_name":"stderr","time":139.074682817,"data":"llama_model_loader: - kv  65:                              ntl.layer_end u32              = 6\n"}
+,{"stream_name":"stderr","time":139.074687944,"data":"llama_model_loader: - kv  66:                          ntl.segment_index u32              = 0\n"}
+,{"stream_name":"stderr","time":139.074696656,"data":"llama_model_loader: - kv  67:                          ntl.segment_count u32              = 19\n"}
+,{"stream_name":"stderr","time":139.074701816,"data":"llama_model_loader: - kv  68:                            ntl.source_file str              = glm_merged.gguf\n"}
+,{"stream_name":"stderr","time":139.074706981,"data":"llama_model_loader: - type  f32:   48 tensors\n"}
+,{"stream_name":"stderr","time":139.074712242,"data":"llama_model_loader: - type q8_0:   36 tensors\n"}
+,{"stream_name":"stderr","time":139.074717512,"data":"llama_model_loader: - type q6_K:   31 tensors\n"}
+,{"stream_name":"stderr","time":139.074721149,"data":"llama_model_loader: - type iq3_s:    3 tensors\n"}
+,{"stream_name":"stderr","time":139.074726454,"data":"llama_model_loader: - type iq2_s:    6 tensors\n"}
+,{"stream_name":"stderr","time":139.074730019,"data":"print_info: file format = GGUF V3 (latest)\n"}
+,{"stream_name":"stderr","time":139.074735312,"data":"print_info: file type   = IQ3_XXS - 3.0625 bpw\n"}
+,{"stream_name":"stderr","time":139.074739174,"data":"print_info: file size   = 11.87 GiB (3.21 BPW) \n"}
+,{"stream_name":"stderr","time":139.105114306,"data":"ggml_cuda_init: found 2 CUDA devices (Total VRAM: 29823 MiB):\n"}
+,{"stream_name":"stderr","time":139.105134282,"data":"  Device 0: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.105138617,"data":"  Device 1: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.307395239,"data":"ggml_cuda_init: found 2 CUDA devices (Total VRAM: 29823 MiB):\n"}
+,{"stream_name":"stderr","time":139.307424514,"data":"  Device 0: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.307429742,"data":"  Device 1: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.307433847,"data":"\n"}
+,{"stream_name":"stderr","time":139.307437242,"data":"ggml_cuda_init: found 2 CUDA devices (Total VRAM: 29823 MiB):\n"}
+,{"stream_name":"stderr","time":139.307440536,"data":"  Device 0: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.307443792,"data":"  Device 1: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"}
+,{"stream_name":"stderr","time":139.480996509,"data":"llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.481027599,"data":"llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.607808346,"data":"init_tokenizer: initializing tokenizer for type 2\n"}
+,{"stream_name":"stderr","time":139.627178599,"data":"load: 0 unused tokens\n"}
+,{"stream_name":"stderr","time":139.627205829,"data":"load: control token: 154853 '\u003c|end_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627216565,"data":"load: control token: 154852 '\u003c|begin_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627219324,"data":"load: control token: 154839 '\u003c|code_middle|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627221827,"data":"load: control token: 154838 '\u003c|code_prefix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627224304,"data":"load: control token: 154834 '\u003c|begin_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.62722685,"data":"load: control token: 154828 '\u003c|assistant|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627229205,"data":"load: control token: 154827 '\u003c|user|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.627277272,"data":"load: control token: 154824 '\u003csop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.628206685,"data":"load: control token: 154831 '\u003c|end_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.62938227,"data":"load: control token: 154855 '\u003c|video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.631219851,"data":"load: control token: 154826 '\u003c|system|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.631362868,"data":"load: control token: 154829 '\u003c|observation|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.633026235,"data":"load: control token: 154840 '\u003c|code_suffix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.636212062,"data":"load: control token: 154823 '[sMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.636757704,"data":"load: control token: 154832 '\u003c|begin_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.640465814,"data":"load: control token: 154854 '\u003c|image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.64172286,"data":"load: control token: 154825 '\u003ceop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.642345545,"data":"load: control token: 154837 '\u003c|end_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.642476677,"data":"load: control token: 154830 '\u003c|begin_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.643624383,"data":"load: control token: 154835 '\u003c|end_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.644227895,"data":"load: control token: 154821 '[MASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.644912711,"data":"load: control token: 154833 '\u003c|end_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.645636841,"data":"load: control token: 154836 '\u003c|begin_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.647198998,"data":"load: control token: 154822 '[gMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.651109763,"data":"load: special_eot_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.651120086,"data":"load: special_eom_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.651123813,"data":"load: printing all EOG tokens:\n"}
+,{"stream_name":"stderr","time":139.651128698,"data":"load:   - 154820 ('\u003c|endoftext|\u003e')\n"}
+,{"stream_name":"stderr","time":139.651135081,"data":"load:   - 154827 ('\u003c|user|\u003e')\n"}
+,{"stream_name":"stderr","time":139.651137565,"data":"load:   - 154829 ('\u003c|observation|\u003e')\n"}
+,{"stream_name":"stderr","time":139.651517473,"data":"load: special tokens cache size = 36\n"}
+,{"stream_name":"stderr","time":139.677807809,"data":"load: token to piece cache size = 0.9811 MB\n"}
+,{"stream_name":"stderr","time":139.677831534,"data":"print_info: arch                  = glm-dsa\n"}
+,{"stream_name":"stderr","time":139.677842231,"data":"print_info: vocab_only            = 1\n"}
+,{"stream_name":"stderr","time":139.677845357,"data":"print_info: no_alloc              = 0\n"}
+,{"stream_name":"stderr","time":139.677847995,"data":"print_info: vocab type            = BPE\n"}
+,{"stream_name":"stderr","time":139.677850418,"data":"print_info: n_vocab               = 154880\n"}
+,{"stream_name":"stderr","time":139.677852903,"data":"print_info: n_merges              = 321649\n"}
+,{"stream_name":"stderr","time":139.677892833,"data":"print_info: BOS token             = 154822 '[gMASK]'\n"}
+,{"stream_name":"stderr","time":139.677897999,"data":"print_info: EOS token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677901998,"data":"print_info: EOT token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.67790564,"data":"print_info: EOM token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677909281,"data":"print_info: UNK token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677912916,"data":"print_info: PAD token             = 154821 '[MASK]'\n"}
+,{"stream_name":"stderr","time":139.677916373,"data":"print_info: LF token              = 198 'Ċ'\n"}
+,{"stream_name":"stderr","time":139.677938575,"data":"print_info: FIM PRE token         = 154838 '\u003c|code_prefix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677948823,"data":"print_info: FIM SUF token         = 154840 '\u003c|code_suffix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677951904,"data":"print_info: FIM MID token         = 154839 '\u003c|code_middle|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677954583,"data":"print_info: EOG token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677957269,"data":"print_info: EOG token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677959957,"data":"print_info: EOG token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.677963471,"data":"print_info: max token length      = 1024\n"}
+,{"stream_name":"stderr","time":139.677990343,"data":"llama_model_load: vocab only - skipping tensors\n"}
+,{"stream_name":"stderr","time":139.683636352,"data":"llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.683654693,"data":"llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.683659531,"data":"init_tokenizer: initializing tokenizer for type 2\n"}
+,{"stream_name":"stderr","time":139.683663464,"data":"load: 0 unused tokens\n"}
+,{"stream_name":"stderr","time":139.683666825,"data":"load: control token: 154853 '\u003c|end_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683670703,"data":"load: control token: 154852 '\u003c|begin_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683675257,"data":"load: control token: 154839 '\u003c|code_middle|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683679277,"data":"load: control token: 154838 '\u003c|code_prefix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683682967,"data":"load: control token: 154834 '\u003c|begin_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683686833,"data":"load: control token: 154828 '\u003c|assistant|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683690532,"data":"load: control token: 154827 '\u003c|user|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683694123,"data":"load: control token: 154824 '\u003csop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683697389,"data":"load: control token: 154831 '\u003c|end_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683700907,"data":"load: control token: 154855 '\u003c|video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683704637,"data":"load: control token: 154826 '\u003c|system|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683718285,"data":"load: control token: 154829 '\u003c|observation|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.68372278,"data":"load: control token: 154840 '\u003c|code_suffix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683726536,"data":"load: control token: 154823 '[sMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683730068,"data":"load: control token: 154832 '\u003c|begin_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683733686,"data":"load: control token: 154854 '\u003c|image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683737339,"data":"load: control token: 154825 '\u003ceop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683740827,"data":"load: control token: 154837 '\u003c|end_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683746119,"data":"load: control token: 154830 '\u003c|begin_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683749557,"data":"load: control token: 154835 '\u003c|end_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683757219,"data":"load: control token: 154821 '[MASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683759781,"data":"load: control token: 154833 '\u003c|end_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683762447,"data":"load: control token: 154836 '\u003c|begin_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683764935,"data":"load: control token: 154822 '[gMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683767298,"data":"load: special_eot_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.68376975,"data":"load: special_eom_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.683772192,"data":"load: printing all EOG tokens:\n"}
+,{"stream_name":"stderr","time":139.683776323,"data":"load:   - 154820 ('\u003c|endoftext|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683778917,"data":"load:   - 154827 ('\u003c|user|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683781357,"data":"load:   - 154829 ('\u003c|observation|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683783769,"data":"load: special tokens cache size = 36\n"}
+,{"stream_name":"stderr","time":139.683786151,"data":"load: token to piece cache size = 0.9811 MB\n"}
+,{"stream_name":"stderr","time":139.683788597,"data":"print_info: arch                  = glm-dsa\n"}
+,{"stream_name":"stderr","time":139.683790927,"data":"print_info: vocab_only            = 1\n"}
+,{"stream_name":"stderr","time":139.683793255,"data":"print_info: no_alloc              = 0\n"}
+,{"stream_name":"stderr","time":139.683795671,"data":"print_info: vocab type            = BPE\n"}
+,{"stream_name":"stderr","time":139.683798185,"data":"print_info: n_vocab               = 154880\n"}
+,{"stream_name":"stderr","time":139.68380054,"data":"print_info: n_merges              = 321649\n"}
+,{"stream_name":"stderr","time":139.683802957,"data":"print_info: BOS token             = 154822 '[gMASK]'\n"}
+,{"stream_name":"stderr","time":139.683805342,"data":"print_info: EOS token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683807808,"data":"print_info: EOT token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683810279,"data":"print_info: EOM token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683816244,"data":"print_info: UNK token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683818831,"data":"print_info: PAD token             = 154821 '[MASK]'\n"}
+,{"stream_name":"stderr","time":139.683821219,"data":"print_info: LF token              = 198 'Ċ'\n"}
+,{"stream_name":"stderr","time":139.683823932,"data":"print_info: FIM PRE token         = 154838 '\u003c|code_prefix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683826454,"data":"print_info: FIM SUF token         = 154840 '\u003c|code_suffix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683828895,"data":"print_info: FIM MID token         = 154839 '\u003c|code_middle|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683831342,"data":"print_info: EOG token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683833797,"data":"print_info: EOG token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683836231,"data":"print_info: EOG token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.68383871,"data":"print_info: max token length      = 1024\n"}
+,{"stream_name":"stderr","time":139.683841139,"data":"llama_model_load: vocab only - skipping tensors\n"}
+,{"stream_name":"stderr","time":139.683843591,"data":"\n"}
+,{"stream_name":"stderr","time":139.683845909,"data":"llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.683848485,"data":"llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free\n"}
+,{"stream_name":"stderr","time":139.683850957,"data":"init_tokenizer: initializing tokenizer for type 2\n"}
+,{"stream_name":"stderr","time":139.683853381,"data":"load: 0 unused tokens\n"}
+,{"stream_name":"stderr","time":139.68385597,"data":"load: control token: 154853 '\u003c|end_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683858538,"data":"load: control token: 154852 '\u003c|begin_of_box|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683861035,"data":"load: control token: 154839 '\u003c|code_middle|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683863494,"data":"load: control token: 154838 '\u003c|code_prefix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683865957,"data":"load: control token: 154834 '\u003c|begin_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683868432,"data":"load: control token: 154828 '\u003c|assistant|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683870919,"data":"load: control token: 154827 '\u003c|user|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683873433,"data":"load: control token: 154824 '\u003csop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.6838763,"data":"load: control token: 154831 '\u003c|end_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683878816,"data":"load: control token: 154855 '\u003c|video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683881309,"data":"load: control token: 154826 '\u003c|system|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683883835,"data":"load: control token: 154829 '\u003c|observation|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683886285,"data":"load: control token: 154840 '\u003c|code_suffix|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683888763,"data":"load: control token: 154823 '[sMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683891174,"data":"load: control token: 154832 '\u003c|begin_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683895612,"data":"load: control token: 154854 '\u003c|image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683898224,"data":"load: control token: 154825 '\u003ceop\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683900651,"data":"load: control token: 154837 '\u003c|end_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683903149,"data":"load: control token: 154830 '\u003c|begin_of_image|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683905616,"data":"load: control token: 154835 '\u003c|end_of_audio|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683908098,"data":"load: control token: 154821 '[MASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.68391049,"data":"load: control token: 154833 '\u003c|end_of_video|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683912947,"data":"load: control token: 154836 '\u003c|begin_of_transcription|\u003e' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683915439,"data":"load: control token: 154822 '[gMASK]' is not marked as EOG\n"}
+,{"stream_name":"stderr","time":139.683917834,"data":"load: special_eot_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.683920275,"data":"load: special_eom_id is not in special_eog_ids - the tokenizer config may be incorrect\n"}
+,{"stream_name":"stderr","time":139.683922729,"data":"load: printing all EOG tokens:\n"}
+,{"stream_name":"stderr","time":139.683925118,"data":"load:   - 154820 ('\u003c|endoftext|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683927547,"data":"load:   - 154827 ('\u003c|user|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683929988,"data":"load:   - 154829 ('\u003c|observation|\u003e')\n"}
+,{"stream_name":"stderr","time":139.683932421,"data":"load: special tokens cache size = 36\n"}
+,{"stream_name":"stderr","time":139.683934777,"data":"load: token to piece cache size = 0.9811 MB\n"}
+,{"stream_name":"stderr","time":139.683937146,"data":"print_info: arch                  = glm-dsa\n"}
+,{"stream_name":"stderr","time":139.683939498,"data":"print_info: vocab_only            = 1\n"}
+,{"stream_name":"stderr","time":139.683941845,"data":"print_info: no_alloc              = 0\n"}
+,{"stream_name":"stderr","time":139.683944182,"data":"print_info: vocab type            = BPE\n"}
+,{"stream_name":"stderr","time":139.683946547,"data":"print_info: n_vocab               = 154880\n"}
+,{"stream_name":"stderr","time":139.683948921,"data":"print_info: n_merges              = 321649\n"}
+,{"stream_name":"stderr","time":139.683951481,"data":"print_info: BOS token             = 154822 '[gMASK]'\n"}
+,{"stream_name":"stderr","time":139.683953933,"data":"print_info: EOS token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683956391,"data":"print_info: EOT token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683958918,"data":"print_info: EOM token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.68396136,"data":"print_info: UNK token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683963807,"data":"print_info: PAD token             = 154821 '[MASK]'\n"}
+,{"stream_name":"stderr","time":139.683966213,"data":"print_info: LF token              = 198 'Ċ'\n"}
+,{"stream_name":"stderr","time":139.683968867,"data":"print_info: FIM PRE token         = 154838 '\u003c|code_prefix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683973295,"data":"print_info: FIM SUF token         = 154840 '\u003c|code_suffix|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683975832,"data":"print_info: FIM MID token         = 154839 '\u003c|code_middle|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683978285,"data":"print_info: EOG token             = 154820 '\u003c|endoftext|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683980723,"data":"print_info: EOG token             = 154827 '\u003c|user|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683983144,"data":"print_info: EOG token             = 154829 '\u003c|observation|\u003e'\n"}
+,{"stream_name":"stderr","time":139.683985589,"data":"print_info: max token length      = 1024\n"}
+,{"stream_name":"stderr","time":139.683987953,"data":"llama_model_load: vocab only - skipping tensors\n"}
+,{"stream_name":"stderr","time":139.684281837,"data":"ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens\n"}
+,{"stream_name":"stderr","time":139.886604242,"data":"ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens\n"}
+,{"stream_name":"stderr","time":139.886644062,"data":"\n"}
+,{"stream_name":"stderr","time":139.886647293,"data":"ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens\n"}
+,{"stream_name":"stdout","time":296.789485416,"data":"ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens\n"}
+,{"stream_name":"stdout","time":296.789521468,"data":"ntl-segrun: load mode mmap\n"}
+,{"stream_name":"stdout","time":296.789528636,"data":"ntl-segrun: split-mid: layers [0, 8) -\u003e boundary at layer 4 (f0 = 0.0745, slots 47)\n"}
+,{"stream_name":"stdout","time":296.789535673,"data":"ntl-segrun: segment layers [0, 8) of 45\n"}
+,{"stream_name":"stdout","time":296.789540937,"data":"ntl-segrun: 3 texts, 397 rows, max len 173; n_embd 4096, in tokens (4096), out state (16384), n_vocab 154880\n"}
+,{"stream_name":"stdout","time":296.789546317,"data":"ntl-segrun: context ready (seq-batch 8, n_ctx 1384, n_ubatch 1384, max seqs 8, pack 0)\n"}
+,{"stream_name":"stdout","time":296.789551313,"data":"ntl-segrun: 3/3 texts, 397 rows (+0 padding), 3.0 s, 132 rows/s\n"}
+,{"stream_name":"stdout","time":296.78955763,"data":"ntl-segrun: state max |x| = 17.2, values beyond f16 range (or NaN): 0\n"}
+,{"stream_name":"stdout","time":296.78956326,"data":"ntl-segrun: done. load 103.7 s, compute 3.1 s\n"}
+,{"stream_name":"stdout","time":296.790427818,"data":"V1 checks OK: ntl-glm-prefix-ab binary + CUDA 13 libs, 6 + 19 segments, GPU smoke test\n"}
+,{"stream_name":"stderr","time":314.898708218,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":314.898743359,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":314.898748299,"data":"\n"}
+,{"stream_name":"stderr","time":314.900432196,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":314.900453631,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":325.765812879,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":325.765850345,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":325.765854916,"data":"\n"}
+,{"stream_name":"stderr","time":325.765858679,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":325.765880817,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":336.757103544,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":336.757142738,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":336.757148281,"data":"\n"}
+,{"stream_name":"stderr","time":336.757152799,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":336.757157722,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":347.608383473,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":347.608441886,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":347.608446748,"data":"\n"}
+,{"stream_name":"stderr","time":347.611380504,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":347.611398892,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":358.244232781,"data":"PB115 Calibrated (55LR0.020+45LGB5, alpha=0.45-\u003e0.60, marg_w=1.1) + glm_mass smoke ok: (5, 18) {'tp18': 10.01406814786672, 'w18': 0.14978927423412258, 'tp3': 5.238420570060362, 'w3': 0.20998695795578798, 'hybrid_alpha': 0.45}\n"}
+,{"stream_name":"stderr","time":358.260500125,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":358.26052426,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":358.260554665,"data":"\n"}
+,{"stream_name":"stderr","time":358.260559026,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":358.260563782,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":359.451823097,"data":"Residual, Guard, Canonical Typo \u0026 GPTTrio smoke ok: 3\n"}
+,{"stream_name":"stdout","time":398.391218407,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":398.391268702,"data":"0.731+ | CLEAN 0.730 + PB115 TRI-HEAD + DENNIS SIBLING GATING (v110) — SMOKE\n"}
+,{"stream_name":"stdout","time":398.391277353,"data":"==============================================================================\n"}
+,{"stream_name":"stdout","time":398.39128322,"data":"  [PASS] Env     | Python 3.13.15 | torch 2.11.0+cu128 | CUDA 12.8 | GPUs=2 (Tesla T4)\n"}
+,{"stream_name":"stdout","time":398.391288035,"data":"  [PASS] Stage 1 | 5x L24 (twin=0.35) + DeB + GSQ-27B (5400s) FIRST -\u003e Native Q8 (0.40) + Sinkhorn(0.30/0.35)\n"}
+,{"stream_name":"stdout","time":398.391292977,"data":"  [PASS] Stage 2 | glm_mass queue + PB-115 Calibrated (55% LR0.020 + 45% 5xLGB), alpha 0.45-\u003e0.60, mw=1.1\n"}
+,{"stream_name":"stdout","time":398.391298115,"data":"  [PASS] Stage 3 | Residual + Guard + Dennis6886 Sibling Odds + Canonical 3 Typo Masks + Gated QwenTrio\n"}
+,{"stream_name":"stdout","time":398.39130313,"data":"  [PASS] Schema  | /kaggle/working/submission.parquet -\u003e rows=3, unique_ids=True, cols=['id', 'model']\n"}
+,{"stream_name":"stdout","time":398.391315607,"data":"==============================================================================\n"}
+,{"stream_name":"stderr","time":402.882658499,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":402.882694915,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":403.027280477,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":403.027304975,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":403.83694732,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":403.939318941,"data":"[NbConvertApp] Writing 407386 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":406.458271018,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":407.965738453,"data":"[NbConvertApp] Writing 1998134 bytes to __results__.html\n"}
+]

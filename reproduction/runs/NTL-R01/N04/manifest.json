@@ -1,0 +1,25 @@
+{
+  "target": "N04",
+  "requested_historical_version": "V52",
+  "source_identity": "unversioned Kaggle latest pull, retrieved 2026-12-06; not the restricted historical version",
+  "raw_notebook_sha256": "a5f6addedffab0d750cc2ef20fbe51af1dd6b7851343525512a3896dcea12983",
+  "raw_metadata_sha256": "7b6f364a82acc536a4fb7206a16e0e48b7257fb5bffa0262dc61e85c156b9381",
+  "deploy_notebook_sha256": "4f8e44731c77b74ce8fe1d2101cb25d34f88a376ecb28a6c61617b874dd95907",
+  "deploy_metadata_sha256": "825c9af95c2b746cd75ab54cd1dce40690c51fe3582853f572815a687ebc5847",
+  "source_path": "reproduction/runs/NTL-R01/N04/source/latest",
+  "deploy_path": "reproduction/runs/NTL-R01/N04/deploy",
+  "dependency_mapping_patch_counts": {
+    "jamesliebel/glm53-iq3xxs-segs-a-mirror": 6,
+    "jamesliebel/glm53-iq3xxs-segs-b-mirror": 6,
+    "jamesliebel/glm53-flash-iq3xxs-segs-mirror": 6
+  },
+  "private_kernel_id": "zhangjiaweii/ntl-r01-n04-repro",
+  "private_kernel_title": "NTL R01 N04 Latest Repro",
+  "remote_push_authorized": false,
+  "notes": [
+    "source/latest contains byte-for-byte copies of the retrieved notebook and metadata.",
+    "N01 source code already uses the three jinghengwu GLM segment datasets from its latest metadata; its code is unchanged in deploy.",
+    "N04 deploy maps three GLM segment dataset paths from jamesliebel names to available jinghengwu attachments; scoring/model logic is unchanged.",
+    "N04 deployment metadata removes three empty dataset sources and adds the three available jinghengwu GLM segment sources."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "target": "N02",
+  "variant": "QwenTrio local text-feature diagnostic",
+  "timestamp_local": "2026-12-06T06:52:34+08:00",
+  "original_notebook_sha256": "97baf80863ce62160f4e81b37df7f1ee02f13828657b78d9e6287fa7f4e573a9",
+  "gpt_trio_module_sha256": "579a2770b3930699fa892fb85c273081226ebc13d28429efbf6a25c9f53d2f2e",
+  "inputs": {
+    "official_train_rows": 2699,
+    "pilot_rows": 348,
+    "panel_rows": 54,
+    "panel_unique_texts": 54,
+    "panel_prompt_ids": 6,
+    "panel_count_per_prompt_per_model": 3,
+    "corpus_prompts_before_exact_dedup": 300,
+    "corpus_prompts_after_exact_dedup": 300,
+    "corpus_rows": 900,
+    "corpus_parquet_sha256": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286",
+    "pilot_csv_sha256": "a1a94d3d06dfb41faa7a957725ab3fe0554c1146e5b1d1e4944c9277fa1df54c"
+  },
+  "diagnostic": {
+    "feature_representation": "character TF-IDF 3-5 grams, max_features=30000",
+    "source_scoring_transform": "QwenTrio.scores (per-prompt centering for train; global train mean subtraction at query)",
+    "grouped_cv": {
+      "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+      "group": "prompt_id",
+      "raw_tfidf_mean_accuracy": 0.4844444444444444,
+      "raw_tfidf_mean_balanced_accuracy": 0.4844444444444445,
+      "prompt_centered_mean_accuracy": 0.45,
+      "prompt_centered_mean_balanced_accuracy": 0.45,
+      "raw_tfidf_folds": [
+        {
+          "fold": 1,
+          "accuracy": 0.45555555555555555,
+          "balanced_accuracy": 0.45555555555555555,
+          "rows": 180
+        },
+        {
+          "fold": 2,
+          "accuracy": 0.45,
+          "balanced_accuracy": 0.45,
+          "rows": 180
+        },
+        {
+          "fold": 3,
+          "accuracy": 0.5388888888888889,
+          "balanced_accuracy": 0.5388888888888889,
+          "rows": 180
+        },
+        {
+          "fold": 4,
+          "accuracy": 0.4888888888888889,
+          "balanced_accuracy": 0.48888888888888893,
+          "rows": 180
+        },
+        {
+          "fold": 5,
+          "accuracy": 0.4888888888888889,
+          "balanced_accuracy": 0.48888888888888893,
+          "rows": 180
+        }
+      ],
+      "prompt_centered_folds": [
+        {
+          "fold": 1,
+          "accuracy": 0.4222222222222222,
+          "balanced_accuracy": 0.4222222222222222,
+          "rows": 180
+        },
+        {
+          "fold": 2,
+          "accuracy": 0.4388888888888889,
+          "balanced_accuracy": 0.4388888888888889,
+          "rows": 180
+        },
+        {
+          "fold": 3,
+          "accuracy": 0.46111111111111114,
+          "balanced_accuracy": 0.4611111111111111,
+          "rows": 180
+        },
+        {
+          "fold": 4,
+          "accuracy": 0.4444444444444444,
+          "balanced_accuracy": 0.4444444444444444,
+          "rows": 180
+        },
+        {
+          "fold": 5,
+          "accuracy": 0.48333333333333334,
+          "balanced_accuracy": 0.4833333333333334,
+          "rows": 180
+        }
+      ]
+    },
+    "locked_panel": {
+      "rows": 54,
+      "accuracy": 0.35185185185185186,
+      "balanced_accuracy": 0.35185185185185186,
+      "per_class_accuracy": {
+        "gpt-5.6-luna": 0.1111111111111111,
+        "gpt-5.6-sol": 0.05555555555555555,
+        "gpt-5.6-terra": 0.8888888888888888
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          2,
+          2,
+          14
+        ],
+        [
+          1,
+          1,
+          16
+        ],
+        [
+          0,
+          2,
+          16
+        ]
+      ],
+      "by_prompt": {
+        "orig-v1-physics-08-0": {
+          "rows": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "orig-v1-philosophy-02-0": {
+          "rows": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "orig-v1-computer_science-05-0": {
+          "rows": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "orig-v1-biology-05-0": {
+          "rows": 9,
+          "accuracy": 0.6666666666666666
+        },
+        "orig-v1-mathematics-07-0": {
+          "rows": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "orig-v1-creative_prose-02-0": {
+          "rows": 9,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "not_original_model": "The original QwenTrio uses hidden states from the Qwen3-8B q8v5 reader. TF-IDF results here only diagnose data and classifier plumbing; do not report them as N02 or Kaggle scores."
+  }
+}

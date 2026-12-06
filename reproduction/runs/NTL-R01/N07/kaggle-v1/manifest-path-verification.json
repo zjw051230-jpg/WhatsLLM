@@ -1,0 +1,554 @@
+{
+  "scope": "Current Kaggle dataset file manifests; read-only",
+  "paths_checked": 82,
+  "unique_sources": 11,
+  "source_file_counts": {
+    "dhruvtibarewal/nlm-l24-adapters": {
+      "files": 88,
+      "pages": 1
+    },
+    "lightningv08/ntl-olmo2-native24-final-inference-assets": {
+      "files": 1070,
+      "pages": 6
+    },
+    "josephadamski91/ntl-atlas-qwen3-8b-v1": {
+      "files": 15,
+      "pages": 1
+    },
+    "nuridudak/ntl-q14-lora": {
+      "files": 4,
+      "pages": 1
+    },
+    "nuridudak/ntl-q14-lora-v4": {
+      "files": 4,
+      "pages": 1
+    },
+    "kirilltym/ntl-spectral-style-heads-paired-4404": {
+      "files": 4,
+      "pages": 1
+    },
+    "nuridudak/ntl-svc-prefit-pool-v4n": {
+      "files": 38,
+      "pages": 1
+    },
+    "dhruvtibarewal/nlm-enc-v5": {
+      "files": 6,
+      "pages": 1
+    },
+    "nuridudak/ntl-two-stage-encoders": {
+      "files": 14,
+      "pages": 1
+    },
+    "nishantdahal/ntl-handwriting-blend": {
+      "files": 15,
+      "pages": 1
+    },
+    "dhruvtibarewal/nlm-l24-adapters-v5": {
+      "files": 54,
+      "pages": 1
+    }
+  },
+  "status_counts": {
+    "DIR_PREFIX": 50,
+    "FILE_EXACT": 32
+  },
+  "rows": [
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters",
+      "source": "dhruvtibarewal/nlm-l24-adapters",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-atlas-qwen3-8b-v1",
+      "source": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-q14-lora",
+      "source": "nuridudak/ntl-q14-lora",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-q14-lora-v4",
+      "source": "nuridudak/ntl-q14-lora-v4",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-spectral-style-heads-paired-4404",
+      "source": "kirilltym/ntl-spectral-style-heads-paired-4404",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-svc-prefit-pool-v4n",
+      "source": "nuridudak/ntl-svc-prefit-pool-v4n",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-two-stage-encoders",
+      "source": "nuridudak/ntl-two-stage-encoders",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-handwriting-blend",
+      "source": "nishantdahal/ntl-handwriting-blend",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/encoder/config.json",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "encoder/config.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/encoder/model.safetensors",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "encoder/model.safetensors",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/encoder/tokenizer.json",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "encoder/tokenizer.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/encoder/tokenizer_config.json",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "encoder/tokenizer_config.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/head.safetensors",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "head.safetensors",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-enc-v5/meta.json",
+      "source": "dhruvtibarewal/nlm-enc-v5",
+      "relative": "meta.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters",
+      "source": "dhruvtibarewal/nlm-l24-adapters",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5_f0",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5_f0",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5_f1",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5_f1",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5_f2",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5_f2",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5_f3",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5_f3",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/ll8v5_f4",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "ll8v5_f4",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5_f0",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5_f0",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5_f1",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5_f1",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5_f2",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5_f2",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5_f3",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5_f3",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q14v5_f4",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q14v5_f4",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5_f0",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5_f0",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5_f1",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5_f1",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5_f2",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5_f2",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5_f3",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5_f3",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/nlm-l24-adapters-v5/q8v5_f4",
+      "source": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "relative": "q8v5_f4",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-atlas-qwen3-8b-v1/atlas_adapter/atlas_adapter",
+      "source": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "relative": "atlas_adapter/atlas_adapter",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-atlas-qwen3-8b-v1/atlas_adapter/atlas_adapter/atlas_bundle.json",
+      "source": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "relative": "atlas_adapter/atlas_adapter/atlas_bundle.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q14v5",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q14v5",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q14v5/metadata.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q14v5/metadata.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q14v5/parameters.npz",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q14v5/parameters.npz",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q8v5",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q8v5",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q8v5/metadata.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q8v5/metadata.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gaussian/q8v5/parameters.npz",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gaussian/q8v5/parameters.npz",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gsq/COMPLETE.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gsq/COMPLETE.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gsq/final.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gsq/final.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/gsq/final.safetensors",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/gsq/final.safetensors",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/linear_svc.joblib",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/linear_svc.joblib",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/metadata.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/metadata.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/vectorizer-char.joblib",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/vectorizer-char.joblib",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/vectorizer-function.joblib",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/vectorizer-function.joblib",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/vectorizer-shape.joblib",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/vectorizer-shape.joblib",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq120k-trained/gsq120k-inference/svc4/vectorizer-word.joblib",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq120k-trained/gsq120k-inference/svc4/vectorizer-word.joblib",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/gsq3-base/qwen38-27b-gsq3",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "gsq3-base/qwen38-27b-gsq3",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/llama31-prefix24",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "llama31-prefix24",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/QWEN38_ADDITION_MANIFEST.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/QWEN38_ADDITION_MANIFEST.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/ntl-olmo2-native24-final-inference-assets/asset_manifest.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/ntl-olmo2-native24-final-inference-assets/asset_manifest.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/ntl-smollm3-two-stage-final-inference-assets/final_inference_manifest.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/ntl-smollm3-two-stage-final-inference-assets/final_inference_manifest.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-27b-lora-tail8/final.safetensors",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-27b-lora-tail8/final.safetensors",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/accelerate-1.15.0-py3-none-any.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/accelerate-1.15.0-py3-none-any.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/huggingface_hub-1.32.0-py3-none-any.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/huggingface_hub-1.32.0-py3-none-any.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/transformers-5.14.1-py3-none-any.whl",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "name-that-llm-artifacts/qwen38-offline-linux/transformers-5.14.1-py3-none-any.whl",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24/final",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24/final",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/notebook-inputs/notebook-inputs/olmo2-7b-fp16-offline-weights/olmo2-fp16-base",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "notebook-inputs/notebook-inputs/olmo2-7b-fp16-offline-weights/olmo2-fp16-base",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/notebook-inputs/notebook-inputs/smollm3-3b-base-offline-weights/smollm3-base",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "notebook-inputs/notebook-inputs/smollm3-3b-base-offline-weights/smollm3-base",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/notebook-inputs/notebook-inputs/smollm3-3b-base-offline-weights/smollm3_staging_complete.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "notebook-inputs/notebook-inputs/smollm3-3b-base-offline-weights/smollm3_staging_complete.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "ntl-native-q8-multidepth-fivefold-0679",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/ntl611-prefit",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "ntl611-prefit",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/ntl636-updated-style",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "ntl636-updated-style",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/qwen38-mixed-tail8/name-that-llm-artifacts/qwen38-27b-mixed-tail8-text",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "qwen38-mixed-tail8/name-that-llm-artifacts/qwen38-27b-mixed-tail8-text",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-olmo2-native24-final-inference-assets/qwen38-mixed-tail8/name-that-llm-artifacts/qwen38-27b-mixed-tail8-text/manifest.json",
+      "source": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "relative": "qwen38-mixed-tail8/name-that-llm-artifacts/qwen38-27b-mixed-tail8-text/manifest.json",
+      "status": "FILE_EXACT"
+    },
+    {
+      "expected": "/kaggle/input/ntl-handwriting-blend",
+      "source": "nishantdahal/ntl-handwriting-blend",
+      "relative": "",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-handwriting-blend/deberta_v3_large",
+      "source": "nishantdahal/ntl-handwriting-blend",
+      "relative": "deberta_v3_large",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-handwriting-blend/lora_qwen25_14b",
+      "source": "nishantdahal/ntl-handwriting-blend",
+      "relative": "lora_qwen25_14b",
+      "status": "DIR_PREFIX"
+    },
+    {
+      "expected": "/kaggle/input/ntl-handwriting-blend/lora_qwen3_14b",
+      "source": "nishantdahal/ntl-handwriting-blend",
+      "relative": "lora_qwen3_14b",
+      "status": "DIR_PREFIX"
+    }
+  ],
+  "limits": [
+    "Dataset file names do not prove file content/hash equivalence.",
+    "A public Dataset manifest does not prove its mount appeared in a specific Kaggle kernel run.",
+    "This checks dataset-backed paths only; separate Kernel/model/competition roots are not part of the 82 missing paths."
+  ]
+}

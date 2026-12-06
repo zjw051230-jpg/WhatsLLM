@@ -1,0 +1,40 @@
+{
+  "status": "PASS_WITH_KNOWN_RISK",
+  "component": "exact source cell 31 build_54_matrix/member_logp; original in-notebook 54-feature likelihood fallback head",
+  "source_notebook_sha256": "a5f6addedffab0d750cc2ef20fbe51af1dd6b7851343525512a3896dcea12983",
+  "source_cells": {
+    "embedded_model": 29,
+    "stage_definitions": 31
+  },
+  "embedded_model_sha256": "655cc452b8ef217ec0100245747bfe484698c010158ed532542ae654455ec0a5",
+  "data": {
+    "train_rows": 2699,
+    "test_rows_scored": 0,
+    "train_csv_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "flash_features_sha256": "35c2b383fb45d4797091d401f7e9d951051d68dbed8cb8eb6fd2c66ee5394f36",
+    "glm53_features_sha256": "882b695788b06fdd5717bcab1cce663ea26628cecc6dcca237c3255f92a9817b",
+    "paired_token_features_sha256": "55860b37a488c5a94533524973666b25b2474df1649a86ba11f1c62f1d61210a"
+  },
+  "output": {
+    "shape": [
+      2699,
+      18
+    ],
+    "finite": true,
+    "max_abs_logsumexp": 4.891920202254596e-16,
+    "logp_sha256": "e58767862e45a378c04bf5743fb33f1a5b53289156a8b1bff175dd76f5e8bec9",
+    "in_sample": true
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "lightgbm_used": false,
+    "cuda_used": false
+  },
+  "elapsed_s": 0.054,
+  "score": null,
+  "scope_note": "Validated only the embedded 54-feature fallback head using real cached train features. The primary 115-feature LR/LGB test path needs per-token GLM/Flash scores that are not cached; no public test rows or competition score were produced."
+}

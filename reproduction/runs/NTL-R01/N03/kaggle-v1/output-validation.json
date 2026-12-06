@@ -1,0 +1,67 @@
+{
+  "checked_at_local": "2026-12-06T07:58:04+08:00",
+  "remote": {
+    "kernel": "zhangjiaweii/ntl-r01-n03-repro",
+    "version": "v1"
+  },
+  "evaluation": {
+    "preview_artifact_gate": "PASS",
+    "full_n03_reproduction": "INCONCLUSIVE",
+    "scope": "Kaggle completed the visible 3-row FAST_COMMIT preview. This is not full GLM inference or a competition score."
+  },
+  "variant_proof": {
+    "variant": "v49-baseline-inputs-swapped",
+    "visible_preview": true,
+    "rows": 3,
+    "sha256": "8ec476c35b6824a1dbb7745ec4bc2308cd40d2d4d758e82ef4e69042159dbed3"
+  },
+  "checks": {
+    "schema_id_model": true,
+    "row_count_matches_public_test": true,
+    "unique_ids": true,
+    "id_order_matches_public_test": true,
+    "no_nulls": true,
+    "labels_in_official_train_classes": true,
+    "prediction_values_match_local_fast_preview": true,
+    "proof_sha256_matches_parquet_bytes": true
+  },
+  "artifact": {
+    "path": "reproduction/runs/NTL-R01/N03/kaggle-v1/output/submission.parquet",
+    "sha256": "8ec476c35b6824a1dbb7745ec4bc2308cd40d2d4d758e82ef4e69042159dbed3",
+    "bytes": 1743,
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "predictions": [
+      {
+        "id": "00353fb1c541",
+        "model": "gemini-3.6-flash"
+      },
+      {
+        "id": "005f5a9a6139",
+        "model": "gpt-5.6-sol"
+      },
+      {
+        "id": "0062a53d5487",
+        "model": "gemini-3.7-flash"
+      }
+    ],
+    "local_preview_parquet_sha256": "e060bab6fd9a6d18f29b1c3a9ae2ed49434f2efce8297a5e11d28901e7dfed98",
+    "values_match_local_preview": true,
+    "parquet_byte_hashes_equal": false
+  },
+  "evidence": {
+    "official_test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "notebook_sha256": "4b247371be3b59a575689118b319c61d0243a917967ad264f78d306bd19e6a2c",
+    "variant_proof_sha256": "bd15ae6f5817a16c0151c5baf45a4b28e906a02a89a91446d9914cd6bfffbf5f",
+    "kaggle_log_max_event_seconds": 37.544769482,
+    "environment": {
+      "python": "3.12.13",
+      "pandas": "2.3.3",
+      "pyarrow": "22.0.0"
+    }
+  }
+}

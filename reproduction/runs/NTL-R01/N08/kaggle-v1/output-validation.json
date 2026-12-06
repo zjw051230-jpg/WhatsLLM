@@ -1,0 +1,125 @@
+{
+  "checked_at_local": "2026-12-06T08:21:54+08:00",
+  "remote": {
+    "kernel": "zhangjiaweii/ntl-r01-n08-compat",
+    "version": "v1"
+  },
+  "evaluation": {
+    "visible_preview_artifact_gate": "PASS",
+    "component_smoke_gate": "PASS_WITH_KNOWN_RISK",
+    "full_n08_reproduction": "INCONCLUSIVE",
+    "scope": "FAST_COMMIT wrote three gpt-5.5 placeholders. Source/model mounts and a single GLM Flash segment GPU smoke were observed; the full ensemble and full 25-segment likelihood inference did not run. No competition score was produced."
+  },
+  "checks": {
+    "schema_id_model": true,
+    "row_count_matches_public_test_and_proof": true,
+    "unique_ids": true,
+    "id_order_matches_official_test": true,
+    "no_nulls": true,
+    "labels_in_official_train_classes": true,
+    "matches_source_fast_commit_placeholder": true,
+    "all_rows_are_gpt_5_5_placeholder": true,
+    "variant_proof_sha_matches_parquet": true,
+    "final_verification_sha_matches_parquet": true,
+    "fast_commit_branch_confirmed_in_log": true
+  },
+  "artifact": {
+    "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/output/submission.parquet",
+    "sha256": "ef94c7669e36a465bbd3e2dd8cf4905b5e1c2e51e18053a588cb56623086170a",
+    "bytes": 1682,
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "predictions": [
+      {
+        "id": "00353fb1c541",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "005f5a9a6139",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "0062a53d5487",
+        "model": "gpt-5.5"
+      }
+    ],
+    "local_placeholder_parquet_sha256": "3aa69c1f90f17f3199dd5bb4e1637ee6ae89fbfc895c723af13905d863cc5d74",
+    "values_match_local_placeholder": true,
+    "parquet_byte_hashes_equal": false
+  },
+  "component_smokes": {
+    "input_mounts": "35 data/kernel sources had zero absent; 9 models had zero missing; one optional ntl_generated*.csv pattern had no hit.",
+    "prefit_core": "Smoke on three public rows; the FAST_COMMIT labels were not replaced by these scores.",
+    "glm": "Inventory check passed for 6 Flash + 19 GLM shards and the runner/runtime. One Flash segment [0,8) ran on CUDA0/CUDA1 for 3 texts / 397 token rows; load 177.0s, compute 3.3s, no non-finite or fp16-overflow values reported. This is not all-segment inference.",
+    "pb115_and_stage3": "No PB115 or Stage3 synthetic smoke marker appeared in the N08 log; FAST_COMMIT skipped these scoring stages."
+  },
+  "evidence": {
+    "official_test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "deploy_notebook_sha256": "6747d8b91a01d17a28bfb33cf42982aa6fe9e087447e785e6a2bd96d6bbc00d8",
+    "variant_proof_sha256": "d420ff6789cbda22464eb9c02be880fe7fd374617f40ce12b3c87f8e6f150e42",
+    "final_verification_sha256": "27ba64a728c5bc5120741bb337b63f09f9615364f2ecbcef07a203b447294b18",
+    "kaggle_log_sha256": "17cd9ab62162a5bdc52c4cf4231c8119a661fc0b99b9d78bb4cdcfcb577b9eac",
+    "log_max_event_seconds": 467.312698133,
+    "selected_log_events": [
+      {
+        "seconds": 12.665539889,
+        "stream": "stdout",
+        "message": "sources checked: 35 absent: [] models checked: 9 missing: [] files under /kaggle/input: 1783"
+      },
+      {
+        "seconds": 12.666808499,
+        "stream": "stdout",
+        "message": "optional inputs: {'**/bitsandbytes-*.whl': 2, '**/ntl_extra_passages_claude.csv': 1, '**/gen_passages.csv': 1, '**/ntl_generations.csv': 1, '**/ntl_proxy_generations.csv': 1, '**/ntl_generated*.csv': 0, '**/passages_clean.csv': 1, '**/ntl_open_pool.parquet': 1, '**/lora24/final/COMPLETE.json': 1, '**/name-that-llm-train-lora24-s7/lora_out/job_final/COMPLETE.json': 1, '**/ntl-qwen3-8b-lora-claude-head/**/final/COMPLETE.json': 1, '**/ntl-train-lora-qwen25-instyle/lora_out/job_final/COMPLETE.json': 1, '**/tokattn_final.pt': 1, '**/tokattn_debl23_final.pt': 1, '**/deberta-v3-large/config.json': 1, '**/electra-large-discriminator/config.json': 1, '**/desklib-detector/config.json': 1, '**/ultrabert-380m-ntl/fold*/config.json': 5}"
+      },
+      {
+        "seconds": 12.718613775,
+        "stream": "stdout",
+        "message": "input roots checked: 35 missing: []"
+      },
+      {
+        "seconds": 18.32409303,
+        "stream": "stdout",
+        "message": "FAST_COMMIT True"
+      },
+      {
+        "seconds": 24.679845488,
+        "stream": "stdout",
+        "message": "svc pool rows 245586"
+      },
+      {
+        "seconds": 28.080790226,
+        "stream": "stdout",
+        "message": "external rows 24443 matched_clean rows 24443"
+      },
+      {
+        "seconds": 458.532348325,
+        "stream": "stdout",
+        "message": "ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens"
+      },
+      {
+        "seconds": 458.532405025,
+        "stream": "stdout",
+        "message": "ntl-segrun: segment layers [0, 8) of 45"
+      },
+      {
+        "seconds": 458.532428699,
+        "stream": "stdout",
+        "message": "ntl-segrun: done. load 177.0 s, compute 3.3 s"
+      },
+      {
+        "seconds": 458.533152318,
+        "stream": "stdout",
+        "message": "V1 checks OK: binary sha256 + CUDA libraries, 6 + 19 segments, GPU smoke test"
+      }
+    ],
+    "local_validation_environment": {
+      "python": "3.12.13",
+      "pandas": "2.3.3",
+      "pyarrow": "22.0.0"
+    }
+  }
+}

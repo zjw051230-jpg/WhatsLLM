@@ -1,0 +1,2 @@
+variant,config_hash,views,facets,facet_weight,local_cv,local_folds,public_lb,n_train,n_pool,run_at,notes
+v1,63096e69f6,char+word+funcon,-,1.0,0.469361,5,,2699,0,2026-12-05T18:27:33Z,control

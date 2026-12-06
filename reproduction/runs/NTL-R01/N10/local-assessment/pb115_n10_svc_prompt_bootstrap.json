@@ -1,0 +1,65 @@
+{
+  "experiment": "paired prompt_id cluster bootstrap of saved N03/N10 PB115 OOF probabilities",
+  "resampling_unit": "prompt_id; 150 groups sampled with replacement within each of three shared split seeds",
+  "replicates": 2000,
+  "bootstrap_random_seed": 20261206,
+  "scope": "Conditional on the three existing trained OOF split runs. This does not include refitting/model-seed variation and is not full N10 validation.",
+  "mean_observed_delta_n10_minus_n03": {
+    "accuracy": 0.000494010127207604,
+    "macro_f1": -0.0012187168265115345,
+    "log_loss": -0.013241923397577793,
+    "glm_auc": 0.001336204900189893,
+    "glm_average_precision": 0.0012490789146919108
+  },
+  "per_split_seed_observed_delta": {
+    "42": {
+      "accuracy": -0.0007410151908114337,
+      "macro_f1": -0.0022203045321248227,
+      "log_loss": -0.014746109086208214,
+      "glm_auc": 0.0013213839099626146,
+      "glm_average_precision": 0.0007501022724272222
+    },
+    "123": {
+      "accuracy": 0.0011115227862171229,
+      "macro_f1": -0.0010008717291869473,
+      "log_loss": -0.012679400309318467,
+      "glm_auc": 0.0014644990968457616,
+      "glm_average_precision": 0.00200019899196735
+    },
+    "2026": {
+      "accuracy": 0.0011115227862171229,
+      "macro_f1": -0.00043497421822283333,
+      "log_loss": -0.012300260797206697,
+      "glm_auc": 0.001222731693761303,
+      "glm_average_precision": 0.0009969354796811603
+    }
+  },
+  "paired_cluster_bootstrap_95pct_ci": {
+    "accuracy": {
+      "lower": -0.0022222336576418387,
+      "upper": 0.0032104325105931255,
+      "fraction_delta_positive": 0.6365
+    },
+    "macro_f1": {
+      "lower": -0.0039025820031310427,
+      "upper": 0.0014276046351981858,
+      "fraction_delta_positive": 0.189
+    },
+    "log_loss": {
+      "lower": -0.015496757329152637,
+      "upper": -0.011221273170479438,
+      "fraction_delta_positive": 0.0
+    },
+    "glm_auc": {
+      "lower": 0.0005784770515878418,
+      "upper": 0.0021216993765833677,
+      "fraction_delta_positive": 0.9995
+    },
+    "glm_average_precision": {
+      "lower": -0.0006376948899177503,
+      "upper": 0.003081546991718527,
+      "fraction_delta_positive": 0.8985
+    }
+  },
+  "warning": "The CI is conditional on the saved OOF predictions and three split seeds; SVC probability=True uses non-prompt-group internal calibration as in the source notebook."
+}

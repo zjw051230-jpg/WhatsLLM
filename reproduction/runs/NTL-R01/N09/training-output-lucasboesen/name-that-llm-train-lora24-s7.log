@@ -1,0 +1,155 @@
+[{"stream_name":"stderr","time":7.777235726,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.777275154,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.777279242,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.777281816,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.412224803,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.412254023,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.41225997,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.41226447,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.505226167,"data":"base /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1\n"}
+,{"stream_name":"stdout","time":9269.045458942,"data":"---- worker 0 (rc 0)\n"}
+,{"stream_name":"stdout","time":9269.050925909,"data":"| UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.050938373,"data":"\n"}
+,{"stream_name":"stdout","time":9269.050942121,"data":"Notes:\n"}
+,{"stream_name":"stdout","time":9269.050945557,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":9269.050949557,"data":"job 2 ep 0 step 30/360 loss 5.8271 skipped 0 (266s)\n"}
+,{"stream_name":"stdout","time":9269.050952838,"data":"job 2 ep 0 step 60/360 loss 5.8520 skipped 0 (520s)\n"}
+,{"stream_name":"stdout","time":9269.050956237,"data":"job 2 ep 0 step 90/360 loss 5.0660 skipped 0 (766s)\n"}
+,{"stream_name":"stdout","time":9269.050959517,"data":"job 2 ep 0 step 120/360 loss 4.6385 skipped 0 (1019s)\n"}
+,{"stream_name":"stdout","time":9269.050962726,"data":"job 2 ep 1 step 150/360 loss 2.5861 skipped 0 (1274s)\n"}
+,{"stream_name":"stdout","time":9269.050966031,"data":"job 2 ep 1 step 180/360 loss 2.5366 skipped 0 (1524s)\n"}
+,{"stream_name":"stdout","time":9269.050969293,"data":"job 2 ep 1 step 210/360 loss 2.5856 skipped 0 (1785s)\n"}
+,{"stream_name":"stdout","time":9269.050972561,"data":"job 2 ep 1 step 240/360 loss 2.3670 skipped 0 (2027s)\n"}
+,{"stream_name":"stdout","time":9269.050975837,"data":"job 2 ep 2 step 270/360 loss 1.0979 skipped 0 (2279s)\n"}
+,{"stream_name":"stdout","time":9269.050979197,"data":"job 2 ep 2 step 300/360 loss 0.9626 skipped 0 (2531s)\n"}
+,{"stream_name":"stdout","time":9269.050982388,"data":"job 2 ep 2 step 330/360 loss 0.8444 skipped 0 (2787s)\n"}
+,{"stream_name":"stdout","time":9269.050985694,"data":"job 2 ep 2 step 360/360 loss 0.8814 skipped 0 (3030s)\n"}
+,{"stream_name":"stdout","time":9269.050988991,"data":"job 2 done: valid acc 0.4667 steps 360 skipped 0 (3084s)\n"}
+,{"stream_name":"stdout","time":9269.050992335,"data":"\n"}
+,{"stream_name":"stdout","time":9269.050995418,"data":"Loading weights:   0%|          | 0/266 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":9269.050998782,"data":"Loading weights:   0%|          | 1/266 [00:02\u003c10:09,  2.30s/it]\n"}
+,{"stream_name":"stdout","time":9269.051003334,"data":"Loading weights:  34%|███▍      | 91/266 [00:02\u003c00:03, 49.97it/s]\n"}
+,{"stream_name":"stdout","time":9269.051008444,"data":"Loading weights:  44%|████▍     | 117/266 [00:02\u003c00:02, 52.73it/s]\n"}
+,{"stream_name":"stdout","time":9269.051011823,"data":"Loading weights:  50%|█████     | 134/266 [00:03\u003c00:02, 54.47it/s]\n"}
+,{"stream_name":"stdout","time":9269.051024112,"data":"Loading weights:  55%|█████▌    | 147/266 [00:03\u003c00:02, 50.83it/s]\n"}
+,{"stream_name":"stdout","time":9269.051027178,"data":"Loading weights:  59%|█████▉    | 157/266 [00:03\u003c00:02, 48.92it/s]\n"}
+,{"stream_name":"stdout","time":9269.051029868,"data":"Loading weights:  63%|██████▎   | 168/266 [00:03\u003c00:01, 51.06it/s]\n"}
+,{"stream_name":"stdout","time":9269.051032573,"data":"Loading weights:  67%|██████▋   | 179/266 [00:04\u003c00:01, 55.45it/s]\n"}
+,{"stream_name":"stdout","time":9269.051035192,"data":"Loading weights:  71%|███████▏  | 190/266 [00:04\u003c00:01, 56.83it/s]\n"}
+,{"stream_name":"stdout","time":9269.051037864,"data":"Loading weights:  74%|███████▍  | 197/266 [00:04\u003c00:01, 58.51it/s]\n"}
+,{"stream_name":"stdout","time":9269.051040518,"data":"Loading weights:  77%|███████▋  | 204/266 [00:04\u003c00:01, 48.48it/s]\n"}
+,{"stream_name":"stdout","time":9269.051043259,"data":"Loading weights:  80%|████████  | 213/266 [00:04\u003c00:01, 52.69it/s]\n"}
+,{"stream_name":"stdout","time":9269.051045894,"data":"Loading weights:  84%|████████▍ | 223/266 [00:04\u003c00:00, 51.54it/s]\n"}
+,{"stream_name":"stdout","time":9269.051048578,"data":"Loading weights:  88%|████████▊ | 234/266 [00:05\u003c00:00, 52.36it/s]\n"}
+,{"stream_name":"stdout","time":9269.051054592,"data":"Loading weights:  92%|█████████▏| 245/266 [00:05\u003c00:00, 50.77it/s]\n"}
+,{"stream_name":"stdout","time":9269.051057506,"data":"Loading weights:  96%|█████████▌| 256/266 [00:05\u003c00:00, 50.81it/s]\n"}
+,{"stream_name":"stdout","time":9269.051060158,"data":"Loading weights: 100%|██████████| 266/266 [00:05\u003c00:00, 47.28it/s]\n"}
+,{"stream_name":"stdout","time":9269.051062838,"data":"[transformers] \u001b[1mQwen3Model LOAD REPORT\u001b[0m from: /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1\n"}
+,{"stream_name":"stdout","time":9269.05107149,"data":"Key                                                    | Status     |  | \n"}
+,{"stream_name":"stdout","time":9269.0510743,"data":"-------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stdout","time":9269.051077352,"data":"model.layers.{24...35}.self_attn.o_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051079924,"data":"model.layers.{24...35}.self_attn.q_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051082462,"data":"model.layers.{24...35}.self_attn.k_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051085058,"data":"model.layers.{24...35}.input_layernorm.weight          | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051087609,"data":"model.layers.{24...35}.post_attention_layernorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051090124,"data":"model.layers.{24...35}.self_attn.q_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051092644,"data":"model.layers.{24...35}.self_attn.v_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051095237,"data":"model.layers.{24...35}.mlp.down_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051097774,"data":"model.layers.{24...35}.mlp.gate_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051100294,"data":"model.layers.{24...35}.self_attn.k_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051102812,"data":"model.layers.{24...35}.mlp.up_proj.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.051107952,"data":"lm_head.weight                                         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":9269.05111067,"data":"\n"}
+,{"stream_name":"stdout","time":9269.051113062,"data":"Notes:\n"}
+,{"stream_name":"stdout","time":9269.051115492,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":9269.051118241,"data":"job 4 ep 0 step 30/360 loss 5.7232 skipped 0 (268s)\n"}
+,{"stream_name":"stdout","time":9269.051120755,"data":"job 4 ep 0 step 60/360 loss 5.6482 skipped 0 (522s)\n"}
+,{"stream_name":"stdout","time":9269.051123232,"data":"job 4 ep 0 step 90/360 loss 5.0120 skipped 0 (768s)\n"}
+,{"stream_name":"stdout","time":9269.051125707,"data":"job 4 ep 0 step 120/360 loss 4.5973 skipped 0 (1018s)\n"}
+,{"stream_name":"stdout","time":9269.051128216,"data":"job 4 ep 1 step 150/360 loss 2.7164 skipped 0 (1268s)\n"}
+,{"stream_name":"stdout","time":9269.051130704,"data":"job 4 ep 1 step 180/360 loss 2.7103 skipped 0 (1524s)\n"}
+,{"stream_name":"stdout","time":9269.051133191,"data":"job 4 ep 1 step 210/360 loss 2.6588 skipped 0 (1778s)\n"}
+,{"stream_name":"stdout","time":9269.051135664,"data":"job 4 ep 1 step 240/360 loss 2.6046 skipped 0 (2031s)\n"}
+,{"stream_name":"stdout","time":9269.051138151,"data":"job 4 ep 2 step 270/360 loss 1.1865 skipped 0 (2280s)\n"}
+,{"stream_name":"stdout","time":9269.051140685,"data":"job 4 ep 2 step 300/360 loss 1.0525 skipped 0 (2530s)\n"}
+,{"stream_name":"stdout","time":9269.051143672,"data":"job 4 ep 2 step 330/360 loss 0.9590 skipped 0 (2779s)\n"}
+,{"stream_name":"stdout","time":9269.051146193,"data":"job 4 ep 2 step 360/360 loss 0.9282 skipped 0 (3029s)\n"}
+,{"stream_name":"stdout","time":9269.051148692,"data":"job 4 done: valid acc 0.4981 steps 360 skipped 0 (3083s)\n"}
+,{"stream_name":"stdout","time":9269.051151234,"data":"\n"}
+,{"stream_name":"stdout","time":10475.25177993,"data":"---- worker 1 (rc 0)\n"}
+,{"stream_name":"stdout","time":10475.251821206,"data":"hitecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":10475.251825756,"data":"job 3 ep 0 step 30/360 loss 5.7390 skipped 0 (267s)\n"}
+,{"stream_name":"stdout","time":10475.251829372,"data":"job 3 ep 0 step 60/360 loss 5.6296 skipped 0 (524s)\n"}
+,{"stream_name":"stdout","time":10475.251832692,"data":"job 3 ep 0 step 90/360 loss 4.9274 skipped 0 (790s)\n"}
+,{"stream_name":"stdout","time":10475.251835734,"data":"job 3 ep 0 step 120/360 loss 4.4795 skipped 0 (1060s)\n"}
+,{"stream_name":"stdout","time":10475.251838842,"data":"job 3 ep 1 step 150/360 loss 2.7606 skipped 0 (1315s)\n"}
+,{"stream_name":"stdout","time":10475.251841836,"data":"job 3 ep 1 step 180/360 loss 2.6563 skipped 0 (1584s)\n"}
+,{"stream_name":"stdout","time":10475.25184491,"data":"job 3 ep 1 step 210/360 loss 2.6910 skipped 0 (1850s)\n"}
+,{"stream_name":"stdout","time":10475.251847905,"data":"job 3 ep 1 step 240/360 loss 2.3981 skipped 0 (2112s)\n"}
+,{"stream_name":"stdout","time":10475.251850907,"data":"job 3 ep 2 step 270/360 loss 1.0761 skipped 0 (2373s)\n"}
+,{"stream_name":"stdout","time":10475.25185394,"data":"job 3 ep 2 step 300/360 loss 1.1021 skipped 0 (2640s)\n"}
+,{"stream_name":"stdout","time":10475.251857018,"data":"job 3 ep 2 step 330/360 loss 0.9229 skipped 0 (2895s)\n"}
+,{"stream_name":"stdout","time":10475.251860105,"data":"job 3 ep 2 step 360/360 loss 1.0250 skipped 0 (3161s)\n"}
+,{"stream_name":"stdout","time":10475.25186311,"data":"job 3 done: valid acc 0.5000 steps 360 skipped 0 (3221s)\n"}
+,{"stream_name":"stdout","time":10475.251873482,"data":"\n"}
+,{"stream_name":"stdout","time":10475.251876042,"data":"Loading weights:   0%|          | 0/266 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":10475.251878952,"data":"Loading weights:   0%|          | 1/266 [00:02\u003c09:50,  2.23s/it]\n"}
+,{"stream_name":"stdout","time":10475.25188141,"data":"Loading weights:  34%|███▍      | 91/266 [00:02\u003c00:03, 53.00it/s]\n"}
+,{"stream_name":"stdout","time":10475.25188465,"data":"Loading weights:  48%|████▊     | 127/266 [00:03\u003c00:02, 53.43it/s]\n"}
+,{"stream_name":"stdout","time":10475.251887246,"data":"Loading weights:  56%|█████▌    | 149/266 [00:03\u003c00:02, 54.63it/s]\n"}
+,{"stream_name":"stdout","time":10475.251889811,"data":"Loading weights:  62%|██████▏   | 165/266 [00:03\u003c00:01, 58.10it/s]\n"}
+,{"stream_name":"stdout","time":10475.251892287,"data":"Loading weights:  67%|██████▋   | 178/266 [00:03\u003c00:01, 60.38it/s]\n"}
+,{"stream_name":"stdout","time":10475.251894746,"data":"Loading weights:  71%|███████   | 189/266 [00:04\u003c00:01, 57.96it/s]\n"}
+,{"stream_name":"stdout","time":10475.251897217,"data":"Loading weights:  74%|███████▍  | 198/266 [00:04\u003c00:01, 50.08it/s]\n"}
+,{"stream_name":"stdout","time":10475.251899799,"data":"Loading weights:  77%|███████▋  | 206/266 [00:04\u003c00:01, 50.50it/s]\n"}
+,{"stream_name":"stdout","time":10475.251902284,"data":"Loading weights:  80%|████████  | 213/266 [00:04\u003c00:01, 48.93it/s]\n"}
+,{"stream_name":"stdout","time":10475.251904756,"data":"Loading weights:  84%|████████▍ | 223/266 [00:04\u003c00:00, 51.03it/s]\n"}
+,{"stream_name":"stdout","time":10475.251907295,"data":"Loading weights:  88%|████████▊ | 234/266 [00:05\u003c00:00, 51.13it/s]\n"}
+,{"stream_name":"stdout","time":10475.251909844,"data":"Loading weights:  92%|█████████▏| 245/266 [00:05\u003c00:00, 49.13it/s]\n"}
+,{"stream_name":"stdout","time":10475.251912528,"data":"Loading weights:  96%|█████████▌| 256/266 [00:05\u003c00:00, 55.33it/s]\n"}
+,{"stream_name":"stdout","time":10475.251915051,"data":"Loading weights: 100%|██████████| 266/266 [00:05\u003c00:00, 48.98it/s]\n"}
+,{"stream_name":"stdout","time":10475.251918868,"data":"[transformers] \u001b[1mQwen3Model LOAD REPORT\u001b[0m from: /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1\n"}
+,{"stream_name":"stdout","time":10475.251921662,"data":"Key                                                    | Status     |  | \n"}
+,{"stream_name":"stdout","time":10475.25192412,"data":"-------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stdout","time":10475.251926524,"data":"model.layers.{24...35}.self_attn.k_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251928919,"data":"lm_head.weight                                         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251931315,"data":"model.layers.{24...35}.self_attn.v_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251933689,"data":"model.layers.{24...35}.mlp.gate_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251936058,"data":"model.layers.{24...35}.mlp.up_proj.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251938446,"data":"model.layers.{24...35}.self_attn.k_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251940828,"data":"model.layers.{24...35}.post_attention_layernorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251943208,"data":"model.layers.{24...35}.self_attn.q_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251947915,"data":"model.layers.{24...35}.input_layernorm.weight          | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251950481,"data":"model.layers.{24...35}.mlp.down_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251952873,"data":"model.layers.{24...35}.self_attn.o_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251955253,"data":"model.layers.{24...35}.self_attn.q_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":10475.251957656,"data":"\n"}
+,{"stream_name":"stdout","time":10475.251959887,"data":"Notes:\n"}
+,{"stream_name":"stdout","time":10475.251962233,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":10475.251964811,"data":"job final ep 0 step 30/450 loss 5.5979 skipped 0 (275s)\n"}
+,{"stream_name":"stdout","time":10475.251967203,"data":"job final ep 0 step 60/450 loss 5.6575 skipped 0 (536s)\n"}
+,{"stream_name":"stdout","time":10475.251969552,"data":"job final ep 0 step 90/450 loss 4.9089 skipped 0 (805s)\n"}
+,{"stream_name":"stdout","time":10475.251971893,"data":"job final ep 0 step 120/450 loss 4.4396 skipped 0 (1068s)\n"}
+,{"stream_name":"stdout","time":10475.251974246,"data":"job final ep 0 step 150/450 loss 4.2118 skipped 0 (1333s)\n"}
+,{"stream_name":"stdout","time":10475.251976591,"data":"job final ep 1 step 180/450 loss 2.6523 skipped 0 (1595s)\n"}
+,{"stream_name":"stdout","time":10475.251978919,"data":"job final ep 1 step 210/450 loss 2.4667 skipped 0 (1860s)\n"}
+,{"stream_name":"stdout","time":10475.25198125,"data":"job final ep 1 step 240/450 loss 2.7032 skipped 0 (2129s)\n"}
+,{"stream_name":"stdout","time":10475.251983852,"data":"job final ep 1 step 270/450 loss 2.4661 skipped 0 (2390s)\n"}
+,{"stream_name":"stdout","time":10475.251986726,"data":"job final ep 1 step 300/450 loss 2.2903 skipped 0 (2654s)\n"}
+,{"stream_name":"stdout","time":10475.251989064,"data":"job final ep 2 step 330/450 loss 1.0434 skipped 0 (2925s)\n"}
+,{"stream_name":"stdout","time":10475.251991498,"data":"job final ep 2 step 360/450 loss 0.9881 skipped 0 (3180s)\n"}
+,{"stream_name":"stdout","time":10475.251993859,"data":"job final ep 2 step 390/450 loss 1.0066 skipped 0 (3455s)\n"}
+,{"stream_name":"stdout","time":10475.251996524,"data":"job final ep 2 step 420/450 loss 0.8260 skipped 0 (3715s)\n"}
+,{"stream_name":"stdout","time":10475.251998918,"data":"job final ep 2 step 450/450 loss 0.7938 skipped 0 (3975s)\n"}
+,{"stream_name":"stdout","time":10475.252001539,"data":"job final done: valid acc 0.6667 steps 450 skipped 0 (3976s)\n"}
+,{"stream_name":"stdout","time":10475.252003955,"data":"\n"}
+,{"stream_name":"stdout","time":10475.252006961,"data":"completed jobs [{'job': '0', 'valid_acc': 0.4759259259259259, 'steps': 360, 'skipped': 0, 'secs': 3050.088147878647}, {'job': '1', 'valid_acc': 0.4619666048237477, 'steps': 360, 'skipped': 0, 'secs': 3230.9075605869293}, {'job': '2', 'valid_acc': 0.4666666666666667, 'steps': 360, 'skipped': 0, 'secs': 3084.3372411727905}, {'job': '3', 'valid_acc': 0.5, 'steps': 360, 'skipped': 0, 'secs': 3221.2012350559235}, {'job': '4', 'valid_acc': 0.4981481481481482, 'steps': 360, 'skipped': 0, 'secs': 3083.1872324943542}, {'job': 'final', 'valid_acc': 0.6666666666666666, 'steps': 450, 'skipped': 0, 'secs': 3976.308817386627}] total 10465s\n"}
+,{"stream_name":"stderr","time":10478.72363835,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10478.723676991,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10479.056068635,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10479.056094208,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10480.975820838,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10481.050268746,"data":"[NbConvertApp] Writing 24039 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10483.623330798,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10484.502194407,"data":"[NbConvertApp] Writing 308190 bytes to __results__.html\n"}
+]

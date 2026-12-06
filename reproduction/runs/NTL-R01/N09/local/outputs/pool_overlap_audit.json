@@ -1,0 +1,14 @@
+{
+  "train_rows": 2699,
+  "train_prompts": 150,
+  "pool_rows": 34940,
+  "pool_prompts": 2252,
+  "shared_exact_answer_text_values": 0,
+  "shared_whitespace_casefold_answer_text_values": 0,
+  "official_train_rows_exactly_present_in_pool": 0,
+  "official_train_rows_normalized_present_in_pool": 0,
+  "shared_prompt_id_values": 0,
+  "train_duplicate_answer_text_rows": 0,
+  "pool_duplicate_answer_text_rows": 0,
+  "interpretation": "No exact or whitespace/casefold-normalized answer text overlap was found. Prompt IDs use disjoint formats (official p###, pool xp...); zero ID intersection therefore does not establish that semantic prompts are disjoint."
+}

@@ -1,0 +1,8 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+name,size,creationDate
+flash_iq3xxs-seg00-of-06-L0-8.gguf,14879704352,2026-11-01 13:27:34.190000
+flash_iq3xxs-seg01-of-06-L8-16.gguf,22864262976,2026-11-01 13:29:42.069000
+flash_iq3xxs-seg02-of-06-L16-24.gguf,21821175680,2026-11-01 13:29:38.682000
+flash_iq3xxs-seg03-of-06-L24-32.gguf,21821175680,2026-11-01 13:29:33.664000
+flash_iq3xxs-seg04-of-06-L32-40.gguf,21821175680,2026-11-01 13:29:24.261000
+flash_iq3xxs-seg05-of-06-L40-45.gguf,14407253632,2026-11-01 13:27:34.776000

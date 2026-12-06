@@ -1,0 +1,159 @@
+{
+  "n_rows": 2699,
+  "prediction_changed_rows": 110,
+  "prediction_changed_fraction": 0.04075583549462764,
+  "changed_to_correct": 20,
+  "changed_to_incorrect": 23,
+  "net_correct_change": -3,
+  "largest_recall_losses": [
+    {
+      "model": "gpt-5.5",
+      "baseline_recall": 0.4,
+      "filtered_recall": 0.37333333333333335,
+      "delta": -0.026666666666666672
+    },
+    {
+      "model": "qwen3.8-max",
+      "baseline_recall": 0.6266666666666667,
+      "filtered_recall": 0.6066666666666667,
+      "delta": -0.020000000000000018
+    },
+    {
+      "model": "claude-opus-4-8",
+      "baseline_recall": 0.37333333333333335,
+      "filtered_recall": 0.36666666666666664,
+      "delta": -0.00666666666666671
+    },
+    {
+      "model": "claude-sonnet-5",
+      "baseline_recall": 0.66,
+      "filtered_recall": 0.6533333333333333,
+      "delta": -0.00666666666666671
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "baseline_recall": 0.2,
+      "filtered_recall": 0.19333333333333333,
+      "delta": -0.006666666666666682
+    }
+  ],
+  "largest_recall_gains": [
+    {
+      "model": "gpt-5.6-luna",
+      "baseline_recall": 0.4066666666666667,
+      "filtered_recall": 0.42,
+      "delta": 0.013333333333333308
+    },
+    {
+      "model": "claude-fable-5",
+      "baseline_recall": 0.2214765100671141,
+      "filtered_recall": 0.22818791946308725,
+      "delta": 0.006711409395973145
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "baseline_recall": 0.6466666666666666,
+      "filtered_recall": 0.6533333333333333,
+      "delta": 0.00666666666666671
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "baseline_recall": 0.6733333333333333,
+      "filtered_recall": 0.68,
+      "delta": 0.00666666666666671
+    },
+    {
+      "model": "claude-opus-5",
+      "baseline_recall": 0.6333333333333333,
+      "filtered_recall": 0.64,
+      "delta": 0.00666666666666671
+    }
+  ],
+  "largest_baseline_confusions_with_filtered_counts": [
+    {
+      "true_model": "gemini-3.7-flash",
+      "predicted_model": "gemini-3.8-flash",
+      "baseline_count": 75,
+      "filtered_count": 74,
+      "delta": -1
+    },
+    {
+      "true_model": "gpt-5.5",
+      "predicted_model": "qwen3.8-max",
+      "baseline_count": 37,
+      "filtered_count": 36,
+      "delta": -1
+    },
+    {
+      "true_model": "glm-5.3",
+      "predicted_model": "glm-5.3-flash",
+      "baseline_count": 34,
+      "filtered_count": 37,
+      "delta": 3
+    },
+    {
+      "true_model": "gpt-5.6-sol",
+      "predicted_model": "gpt-5.6-terra",
+      "baseline_count": 34,
+      "filtered_count": 35,
+      "delta": 1
+    },
+    {
+      "true_model": "gemini-3.6-flash",
+      "predicted_model": "gemini-3.8-flash",
+      "baseline_count": 29,
+      "filtered_count": 31,
+      "delta": 2
+    },
+    {
+      "true_model": "gemini-3.8-flash",
+      "predicted_model": "gemini-3.7-flash",
+      "baseline_count": 29,
+      "filtered_count": 29,
+      "delta": 0
+    },
+    {
+      "true_model": "kimi-k3",
+      "predicted_model": "qwen3.8-max",
+      "baseline_count": 29,
+      "filtered_count": 28,
+      "delta": -1
+    },
+    {
+      "true_model": "kimi-k3",
+      "predicted_model": "gpt-5.5",
+      "baseline_count": 27,
+      "filtered_count": 29,
+      "delta": 2
+    },
+    {
+      "true_model": "claude-fable-5",
+      "predicted_model": "glm-5.3-flash",
+      "baseline_count": 25,
+      "filtered_count": 22,
+      "delta": -3
+    },
+    {
+      "true_model": "claude-fable-5",
+      "predicted_model": "claude-sonnet-5",
+      "baseline_count": 24,
+      "filtered_count": 23,
+      "delta": -1
+    },
+    {
+      "true_model": "claude-opus-4-8",
+      "predicted_model": "claude-sonnet-5",
+      "baseline_count": 24,
+      "filtered_count": 22,
+      "delta": -2
+    },
+    {
+      "true_model": "glm-5.3-flash",
+      "predicted_model": "glm-5.3",
+      "baseline_count": 24,
+      "filtered_count": 24,
+      "delta": 0
+    }
+  ],
+  "limitations": "Error analysis is conditional on the two fixed OOF prediction sets and does not imply a reliable population-level per-class change."
+}

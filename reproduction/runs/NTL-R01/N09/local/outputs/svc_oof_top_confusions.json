@@ -1,0 +1,152 @@
+[
+  {
+    "n": 75,
+    "true_model": "gemini-3.7-flash",
+    "pred_model": "gemini-3.8-flash"
+  },
+  {
+    "n": 37,
+    "true_model": "gpt-5.5",
+    "pred_model": "qwen3.8-max"
+  },
+  {
+    "n": 34,
+    "true_model": "glm-5.3",
+    "pred_model": "glm-5.3-flash"
+  },
+  {
+    "n": 34,
+    "true_model": "gpt-5.6-sol",
+    "pred_model": "gpt-5.6-terra"
+  },
+  {
+    "n": 29,
+    "true_model": "gemini-3.6-flash",
+    "pred_model": "gemini-3.8-flash"
+  },
+  {
+    "n": 29,
+    "true_model": "gemini-3.8-flash",
+    "pred_model": "gemini-3.7-flash"
+  },
+  {
+    "n": 29,
+    "true_model": "kimi-k3",
+    "pred_model": "qwen3.8-max"
+  },
+  {
+    "n": 27,
+    "true_model": "kimi-k3",
+    "pred_model": "gpt-5.5"
+  },
+  {
+    "n": 25,
+    "true_model": "claude-fable-5",
+    "pred_model": "glm-5.3-flash"
+  },
+  {
+    "n": 24,
+    "true_model": "claude-fable-5",
+    "pred_model": "claude-sonnet-5"
+  },
+  {
+    "n": 24,
+    "true_model": "claude-opus-4-8",
+    "pred_model": "claude-sonnet-5"
+  },
+  {
+    "n": 24,
+    "true_model": "glm-5.3-flash",
+    "pred_model": "glm-5.3"
+  },
+  {
+    "n": 24,
+    "true_model": "gpt-5.6-sol",
+    "pred_model": "gpt-5.6-luna"
+  },
+  {
+    "n": 24,
+    "true_model": "gpt-5.6-terra",
+    "pred_model": "gpt-5.6-sol"
+  },
+  {
+    "n": 23,
+    "true_model": "gpt-5.6-luna",
+    "pred_model": "gpt-5.6-terra"
+  },
+  {
+    "n": 23,
+    "true_model": "gpt-5.6-terra",
+    "pred_model": "gpt-5.6-luna"
+  },
+  {
+    "n": 22,
+    "true_model": "gemini-3.1-pro-preview",
+    "pred_model": "gemini-3.6-flash"
+  },
+  {
+    "n": 20,
+    "true_model": "glm-5.3",
+    "pred_model": "claude-fable-5"
+  },
+  {
+    "n": 20,
+    "true_model": "glm-5.3",
+    "pred_model": "claude-sonnet-5"
+  },
+  {
+    "n": 20,
+    "true_model": "gpt-5.6-luna",
+    "pred_model": "gpt-5.6-sol"
+  },
+  {
+    "n": 19,
+    "true_model": "gemini-3.8-flash",
+    "pred_model": "gemini-3.6-flash"
+  },
+  {
+    "n": 19,
+    "true_model": "gpt-5.6-sol",
+    "pred_model": "gpt-5.5"
+  },
+  {
+    "n": 19,
+    "true_model": "gpt-5.6-sol",
+    "pred_model": "qwen3.8-max"
+  },
+  {
+    "n": 18,
+    "true_model": "claude-fable-5",
+    "pred_model": "glm-5.3"
+  },
+  {
+    "n": 18,
+    "true_model": "glm-5.3",
+    "pred_model": "claude-opus-5"
+  },
+  {
+    "n": 17,
+    "true_model": "glm-5.3-flash",
+    "pred_model": "claude-fable-5"
+  },
+  {
+    "n": 17,
+    "true_model": "glm-5.3-flash",
+    "pred_model": "claude-sonnet-5"
+  },
+  {
+    "n": 17,
+    "true_model": "gpt-5.5",
+    "pred_model": "gpt-5.6-terra"
+  },
+  {
+    "n": 15,
+    "true_model": "gemini-3.1-pro-preview",
+    "pred_model": "gemini-3.8-flash"
+  },
+  {
+    "n": 15,
+    "true_model": "gpt-5.6-luna",
+    "pred_model": "gpt-6-astra"
+  }
+]

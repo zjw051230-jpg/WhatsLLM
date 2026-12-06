@@ -1,0 +1,21 @@
+{
+  "purpose": "Private full-path runtime rehearsal; not a labeled score",
+  "source_notebook_sha256": "f47433285119d8fb0b1e1987ce63c96405e1a1dbd3174f0fbf81c65684f2a53b",
+  "rehearsal_notebook_sha256": "a4024427e90df944f62450c9f940f1973fc302d5a066829165ac9c569d82d51d",
+  "changed_cells": [
+    3
+  ],
+  "only_source_change": "cell 3: insert deterministic 200-row training-text query source before the original FAST_COMMIT expression",
+  "model_parameters_weights_and_prediction_cells_changed": false,
+  "input": "200 official training texts, random_state=0; no labels are added to test.csv",
+  "fast_commit": "The original <50-row condition evaluates false for the 200-row rehearsal input",
+  "v1_thresholds": {
+    "minimum_selected_texts": 50,
+    "maximum_coverage": 0.4,
+    "capacity_at_200_rows": 80
+  },
+  "scoring_status": "NO_SCORE; prefit assets may have seen these training rows",
+  "private_kernel_slug": "zhangjiaweii/ntl-r01-n10-fullpath-rehearsal-200",
+  "private": true,
+  "pushed": false
+}

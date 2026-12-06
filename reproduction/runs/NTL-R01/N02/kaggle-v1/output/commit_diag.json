@@ -1,0 +1,18 @@
+{
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu_count": 2,
+  "gpu_name": "Tesla T4",
+  "bitsandbytes": "0.50.2",
+  "sklearn": "1.6.1",
+  "lightgbm": "4.6.0",
+  "transformers": "5.16.1",
+  "gsq_wheels": "GSQ_WHEELS_OK 5.14.1",
+  "v1_smoke": [
+    "~llama_context:  CUDA_Host compute buffer size is 222.6764 MiB, matches expectation of 222.6764 MiB",
+    "ntl-segrun: state max |x| = 17.2, values beyond f16 range (or NaN): 0",
+    "ntl-segrun: done. load 103.7 s, compute 3.1 s"
+  ],
+  "v110_cal020_lgb5_qwentrio_smoke": true
+}
