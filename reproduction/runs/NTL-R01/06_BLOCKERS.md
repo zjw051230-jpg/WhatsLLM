@@ -163,3 +163,4 @@
 - 14:15 CST 状态与本机复核：N07、N10 仍 `RUNNING`，普通 logs 为空。用 N09 MPS 环境重跑 N08 产物验收，stage1/V1/Stage3 控制流与 Parquet 契约为 `PASS`；完整成员仍因 `comp_stack` 失败记 `INCONCLUSIVE`/`NO_SCORE`。重新生成 N08 compfix 后 SHA 未变，路径/AST 检查通过，未推送。M3 Max MPS 可用但本机无 CUDA；N09 已有完整本机 MPS 复现记录，Windows 2080 Ti 当前未接入。另在 N10 活跃 rehearsal 源码中发现 markdown 的 `comp_w=0.15` 与真实执行参数 `comp_w=0.0` 不一致；合成 Stage3 四类边界复核结果与本地报告一致。
 - 14:20 CST：N07/N10 的状态接口仍为 `RUNNING`，logs 空；`kernels output` 成功返回但没有任何文件。N02/N03/N05/N06-400 rehearsal 包的本地 SHA、Private/T4 metadata 均匹配审计，均尚未推送。N06-200 容量不足，不列入全路径队列。
 - 14:23 CST 配额复核：账户 GPU 使用量为 `3.48/30h`，剩余 `26.52h`；N07/N10 仍运行中。额度为账户汇总，不能拆分至各 kernel；目前无日志/输出工件，不能定位各自阶段。
+- 14:29 CST：N07/N10 仍 `RUNNING`，logs 空；账户配额增至 `3.67/30h`，剩余 `26.33h`。无单 kernel 用量和阶段信息。

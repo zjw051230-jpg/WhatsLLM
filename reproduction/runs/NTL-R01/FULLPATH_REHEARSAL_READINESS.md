@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 14:23 CST。N08 已 `COMPLETE`；N07 与 N10 已 `RUNNING`；普通日志及运行中输出查询均暂时为空。账户 GPU 配额 `3.48/30h` 已用。
+状态快照最后更新：2026-12-06 14:29 CST。N08 已 `COMPLETE`；N07 与 N10 已 `RUNNING`；普通日志及运行中输出查询均暂时为空。账户 GPU 配额 `3.67/30h` 已用。
 
 ## 逐项启动门槛
 
@@ -37,3 +37,4 @@ N08 已完成验收；N07 在 13:41 从 `QUEUED` 转为 `RUNNING`，N10 full-pat
 - 14:15 CST 补充：N07/N10 状态和空日志已复核；N08 工件验收、compfix 路径模拟均在 M3 Max 的 N09 MPS Python 环境复跑通过。该工作区本机没有 CUDA，完整 CUDA rehearsal 仍由 Kaggle T4 承担；N09 另有已经完成的 MPS 全融合记录。N10 活跃候选执行参数的 `comp_w=0.0` 与说明中的 `0.15` 不一致，详见 N10 README。
 - 14:20 CST 补充：N02/N03/N05 与 N06 的 400 行 rehearsal 候选 SHA 均匹配各自 package audit，metadata 全为 Private + NvidiaTeslaT4 且 `pushed=false`；N06 200 行旧草案不满足最小 V1 覆盖数，不会误推。N07/N10 的 `kernels output` 尚未开放运行中工件。
 - 14:23 CST 补充：配额接口首次显示 GPU `3.48/30.00h` 已用、`26.52h` 剩余；这能确认账户 GPU 时长已开始计入，但不能拆分至 N07/N10 单项。两者仍无 logs/output 文件。
+- 14:29 CST 补充：配额升至 GPU `3.67/30.00h` 已用；N07/N10 仍运行、无日志/输出文件。未推断模型阶段或单项 GPU 用量。
