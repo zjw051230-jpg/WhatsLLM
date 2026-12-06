@@ -1,5 +1,5 @@
 {
-  "scope": "descriptive prompt-cluster sensitivity only; five clusters are too few for a stable generalization interval",
+  "scope": "descriptive prompt-cluster sensitivity only; the small cluster count makes the interval unstable",
   "n_rows": 90,
   "n_prompt_groups": 5,
   "per_prompt_accuracy": {
@@ -46,6 +46,6 @@
       0.4368575868575868,
       0.5812422145755479
     ],
-    "warning": "only five sampled prompts; intervals are unstable and must not be treated as official-score uncertainty"
+    "warning": "only 5 sampled prompts; intervals are unstable and must not be treated as official-score uncertainty"
   }
 }
