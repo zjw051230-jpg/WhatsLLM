@@ -24,6 +24,8 @@ N07 同一候选随后用固定的 200 条官方训练文本完成了全路径 r
 
 ## 显存与磁盘体积不是同一个量
 
+- N02 的静态资产审计数到 25 个 3-bit IQ3_XXS GGUF 分段文件，总计 `395,698,802,464` bytes（`368.52 GiB`）。源码通过 `ntl-segrun` 逐层段调用，把中间状态写到磁盘后再继续下一段；它根据 GPU 数量决定是否加 `--split-mid`。源码给 Stage 1 最长约 7 小时，Stage 2 总截止约 8.85 小时，并按实测速度缩小似然行数。该时间是代码设置，不是本次实测；N02 的 full-path 候选仍待 Kaggle GPU 槽。
+- 这解释了为什么 300+ GiB 的模型资产可以作为磁盘挂载而由两张 T4 分段处理：磁盘文件总量不需要同时常驻显存。N02 全路径尚未实跑，因此它的实际耗时、显存峰值和是否按计划覆盖仍待 Kaggle 日志验证。
 - V1 将 Flash 和 GLM 权重切成 6 与 19 个 GGUF 分段文件，按层区间运行；200 行 rehearsal 实际只对 V1 选中的 60 行执行两种似然模型。
 - N07 的 GLM-5.3 双卡日志报告模型缓冲约 7,261 MiB + 8,318 MiB，80/80 层已卸载到两张 CUDA 卡。这个数是该模型分段推理时的 GPU buffer，不包含其他阶段，也不代表整个 Kaggle `/kaggle/input` 挂载目录大小。
 - Kaggle 输入目录可以挂载多个数据集和模型文件；磁盘中所有版本、分片和旁路资产的总大小，不能直接当作显存需求。必须逐成员核对实际打开的权重、量化格式、分片策略和运行日志。
@@ -47,3 +49,4 @@ N07 同一候选随后用固定的 200 条官方训练文本完成了全路径 r
 - N07 分片与 GPU 使用：`N07/kaggle-v1/rehearsal-fullpath-200/output/v1/flash_run.log`、`glm53_run.log` 及 `inference-logs/execution-contract.json`。
 - N07 完整验收：`N07/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md`。
 - N08 完整验收：`N08/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md`。
+- N02 磁盘资产规模与分段执行设计：`N02/REPORT.md`。
