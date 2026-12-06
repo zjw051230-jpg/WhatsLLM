@@ -133,7 +133,7 @@
 
 ## Kaggle queue refresh (2026-12-06 10:43 CST)
 
-- N10 compatibility v1 已转 `COMPLETE`；日志最长事件 358.55 秒，三行公开预览、单 Flash 段 smoke、PB115 合成 smoke 与 Stage3 不变量 smoke 已本地验收。完整 N10 仍 `INCONCLUSIVE`，没有真实 ensemble 预测或竞赛分数。可复跑脚本和哈希见 `N10/kaggle-v1/VALIDATION.md`、`output-validation.json`。
+- N10 compatibility v1 已转 `COMPLETE`；日志最长事件 358.55 秒，三行公开预览、单 Flash 段 smoke、PB115 合成 smoke 已本地验收。Stage 3 日志 marker 只覆盖基础 Residual/fable_return helper 检查；后续合成边界审计发现 guard 不覆盖晚期 typo 写回、复合标点 fallback 以及 hard-label/probability 不一致。完整 N10 仍 `INCONCLUSIVE`，没有真实 ensemble 预测或竞赛分数。脚本、哈希及边界见 `N10/kaggle-v1/VALIDATION.md`、`N10/kaggle-v1/output-validation.json`、`N10/POSTPROCESSING-AUDIT.md`。
 - N10 输出 SHA 与 N02、N08 FAST_COMMIT 输出完全相同：三个公开 ID 都写 `gpt-5.5`。这是共享占位逻辑的证据，不是模型质量证据。
 - N07 路径修复＋200 条官方训练文本 rehearsal v1 已私有推送并为 `QUEUED`；N08 full-path rehearsal v1 仍 `QUEUED`。两者目前占用两个批处理提交位，N10 full-path、N09 EOS audit、N05/N06 rehearsal 仍未推送。队列详情见 `FULLPATH_REHEARSAL_QUEUE.csv`。
 - N10 日志还出现 GGML loader 的 CUDA driver/runtime mismatch，但独立 `ntl-segrun` + CUDA 13 的单段 smoke 随后通过；完整 GLM 分段执行仍未验证。该错误保留为兼容性风险。

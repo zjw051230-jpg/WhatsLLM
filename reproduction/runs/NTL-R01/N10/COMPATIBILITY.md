@@ -17,4 +17,4 @@
 - 2026-12-06 09:46 CST：N10 完整路径 rehearsal 候选已在 `deploy-rehearsal/` 准备好，SHA `a4024427e90df944f62450c9f940f1973fc302d5a066829165ac9c569d82d51d`。只在 cell 3 插入 deterministic 200 条 train-text 查询，其它模型和预测单元不变；V1 最多覆盖 80 行，足以达到 50 行阈值。它会产生 NO_SCORE 运行证据。因 N10 v1 与 N08 rehearsal 已占满 Kaggle 两个 batch GPU session 槽，该包尚未推送。构建脚本和审计见 `local-assessment/prepare_fullpath_rehearsal.py`、`fullpath-rehearsal-package-audit.json`。
 - 2026-12-06 09:56 CST：v1 仍 `QUEUED`、日志/输出仍为空；没有新的运行证据。full-path rehearsal 候选继续待 session slot，状态总表在 `../FULLPATH_REHEARSAL_QUEUE.csv`。
 
-- 2026-12-06 10:43 CST：v1 转为 `COMPLETE`，日志与 Parquet 已下载。`FAST_COMMIT True` 产出 3 行固定 `gpt-5.5` 占位；单段 Flash GPU smoke、PB115 合成 smoke、Stage 3 不变量 smoke 均完成。没有完整 N10 预测或评分，验收结论见 [Kaggle v1 验收](kaggle-v1/VALIDATION.md)。
+- 2026-12-06 10:43 CST：v1 转为 `COMPLETE`，日志与 Parquet 已下载。`FAST_COMMIT True` 产出 3 行固定 `gpt-5.5` 占位；单段 Flash GPU smoke 和 PB115 合成 smoke 完成。日志虽打印 Stage 3 smoke marker，源码审计确认该 fast 分支只测 Residual 有限值与 `fable_return` 长度，不覆盖 Stage 3 不变量；详见 [Kaggle v1 验收](kaggle-v1/VALIDATION.md) 与 [Stage 3 审计](POSTPROCESSING-AUDIT.md)。没有完整 N10 预测或评分。

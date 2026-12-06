@@ -8,7 +8,7 @@
 - `ntl-segrun` 对 GLM runner 与 CUDA 13 库的检查通过，清单识别 6 个 Flash 与 19 个 GLM 分段。只执行 Flash 第 0 段 `[0,8)`（45 层中的前 8 层）：3 条文本、397 token 行、3/3 文本处理；加载 25.5 秒、计算 39.9 秒。没有完整运行 25 个似然分段。
 - 日志里几次 `ggml_cuda_init` 报告 CUDA driver/runtime 版本不兼容；后续独立的 `ntl-segrun` CUDA 13 单段 smoke 却成功。故此 smoke 只证明指定 runner/分段路径能执行，不能推断所有 GGML loader 路径都兼容。
 - PB115 合成端到端 smoke 输出形状 `(5, 18)`：`tp18=10.0140681479`、`w18=0.1497892742`、`tp3=5.2384205701`、`w3=0.2290766814`、`hybrid_alpha=0.5`。这些为合成输入结果，不是模型精度。
-- Residual、All-GLM-Out Guard 与排版不变量的 3 个合成 smoke 通过。没有在真实测试数据上运行这些完整评分阶段。
+- 日志出现 `Residual, All-GLM-Out Guard & Typographic Invariants commit smoke ok: 3`。源码显示 FAST_COMMIT 的 `else` 分支只检查 Residual 对 3 行零 logits 输入产生有限值，并检查 `fable_return` 返回长度；没有运行 sibling odds、实际 GLM guard 转换、排版修正、收缩词处理或冲突去重。详细边界见 [N10 Stage 3 审计](../POSTPROCESSING-AUDIT.md)。
 
 ## 输出验收
 
@@ -31,5 +31,5 @@ Parquet 的 SHA 和逐行值均与 N02、N08 的快速预览产物相同。这�
 ## 结论
 
 - 可见预览文件：`PASS`。
-- 指定组件 smoke：`PASS_WITH_KNOWN_RISK`；GGML loader 另有 CUDA driver/runtime 警告，且只跑了一个 Flash 分段。
+- 指定组件 smoke：`PASS_WITH_KNOWN_RISK`；GLM runner 单段 GPU 与 PB115 合成头 smoke 通过，但 GGML loader 有 CUDA driver/runtime 警告。Stage 3 只有基础 Residual/helper 检查，不能视为 Stage 3 不变量通过。
 - **完整 N10 复现：`INCONCLUSIVE`。** 没有运行完整 ensemble、完整 GLM 似然、真实 test 的 PB115/Stage 3 融合或有标签评分；没有比赛分数。此 v1 的 `COMPLETE` 只表示 Kaggle Notebook 进程结束。

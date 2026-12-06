@@ -1,0 +1,33 @@
+{
+  "experiment": "N10 Stage-3 selected control-flow checks using synthetic rows",
+  "scope": "Reproduces selected source logic on constructed values; does not execute cell 36, train the full residual, predict real queries, or estimate score/incident rate.",
+  "source": {
+    "notebook_sha256": "4548fd995a2344f59b5c77a0012bc9d76f018898e238a25ec2361943177f2402",
+    "cell36_sha256": "56dade012b005546891c7c94d16a049dab2026debbf16e68362fd861f75709d9",
+    "train_csv_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "script_sha256": "cdcdf3b30a225663bbe3598acbb2836e1007521e4d6de69512e2734e7d336519"
+  },
+  "cases": {
+    "composite_spaced_dash_and_curly_quotes": {
+      "joint_allowed_mass_zero": true,
+      "fallback_label": "glm-5.3",
+      "fallback_violates_curly_rule": true
+    },
+    "glm_guard_not_applied_to_late_typography": {
+      "initial_v1_glm_mask": true,
+      "label_before_typography": "glm-5.3",
+      "label_after_typography": "gpt-5.5",
+      "protected_label_changed": true
+    },
+    "non_glm_to_glm_residual_update": {
+      "initial_label": "gpt-5.5",
+      "residual_label": "glm-5.3",
+      "update_allowed": true
+    },
+    "sibling_label_vs_probability": {
+      "probability_argmax": "gpt-5.5",
+      "hard_label": "gpt-5.6-luna",
+      "disagree": true
+    }
+  }
+}

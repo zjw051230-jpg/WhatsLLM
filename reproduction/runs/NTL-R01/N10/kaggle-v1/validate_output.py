@@ -62,7 +62,7 @@ def main() -> None:
         ),
         "glm_runner_segment_smoke_confirmed": "V1 checks OK: ntl-glm-prefix-ab binary + CUDA 13 libs" in text,
         "pb115_synthetic_smoke_confirmed": "PB115 end-to-end smoke ok" in text,
-        "stage3_synthetic_smoke_confirmed": "Residual, All-GLM-Out Guard" in text,
+        "stage3_basic_helper_smoke_marker_found": "Residual, All-GLM-Out Guard" in text,
     }
 
     peers = {}
@@ -102,7 +102,7 @@ def main() -> None:
             "visible_preview_artifact_gate": "PASS",
             "compatibility_smokes": "PASS_WITH_KNOWN_RISK",
             "full_n10_reproduction": "INCONCLUSIVE",
-            "scope": "FAST_COMMIT wrote three gpt-5.5 placeholders. One Flash segment GPU smoke, a synthetic PB115 head smoke, and a Stage 3 invariant smoke completed; the complete 25-segment likelihood and full ensemble did not run. No competition score was produced.",
+            "scope": "FAST_COMMIT wrote three gpt-5.5 placeholders. One Flash segment GPU smoke and a synthetic PB115 head smoke completed. The Stage 3 log marker covers only a finite Residual output and fable_return length check, not the sibling/typographic branches. The complete 25-segment likelihood and full ensemble did not run. No competition score was produced.",
         },
         "checks": checks,
         "artifact": {
@@ -117,7 +117,7 @@ def main() -> None:
         "component_smokes": {
             "glm": "The log inventories 6 Flash + 19 GLM segments. ntl-segrun processed one Flash segment [0,8) of 45 layers for 3 texts / 397 rows; load 25.5s, compute 39.9s. CUDA 13 library and runner checks passed. Separate ggml loader attempts emitted a driver/runtime mismatch warning; that path is not cleared by this smoke.",
             "pb115": "Synthetic end-to-end shape (5,18); tp18=10.0140681479, w18=0.1497892742, tp3=5.2384205701, w3=0.2290766814, hybrid_alpha=0.5. These are synthetic smoke values, not a score.",
-            "stage3": "Three synthetic Residual / All-GLM-Out Guard / typographic-invariant cases completed.",
+            "stage3": "FAST_COMMIT's else branch checked finite Residual output for three public rows and fable_return output length only. It did not exercise sibling odds, GLM guard transitions, typography, contraction adjustment, or deduplication.",
         },
         "evidence": {
             "official_test_sha256": sha256(OFFICIAL / "test.csv"),
