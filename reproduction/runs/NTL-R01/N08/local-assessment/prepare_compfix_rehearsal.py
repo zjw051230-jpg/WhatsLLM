@@ -96,7 +96,16 @@ def main() -> None:
     magic, code = comp_cell.split("\n", 1)
     start = code.index("def find_checkpoint(")
     stop = code.index("\n\n\ndef load_truncated_decoder", start)
-    patched_code = code[:start] + NEW_FIND_CHECKPOINT.rstrip() + code[stop:]
+    original_finder = code[start:stop]
+    original_sort_line = next(
+        line for line in original_finder.splitlines()
+        if line.strip().startswith("for cfg in sorted(glob.glob(pattern")
+    )
+    preserved_sort_line = original_sort_line.replace("for cfg in", "for cfg_path in", 1)
+    basic_sort_line = "    for cfg_path in sorted(glob.glob(pattern, recursive=True)):"
+    assert NEW_FIND_CHECKPOINT.count(basic_sort_line) == 1
+    new_finder = NEW_FIND_CHECKPOINT.replace(basic_sort_line, "    " + preserved_sort_line.strip(), 1)
+    patched_code = code[:start] + new_finder.rstrip() + code[stop:]
     ast.parse(patched_code)
     set_source(candidate["cells"][comp_index], magic + "\n" + patched_code)
 
@@ -168,6 +177,7 @@ def main() -> None:
         "model_weights_and_blend_weight_changed": False,
         "prediction_math_changed": False,
         "source_diff_scope": "Only the checkpoint-resolution helper and its environment handoff differ from the completed rehearsal candidate.",
+        "original_checkpoint_glob_sort_order_preserved": preserved_sort_line.strip() in new_finder,
         "local_static_checks": {
             "changed_cells_only_expected": diff_cells == [comp_index, runner_index],
             "modified_comp_stack_python_parses": True,
@@ -175,6 +185,7 @@ def main() -> None:
             "weighted_checkpoint_selected": True,
             "explicit_pinned_qwen3_path_selected": True,
             "infer_invocation_and_comp_weight_remain_unchanged": True,
+            "original_checkpoint_glob_sort_order_preserved": preserved_sort_line.strip() in new_finder,
         },
         "pushed": False,
         "scoring_status": "NO_SCORE; deterministic official training sample may overlap prefit assets",

@@ -15,6 +15,8 @@ N10 v1 走 `FAST_COMMIT`，因此 cell 36 的完整分支 `if not FAST_COMMIT an
 
 复跑脚本 `local-assessment/run_postprocessing_synthetic_audit.py` 校验了源代码片段并重现前三类控制流边界，机器可读结果为 `local-assessment/postprocessing_synthetic_audit.json`。这证明逻辑上存在这些边界，不说明它们在隐藏 test 的出现率或分数影响。
 
+2026-12-06 14:14 CST 使用 N09 MPS 环境再次运行同一合成审计，四项输出保持一致：复合排版禁用集无交集时 fallback 标签可能违反另一排版规则；晚于 GLM guard 的排版逻辑可能改变受保护标签；Residual 可以让非 GLM 行转入 GLM；sibling hard label 可与当前概率 argmax 不一致。复跑没有使用真实查询标签、没有计算分数或频率。
+
 ## 对复现验收的影响
 
 - N10 兼容 v1 的单段 GLM GPU smoke 和 PB115 合成头 smoke 仍是有效的局部运行证据。

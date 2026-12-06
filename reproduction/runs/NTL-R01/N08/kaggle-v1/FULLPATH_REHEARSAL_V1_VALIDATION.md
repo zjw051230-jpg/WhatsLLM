@@ -37,7 +37,9 @@ Stage 1 stack、V1 和 final Parquet SHA-256 依次为：`dbbaec99e368303983c0a2
 
 同一 Notebook 的说明单元写着 `--comp_w 0.0`，但实际推理命令明确传入 `--comp_w 0.15`。本次以实际执行单元和运行日志为准，按 0.15 记账；该文档/代码不一致也一并保留为源码发现。
 
-下一步保留原 Notebook 和预测/融合算法，在独立修复副本中让 checkpoint 定位器跳过无权重目录，并优先选用主 Notebook 已验证的 Qwen3 8B base 挂载。该候选已在本机准备并通过 AST/源码 diff 与合成路径行为检查：只改 `comp_stack.py` checkpoint resolver 和传给子进程的 `B8` 路径，原 `--comp_w 0.15` 与推理 cell 不变；SHA `eb5c53a2e457b2dfcd7d40559a1d5e75ba3fe05e4baa1d4e5ec8b1bd39cc6bca`。准备脚本和审计见 [`prepare_compfix_rehearsal.py`](../local-assessment/prepare_compfix_rehearsal.py) 与 [`compfix-rehearsal-package-audit.json`](../local-assessment/compfix-rehearsal-package-audit.json)。N07 与 N10 当前占满 Kaggle batch GPU 会话位，故该候选尚未推送；空位释放后再私有复跑同一 200 行样本。必须检查 comp 子进程成功、stack logits 有限且行列/标签顺序一致，并确认其与原目标权重相同后，才能把该成员改记为通过。若模型来源中没有可用权重，应把它作为外部资产阻塞单独记录，不能静默删除 0.15 权重。
+下一步保留原 Notebook 和预测/融合算法，在独立修复副本中让 checkpoint 定位器跳过无权重目录，并优先选用主 Notebook 已验证的 Qwen3 8B base 挂载。该候选已在本机准备并通过 AST/源码 diff 与合成路径行为检查：只改 `comp_stack.py` checkpoint resolver 和传给子进程的 `B8` 路径，原 `--comp_w 0.15` 与推理 cell 不变；SHA `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`。准备脚本和审计见 [`prepare_compfix_rehearsal.py`](../local-assessment/prepare_compfix_rehearsal.py) 与 [`compfix-rehearsal-package-audit.json`](../local-assessment/compfix-rehearsal-package-audit.json)。N07 与 N10 当前占满 Kaggle batch GPU 会话位，故该候选尚未推送；空位释放后再私有复跑同一 200 行样本。必须检查 comp 子进程成功、stack logits 有限且行列/标签顺序一致，并确认其与原目标权重相同后，才能把该成员改记为通过。若模型来源中没有可用权重，应把它作为外部资产阻塞单独记录，不能静默删除 0.15 权重。
+
+本机复核记录（2026-12-06 14:13 CST）：使用 `reproduction/.venvs/ntl-r01-n09-mps/bin/python` 重新执行工件验收，Stage1/V1/Stage3 控制流、最终 Parquet 结构和远端拉回的单元源码一致性均通过；这只是对 Kaggle 已生成结果的本地复核，不是本机重新跑模型。compfix 准备脚本再次通过配置陷阱跳过、带权重目录选择、固定 B8 和原 glob 顺序检查。
 
 ## 验收结论
 

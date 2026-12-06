@@ -157,5 +157,7 @@
 - N08 full-path rehearsal v1 已 `COMPLETE`，耗时 5,693 秒。资源预检 35/35 sources、9/9 models 通过；Stage 1、V1（60/60 Flash 与 GLM-5.3）、Stage 3 和输出结构均通过。关键未解决项是 `comp_stack` 以 0.15 权重启动后选到仅有配置的 Qwen3 `base_config`，模型权重加载失败；主 infer 跳过该成员。不能判定全成员复现通过；剩余主阶段和输出完整。详情见 N08 rehearsal 验收报告，后续需在私有副本修复路径选择并复跑。
 - 13:35 CST 推送 N10 full-path rehearsal v1（private/GPU，200 条官方 train 文本）；13:36 首次状态 `RUNNING`。N07 同时仍 `QUEUED`。N10 尚无阶段日志或输出；继续只读轮询，不提交第三个 GPU kernel。
 
-- 13:41 CST 状态刷新：N07 已从 `QUEUED` 转 `RUNNING`，N10 rehearsal 仍 `RUNNING`；两份普通 logs 查询均为空，暂无远端阶段证据。N08 comp_stack checkpoint 修复候选已本机审计通过但未推送，等待一个 GPU session 空位。
+- 13:41 CST 状态刷新：N07 已从 `QUEUED` 转 `RUNNING`，N10 rehearsal 仍 `RUNNING`；两份普通 logs 查询均为空，暂无远端阶段证据。两个 batch GPU 槽位已占满。
 - 13:50 CST 复核：N07/N10 仍运行，logs 空；N02/N03/N05/N06 候选包 SHA 和私有 GPU metadata 均复核通过。N06 仅 400 行草案能满足 50 行似然门槛。N08 compfix 已本机通过路径行为核验，仍等待 Kaggle 空位。
+- 14:05 CST：N08 compfix 候选再次收敛：保留原 `find_checkpoint` glob 排序，只增加权重文件存在检查和精确 B8 handoff，避免改变其他模型查找顺序。新 SHA `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`，本机模拟路径和 AST 核验通过；因 N07/N10 均运行中，暂未推送。
+- 14:15 CST 状态与本机复核：N07、N10 仍 `RUNNING`，普通 logs 为空。用 N09 MPS 环境重跑 N08 产物验收，stage1/V1/Stage3 控制流与 Parquet 契约为 `PASS`；完整成员仍因 `comp_stack` 失败记 `INCONCLUSIVE`/`NO_SCORE`。重新生成 N08 compfix 后 SHA 未变，路径/AST 检查通过，未推送。M3 Max MPS 可用但本机无 CUDA；N09 已有完整本机 MPS 复现记录，Windows 2080 Ti 当前未接入。另在 N10 活跃 rehearsal 源码中发现 markdown 的 `comp_w=0.15` 与真实执行参数 `comp_w=0.0` 不一致；合成 Stage3 四类边界复核结果与本地报告一致。

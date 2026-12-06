@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 13:41 CST。N08 已 `COMPLETE`；N07 与 N10 已 `RUNNING`；普通日志查询暂时为空。
+状态快照最后更新：2026-12-06 14:15 CST。N08 已 `COMPLETE`；N07 与 N10 已 `RUNNING`；普通日志查询暂时为空。
 
 ## 逐项启动门槛
 
@@ -33,3 +33,5 @@ N08 已完成验收；N07 在 13:41 从 `QUEUED` 转为 `RUNNING`，N10 full-pat
 - Kaggle 只读状态：N07、N10 均仍 `RUNNING`；两份普通日志查询为空，暂无阶段遥测。
 - 重新核对 N02/N03/N05/N06 未提交候选的 notebook SHA、metadata slug 与 `private=true`/`GPU=true`：均与各自 package audit 一致。N02/N03/N05 为 200 行、V1 `max-cover=0.40`（容量上限 80）；N06 只有 400 行版能通过 50 行门槛（`max-cover=0.15`，容量 60）。N05 仍只代表 latest fallback，目标历史 V12 受 403 阻塞。
 - N08 checkpoint 修复副本已本地通过 Python 语法、预期 cell diff、config-only decoy 跳过、带权重目录选择、显式 B8 选择和 `comp_w=0.15` 保留检查；SHA 与审计文件一致。当前 N07/N10 占满两个 batch 会话位，尚未推送。
+- 14:05 CST 补充：N08 compfix 包已保留原 checkpoint glob 排序，并仅增加 weight-file 筛选和 B8 路径固定；最终本地候选 SHA `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`。
+- 14:15 CST 补充：N07/N10 状态和空日志已复核；N08 工件验收、compfix 路径模拟均在 M3 Max 的 N09 MPS Python 环境复跑通过。该工作区本机没有 CUDA，完整 CUDA rehearsal 仍由 Kaggle T4 承担；N09 另有已经完成的 MPS 全融合记录。N10 活跃候选执行参数的 `comp_w=0.0` 与说明中的 `0.15` 不一致，详见 N10 README。
