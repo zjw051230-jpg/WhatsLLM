@@ -58,3 +58,5 @@ Notebook 分成已有分类栈和新增 GLM 似然阶段。作者说明 GLM-5.3 
 ## Kaggle full-path rehearsal v1
 
 2026-12-06 10:43 CST，N10 compatibility v1 完成后释放一个批处理位，随后私有推送 `zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200` v1 成功。推送前核验 SHA 为 `7742796e8e9cddef6de5f05727fac15d2157f00deeea6ac65f93958d885aba62`，metadata 为 Private、NvidiaTeslaT4，Notebook 共 63 个单元；Kaggle 当前状态 `QUEUED`，尚无运行日志。它将使用 200 条官方训练文本、最多 60 条进入 Stage2，结果仅为 NO_SCORE 执行证据。候选清单见 [`FULLPATH_REHEARSAL_QUEUE.csv`](../FULLPATH_REHEARSAL_QUEUE.csv)。
+
+同一时段尝试只读回拉刚推送的 `/1` 源码，Kaggle `GetKernel` API 返回 `403 Forbidden`。不继续重试；本机 SHA 和 push 成功记录仍在。该 403 只阻断远端源文件回读核验，不改变已接受的 kernel，也不表示其挂载数据不可访问。

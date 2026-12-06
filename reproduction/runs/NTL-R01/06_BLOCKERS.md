@@ -137,3 +137,4 @@
 - N10 输出 SHA 与 N02、N08 FAST_COMMIT 输出完全相同：三个公开 ID 都写 `gpt-5.5`。这是共享占位逻辑的证据，不是模型质量证据。
 - N07 路径修复＋200 条官方训练文本 rehearsal v1 已私有推送并为 `QUEUED`；N08 full-path rehearsal v1 仍 `QUEUED`。两者目前占用两个批处理提交位，N10 full-path、N09 EOS audit、N05/N06 rehearsal 仍未推送。队列详情见 `FULLPATH_REHEARSAL_QUEUE.csv`。
 - N10 日志还出现 GGML loader 的 CUDA driver/runtime mismatch，但独立 `ntl-segrun` + CUDA 13 的单段 smoke 随后通过；完整 GLM 分段执行仍未验证。该错误保留为兼容性风险。
+- N07 rehearsal v1 的 Kaggle `GetKernel` 远端回拉返回 403，停止重试；这只让 push 后的源码回读比对不可用，本地候选 SHA 已记录，远端 kernel 已成功接受并保持排队。
