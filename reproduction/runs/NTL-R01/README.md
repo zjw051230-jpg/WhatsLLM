@@ -5,7 +5,7 @@
 | 编号 | 方案 | 当前重点 |
 |---|---|---|
 | N01 | Lightningv08 Qwen + PB115 + GLM Vote | latest FAST_COMMIT 原 cell34 CPU SVC 预览通过；V22 受限；完整 reader/CUDA/GLM 路径未运行，V1 小样本达不到覆盖门槛 |
-| N02 | Ozertuu Residual Sibling Gating | Kaggle v1 COMPLETE；3 行占位值与本机一致；一个 Flash 段双 T4 GPU smoke 和合成 PB115/Stage3 smoke 通过；200 行全路径候选 v1 于 17:54 CST 推送、18:02 转为 `RUNNING`；18:02 日志/输出仍空，见 `N02/local-assessment/fullpath-rehearsal-package-audit.json` |
+| N02 | Ozertuu Residual Sibling Gating | 既有 Kaggle FAST_COMMIT v1 COMPLETE（3 行占位输出与本机一致，含单段 GPU smoke）；新 200 行 full-path v1 于 17:54 CST 推送、18:02 转为 `RUNNING`，18:17 仍运行且无日志/输出；公开最佳版本 v79 的 30 秒量级日志只覆盖 3 行 smoke 的单个 GLM 层段，双 T4 保存运行总计 285.8 秒，见 `N02/kaggle-v1/PUBLIC_RUN_TIMING_AUDIT.md` |
 | N03 | Areebbb The Model Lineup | Kaggle v1 COMPLETE；3 行 SVC 预览与本机一致；47 个来源、25 个分片挂载检查通过但未运行 GLM；完整推理仍未验证；200 行 full-path 候选已构建、待 Kaggle GPU slot，见 `N03/local-assessment/fullpath-rehearsal-package-audit.json` |
 | N04 | Lightningv08 GLM PB115 | 原 54 特征 member_logp 组件通过训练集 in-sample 数值检查；V52 受限；无测试行 likelihood，完整路径未运行 |
 | N05 | Alex Chilton What Moved the Board | 原 FAST_COMMIT 简化 SVC 预览本机通过；LR54/LR115 有标签五折诊断；200 行 full-path rehearsal 包已构建、待 Kaggle session slot；当前完整集成仍因本机 CUDA/附件缺失阻塞 |
