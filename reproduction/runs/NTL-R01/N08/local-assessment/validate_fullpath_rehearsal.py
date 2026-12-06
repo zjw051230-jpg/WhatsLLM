@@ -100,6 +100,35 @@ def main() -> None:
         "comp_stack_skipped_by_main_infer": "COMP SKIPPED: no stack output" in log_text,
     }
 
+    invariant_rules = {
+        "spaced_em_dash": (
+            lambda text: " — " in text,
+            lambda text, label: " — " in text and label not in {
+                "claude-opus-4-6", "claude-opus-5", "glm-5.3", "glm-5.3-flash"
+            },
+        ),
+        "curly_apostrophe": (
+            lambda text: "’" in text,
+            lambda text, label: "’" in text and (label.startswith("claude-") or label.startswith("glm-")),
+        ),
+        "em_dash": (
+            lambda text: "—" in text,
+            lambda text, label: "—" in text and label.startswith("gemini-"),
+        ),
+    }
+    invariant_diagnostics = {}
+    for stage, frame in frames.items():
+        rows = []
+        for text, label in zip(expected.text.fillna("").astype(str), frame.model.astype(str)):
+            rows.append((text, label))
+        invariant_diagnostics[stage] = {
+            rule: {
+                "triggered_rows": sum(trigger(text) for text, _ in rows),
+                "violating_predictions": sum(violates(text, label) for text, label in rows),
+            }
+            for rule, (trigger, violates) in invariant_rules.items()
+        }
+
     final_sha = contract_checks["final"]["sha256"]
     output_checks = {
         "final_verification_rows": final_verify.get("rows") == 200,
@@ -141,6 +170,10 @@ def main() -> None:
             "v1_full_likelihood_gate": v1_checks,
             "log_evidence": log_checks,
             "final_artifact_contract": output_checks,
+        },
+        "stage3_typography_diagnostic": {
+            "counts_by_stage": invariant_diagnostics,
+            "scope": "Text and predicted labels only; no reference labels or accuracy calculation.",
         },
         "status": {
             "stage1_v1_stage3_control_flow": "PASS" if core_ok and v1_ok and logs_ok else "FAIL",

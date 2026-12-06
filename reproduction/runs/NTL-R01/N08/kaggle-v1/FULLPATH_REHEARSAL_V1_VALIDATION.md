@@ -21,6 +21,8 @@
 
 Stage 1 stack、V1 和 final Parquet SHA-256 依次为：`dbbaec99e368303983c0a2da928e5ea70235fb44d984eded4cc373a935c767a8`、`1a392059ec48358423dd169c4c9ad2bf654841f7b1b126e3cfd056e64527a109`、`c119efd244e26a77e61581d307f502f5c9d7373ef0d251862279db66990ee097`。运行日志 SHA-256：`2e2a5d4f29b5cdecdf887b128d50554f12c482a21389546c9b72d002e03c4b97`。
 
+另按源码中三条排版限制检查了这 200 行的输入文本和各阶段硬标签（不读取参考标签）：spaced em-dash 触发 7 行、curly apostrophe 44 行、em-dash 79 行；Stage 1、V1、final 三份预测在这些触发条件下都没有观测到违规标签。因而本次 Stage 3 的 0 次 invariant 修正与样本统计一致；这只能说明这 200 行没有触发实际改写，不排除此前合成审计发现的规则交互边界。
+
 ## 运行耗时与模型间迹象
 
 - 整个 Notebook wall time 为 5,693 秒；作者设置的 Stage 1 总计日志为 4,089 秒，V1 自报 1,337 秒。不能把“发现两张 T4”理解为 200 行任务几十秒即可完成：这次完整 rehearsal 实测约 95 分钟，而且 `comp_stack` 的 1,713 秒失败尝试也计入其中。

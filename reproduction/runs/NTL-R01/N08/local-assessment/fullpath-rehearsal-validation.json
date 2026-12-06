@@ -75,6 +75,53 @@
       "stage1_to_final_changed_rows": 4
     }
   },
+  "stage3_typography_diagnostic": {
+    "counts_by_stage": {
+      "stage1": {
+        "spaced_em_dash": {
+          "triggered_rows": 7,
+          "violating_predictions": 0
+        },
+        "curly_apostrophe": {
+          "triggered_rows": 44,
+          "violating_predictions": 0
+        },
+        "em_dash": {
+          "triggered_rows": 79,
+          "violating_predictions": 0
+        }
+      },
+      "v1": {
+        "spaced_em_dash": {
+          "triggered_rows": 7,
+          "violating_predictions": 0
+        },
+        "curly_apostrophe": {
+          "triggered_rows": 44,
+          "violating_predictions": 0
+        },
+        "em_dash": {
+          "triggered_rows": 79,
+          "violating_predictions": 0
+        }
+      },
+      "final": {
+        "spaced_em_dash": {
+          "triggered_rows": 7,
+          "violating_predictions": 0
+        },
+        "curly_apostrophe": {
+          "triggered_rows": 44,
+          "violating_predictions": 0
+        },
+        "em_dash": {
+          "triggered_rows": 79,
+          "violating_predictions": 0
+        }
+      }
+    },
+    "scope": "Text and predicted labels only; no reference labels or accuracy calculation."
+  },
   "status": {
     "stage1_v1_stage3_control_flow": "PASS",
     "output_contract": "PASS",
