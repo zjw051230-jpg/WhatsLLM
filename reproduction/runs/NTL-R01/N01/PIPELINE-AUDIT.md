@@ -40,6 +40,8 @@ reproduction/.venvs/ntl-r01-n09-mps/bin/python reproduction/runs/NTL-R01/N01/min
 
 **组件状态：PASS_WITH_KNOWN_RISK。完整 N01/V22 或 latest 复现状态：INCONCLUSIVE。** 本次无模型评分、无隐藏测试推理、无正式竞赛提交。
 
+随后对 cell 34 的同一字符级 TF-IDF + LinearSVC 参数做了 5 组 `prompt_id` 分组 OOF，词表每折仅在训练组上拟合。18 类 accuracy/balanced accuracy 均值为 0.2939/0.2938、macro-F1 为 0.2839；这是可解释的低成本本地参考线，不代表 N01 主系统或 V22。完整方法、输入 hash 与限制见 [`local-assessment/CHAR_SVC_GROUP_CV.md`](local-assessment/CHAR_SVC_GROUP_CV.md)。
+
 ## 远端下一步门槛
 
 私有部署目录已备好但未推送。最近一次只读平台记录（06:24 CST）显示 N02/N03 任务处于 `QUEUED`；父任务确认两个 Kaggle GPU 槽位仍满。本轮没有再查询或改动队列。恢复完整远端执行前，至少要有可用 GPU 槽位、全部模型/数据附件挂载成功，以及能使私有重放显式避开 FAST_COMMIT 的可审计 rehearsal harness。单独 `kaggle kernels push` 配合当前 3 行 test 会得到 CPU 预览结果；不能将其作为原模型运行。不得把格式 proof 或预览行结果记为分数复现。

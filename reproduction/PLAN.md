@@ -103,3 +103,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 11:40 CST：N08 rehearsal 已排队约 120 分钟，N07 约 57 分钟；两者仍 `QUEUED`、普通 logs 为空。保持原 kernel；候选包就绪核对和 N05 本地分组敏感性结果已推送，继续监控。
 - 2026-12-06 11:54 CST：N08 full-path rehearsal 首次确认 `RUNNING`，N07 仍 `QUEUED`。普通 N08 logs 目前为空，尚无挂载预检、Stage 1/GLM/V1 行数或输出事件；保持轮询，不预判阶段结果。
 - 2026-12-06 11:58 CST：补充 N05 LR54/LR115 五组 OOF 的 18 类逐类召回敏感性：Gemini 3.1 Pro Preview、Claude Opus 5、GLM-5.3 Flash 平均增益最大（+18.0/+10.7/+8.3 个百分点）；GPT-5.6 Sol 五组均下降，Claude Fable 5 均值下降 2.15 个百分点。此结果复用同一批样本的五种分组折分，不是置信区间或完整 N05 评分。脚本、JSON 和报告均在 `N05/local-assessment/`。同时刷新 Kaggle：N08 仍 `RUNNING` 且普通日志为空；N07 仍 `QUEUED`，没有新运行阶段证据。
+- 2026-12-06 12:05 CST：N01 latest fallback 的 cell 34 字符级 TF-IDF + LinearSVC 组件完成五组 `prompt_id` 分组 OOF：accuracy/balanced accuracy 均值 0.2939、macro-F1 0.2839，组间无重叠且词表只在训练折拟合。不是 N01 六读者/GLM 主系统分数，历史 V22 仍 unavailable。报告与复跑脚本/JSON 在 `N01/local-assessment/`。Kaggle 同时刷新为 N08 `RUNNING`（普通日志仍空）、N07 `QUEUED`。
