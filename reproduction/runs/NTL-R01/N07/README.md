@@ -53,10 +53,14 @@ Notebook 分成已有分类栈和新增 GLM 似然阶段。作者说明 GLM-5.3 
 
 ## 后续执行准备
 
-纯路径修复的私有包已准备但 Kaggle 推送碰到两批 GPU session 上限。为一次完成路径校验与真实 Stage1/GLM V1 演练，另准备 `deploy-rehearsal/`：包含五个 namespaced 路径修复和 `V1_REHEARSAL_N=200`，归一化回原代码后仅有这六个预期单元差异。200 行最多覆盖 60 行，满足 V1 的 50 行最小门槛；来自官方训练集的输出只验运行，标记 NO_SCORE。验收包与复跑脚本见 `local-assessment/fullpath-rehearsal-package-audit.json` 和 `prepare_fullpath_rehearsal.py`，仍待 GPU slot 释放后私有推送。
+纯路径修复的私有包曾因 Kaggle 批处理 GPU session 上限未启动。之后另准备 `deploy-rehearsal/`：包含五个 namespaced 路径修复和 `V1_REHEARSAL_N=200`，归一化后只有这六个预期单元与原始 Notebook 不同。200 行最多覆盖 60 行，满足 V1 的 50 行最小门槛；训练集文本只验运行，结果标记 NO_SCORE。构建审计见 `local-assessment/fullpath-rehearsal-package-audit.json`。
 
 ## Kaggle full-path rehearsal v1
 
-2026-12-06 10:43 CST，N10 compatibility v1 完成后释放一个批处理位，随后私有推送 `zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200` v1 成功。推送前核验 SHA 为 `7742796e8e9cddef6de5f05727fac15d2157f00deeea6ac65f93958d885aba62`，metadata 为 Private、NvidiaTeslaT4，Notebook 共 63 个单元；Kaggle 当前状态 `QUEUED`，尚无运行日志。它将使用 200 条官方训练文本、最多 60 条进入 Stage2，结果仅为 NO_SCORE 执行证据。候选清单见 [`FULLPATH_REHEARSAL_QUEUE.csv`](../FULLPATH_REHEARSAL_QUEUE.csv)。
+2026-12-06 10:43 CST，N10 compatibility v1 释放批处理位后，私有推送 `zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200` v1 成功。Notebook SHA 为 `7742796e8e9cddef6de5f05727fac15d2157f00deeea6ac65f93958d885aba62`，metadata 为 Private、NvidiaTeslaT4，共 63 个单元。首次观察运行是在 13:41；截至 14:24 仍为 `RUNNING`，普通 logs 和 `kernels output` 都没有阶段信息/文件。训练集文本只作 NO_SCORE 运行排演。候选清单见 [`FULLPATH_REHEARSAL_QUEUE.csv`](../FULLPATH_REHEARSAL_QUEUE.csv)。
+
+### Rehearsal 尾部的 GPU 并行一致性检查
+
+cell 62 在 GLM V1 之后还会对 64 行执行额外的 `q8v5`、`ll8v5` core parity：分别比较原来的双 GPU 路径与各自单 GPU 路径，并写 `v1/core_parity.json` 与逐项日志。它不是生成预测所需的成员，但其子进程和断言仍可能使整个 Notebook 在提交表已写出后才失败。完成验收时要分开记录主 S10/V1 输出和这段诊断。cell 中“np 未导入”的旧注释与当前源码不符，因为代码已在该块内 `import numpy as np`；应以真实异常日志为准，不把注释当作失败证据。
 
 同一时段尝试只读回拉刚推送的 `/1` 源码，Kaggle `GetKernel` API 返回 `403 Forbidden`。不继续重试；本机 SHA 和 push 成功记录仍在。该 403 只阻断远端源文件回读核验，不改变已接受的 kernel，也不表示其挂载数据不可访问。
