@@ -42,3 +42,7 @@
 - N08 rehearsal 使用官方训练文本，验收只看 Stage 1/2/3 是否真实运行、输出 ID/标签与 `v1/report.json`；绝不从这些行计算可信分数。完整运行尚未开始，N08 仍未达到“完整推理通过”。
 
 2026-12-06 09:56 CST 只读刷新：rehearsal v1 仍 `QUEUED`，logs/output 为空，没有新的阶段或 GPU 执行证据。
+
+## 2026-12-06 11:54 CST 运行状态更新
+
+`zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200` 首次确认状态为 `RUNNING`。普通 logs 查询仍为空，暂时没有来源预检、Stage 1、V1 实际处理行数、Stage 3 或 Parquet 产物证据；继续只读轮询。该 200 行 rehearsal 使用官方训练文本，仍标记 `NO_SCORE`。

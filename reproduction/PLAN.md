@@ -101,3 +101,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 11:15 CST：尝试对 N07/N08 使用 `kaggle kernels logs -f` 跟随实时日志，两次请求均返回 `500 Internal Server Error`；普通 `status` 仍可用且两者继续 `QUEUED`。停止调用日志流接口，改为定时状态与普通日志快照查询。
 - 2026-12-06 11:22 CST：只读刷新 N07/N08 仍 `QUEUED`、普通 logs 仍为空。N08 入队约 102 分钟，N07 约 39 分钟；没有模型阶段或 GPU 执行证据，也没有对现有任务做变更。
 - 2026-12-06 11:40 CST：N08 rehearsal 已排队约 120 分钟，N07 约 57 分钟；两者仍 `QUEUED`、普通 logs 为空。保持原 kernel；候选包就绪核对和 N05 本地分组敏感性结果已推送，继续监控。
+- 2026-12-06 11:54 CST：N08 full-path rehearsal 首次确认 `RUNNING`，N07 仍 `QUEUED`。普通 N08 logs 目前为空，尚无挂载预检、Stage 1/GLM/V1 行数或输出事件；保持轮询，不预判阶段结果。
