@@ -1,0 +1,51 @@
+{
+  "experiment": "N08/N03 Residual source identity and linked prompt-group OOF evidence",
+  "source_identity": {
+    "N03_notebook": "reproduction/runs/NTL-R01/N03/deploy/0-730-the-model-lineup.ipynb",
+    "N03_cell": 7,
+    "N03_cell_sha256": "6c31639eea341d67debe71e5b9a5eed0bc2d5568edcb6bcf2001946d07640fb4",
+    "N08_notebook": "reproduction/runs/NTL-R01/N08/original/name-that-llm-sibling-odds.ipynb",
+    "N08_cell": 13,
+    "N08_cell_sha256": "abd84557edf5c06d03fce3eab08c2f164a62352d58948aa6409a97302048fb46",
+    "identical_after_trailing_whitespace_trim": true,
+    "only_difference": "N03 source has one extra final newline"
+  },
+  "linked_N03_OOF_evidence": {
+    "metrics_file": "reproduction/runs/NTL-R01/N03/local-assessment/svc_residual_group_cv_metrics_sklearn161.json",
+    "environment": {
+      "python": "3.12.13",
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit_learn": "1.6.1"
+    },
+    "summary": {
+      "base_accuracy": {
+        "mean": 0.2987526244288008,
+        "std": 0.003442598459865721
+      },
+      "base_macro_f1": {
+        "mean": 0.288502168631869,
+        "std": 0.0036390922285380344
+      },
+      "residual_accuracy": {
+        "mean": 0.3172780041990861,
+        "std": 0.004602851711395404
+      },
+      "residual_macro_f1": {
+        "mean": 0.304510467128366,
+        "std": 0.0051047141303779565
+      },
+      "changed_fraction": {
+        "mean": 0.17475608249969124,
+        "std": 0.0018648473348822409
+      },
+      "max_family_logmass_abs_error": {
+        "mean": 4.440892098500626e-16,
+        "std": 0.0
+      }
+    },
+    "scope": "This measures the N03 family Residual on a weak CPU SVC base, not the real N03 S10/full reader logits. It is an isolated component ablation, not a full reproduction or Kaggle score."
+  },
+  "interpretation": "The N03 OOF experiment supplies local component evidence for the same Residual class used by N08, when applied to the N03 experiment's weak FAST_COMMIT SVC logits. It does not evaluate N08's S10 ensemble, V1 GLM prefix decisions, full Stage 3 output, or Kaggle score."
+}
