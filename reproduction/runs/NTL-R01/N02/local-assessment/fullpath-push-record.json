@@ -1,0 +1,43 @@
+{
+  "prepared_at_cst": "2026-12-06 17:53",
+  "target_kernel": "zhangjiaweii/ntl-r01-n02-fullpath-rehearsal-200",
+  "purpose": "Private 200-row full-path runtime rehearsal; NO_SCORE",
+  "notebook_sha256": "a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b",
+  "metadata": {
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "input": "200 deterministic official train texts; no label scoring",
+  "readiness": {
+    "source_change": "Only inserts deterministic rehearsal input before the original FAST_COMMIT gate",
+    "model_weights_parameters_prediction_logic_changed": false,
+    "stage2_minimum_rows": 50,
+    "stage2_max_capacity": 80,
+    "package_audit_pushed": false
+  },
+  "authorization": "User previously instructed that all prepared notebook reproductions may begin.",
+  "gpu_slots_before_push": {
+    "N08_compfix": "COMPLETE; slot released",
+    "N10_fullpath": "RUNNING at 2026-12-06 17:53 CST",
+    "available_batch_slots": 1
+  },
+  "quota": {
+    "limit_gpu_hours": 30,
+    "last_verified_used_gpu_hours": 4.88,
+    "last_verified_remaining_gpu_hours": 25.12,
+    "last_verified_at_cst": "2026-12-06 15:05",
+    "current_quota": "Not available from the configured Kaggle CLI; latest verified figure is stale."
+  },
+  "exact_command": "kaggle kernels push -p reproduction/runs/NTL-R01/N02/deploy-rehearsal",
+  "idempotency_key": "ntl-r01-n02-fullpath-rehearsal-200-v1-a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b",
+  "push_result": "Kernel version 1 successfully pushed; status KernelWorkerStatus.QUEUED observed at 2026-12-06 17:54 CST",
+  "kernel_version": 1,
+  "status_observed_current": "KernelWorkerStatus.RUNNING at 2026-12-06 18:02 CST (first observed QUEUED at 17:54 CST)",
+  "gpu_slots_after_push": {
+    "N02_fullpath": "RUNNING at 18:02 CST",
+    "N10_fullpath": "RUNNING at 18:02 CST",
+    "available_batch_slots": 0
+  }
+}

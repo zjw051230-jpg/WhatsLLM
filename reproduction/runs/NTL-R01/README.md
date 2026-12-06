@@ -5,13 +5,13 @@
 | 编号 | 方案 | 当前重点 |
 |---|---|---|
 | N01 | Lightningv08 Qwen + PB115 + GLM Vote | latest FAST_COMMIT 原 cell34 CPU SVC 预览通过；V22 受限；完整 reader/CUDA/GLM 路径未运行，V1 小样本达不到覆盖门槛 |
-| N02 | Ozertuu Residual Sibling Gating | Kaggle v1 COMPLETE；3 行占位值与本机一致；一个 Flash 段双 T4 GPU smoke 和合成 PB115/Stage3 smoke 通过；完整 25 段推理未运行；200 行全路径候选已构建、待 Kaggle GPU slot，见 `N02/local-assessment/fullpath-rehearsal-package-audit.json` |
+| N02 | Ozertuu Residual Sibling Gating | Kaggle v1 COMPLETE；3 行占位值与本机一致；一个 Flash 段双 T4 GPU smoke 和合成 PB115/Stage3 smoke 通过；200 行全路径候选 v1 于 17:54 CST 推送、18:02 转为 `RUNNING`；18:02 日志/输出仍空，见 `N02/local-assessment/fullpath-rehearsal-package-audit.json` |
 | N03 | Areebbb The Model Lineup | Kaggle v1 COMPLETE；3 行 SVC 预览与本机一致；47 个来源、25 个分片挂载检查通过但未运行 GLM；完整推理仍未验证；200 行 full-path 候选已构建、待 Kaggle GPU slot，见 `N03/local-assessment/fullpath-rehearsal-package-audit.json` |
 | N04 | Lightningv08 GLM PB115 | 原 54 特征 member_logp 组件通过训练集 in-sample 数值检查；V52 受限；无测试行 likelihood，完整路径未运行 |
 | N05 | Alex Chilton What Moved the Board | 原 FAST_COMMIT 简化 SVC 预览本机通过；LR54/LR115 有标签五折诊断；200 行 full-path rehearsal 包已构建、待 Kaggle session slot；当前完整集成仍因本机 CUDA/附件缺失阻塞 |
 | N06 | Alex Chilton All Public What Failed | 输入契约已核实；400 行 full-path rehearsal 包可达 V1 的 50 行门槛，待 Kaggle session slot；没有本机预测或评分 |
 | N07 | Real GLM-5.3 likelihood | pathfix rehearsal v1 完成：S10 + 两个 GLM member 全路径、60/200 入选、双/单卡 parity 全零差异，输出契约通过；NO_SCORE，详见 `N07/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md` |
-| N08 | Sibling Odds | 原 rehearsal `PASS_WITH_KNOWN_RISK`，因 comp_stack 选中 config-only 路径；已私有推送独立 compfix v1 并运行，等待验证；评分边界见 `N08/FULLPATH_AUDIT.md` |
+| N08 | Sibling Odds | compfix v1 已通过完整成员链路和输出验收，`PASS / NO_SCORE`；远端源码与本地候选逐 cell 一致；修复前后 200 行硬标签完全一致；见 `N08/kaggle-v1/FULLPATH_REHEARSAL_COMPFIX_V1_VALIDATION.md` |
 | N09 | Two-stage LoRA | M3 Max MPS 完整融合可重复；clean 外部集 5 prompt / 90 行探索性 accuracy 0.533，new2 高风格风险集 8 prompt / 144 行 0.472；类别平衡降低 clean 集 log loss 但轻微降低 accuracy；SVC OOF 0.43646；可信评分需折内重训 LoRA，见两个外部评估报告与 `N09/local/REPRODUCTION_PATH_AUDIT.md` |
 | N10 | Dual-SVC Residual Refinement Apex | full-path rehearsal v1 正在 Kaggle `RUNNING`；本机 PB115 五组 split OOF 已完成，SVC 对 log-loss/GLM 排序稳定小幅改善，硬分类增益不稳定；结果待远端验收，见 N10/local-assessment/REPORT.md |
 

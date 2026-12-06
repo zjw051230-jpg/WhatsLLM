@@ -37,6 +37,10 @@ cell 33 核对 25 个 3-bit IQ3_XXS GGUF 分段：19 个 GLM-5.3 + 6 个 Flash�
 
 所以，公开页面或预览里的 34 秒不能证明 N02 全量 25 段 GLM 推理也在同一时间内完成。本次实际可核验的 Kaggle v1 是约 408 秒日志的 FAST_COMMIT：一个 Flash 分段 GPU smoke + 合成 PB115/Stage3 smoke，最后仍交付三条占位标签。全量推理需等待竞赛评分路径的证据，包括完整分段计时、实际 Stage1/2 logits、Stage2 report 和非占位最终输出；本次运行没有这些证据。
 
+## Full-path rehearsal v1（2026-12-06）
+
+已将私有 N02 full-path 候选 v1 推送至 `zhangjiaweii/ntl-r01-n02-fullpath-rehearsal-200`（Notebook SHA-256 `a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b`）。候选只在原 FAST_COMMIT 门控前插入固定的 200 行官方训练文本，不改模型权重、参数或预测逻辑；`NO_SCORE`。Kaggle 在 17:54 首次返回 `QUEUED`，18:02 转为 `RUNNING`。18:02 普通日志和 output 快照均为空，当前还没有阶段或完整输出证据。详细推送包、队列与验收门见 `local-assessment/fullpath-push-record.json` 和 `../FULLPATH_REHEARSAL_QUEUE.csv`。
+
 ## 待取得的证据
 
 本次远端 v1 预览 artifact gate 为 PASS，组件 smoke 为 PASS_WITH_KNOWN_RISK，完整 N02 复现为 INCONCLUSIVE。Kaggle 输出核验脚本及 JSON 在 `local-assessment/validate_kaggle_output.py` 与 `kaggle-v1/output-validation.json`；原始日志、smoke 文件和提交表均在 `kaggle-v1/output/`。作者分数、公开历史分数与本地复现分数仍分别记录；正式竞赛提交仍未进行。

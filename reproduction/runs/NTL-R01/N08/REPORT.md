@@ -33,3 +33,7 @@ N08 的完整评分路径意图为每个测试 ID 生成一个模型标签，并
 ## Kaggle v1 后续状态
 
 2026-12-06 08:14 CST，本人账号下的 `zhangjiaweii/ntl-r01-n08-compat` 查询为 `RUNNING`，当时尚无日志。08:20 CST 已 `COMPLETE`；输出工件、输入预检、单段 Flash GPU smoke 和 FAST_COMMIT 范围已完成验收，见 [`kaggle-v1/VALIDATION.md`](kaggle-v1/VALIDATION.md)。可见预览验收通过不代表完整 N08 推理或评分。
+
+## 2026-12-06 compfix full-path 结果
+
+独立 compfix rehearsal v1 已完成 `comp_stack` checkpoint 兼容修复和全路径验收，所有声明成员正常结束、最终输出契约通过，状态 `PASS / NO_SCORE`。详细阶段日志、候选源码 identity、时间、hash 与修复前后硬标签比较见 [`kaggle-v1/FULLPATH_REHEARSAL_COMPFIX_V1_VALIDATION.md`](kaggle-v1/FULLPATH_REHEARSAL_COMPFIX_V1_VALIDATION.md)。该工程验收仍不提供隐藏测试或可信准确率。
