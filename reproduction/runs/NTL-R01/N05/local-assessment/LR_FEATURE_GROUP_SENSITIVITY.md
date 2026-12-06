@@ -30,6 +30,12 @@
 
 脚本：`run_cell15_group_sensitivity.py`。OOF 概率、fold labels 和输入 hash：`lr_feature_group_sensitivity_oof.npz`、`lr_feature_group_sensitivity.json`。
 
+## 类别召回拆解
+
+在相同五组 OOF 预测上补充逐类别召回率汇总。18 类中有 7 类在五个 split seed 全部上升：Claude Opus 4.6、Claude Opus 5、Gemini 3.1 Pro Preview、Gemini 3.6 Flash、GLM-5.3、GLM-5.3 Flash、GPT-5.6 Terra。GPT-5.6 Sol 是唯一五组全部下降的类别；Claude Fable 5 平均下降约 2.15 个百分点，只有一个 seed 上升。最大平均增益依次为 Gemini 3.1 Pro Preview（+18.0 个百分点）、Claude Opus 5（+10.7）、GLM-5.3 Flash（+8.3）。
+
+这说明总体改善并非每个标签都受益，尤其要留意 GPT-5.6 Sol 与 Claude Fable 5 的召回损失。类别支持数差异较大，稀有类别的绝对波动可能更大；这仍是同一批样本的五种分组切分，不是独立重复或置信区间。可复跑脚本为 `analyze_lr_feature_class_deltas.py`，逐类数值见 `lr_feature_class_recall_sensitivity.json`。
+
 复跑命令：
 
 ```sh

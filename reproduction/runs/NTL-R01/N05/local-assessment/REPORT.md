@@ -74,3 +74,5 @@ N05 cell 40 与 N01 cell 34、N03 cell 31 的 SHA-256 相同，预测的三行 `
 ## LR54/LR115 分组切分敏感性
 
 cell 15 的轻量头另外用 5 个 shuffled `GroupKFold(prompt_id)` seeds 重复计算。LR115 配方相较 LR54 在 18 类 balanced accuracy、macro-F1 和 GLM 二分类 balanced accuracy 上均 5/5 同向改善；完整数值、seed 范围和限制见 [LR 特征分组敏感性报告](LR_FEATURE_GROUP_SENSITIVITY.md)。这仍是局部 PB115 读出头诊断，不代表 N05 全模型集成，也不能单独归因于增加的 61 个 paired 特征，因为源码同时改变了 LR 正则参数。
+
+逐类拆解显示，Gemini 3.1 Pro Preview、Claude Opus 5、GLM-5.3 Flash 是平均召回提升最大的三类（+18.0、+10.7、+8.3 个百分点）；GPT-5.6 Sol 在五组 split 中都下降，Claude Fable 5 平均下降约 2.15 个百分点。逐类种子范围和限制见同一敏感性报告及 `lr_feature_class_recall_sensitivity.json`。

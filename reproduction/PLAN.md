@@ -102,3 +102,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 11:22 CST：只读刷新 N07/N08 仍 `QUEUED`、普通 logs 仍为空。N08 入队约 102 分钟，N07 约 39 分钟；没有模型阶段或 GPU 执行证据，也没有对现有任务做变更。
 - 2026-12-06 11:40 CST：N08 rehearsal 已排队约 120 分钟，N07 约 57 分钟；两者仍 `QUEUED`、普通 logs 为空。保持原 kernel；候选包就绪核对和 N05 本地分组敏感性结果已推送，继续监控。
 - 2026-12-06 11:54 CST：N08 full-path rehearsal 首次确认 `RUNNING`，N07 仍 `QUEUED`。普通 N08 logs 目前为空，尚无挂载预检、Stage 1/GLM/V1 行数或输出事件；保持轮询，不预判阶段结果。
+- 2026-12-06 11:58 CST：补充 N05 LR54/LR115 五组 OOF 的 18 类逐类召回敏感性：Gemini 3.1 Pro Preview、Claude Opus 5、GLM-5.3 Flash 平均增益最大（+18.0/+10.7/+8.3 个百分点）；GPT-5.6 Sol 五组均下降，Claude Fable 5 均值下降 2.15 个百分点。此结果复用同一批样本的五种分组折分，不是置信区间或完整 N05 评分。脚本、JSON 和报告均在 `N05/local-assessment/`。同时刷新 Kaggle：N08 仍 `RUNNING` 且普通日志为空；N07 仍 `QUEUED`，没有新运行阶段证据。
