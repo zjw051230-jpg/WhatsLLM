@@ -141,3 +141,4 @@
 - 11:07 CST 状态复查：N08 rehearsal 入队约 87 分钟、N07 rehearsal 约 24 分钟，两个仍为 `QUEUED`，logs 为空。没有可证明 GPU 推理已经开始的证据；保持两个任务原样等待。
 - 11:15 CST 日志流接口限制：N07、N08 的 `kaggle kernels logs -f` 均返回 HTTP 500；普通 `kaggle kernels status` 仍成功且两者仍排队，普通 logs 无正文。未取消任务，也不重试 stream endpoint；以周期状态查询监控。
 - 11:22 CST 状态刷新：N08 已排队约 102 分钟，N07 约 39 分钟，均无 logs；未看到运行阶段证据。等待已有任务释放 batch slot。
+- 11:40 CST 状态刷新：N08 已排队约 120 分钟，N07 约 57 分钟，仍均无 logs/运行阶段证据。未取消或重推；等待已有任务释放 batch slot。

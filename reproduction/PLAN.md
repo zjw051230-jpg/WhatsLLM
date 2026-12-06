@@ -100,3 +100,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 11:10 CST：对 N02/N03/N05/N06/N07/N08/N10 七个 rehearsal 候选复核 Notebook SHA、Private/GPU metadata 与 V1 最低 50 行门槛，全部通过。N06 只能用 400 行候选（200 行版只有 30 行容量）；N05 只能称为 latest fallback（历史 V12 403）。清单和后续顺序见 [rehearsal 就绪核对](runs/NTL-R01/FULLPATH_REHEARSAL_READINESS.md)。
 - 2026-12-06 11:15 CST：尝试对 N07/N08 使用 `kaggle kernels logs -f` 跟随实时日志，两次请求均返回 `500 Internal Server Error`；普通 `status` 仍可用且两者继续 `QUEUED`。停止调用日志流接口，改为定时状态与普通日志快照查询。
 - 2026-12-06 11:22 CST：只读刷新 N07/N08 仍 `QUEUED`、普通 logs 仍为空。N08 入队约 102 分钟，N07 约 39 分钟；没有模型阶段或 GPU 执行证据，也没有对现有任务做变更。
+- 2026-12-06 11:40 CST：N08 rehearsal 已排队约 120 分钟，N07 约 57 分钟；两者仍 `QUEUED`、普通 logs 为空。保持原 kernel；候选包就绪核对和 N05 本地分组敏感性结果已推送，继续监控。
