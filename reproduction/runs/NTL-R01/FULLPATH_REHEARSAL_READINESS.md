@@ -27,3 +27,9 @@ N08 已完成验收；N07 在 13:41 从 `QUEUED` 转为 `RUNNING`，N10 full-pat
 表中的 60/80 是 `max-cover × query_rows` 的上限，不是 V1 的实际入选承诺。运行时还会根据 token 长度和预算再过滤；必须从运行日志和 `v1/report.json` 核验 `status=applied` 且实际选中至少 50 行，才能说似然阶段确实跑过。若实际不足 50 行，Notebook 会回退 Stage 1，不能通过 full-path gate。
 
 所有 200/400 行查询都来自官方训练文本，预拟合资产也可能见过这些行。它们只用来确认 Stage 1/2/3 控制流、资源挂载、输出结构和运行时间；即使流程跑完也标为 `NO_SCORE`。可评分结论仍要依赖泄漏安全 OOF/独立留出集或 Kaggle 正式隐藏评分。
+
+## 2026-12-06 13:50 CST 本地候选复核
+
+- Kaggle 只读状态：N07、N10 均仍 `RUNNING`；两份普通日志查询为空，暂无阶段遥测。
+- 重新核对 N02/N03/N05/N06 未提交候选的 notebook SHA、metadata slug 与 `private=true`/`GPU=true`：均与各自 package audit 一致。N02/N03/N05 为 200 行、V1 `max-cover=0.40`（容量上限 80）；N06 只有 400 行版能通过 50 行门槛（`max-cover=0.15`，容量 60）。N05 仍只代表 latest fallback，目标历史 V12 受 403 阻塞。
+- N08 checkpoint 修复副本已本地通过 Python 语法、预期 cell diff、config-only decoy 跳过、带权重目录选择、显式 B8 选择和 `comp_w=0.15` 保留检查；SHA 与审计文件一致。当前 N07/N10 占满两个 batch 会话位，尚未推送。

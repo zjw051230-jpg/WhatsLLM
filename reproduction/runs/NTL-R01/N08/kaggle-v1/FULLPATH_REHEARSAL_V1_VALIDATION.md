@@ -28,11 +28,12 @@ Stage 1 stack、V1 和 final Parquet SHA-256 依次为：`dbbaec99e368303983c0a2
 - 整个 Notebook wall time 为 5,693 秒；作者设置的 Stage 1 总计日志为 4,089 秒，V1 自报 1,337 秒。不能把“发现两张 T4”理解为 200 行任务几十秒即可完成：这次完整 rehearsal 实测约 95 分钟，而且 `comp_stack` 的 1,713 秒失败尝试也计入其中。
 - 主六读者（q14v5、q8v5、ll8v5、n14b_clean、q25_14、DeBERTa）、GSQ-27B 与 Native Q8 五折都返回。GSQ 在 200 行上的 hard-label 与已有 blend 一致率为 0.750；Native Q8 五折各 200 行、每折约 38–39 秒，和 blend 一致率为 0.850/0.885/0.890/0.840/0.845；按 0.40 share 融合后有 3/200 个 hard label 改变。这些是同一 rehearsal 上的内部一致性/运行迹象，不是准确率，也不代表样本外增益。
 - V1 开始前的运行估计为 Flash 1,449 秒、GLM-5.3 1,994 秒；实测为 337/1,000 秒。此差异说明 60 行样本上的预算估算偏保守，但样本数量和文本长度改变后不应按这个比值直接外推。
+- token 工作量估计则很接近：估计 8,777 token rows，Flash 与 GLM-5.3 各实际计 8,690（约 −0.99%）；V1 每个选中文本约 145 token rows。这个样本可用来校验选择/长度估算，不足以证明更长查询集上的耗时会线性缩放。
 - 运行中访问到 SVC pool 245,586 行、外部与 matched-clean 各 24,443 行，额外 passage 45,602 行 / 3,167 个 prompt。来源都通过挂载检查；这些数据资产是否与 200 个 rehearsal 文本隔离没有逐样本做谱系认证，因此仍不对标签计分。
 
 ## 未复现完的原始成员
 
-`comp_stack.py` 子进程以 `--comp_w 0.15` 启动，但退出码为 1。它递归扫描 `/kaggle/input/**/config.json`，找到 Qwen3 的 `base_config` 配置目录后就将其作为 checkpoint；该目录没有 `model.safetensors` 或 `pytorch_model.bin`，所以无法加载权重。主 `infer.py` 将这个可选成员记为 `COMP SKIPPED: no stack output`，随后以其他成员完成 Stage 1 并退出 0。即使整体输出结构有效，也不能把这次运行称为所有原始成员均成功的复现；`comp_stack` 原计划的 0.15 融合权重没有贡献。
+`comp_stack.py` 子进程以 `--comp_w 0.15` 启动，但退出码为 1。它递归扫描 `/kaggle/input/**/config.json`，先找到 `/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24/final/base_config`，并把此配置目录当作 Qwen3 checkpoint；该目录没有可加载的基础模型权重，Transformers 因找不到 `model.safetensors` 或 `pytorch_model.bin` 报错。主 `infer.py` 将这个可选成员记为 `COMP SKIPPED: no stack output`，随后以其他成员完成 Stage 1 并退出 0。即使整体输出结构有效，也不能把这次运行称为所有原始成员均成功的复现；`comp_stack` 原计划的 0.15 融合权重没有贡献。
 
 同一 Notebook 的说明单元写着 `--comp_w 0.0`，但实际推理命令明确传入 `--comp_w 0.15`。本次以实际执行单元和运行日志为准，按 0.15 记账；该文档/代码不一致也一并保留为源码发现。
 

@@ -122,6 +122,30 @@
     },
     "scope": "Text and predicted labels only; no reference labels or accuracy calculation."
   },
+  "v1_budget_diagnostic": {
+    "selected_texts": 60,
+    "estimated_token_rows": 8777,
+    "actual_token_rows_by_model": {
+      "flash": 8690,
+      "glm53": 8690
+    },
+    "actual_token_rows_match_between_models": true,
+    "token_row_estimate_delta": -87,
+    "token_row_estimate_delta_fraction": -0.00991227070753109,
+    "estimated_seconds": {
+      "flash": 1449.250316,
+      "glm53": 1994.4481990000002
+    },
+    "actual_seconds": {
+      "flash": 336.671951497,
+      "glm53": 1000.4170593540002
+    },
+    "estimated_to_actual_time_ratio": {
+      "flash": 4.304636336813802,
+      "glm53": 1.9936167424892535
+    },
+    "interpretation": "Token-row volume was estimated closely for these 60 selected texts; the runtime estimates were conservative on this run. Do not scale these ratios directly to a different query set."
+  },
   "status": {
     "stage1_v1_stage3_control_flow": "PASS",
     "output_contract": "PASS",

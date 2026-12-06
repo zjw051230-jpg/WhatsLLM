@@ -85,6 +85,25 @@ def main() -> None:
         "selected_fraction_changed": report.get("changed_selected"),
         "all_rows_fraction_changed": report.get("changed"),
     }
+    actual_token_rows = {"flash": flash.get("n_rows"), "glm53": glm53.get("n_rows")}
+    v1_budget_diagnostic = {
+        "selected_texts": report.get("n_selected"),
+        "estimated_token_rows": report.get("est_rows"),
+        "actual_token_rows_by_model": actual_token_rows,
+        "actual_token_rows_match_between_models": actual_token_rows["flash"] == actual_token_rows["glm53"],
+        "token_row_estimate_delta": actual_token_rows["flash"] - report.get("est_rows", 0),
+        "token_row_estimate_delta_fraction": actual_token_rows["flash"] / report.get("est_rows", 1) - 1,
+        "estimated_seconds": {
+            "flash": report.get("est_flash_s"),
+            "glm53": report.get("est_glm53_s"),
+        },
+        "actual_seconds": report.get("times"),
+        "estimated_to_actual_time_ratio": {
+            "flash": report.get("est_flash_s") / report.get("times", {}).get("flash", 1),
+            "glm53": report.get("est_glm53_s") / report.get("times", {}).get("glm53", 1),
+        },
+        "interpretation": "Token-row volume was estimated closely for these 60 selected texts; the runtime estimates were conservative on this run. Do not scale these ratios directly to a different query set.",
+    }
 
     log_checks = {
         "all_35_sources_present": "sources checked: 35 absent: [] models checked: 9 missing: []" in log_text,
@@ -175,6 +194,7 @@ def main() -> None:
             "counts_by_stage": invariant_diagnostics,
             "scope": "Text and predicted labels only; no reference labels or accuracy calculation.",
         },
+        "v1_budget_diagnostic": v1_budget_diagnostic,
         "status": {
             "stage1_v1_stage3_control_flow": "PASS" if core_ok and v1_ok and logs_ok else "FAIL",
             "output_contract": "PASS" if output_ok else "FAIL",

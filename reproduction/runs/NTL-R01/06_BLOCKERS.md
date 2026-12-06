@@ -158,3 +158,4 @@
 - 13:35 CST 推送 N10 full-path rehearsal v1（private/GPU，200 条官方 train 文本）；13:36 首次状态 `RUNNING`。N07 同时仍 `QUEUED`。N10 尚无阶段日志或输出；继续只读轮询，不提交第三个 GPU kernel。
 
 - 13:41 CST 状态刷新：N07 已从 `QUEUED` 转 `RUNNING`，N10 rehearsal 仍 `RUNNING`；两份普通 logs 查询均为空，暂无远端阶段证据。N08 comp_stack checkpoint 修复候选已本机审计通过但未推送，等待一个 GPU session 空位。
+- 13:50 CST 复核：N07/N10 仍运行，logs 空；N02/N03/N05/N06 候选包 SHA 和私有 GPU metadata 均复核通过。N06 仅 400 行草案能满足 50 行似然门槛。N08 compfix 已本机通过路径行为核验，仍等待 Kaggle 空位。
