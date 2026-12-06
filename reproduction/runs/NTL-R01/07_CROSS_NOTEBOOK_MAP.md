@@ -6,16 +6,16 @@
 
 | Notebook | 主要新增点 | 当前已验证到哪一层 | 完整复现的关键缺口 |
 |---|---|---|---|
-| N01 | Qwen 读者、PB115/GLM 投票，并在较新源码里加 GPT sibling 邻居修正 | 本机 FAST_COMMIT 的轻量字符 SVC 可对 3 行公开样例出格式正确的预测 | 目标 V22 返回 403；本地拿到的只是未锁版本的 latest；Qwen/GLM 完整链路未跑 |
-| N02 | 多读者集成、PB115 GLM 似然混合、sibling residual 和 QwenTrio 专家 | Kaggle FAST_COMMIT v1 完成；本机已有 PB115/Residual/readout 诊断；200 行 full-path v1 于 18:02 CST 开始运行，18:19 仍无日志/输出；公开 v79 的 30 秒量级记录是 3 行单层段 smoke，完整路径仍待 rehearsal 验收 | 最终 FAST_COMMIT 文件不是模型预测；完整 25 段、全量推理和可信 OOF 未完成 |
-| N03 | 多模型 lineup + 最多覆盖部分高优先级文本的 GLM queue + 后处理 | Kaggle v1 预览通过；本机字符 SVC prompt-group OOF `0.2988`，PB115 头 OOF accuracy `0.2447` | 200 行全路径 rehearsal 候选待 session slot；远端尚未做 GLM decode、Stage 2/3；`POSTPROCESSING-AUDIT.md` 列出风险 |
-| N04 | 成对 GLM token likelihood、PB115 sibling odds、Qwen3.8-27B GSQ reader | 本机只验证 54 特征 `member_logp` 的训练集 in-sample 数值输出 | 目标 V52 返回 403；没有 test likelihood，in-sample 输出不能算分 |
-| N05 | Apex 多模型栈、“What moved the board” 实验历史、部分 GLM 似然与残差规则 | 本机 SVC 预览通过；LR54/LR115 prompt-group 诊断 balanced accuracy `0.1997/0.2319` | 目标 V12 返回 403；latest fallback 的 200 行全路径 rehearsal 候选待 session slot；没有 held-out 完整分数 |
-| N06 | “All Public / What Failed” 的多模型公开基线与失败归因 | 输入契约、NTL666 cache、readout/Residual synthetic smoke 已核；sklearn 两版本 smoke 一致 | V1 max-cover 仅 `.15`；400 行 full-path 候选已准备、待 session slot；没有 N06 预测或评分 |
+| N01 | Qwen 读者、PB115/GLM 投票，并在较新源码里加 GPT sibling 邻居修正 | latest 的轻量 SVC 预览和 prompt-group OOF 已本机复核 | 精确 V22 请求受限，403 本身不能证明 private；latest 不是 V22；Qwen/GLM 完整链路未跑，见 `N01/LOCAL_REPRO_ANALYSIS.md` |
+| N02 | 多读者集成、PB115 GLM 似然混合、sibling residual 和 QwenTrio 专家 | FAST_COMMIT v1 完成；本机已有 PB115/Residual/readout 诊断；200 行 full-path v1 于 18:02 开始，18:37 仍 `RUNNING` 且日志/输出为空 | 最终 FAST_COMMIT 文件不是模型预测；完整 25 段、全量推理和可信 OOF 未完成 |
+| N03 | 多模型 lineup + 最多覆盖部分高优先级文本的 GLM queue + 后处理 | Kaggle v1 预览通过；本机字符 SVC prompt-group OOF `0.2988`，PB115 头 OOF accuracy `0.2447` | 200 行全路径候选 SHA 已核，等待 GPU slot；远端尚未做 GLM decode、Stage 2/3；`POSTPROCESSING-AUDIT.md` 列出风险 |
+| N04 | 成对 GLM token likelihood、PB115 sibling odds、Qwen3.8-27B GSQ reader | 本机 54 特征 `member_logp` 有限数值检查通过 | V52 和原 GLM 镜像请求受限；公开替代分片只核了名称/大小，没有 test likelihood，in-sample 输出不能算分 |
+| N05 | Apex 多模型栈、“What moved the board” 实验历史、部分 GLM 似然与残差规则 | 本机 SVC 预览、PB115 LR54/LR115 prompt-group 诊断和合成 smoke | V12 请求受限；latest fallback 作者资料里的 V12 声称分数有 0.727/0.729 冲突；200 行 rehearsal 待 slot，没有完整分数 |
+| N06 | “All Public / What Failed” 的多模型公开基线与失败归因 | 输入契约、NTL666 cache、readout/Residual synthetic smoke 已核；sklearn 两版本 smoke 一致 | V1 max-cover `.15`，至少需 334 行；400 行候选已准备、待 slot；没有 N06 完整预测或评分 |
 | N07 | 对最弱的 `glm-5.3` / `glm-5.3-flash` 类直接做双向 token likelihood | pathfix v1 的 200 行全路径 rehearsal 完成，Stage1、两个 GLM member、60 行 V1、双/单卡 parity 与输出契约通过 | 训练文本 rehearsal 仍为 `NO_SCORE`；尚无完整方案的无泄漏 OOF |
 | N08 | Sibling Odds：完整基础栈 + GLM 似然和家族内 residual | compfix v1 的 200 行完整 Stage1/2/3 rehearsal 已 `COMPLETE` 且 `PASS / NO_SCORE`；comp stack 也实际运行成功 | 硬标签在修复前后相同；不能据此验证历史公开分数，也没有完整方案无泄漏 OOF |
 | N09 | 官方 train + 公共 pool 上的 n-gram SVC，加两套 Qwen3-8B/14B LoRA 推理 | M3 Max MPS 的 3 行完整预测可重复；SVC prompt-group OOF accuracy `0.43646` | OOF 只评 SVC。LoRA 主干没有按 prompt fold 重训的完整 OOF；Kaggle 未运行，作者 0.592 未独立验证 |
-| N10 | Apex 主栈 + GLM likelihood + PB115 的 LR/LGB/SVC 头 + residual refinement | PB115 头完成 5 组 prompt-group OOF；log-loss/GLM AUC 上升较稳定，accuracy/macro-F1 增量随 split 变化；200 行 full-path v1 仍在 Kaggle `RUNNING` | 完整 hybrid/Stage3 尚无远端验收，分片内容 hash 未核验；无完整方案无泄漏 OOF |
+| N10 | Apex 主栈 + GLM likelihood + PB115 的 LR/LGB/SVC 头 + residual refinement | PB115 头完成 5 组 prompt-group OOF；log-loss/GLM AUC 小幅改善较稳定，accuracy/macro-F1 增量随 split 变化；200 行 full-path v1 于 18:37 仍 `RUNNING`，日志/输出为空 | 完整 hybrid/Stage3 尚无远端验收，分片内容 hash 未核验；无完整方案无泄漏 OOF |
 
 每份来源、哈希、代码单元和附件细节以对应 `Nxx/REPORT.md`、`ANALYSIS.md`、`PIPELINE-AUDIT.md` 与 `LOCAL_FEASIBILITY.md` 为准。[运行矩阵](04_REPRODUCTION_MATRIX.csv)保存当前状态和阻塞项。
 
@@ -60,8 +60,9 @@ GLM 的 25 个 GGUF 分段（6 个 Flash + 19 个 GLM-5.3）总文件尺寸约 *
 
 ## 六、当前执行重点
 
-1. 2026-12-06 18:19 CST，N02 full-path v1 与 N10 full-path v1 均 `RUNNING`；Kaggle 日志与 output 查询仍为空。两个 batch GPU 槽已满，不启动第三项。
+1. 2026-12-06 18:37 CST，N02 full-path v1 与 N10 full-path v1 均 `RUNNING`；最近 logs 与 output 查询仍为空。N02 于 18:02 首次运行，N10 于 13:36 首次观测运行；两个 batch GPU 槽仍占满，不启动第三项。
 2. N08 compfix v1 完成并通过 200 行全路径工程验收，释放的槽位已用于 N02 v1；N07 pathfix v1 也已完整通过运行验收。两项均为 `NO_SCORE`。
 3. N02 公开 v79 的约 30 秒 GPU 记录只覆盖 3 行 smoke 的单个 GLM 层段；该 Notebook 说明完整 Dual-T4 路径只在 competition rerun 执行。细节见 [N02 公开运行时长核对](N02/kaggle-v1/PUBLIC_RUN_TIMING_AUDIT.md)。
 4. 所有当前私有 rehearsal 都用官方训练文本，只验控制流、附件、设备与时长，继续标记 `NO_SCORE`。完整候选行数门槛、源码 hash 与队列见 [FULLPATH_REHEARSAL_QUEUE.csv](FULLPATH_REHEARSAL_QUEUE.csv)。
-5. N10 的 PB115 头 OOF 仍支持 SVC 小幅改善 log loss/GLM 排序，但不支持稳定 accuracy 或 macro-F1 增益；完整方案还需要 fold-specific checkpoints 才能得到可信 OOF。N01/N04/N05 因 403 按用户要求先跳过。
+5. N10 的 PB115 头 OOF 仍支持 SVC 小幅改善 log loss/GLM 排序，但不支持稳定 accuracy 或 macro-F1 增益；完整方案还需要 fold-specific checkpoints 才能得到可信 OOF。N01/V22、N04/V52、N05/V12 历史目标目前取不到；403 只记录为请求受限，不据此断定 private，也不把 latest 冒充历史目标。各自 latest/fallback 仍按独立版本分析，见 N01/N04/N05 `LOCAL_REPRO_ANALYSIS.md`。
+6. N03 的 200 行 full-path 包已核 SHA `849f6666…de4a`，Private + T4 + offline metadata 完整；等一个 GPU slot 释放后按队列启动。N05 的 200 行候选和 N06 的 400 行候选也已准备，其中 N06 至少需要 334 行才能让 15% 覆盖达到 50 行门槛。

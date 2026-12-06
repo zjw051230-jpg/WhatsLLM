@@ -1,0 +1,99 @@
+{
+  "kernel": "zhangjiaweii/ntl-r01-n08-compfix-rehearsal-200",
+  "terminal_status": "COMPLETE",
+  "rehearsal_scope": "200 deterministic official training texts; NO_SCORE; no accuracy was calculated.",
+  "runtime_seconds": 7989.146655233,
+  "checks": {
+    "contract_stage1": true,
+    "contract_v1": true,
+    "contract_final": true,
+    "comp_stack_exit_zero": true,
+    "comp_stack_done_marker": true,
+    "main_infer_exit_zero": true,
+    "no_comp_skipped_marker": true,
+    "comp_output_shape_200_by_18": true,
+    "comp_output_finite": true,
+    "comp_weight_0_15_in_candidate": true,
+    "status_applied": true,
+    "query_rows_200": true,
+    "at_least_50_selected": true,
+    "selected_equals_blended": true,
+    "flash_completed_all_selected": true,
+    "glm53_completed_all_selected": true,
+    "flash_no_shrinks": true,
+    "glm53_no_shrinks": true,
+    "fast_commit_disabled": true,
+    "members_no_failure": true,
+    "glm_segments_passed": true,
+    "stage3_completed": true,
+    "final_verification_rows_200": true,
+    "final_verification_schema": true,
+    "final_verification_hash_matches": true,
+    "variant_proof_rows_200": true,
+    "variant_proof_hash_matches": true,
+    "local_compfix_candidate_sha_matches_audit": true,
+    "remote_cell_sources_match_candidate": true
+  },
+  "stage_artifacts": {
+    "stage1": {
+      "rows_200": true,
+      "columns_id_model": true,
+      "unique_ids": true,
+      "no_nulls": true,
+      "official_classes_only": true,
+      "ids_and_order_match_fixed_train_sample": true,
+      "sha256": "dbbaec99e368303983c0a2da928e5ea70235fb44d984eded4cc373a935c767a8"
+    },
+    "v1": {
+      "rows_200": true,
+      "columns_id_model": true,
+      "unique_ids": true,
+      "no_nulls": true,
+      "official_classes_only": true,
+      "ids_and_order_match_fixed_train_sample": true,
+      "sha256": "1a392059ec48358423dd169c4c9ad2bf654841f7b1b126e3cfd056e64527a109"
+    },
+    "final": {
+      "rows_200": true,
+      "columns_id_model": true,
+      "unique_ids": true,
+      "no_nulls": true,
+      "official_classes_only": true,
+      "ids_and_order_match_fixed_train_sample": true,
+      "sha256": "c119efd244e26a77e61581d307f502f5c9d7373ef0d251862279db66990ee097"
+    }
+  },
+  "comp_stack": {
+    "shape": [
+      200,
+      18
+    ],
+    "dtype": "float32",
+    "sha256": "1115502edee7aa2303d4868904b05c95014e32c9ba1dc3ac741880073c33eb7a",
+    "note": "This numeric output is checked for shape/finiteness only; rehearsal labels are not used for scoring."
+  },
+  "v1_summary": {
+    "status_applied": true,
+    "query_rows_200": true,
+    "at_least_50_selected": true,
+    "selected_equals_blended": true,
+    "flash_completed_all_selected": true,
+    "glm53_completed_all_selected": true,
+    "flash_no_shrinks": true,
+    "glm53_no_shrinks": true,
+    "selected_count": 60,
+    "elapsed_seconds": 2096.5314183749997,
+    "flash_seconds": 1102.7840996000004,
+    "glm53_seconds": 993.3409552869998
+  },
+  "final_stage_label_change_counts": {
+    "stage1_to_v1": 5,
+    "v1_to_final": 1,
+    "stage1_to_final": 4
+  },
+  "remote_candidate_cell_sources_match": true,
+  "local_candidate_notebook_sha256": "42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709",
+  "output_log_sha256": "f9dabfee347218e95f20a4d1890571255836ab6ebb3b1957360877074cb00f0a",
+  "status": "PASS",
+  "overall_scope": "PASS means the rehearsal exercised the declared comp_stack, likelihood, main inference, and output gates. It remains NO_SCORE and does not prove held-out predictive quality."
+}

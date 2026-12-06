@@ -7,3 +7,5 @@
 - `ANALYSIS.md`：分类和浅层解读。
 
 N06 的 Kaggle push 遇到 GPU 会话上限；私有副本运行未获得确认的远程版本或运行 ID。
+
+- `LOCAL_REPRO_ANALYSIS.md`：原件/兼容版/200/400 行 rehearsal 的差异、V1 阈值、模型流水线、现有本机证据与全路径验收建议。
