@@ -23,6 +23,8 @@ M3 Max / MPS 上运行 N09 完整融合链：SVC 阶段 75 秒，8B 分支结束
 
 所有类别每组各一条，因此准确率和 balanced accuracy 相同。逐提示、逐类指标、输出哈希见 `metrics.json`。
 
+对 8 个完整提示组另做 20,000 次整组重抽样：accuracy 的描述性 95% percentile 区间为 38.2%–54.9%，macro-F1 为 37.2%–54.3%；逐个留出一组后，剩余七组 accuracy 为 45.2%–50.0%。该区间只反映这批高风格风险样本中提示组组成的敏感性，不表示竞赛分布的不确定性。汇总和可复跑脚本见 `prompt_group_sensitivity.json` 以及 `../external-eval-clean-new/summarize_prompt_group_sensitivity.py`。
+
 ## 解释边界
 
 此前 `clean-new` 的 5 组结果为 0.5333；本 `new2` 样本为 8 组、0.4722。二者提示来源、内容和风格不同，不能把 6.1 个百分点的差异归因于某个单一因素，也不应合并成一个分数。该差异提示 N09 对外部来源/提示风格可能敏感；要验证泛化，需要更多来源独立、prompt-disjoint 的完整组或竞赛隐藏分数。

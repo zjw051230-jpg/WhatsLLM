@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -11,13 +12,20 @@ from sklearn.metrics import accuracy_score, f1_score
 
 
 HERE = Path(__file__).resolve().parent
-truth = pd.read_csv(HERE / "truth/labels.csv")
-pred = pd.read_parquet(HERE / "outputs/submission.parquet")
+parser = argparse.ArgumentParser()
+parser.add_argument("--run-dir", type=Path, default=HERE,
+                    help="external evaluation folder containing truth/ and outputs/")
+args = parser.parse_args()
+run_dir = args.run_dir.resolve()
+truth = pd.read_csv(run_dir / "truth/labels.csv")
+pred = pd.read_parquet(run_dir / "outputs/submission.parquet")
 joined = truth[["id", "prompt_id", "model"]].merge(
     pred[["id", "model"]], on="id", how="inner", validate="one_to_one",
     suffixes=("_true", "_pred"),
 )
-if len(joined) != 90 or joined.prompt_id.nunique() != 5:
+manifest = json.loads((run_dir / "manifest.json").read_text())
+if (len(joined) != manifest["rows"]
+        or joined.prompt_id.nunique() != manifest["prompt_groups"]):
     raise ValueError(f"unexpected evaluation shape: {joined.shape}")
 
 labels = sorted(joined.model_true.unique())
@@ -52,7 +60,7 @@ def interval(values: np.ndarray) -> list[float]:
     return [float(x) for x in np.quantile(values, [0.025, 0.975])]
 
 result = {
-    "scope": "descriptive prompt-cluster sensitivity only; five clusters are too few for a stable generalization interval",
+    "scope": "descriptive prompt-cluster sensitivity only; the small cluster count makes the interval unstable",
     "n_rows": int(len(joined)),
     "n_prompt_groups": int(len(groups)),
     "per_prompt_accuracy": per_group,
@@ -66,8 +74,8 @@ result = {
         "seed": 20261206,
         "accuracy_percentile_95": interval(boot_acc),
         "macro_f1_percentile_95": interval(boot_f1),
-        "warning": "only five sampled prompts; intervals are unstable and must not be treated as official-score uncertainty",
+        "warning": f"only {len(groups)} sampled prompts; intervals are unstable and must not be treated as official-score uncertainty",
     },
 }
-(HERE / "prompt_group_sensitivity.json").write_text(json.dumps(result, indent=2) + "\n")
+(run_dir / "prompt_group_sensitivity.json").write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result, indent=2))

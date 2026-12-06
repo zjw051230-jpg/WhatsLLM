@@ -1,0 +1,66 @@
+{
+  "scope": "descriptive prompt-cluster sensitivity only; the small cluster count makes the interval unstable",
+  "n_rows": 144,
+  "n_prompt_groups": 8,
+  "per_prompt_accuracy": {
+    "m001": 0.6111111111111112,
+    "m024": 0.5,
+    "m052": 0.2777777777777778,
+    "m061": 0.5555555555555556,
+    "m066": 0.4444444444444444,
+    "m156": 0.2777777777777778,
+    "m161": 0.5555555555555556,
+    "m174": 0.5555555555555556
+  },
+  "leave_one_prompt_out": {
+    "m001": {
+      "accuracy": 0.4523809523809524,
+      "macro_f1": 0.44297937900879075
+    },
+    "m024": {
+      "accuracy": 0.46825396825396826,
+      "macro_f1": 0.4537741670094611
+    },
+    "m052": {
+      "accuracy": 0.5,
+      "macro_f1": 0.4968870454164571
+    },
+    "m061": {
+      "accuracy": 0.4603174603174603,
+      "macro_f1": 0.460640884170296
+    },
+    "m066": {
+      "accuracy": 0.47619047619047616,
+      "macro_f1": 0.4760509370803489
+    },
+    "m156": {
+      "accuracy": 0.5,
+      "macro_f1": 0.49163755634343864
+    },
+    "m161": {
+      "accuracy": 0.4603174603174603,
+      "macro_f1": 0.4579693454693455
+    },
+    "m174": {
+      "accuracy": 0.4603174603174603,
+      "macro_f1": 0.4556610328669152
+    }
+  },
+  "leave_one_prompt_out_accuracy_range": [
+    0.4523809523809524,
+    0.5
+  ],
+  "prompt_cluster_bootstrap": {
+    "replicates": 20000,
+    "seed": 20261206,
+    "accuracy_percentile_95": [
+      0.3819444444444444,
+      0.5486111111111112
+    ],
+    "macro_f1_percentile_95": [
+      0.37177569783348935,
+      0.5428888568336452
+    ],
+    "warning": "only 8 sampled prompts; intervals are unstable and must not be treated as official-score uncertainty"
+  }
+}
