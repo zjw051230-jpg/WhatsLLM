@@ -24,9 +24,9 @@
   "pushed": true,
   "pushed_at": "2026-12-06 09:40 CST",
   "remote_version": 1,
-  "remote_status": "RUNNING (first observed 2026-12-06 11:54 CST; still RUNNING at 12:20 CST; regular logs empty)",
+  "remote_status": "RUNNING (first observed 2026-12-06 11:54 CST; still RUNNING at 12:30 CST; regular logs empty)",
   "remote_readback": "Pulled v1 source and verified cell 10=200; other 55 cell sources match local package",
   "first_observed_running_at": "2026-12-06 11:54 CST",
-  "last_observed_status_at": "2026-12-06 12:20 CST",
+  "last_observed_status_at": "2026-12-06 12:30 CST",
   "last_observed_log_snapshot": "No ordinary logs returned; no phase, output, or GPU telemetry evidence yet"
 }
