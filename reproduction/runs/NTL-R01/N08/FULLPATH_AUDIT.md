@@ -46,3 +46,7 @@
 ## 2026-12-06 11:54 CST 运行状态更新
 
 `zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200` 首次确认状态为 `RUNNING`。普通 logs 查询仍为空，暂时没有来源预检、Stage 1、V1 实际处理行数、Stage 3 或 Parquet 产物证据；继续只读轮询。该 200 行 rehearsal 使用官方训练文本，仍标记 `NO_SCORE`。
+
+## 2026-12-06 12:08 CST 状态复查
+
+普通 `status` 查询仍显示 `RUNNING`；从 11:54 首次确认运行到本次复查约 14 分钟。`kaggle kernels logs` 仍未返回普通日志，因此目前没有挂载检查、Stage 1/2/3、预测文件或实际 GPU telemetry 证据。N07 full-path rehearsal 仍 `QUEUED`。未取消、重推或修改现有任务；收到终态后再下载输出并按 `v1/report.json` 的实际覆盖数验收。
