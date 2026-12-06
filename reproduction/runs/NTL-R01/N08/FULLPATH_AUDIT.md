@@ -78,3 +78,9 @@ N08 已 `RUNNING` 约 76 分钟，普通日志仍空；N07 排队约 147 分钟�
 ## 2026-12-06 13:20 CST 状态复查
 
 N08 仍 `RUNNING`，约 86 分钟；普通日志仍未返回。N07 仍 `QUEUED`，约 157 分钟。当前只能确认 Kaggle worker 状态，没有错误、阶段日志或产物用于定位；继续保留原任务。
+
+## 2026-12-06 13:34 CST：完整路径 rehearsal 终态
+
+N08 rehearsal v1 已 `COMPLETE`。日志运行时 5,693 秒；35 个来源和 9 个模型均通过预检，主 Stage 1 200 行输出、V1 60/60 行 GLM likelihood、Stage 3 和最终 200 行 Parquet 均通过结构核验。V1 实际改变 5/60 入选行（全体 2.5%），Flash 与 GLM-5.3 用时 336.67/1,000.42 秒。样本是训练文本，仅为 `NO_SCORE`。
+
+需要保留的完整性风险：可选 `comp_stack` 以权重 0.15 启动，却因递归选择了不含权重的 Qwen3 `base_config` 目录而失败；主推理跳过它并正常退出。因此主控制流 PASS、输出契约 PASS，但所有成员与完整原模型复现仍 `INCONCLUSIVE`。完整数据、SHA 和修复建议见 [rehearsal v1 验收](kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md)。N08 kernel 已终态并释放一个 Kaggle batch GPU 槽位，下一项应启动 N10 full-path rehearsal；N07 继续只读监控。

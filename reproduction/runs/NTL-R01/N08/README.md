@@ -20,6 +20,6 @@
 
 N08 与 N03 的 `Residual` 源码完全相同（仅末尾换行不同）；N03 已有的 prompt-group OOF 对这个组件提供了局部旁证，但不代表 N08 全模型效果。见 [Residual 组件证据](RESIDUAL_COMPONENT_EVIDENCE.md)。
 
-当前 v1 已完成附件预检和单段 GPU smoke。完整路径的开关、200 行私有 rehearsal 方案及评分边界见 [完整路径审计](FULLPATH_AUDIT.md)。rehearsal 只证明模型链路能跑，不构成有标签评分。
+当前 v1 已完成附件预检和单段 GPU smoke。之后的 200 行完整路径私有 rehearsal 已完成 Stage 1、V1 和 Stage 3，输出契约通过；但 `comp_stack` 权重 0.15 因误选无权重的 Qwen3 `base_config` 失败并被主流程跳过，故完整原模型复现仍为 `INCONCLUSIVE`。详见 [完整路径审计](FULLPATH_AUDIT.md) 与 [rehearsal v1 验收](kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md)。rehearsal 只证明已运行成员链路，不构成有标签评分。
 
 源码位置索引（单元格编号从 0 开始）：7–10 配置和检查镜像输入，34 构造原融合预测，42–44 配置并运行 GLM 似然，48 写出结果，52–53 处理样例预览。可见样例 FAST_COMMIT 的输出需与隐藏测试完整路径区分。

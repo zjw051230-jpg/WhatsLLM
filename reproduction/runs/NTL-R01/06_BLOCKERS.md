@@ -151,3 +151,10 @@
 - 13:00 CST 状态刷新：N08 持续 `RUNNING` 约 66 分钟，普通日志仍空；N07 自 10:43 起排队约 137 分钟。没有新失败、阶段或产物信号；N10 full-path 候选待槽位。
 - 13:10 CST 状态刷新：N08 持续 `RUNNING` 约 76 分钟，普通日志仍空；N07 自 10:43 起排队约 147 分钟。无 GPU 利用率/阶段遥测；继续保留两份任务，等待终态。
 - 13:20 CST 状态刷新：N08 持续 `RUNNING` 约 86 分钟，普通日志仍空；N07 自 10:43 起排队约 157 分钟。只有 worker 状态，没有错误/阶段/工件证据用于定位；保持任务不动。
+
+## Kaggle queue refresh (2026-12-06 13:36 CST)
+
+- N08 full-path rehearsal v1 已 `COMPLETE`，耗时 5,693 秒。资源预检 35/35 sources、9/9 models 通过；Stage 1、V1（60/60 Flash 与 GLM-5.3）、Stage 3 和输出结构均通过。关键未解决项是 `comp_stack` 以 0.15 权重启动后选到仅有配置的 Qwen3 `base_config`，模型权重加载失败；主 infer 跳过该成员。不能判定全成员复现通过；剩余主阶段和输出完整。详情见 N08 rehearsal 验收报告，后续需在私有副本修复路径选择并复跑。
+- 13:35 CST 推送 N10 full-path rehearsal v1（private/GPU，200 条官方 train 文本）；13:36 首次状态 `RUNNING`。N07 同时仍 `QUEUED`。N10 尚无阶段日志或输出；继续只读轮询，不提交第三个 GPU kernel。
+
+- 13:41 CST 状态刷新：N07 已从 `QUEUED` 转 `RUNNING`，N10 rehearsal 仍 `RUNNING`；两份普通 logs 查询均为空，暂无远端阶段证据。N08 comp_stack checkpoint 修复候选已本机审计通过但未推送，等待一个 GPU session 空位。

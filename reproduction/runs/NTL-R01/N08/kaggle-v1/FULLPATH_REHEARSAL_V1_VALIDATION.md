@@ -1,0 +1,35 @@
+# N08 完整路径 rehearsal v1 验收
+
+验收时间：2026-12-06 13:34 CST。私有 kernel `zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200` v1 已为 `COMPLETE`。日志运行时约 5,693 秒（94 分 53 秒）。自动核验脚本为 [`validate_fullpath_rehearsal.py`](../local-assessment/validate_fullpath_rehearsal.py)，结构化结果为 [`fullpath-rehearsal-validation.json`](../local-assessment/fullpath-rehearsal-validation.json)。
+
+## 输入与资源
+
+- 输入是官方 `train.csv` 中 `sample(n=200, random_state=0)` 的固定 200 行。三个阶段 Parquet 的 ID 和顺序都与这份样本逐项一致；只检查输出格式、标签集合和流水线行为，没有用标签计算分数。
+- Kaggle 预检通过：35/35 个数据或 Notebook 来源、9/9 个模型来源均挂载；`/kaggle/input` 下 1,783 个文件。日志检测到 2 个 GPU，但它不提供全程 GPU 利用率遥测。
+- rehearsal 分支被触发，`FAST_COMMIT=False`；Stage 1 主推理退出码为 0，日志记录 `members failed: none`。这条记录不包含失败后被跳过的可选 `comp_stack`，见下文。
+- Kaggle pull 回来的运行 Notebook 与本地 rehearsal 候选共 56 个 cell，cell source 全部逐项一致；本机候选文件 SHA `315e812e6c902e48665b8b8e59d35503a2b4e231301488e2feba67b1f6742bf0`，pull 回文件 SHA `bb3a883a86bc030ce28da360719252d0d94f9b3669f59292cc082550ab66774d`（Kaggle 会保存执行输出，因此整文件 hash 不同）。自动核验结果包含这项 identity 检查。
+
+## 阶段证据
+
+| 阶段 | 结果 | 实测 |
+|---|---|---|
+| Stage 1 | 通过输出契约 | 200 行，`id/model` 两列、ID 唯一且顺序正确，类别均在官方 18 类中 |
+| V1 似然融合 | 已应用 | 60/200 行入选（达到 50 行最低门槛，覆盖率 30%）；Flash 与 GLM-5.3 各处理 60 行，均无缩短段；分别 336.67 秒与 1,000.42 秒，总计 1,337.45 秒 |
+| V1 变化 | 有限 | 5/60 入选行改变（8.33%），全体 200 行中 5 行改变（2.5%） |
+| Stage 3 | 已运行 | 完成标记显示修正 0 个 typo invariant；另有 1 行相对 V1 输出被 sibling 规则改写 |
+| 最终文件 | 通过 | 200 行、列为 `id/model`、唯一 ID、合法类别；proof 与 final verification 的 SHA 一致 |
+
+Stage 1 stack、V1 和 final Parquet SHA-256 依次为：`dbbaec99e368303983c0a2da928e5ea70235fb44d984eded4cc373a935c767a8`、`1a392059ec48358423dd169c4c9ad2bf654841f7b1b126e3cfd056e64527a109`、`c119efd244e26a77e61581d307f502f5c9d7373ef0d251862279db66990ee097`。运行日志 SHA-256：`2e2a5d4f29b5cdecdf887b128d50554f12c482a21389546c9b72d002e03c4b97`。
+
+## 未复现完的原始成员
+
+`comp_stack.py` 子进程以 `--comp_w 0.15` 启动，但退出码为 1。它递归扫描 `/kaggle/input/**/config.json`，找到 Qwen3 的 `base_config` 配置目录后就将其作为 checkpoint；该目录没有 `model.safetensors` 或 `pytorch_model.bin`，所以无法加载权重。主 `infer.py` 将这个可选成员记为 `COMP SKIPPED: no stack output`，随后以其他成员完成 Stage 1 并退出 0。即使整体输出结构有效，也不能把这次运行称为所有原始成员均成功的复现；`comp_stack` 原计划的 0.15 融合权重没有贡献。
+
+下一步保留原 Notebook 和预测/融合算法，在独立修复副本中让 checkpoint 定位器跳过无权重目录，并优先选用主 Notebook 已验证的 Qwen3 8B base 挂载。该候选已在本机准备并通过 AST/源码 diff 与合成路径行为检查：只改 `comp_stack.py` checkpoint resolver 和传给子进程的 `B8` 路径，原 `--comp_w 0.15` 与推理 cell 不变；SHA `eb5c53a2e457b2dfcd7d40559a1d5e75ba3fe05e4baa1d4e5ec8b1bd39cc6bca`。准备脚本和审计见 [`prepare_compfix_rehearsal.py`](../local-assessment/prepare_compfix_rehearsal.py) 与 [`compfix-rehearsal-package-audit.json`](../local-assessment/compfix-rehearsal-package-audit.json)。N07 与 N10 当前占满 Kaggle batch GPU 会话位，故该候选尚未推送；空位释放后再私有复跑同一 200 行样本。必须检查 comp 子进程成功、stack logits 有限且行列/标签顺序一致，并确认其与原目标权重相同后，才能把该成员改记为通过。若模型来源中没有可用权重，应把它作为外部资产阻塞单独记录，不能静默删除 0.15 权重。
+
+## 验收结论
+
+- 完整主控制流（Stage 1、V1、Stage 3）：`PASS`。
+- 输出契约：`PASS`。
+- 所有声明成员 / 完整原始模型复现：`INCONCLUSIVE`，因 `comp_stack` 缺失。
+- 总体 rehearsal：`PASS_WITH_KNOWN_RISK`；评分：`NO_SCORE`。样本来自官方训练集且预拟合资产可能见过这些样本，未使用标签核对准确率。

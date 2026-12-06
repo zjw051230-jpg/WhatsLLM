@@ -1,0 +1,31 @@
+{
+  "purpose": "Private N08 full-path rehearsal repair for comp_stack checkpoint discovery; not a scoring change",
+  "baseline_notebook": "reproduction/runs/NTL-R01/N08/deploy-rehearsal/name-that-llm-sibling-odds.ipynb",
+  "baseline_sha256": "315e812e6c902e48665b8b8e59d35503a2b4e231301488e2feba67b1f6742bf0",
+  "candidate_notebook": "reproduction/runs/NTL-R01/N08/deploy-rehearsal-compfix/name-that-llm-sibling-odds.ipynb",
+  "candidate_sha256": "eb5c53a2e457b2dfcd7d40559a1d5e75ba3fe05e4baa1d4e5ec8b1bd39cc6bca",
+  "candidate_slug": "zhangjiaweii/ntl-r01-n08-compfix-rehearsal-200",
+  "private_gpu": true,
+  "changed_cell_indices_zero_based": [
+    36,
+    37
+  ],
+  "changed_cell_purposes": {
+    "36": "comp_stack finder skips config-only directories and uses the already resolved, weighted Qwen3-8B B8 for q3_8b",
+    "37": "pass B8 path to comp_stack child process; retain original --comp_w 0.15"
+  },
+  "rehearsal_rows": 200,
+  "model_weights_and_blend_weight_changed": false,
+  "prediction_math_changed": false,
+  "source_diff_scope": "Only the checkpoint-resolution helper and its environment handoff differ from the completed rehearsal candidate.",
+  "local_static_checks": {
+    "changed_cells_only_expected": true,
+    "modified_comp_stack_python_parses": true,
+    "config_only_decoy_skipped": true,
+    "weighted_checkpoint_selected": true,
+    "explicit_pinned_qwen3_path_selected": true,
+    "infer_invocation_and_comp_weight_remain_unchanged": true
+  },
+  "pushed": false,
+  "scoring_status": "NO_SCORE; deterministic official training sample may overlap prefit assets"
+}

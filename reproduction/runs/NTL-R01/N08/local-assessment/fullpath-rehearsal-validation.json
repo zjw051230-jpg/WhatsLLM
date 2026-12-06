@@ -1,0 +1,125 @@
+{
+  "kernel": "zhangjiaweii/ntl-r01-n08-fullpath-rehearsal-200",
+  "remote_version": 1,
+  "terminal_status": "COMPLETE",
+  "runtime_seconds_from_first_log_event": 5693.051527928,
+  "input_and_output_scope": "200 deterministic official training rows; NO_SCORE; the rehearsal labels were not used to score predictions.",
+  "checks": {
+    "stage1_and_v1_prediction_contract": {
+      "stage1": {
+        "rows_200": true,
+        "columns_id_model": true,
+        "unique_ids": true,
+        "nonempty_labels": true,
+        "official_labels_only": true,
+        "ids_match_deterministic_train_sample_in_order": true,
+        "sha256": "dbbaec99e368303983c0a2da928e5ea70235fb44d984eded4cc373a935c767a8"
+      },
+      "v1": {
+        "rows_200": true,
+        "columns_id_model": true,
+        "unique_ids": true,
+        "nonempty_labels": true,
+        "official_labels_only": true,
+        "ids_match_deterministic_train_sample_in_order": true,
+        "sha256": "1a392059ec48358423dd169c4c9ad2bf654841f7b1b126e3cfd056e64527a109"
+      },
+      "final": {
+        "rows_200": true,
+        "columns_id_model": true,
+        "unique_ids": true,
+        "nonempty_labels": true,
+        "official_labels_only": true,
+        "ids_match_deterministic_train_sample_in_order": true,
+        "sha256": "c119efd244e26a77e61581d307f502f5c9d7373ef0d251862279db66990ee097"
+      }
+    },
+    "v1_full_likelihood_gate": {
+      "status_applied": true,
+      "query_rows_200": true,
+      "selected_at_least_minimum_50": true,
+      "selected_equals_blended": true,
+      "selected_count": 60,
+      "flash_processed_all_selected": true,
+      "glm53_processed_all_selected": true,
+      "flash_shrink_list_empty": true,
+      "glm53_shrink_list_empty": true,
+      "v1_total_seconds": 1337.4479690710004,
+      "flash_seconds": 336.671951497,
+      "glm53_seconds": 1000.4170593540002,
+      "selected_fraction_changed": 0.08333333333333333,
+      "all_rows_fraction_changed": 0.025
+    },
+    "log_evidence": {
+      "all_35_sources_present": true,
+      "two_gpus_observed": true,
+      "rehearsal_branch_used": true,
+      "fast_commit_disabled": true,
+      "main_infer_exit_zero": true,
+      "main_members_no_failures": true,
+      "v1_runner_and_segments_passed": true,
+      "stage3_completed": true,
+      "remote_pulled_cell_sources_match_local_candidate": true,
+      "comp_stack_exit_nonzero": true,
+      "comp_stack_skipped_by_main_infer": true
+    },
+    "final_artifact_contract": {
+      "final_verification_rows": true,
+      "final_verification_columns": true,
+      "final_verification_sha_matches": true,
+      "variant_proof_rows": true,
+      "not_a_visible_preview": true,
+      "variant_proof_sha_matches": true,
+      "stage1_to_v1_changed_rows": 5,
+      "v1_to_final_changed_rows": 1,
+      "stage1_to_final_changed_rows": 4
+    }
+  },
+  "status": {
+    "stage1_v1_stage3_control_flow": "PASS",
+    "output_contract": "PASS",
+    "all_declared_members_complete": "INCONCLUSIVE",
+    "full_original_model_reproduction": "INCONCLUSIVE",
+    "score": "NO_SCORE",
+    "overall": "PASS_WITH_KNOWN_RISK"
+  },
+  "known_issue": {
+    "component": "comp_stack",
+    "failure": "The optional comp_stack process exited 1 while loading a Qwen3 config-only base_config directory with no model.safetensors or pytorch_model.bin.",
+    "main_infer_behavior": "infer.py logged COMP SKIPPED: no stack output and exited 0; remaining main members reported no failures.",
+    "evidence_log_sha256": "2e2a5d4f29b5cdecdf887b128d50554f12c482a21389546c9b72d002e03c4b97",
+    "local_candidate_notebook_sha256": "315e812e6c902e48665b8b8e59d35503a2b4e231301488e2feba67b1f6742bf0",
+    "remote_pulled_notebook_sha256": "bb3a883a86bc030ce28da360719252d0d94f9b3669f59292cc082550ab66774d",
+    "remote_pulled_cell_sources_match_local_candidate": true
+  },
+  "artifacts": {
+    "stage1": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-run-2026-12-06/v1/stack_submission.parquet",
+      "sha256": "dbbaec99e368303983c0a2da928e5ea70235fb44d984eded4cc373a935c767a8"
+    },
+    "v1": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-run-2026-12-06/v1/v1_submission.parquet",
+      "sha256": "1a392059ec48358423dd169c4c9ad2bf654841f7b1b126e3cfd056e64527a109"
+    },
+    "final": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-run-2026-12-06/submission.parquet",
+      "sha256": "c119efd244e26a77e61581d307f502f5c9d7373ef0d251862279db66990ee097"
+    },
+    "v1_report": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-run-2026-12-06/v1/report.json",
+      "sha256": "d9ac16610c1ceca25234dca214b52c938e760db9f2403eaff4d11df5a2276e93"
+    },
+    "full_log": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-run-2026-12-06/ntl-r01-n08-fullpath-rehearsal-200.log",
+      "sha256": "2e2a5d4f29b5cdecdf887b128d50554f12c482a21389546c9b72d002e03c4b97"
+    },
+    "local_candidate_notebook": {
+      "path": "reproduction/runs/NTL-R01/N08/deploy-rehearsal/name-that-llm-sibling-odds.ipynb",
+      "sha256": "315e812e6c902e48665b8b8e59d35503a2b4e231301488e2feba67b1f6742bf0"
+    },
+    "remote_pulled_notebook": {
+      "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/rehearsal-v1-remote/ntl-r01-n08-fullpath-rehearsal-200.ipynb",
+      "sha256": "bb3a883a86bc030ce28da360719252d0d94f9b3669f59292cc082550ab66774d"
+    }
+  }
+}
