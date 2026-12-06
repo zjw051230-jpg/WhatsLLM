@@ -142,3 +142,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 15:40 CST：15:39 复查 N08 compfix 与 N10 均 `RUNNING`，普通 logs/output 均空；N10 已约 124 分钟，N08 compfix 约 6 分钟。当前没有新的远端阶段证据，等待终态后再验收；N07 的 full-path 证据与 N09 两个本机外部集结果均已推送到 GitHub。
 - 2026-12-06 15:50 CST：N08 compfix 与 N10 于 15:49 查询仍 `RUNNING`，logs 为空，N10 的 output 最近 15:45 仍无文件；运行时约 15/133 分钟。N07 V1 计数变化方向及 23/60 的 member/S10 硬标签一致率已补入报告；此 rehearsal 无有效标签，仍只解释似然行为，不计 accuracy。
 - 2026-12-06 16:00 CST：N08 compfix / N10 于 15:59 复查仍 `RUNNING`，logs 空；15:57 output 查询无文件，运行时约 26/144 分钟。N08 compfix 的 checkpoint 修复尚无远端权重加载日志可验证，N10 也没有阶段遥测；保持任务运行等待证据。
+- 2026-12-06 16:07 CST：N08 compfix、N10 状态仍为 `RUNNING`；16:05 logs 查询无正文，output 快照目录为空，暂无阶段或产物证据。等待期间为 N09 clean 外部小样本新增 20,000 次按完整提示组重抽样与留一组敏感性分析：accuracy 的描述性 95% percentile 区间 46.7%–60.0%，留一组 accuracy 范围 51.4%–55.6%。仅五个提示组，区间不稳定，不作为官方分数置信区间；脚本和汇总在 `N09/local/external-eval-clean-new/`。详见对应报告。

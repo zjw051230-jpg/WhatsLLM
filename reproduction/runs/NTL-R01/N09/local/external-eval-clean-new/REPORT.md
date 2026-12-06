@@ -27,6 +27,8 @@
 
 每类只有 5 条、只有 5 个提示组，结果方差很大；候选样本也来自公开外部数据，提示生成过程与竞赛分布是否一致未知。因此 53.3% 只证明这条本机完整推理链能在这 5 组上产生可计算结果，不能据此宣称 N09 的官方分数或可靠泛化水平。它不能与 SVC OOF 的 43.6% 直接作优劣比较，因为数据划分和评估协议不同。
 
+额外做了 20,000 次整提示组重抽样，观察到 accuracy 的描述性 95% percentile 区间为 46.7%–60.0%，macro-F1 为 43.7%–58.1%。逐个留出一组后，剩余四组 accuracy 为 51.4%–55.6%。区间以仅五个提示组估计，重抽样分布不稳定；它只量化这个小样本对提示组组成的敏感程度，不能作为官方分数的不确定区间。机器可读结果与确定性脚本在 `prompt_group_sensitivity.json`、`summarize_prompt_group_sensitivity.py`。
+
 ## 全局类别平衡消融与重复性
 
 第二次完整 MPS 推理于同日完成，用时 180 秒，并保存了 90×18 的平衡前后概率矩阵。其平衡后 `id/model` 预测与首轮逐行一致（0/90 不同），输出 SHA-256 也一致。概率数组、机器可读指标与类别翻转明细分别在 `probability-audit/outputs/probabilities.npz`、`probability-audit/metrics_ablation.json` 和 `probability-audit/label_flips.csv`。
