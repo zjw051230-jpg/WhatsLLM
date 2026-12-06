@@ -87,4 +87,8 @@
 4. **可信评分：** 另建不与 train/附件训练数据重叠的按 `prompt_id` heldout 方案，或具备 fold-specific 的所有 learned components 后，才计算 OOF。当前 NTL666 cache provenance 含官方训练数据，因此不能把其对同一批 train row 的输出直接当 OOF。对每个折需要确认训练文本、预拟合缓存、encoder/adapter、PB115/GLM 特征均不含验证文本/标签；按同一折进行 N05 对 base stack 的 paired metrics，再报告类召回、balanced accuracy、log loss/校准和资源成本。
 5. **发布门：** 只在完整运行产物可复跑、ID/行序/schema 全通过、原逻辑/hash 边界清楚、OOF 泄漏审计通过后，再决定是否需要 Kaggle competition scoring。作者 0.730 是背景对照，不是本机验收门槛。
 
+### 固定正则强度的特征消融
+
+原 LR54/LR115 对比同时改变特征数与 `C` 值。新增的成对 OOF 固定 `C=0.025` 或 `C=0.05`，在相同的五组 prompt 分折下比较 54 与 115 维特征：两种 C 下，LR115 的 balanced accuracy、macro-F1、log loss 和 GLM 二分类 balanced accuracy 都在 5/5 seeds 同向改善。该实验把“新增 61 维特征有额外读出价值”与 C 值变化区分开，但仍只针对预计算 PB115 特征上的 LR 头；不是完整 N05 无泄漏 OOF。方法、指标和复跑产物见 [固定 C 特征消融](local-assessment/FIXED_C_FEATURE_ABLATION.md)。
+
 复跑入口与结果文件索引见 [N05 README](README.md)、[本机评估脚本目录](local-assessment/)；本报告结论仅针对当前 latest fallback 与当前已有资产。

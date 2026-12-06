@@ -48,6 +48,7 @@
 - [N04 版本、替代附件与本机复现边界](N04/LOCAL_REPRO_ANALYSIS.md)
 - [N05 本机预览与局部评分](N05/local-assessment/REPORT.md)
 - [N05 版本冲突、全路径候选与验收边界](N05/LOCAL_REPRO_ANALYSIS.md)
+- [N05 固定 C 的 paired-token 特征消融](N05/local-assessment/FIXED_C_FEATURE_ABLATION.md)
 - [N06 本机阻塞与评分边界](N06/local-assessment/REPORT.md)
 - [N06 400 行候选与验收边界](N06/LOCAL_REPRO_ANALYSIS.md)
 - [N07 本机可行性](N07/LOCAL_FEASIBILITY.md)

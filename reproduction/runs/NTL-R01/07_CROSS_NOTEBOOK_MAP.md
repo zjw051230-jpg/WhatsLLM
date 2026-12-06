@@ -52,7 +52,7 @@ GLM 的 25 个 GGUF 分段（6 个 Flash + 19 个 GLM-5.3）总文件尺寸约 *
 |---|---|---|---|
 | N03 字符 n-gram SVC | prompt-group OOF accuracy `0.2988 ± 0.0034`；普通行分层 CV `0.1665 ± 0.0022` | 划分方式会明显改变估计；若目标是新 prompt 泛化，应优先看按 `prompt_id` 留出的结果 | 不能把两种 CV 当作同一个竞赛分数，也不能当作 N03 完整 ensemble 分数 |
 | N03 PB115 LR+3-seed LGB | prompt-group 18 类 accuracy `0.2447 ± 0.0052`；GLM vs non-GLM AUC `0.9122` | 训练 likelihood 特征能提供区分 GLM 类的排序信号 | 没有 test likelihood/Stage1，不能推断 GLM queue 对完整预测的提升 |
-| N05 PB115 头诊断 | LR54 balanced accuracy `0.1997`；LR115 `0.2319` | 加入 paired-token 特征时，这个局部头更有用 | 不是 N05 主集成或排行榜成绩 |
+| N05 PB115 头诊断 | 固定 `C=.025/.05` 的配对 prompt-group OOF 中，LR115 相对 LR54 的 balanced accuracy 分别 +`0.02784/+0.02747`，两项均 5/5 split 同向；log-loss 和 GLM 二分类 balanced accuracy 也同向改善 | 新增 61 维 paired-token 特征在现有 PB115 LR 头中有额外信息，且该结果不依赖两种头使用不同 C | 上游特征未按折重算；不是 N05 主集成、完整无泄漏 OOF 或排行榜成绩，详见 `N05/local-assessment/FIXED_C_FEATURE_ABLATION.md` |
 | N09 n-gram SVC | prompt-group OOF accuracy `0.43646` | 轻量文本读者是 N09 的强组件，值得单独保留 | 两套 LoRA 未做 fold-specific OOF；不能将其当作完整 N09 得分 |
 | N10 PB115 LR+LGB+SVC | prompt-group 18 类 accuracy `0.24515 ± 0.00616`；同折 prompt bootstrap 显示 log loss/AUC 区间改善，accuracy 区间跨 0 | SVC 增量更可能改善 PB115 概率质量和 GLM 排序，而非稳定提高 18 类分类率 | 不能推出 Stage1 + hybrid + Stage3 的完整 N10 增益 |
 
