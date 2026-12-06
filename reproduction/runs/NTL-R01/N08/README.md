@@ -23,3 +23,6 @@ N08 与 N03 的 `Residual` 源码完全相同（仅末尾换行不同）；N03 �
 当前 v1 已完成附件预检和单段 GPU smoke。之后的 200 行完整路径私有 rehearsal 已完成 Stage 1、V1 和 Stage 3，输出契约通过；但 `comp_stack` 权重 0.15 因误选无权重的 Qwen3 `base_config` 失败并被主流程跳过，故完整原模型复现仍为 `INCONCLUSIVE`。详见 [完整路径审计](FULLPATH_AUDIT.md) 与 [rehearsal v1 验收](kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md)。rehearsal 只证明已运行成员链路，不构成有标签评分。
 
 源码位置索引（单元格编号从 0 开始）：7–10 配置和检查镜像输入，34 构造原融合预测，42–44 配置并运行 GLM 似然，48 写出结果，52–53 处理样例预览。可见样例 FAST_COMMIT 的输出需与隐藏测试完整路径区分。
+# N08 compfix 独立复跑
+
+2026-12-06 15:34 CST，已推送私有 kernel `zhangjiaweii/ntl-r01-n08-compfix-rehearsal-200` v1。此包针对原全路径 rehearsal 中 `comp_stack` 误选 config-only Qwen3 `base_config` 的问题，只修复 checkpoint 解析与 B8 路径固定；保留 `comp_w=0.15` 和原预测逻辑。Notebook SHA-256 为 `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`，Private + NvidiaTeslaT4，输入为 200 条训练文本、V1 最高 60 行，故结果标记 `NO_SCORE`。首次查询显示 `RUNNING`，等待其实际权重日志和输出工件后再判断是否修复成功。

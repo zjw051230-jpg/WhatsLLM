@@ -36,3 +36,5 @@
 ## N09 本机完整推理：clean `new` 子集
 
 2026-12-06 在 M3 Max / MPS 上，使用上述 5 个 clean prompt（90 行，每类 5 行）跑完 N09 的本地完整推理链。首轮 balanced accuracy 为 0.5333、macro-F1 为 0.5247；5 个 prompt 的准确率为 0.444–0.611。第二轮 180 秒复跑与首轮 90 个预测完全一致。平衡前/后消融显示 accuracy 从 0.5444 变为 0.5333，macro-F1 从 0.5229 变为 0.5247，log loss 从 1.3949 降为 1.3040，并改写 21/90 个 argmax；只有 5 个 prompt，不能作为稳定外部成绩或官方分数。输入、标签、预测的 SHA-256 与逐类结果见 [N09 外部推理报告](N09/local/external-eval-clean-new/REPORT.md)。
+
+同日在高风格风险的 `new2` split 上跑完第二个完整 N09 MPS 敏感性集：144 行、8 个 prompt，与官方 train / N09 pool 的规范化答案精确重合均为 0，accuracy / balanced accuracy 0.4722、macro-F1 0.4676，提示组准确率 0.278–0.611。该分数与 clean-new 不能直接比较或合并；数据来源提示由重建训练提示风格生成，存在明显 style shift 风险。详见 [new2 敏感性报告](N09/local/external-eval-new2-style-risk/REPORT.md)。

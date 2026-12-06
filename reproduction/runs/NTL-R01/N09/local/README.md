@@ -18,6 +18,7 @@
 - 按 prompt 五折评估 SVC 成员，2,699 行均有一次 OOF 预测，overall accuracy `0.4364579474`，接近 Notebook 中约 `0.435` 的报告。详见 `SVC_OOF.md`。
 - 核对官方 train 与 pool：精确或忽略大小写/空白的答案文本交集为 0，两侧也没有重复答案文本；但 prompt ID 格式不同，不能据此排除语义 prompt 重叠。详见 `SVC_OOF.md` 和 `outputs/pool_overlap_audit.json`。
 - `outputs/submission.parquet` 保存全模型本地预测。公开 `test.csv` 只有 3 行且没有标签，不能从它得出竞赛分数；有标签验证需另用训练数据切分并重训 fold 专用 LoRA，避免把训练数据误报为可信验证分数。
+- 两个隔离的外部小样本推理结果：`clean-new` 主检查与类别平衡消融见 [报告](external-eval-clean-new/REPORT.md)；高风格风险 `new2` 敏感性检查见 [报告](external-eval-new2-style-risk/REPORT.md)。两者均保持文本和真值文件分离，结果不得与官方分数或彼此合并。
 - 完整路径与可信评分的缺口、LoRA Stage 2 泄漏边界、最短留出集方案及 Kaggle 运行路径见 [N09 完整评分路径审计](REPRODUCTION_PATH_AUDIT.md)。
 
 ## 可复现命令

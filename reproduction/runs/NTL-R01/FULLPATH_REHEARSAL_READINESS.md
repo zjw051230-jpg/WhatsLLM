@@ -2,11 +2,11 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 15:24 CST。N08 已 `COMPLETE`；N07 与 N10 仍 `RUNNING`；15:22 的普通日志和输出查询均无文件。账户 GPU 配额最近一次可核验读数为 `4.88/30.00h` 已用（15:05）。
+状态快照最后更新：2026-12-06 15:34 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前 `RUNNING`，占用两个 GPU 槽。账户 GPU 配额最近一次可核验读数为 15:05 的 `4.88/30.00h`。
 
 ## 逐项启动门槛
 
-对 N02/N03/N05/N06/N07/N08/N10 七个候选，逐项确认 metadata slug 与队列一致、Notebook SHA 与记录一致、设置为 private + GPU、V1 可选行数能达到 50 行最低门槛。七个候选的本地契约全部通过。完整 SHA 和远端状态见 [`FULLPATH_REHEARSAL_QUEUE.csv`](FULLPATH_REHEARSAL_QUEUE.csv)。
+对 N02/N03/N05/N06/N07/N08/N10 七个初始候选，逐项确认 metadata slug 与队列一致、Notebook SHA 与记录一致、设置为 private + GPU、V1 可选行数能达到 50 行最低门槛。之后补充的 N08 compfix 也单独通过源码与 metadata 检查并已启动。完整 SHA 和远端状态见 [`FULLPATH_REHEARSAL_QUEUE.csv`](FULLPATH_REHEARSAL_QUEUE.csv)。
 
 | 目标 | 候选规模 | V1 最大覆盖 | 理论最大选中数 | 当前状态 | 限制 |
 |---|---:|---:|---:|---|---|
@@ -14,15 +14,16 @@
 | N03 | 200 | 40% | 80 | 待推送 | 仅运行链路演练，NO_SCORE |
 | N05 | 200 | 40% | 80 | 待推送 | 目标历史 V12 是 403；此候选只能代表 latest fallback，NO_SCORE |
 | N06 | 400 | 15% | 60 | 待推送 | 200 行旧稿最多 30 行，低于 50 行门槛；必须用 400 行版本，NO_SCORE |
-| N07 | 200 | 30% | 60 | `RUNNING`（13:41 首次观察） | 同时做 namespaced 路径修复；远端源码回拉 403，但本地 SHA 已留存，NO_SCORE |
-| N08 | 200 | 30% | 60 | `COMPLETE`（13:33 CST） | Stage1/V1/Stage3 与输出契约通过；comp_stack 权重 0.15 因 config-only 目录失败并跳过，故 all-members INCONCLUSIVE；NO_SCORE |
-| N10 | 200 | 40% | 80 | `RUNNING`（13:36 首次确认） | 私有 full-path v1 已推送；等待日志和输出，NO_SCORE |
+| N07 | 200 | 30% | 60 | `COMPLETE`（15:32 CST） | S10/V1/output/parity 全通过；V1 实际 60/200，NO_SCORE，详见 N07 验收报告 |
+| N08 | 200 | 30% | 60 | `COMPLETE`（13:33 CST） | 原运行 comp_stack 权重 0.15 因 config-only 路径失败并跳过；NO_SCORE |
+| N08 compfix | 200 | 30% | 60 | `RUNNING`（15:34 CST） | 独立私有 slug；修复权重 checkpoint 解析并固定 B8；等待日志和输出，NO_SCORE |
+| N10 | 200 | 40% | 80 | `RUNNING`（13:36 首次确认） | 私有 full-path v1；等待日志和输出，NO_SCORE |
 
 N09 的 `deploy-eos-audit/` 不是全路径 rehearsal：它只在三行无标签公开样例上新增 EOS 诊断，SHA `c469b6333c4894167be35b8caff92f1f924719cd4b1baa23ed0a2bd10e2fc38e`。N01 的目标 V22 与 N04 的目标 V52 不能当作 latest fallback；均没有可推送的已审计完整路径候选，分别受历史附件/版本 403 和模型输入可用性限制。
 
 ## 入队与验收顺序
 
-N08 已完成验收；N07 在 13:41 从 `QUEUED` 转为 `RUNNING`，N10 full-path rehearsal 也为 `RUNNING`。两项占满当前 batch GPU 槽位，不再推送其他候选。N07/N10 的普通日志目前均无正文；先等运行证据和终态。N08 的 comp_stack checkpoint 修复候选已在本机静态核验通过，但需等槽位后再推，详情见 [N08 验收报告](N08/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md)。
+N07 已完成验收；N08 compfix 与 N10 当前占用两批次 GPU 槽位。其他 N02/N03/N05/N06 候选待槽位释放后再排。
 
 表中的 60/80 是 `max-cover × query_rows` 的上限，不是 V1 的实际入选承诺。运行时还会根据 token 长度和预算再过滤；必须从运行日志和 `v1/report.json` 核验 `status=applied` 且实际选中至少 50 行，才能说似然阶段确实跑过。若实际不足 50 行，Notebook 会回退 Stage 1，不能通过 full-path gate。
 
@@ -45,3 +46,4 @@ N08 已完成验收；N07 在 13:41 从 `QUEUED` 转为 `RUNNING`，N10 full-pat
 - 15:17 CST 补充：N07/N10 仍 `RUNNING`（约 96/101 分钟），15:15 的普通 logs 查询仍无正文。最近一次可核验 GPU 配额是 15:05 的 `4.88/30.00h`；当前 Kaggle CLI 没有 quota 子命令，未将 usage error 当成配额数据。无阶段证据，不重推或取消候选。
 - 15:20 CST 补充：15:19 再查 N07/N10 仍为 `RUNNING`（约 98/103 分钟），普通 logs 仍无正文；未观察到终态或可验收工件。最近一次可核验账户 GPU 配额仍是 15:05 的 `4.88/30.00h`。保持运行并等待，不从静默日志推断卡死。
 - 15:24 CST 补充：15:22 查询 N07/N10 仍为 `RUNNING`（约 101/106 分钟），logs 与 output 查询仍无文件；N07、N10 rehearsal 继续占用两个 GPU 槽。配额最新可核验读数不变；不据此推断执行阶段或单项 GPU 小时。
+- 15:34 CST 补充：N07 full-path v1 已完成验收，总运行约 6,778 秒；V1 `applied` 60/200，Flash/GLM 各处理 60，输出契约及 Q8V5/LL8V5 双/单卡 parity 通过，标 `PASS / NO_SCORE`。N08 compfix v1 于 15:34 推送并首次显示 `RUNNING`，N10 仍 `RUNNING`；两个槽位占满。

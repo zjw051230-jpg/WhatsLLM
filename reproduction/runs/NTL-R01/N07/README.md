@@ -64,3 +64,7 @@ Notebook 分成已有分类栈和新增 GLM 似然阶段。作者说明 GLM-5.3 
 cell 62 在 GLM V1 之后还会对 64 行执行额外的 `q8v5`、`ll8v5` core parity：分别比较原来的双 GPU 路径与各自单 GPU 路径，并写 `v1/core_parity.json` 与逐项日志。它不是生成预测所需的成员，但其子进程和断言仍可能使整个 Notebook 在提交表已写出后才失败。完成验收时要分开记录主 S10/V1 输出和这段诊断。cell 中“np 未导入”的旧注释与当前源码不符，因为代码已在该块内 `import numpy as np`；应以真实异常日志为准，不把注释当作失败证据。
 
 同一时段尝试只读回拉刚推送的 `/1` 源码，Kaggle `GetKernel` API 返回 `403 Forbidden`。不继续重试；本机 SHA 和 push 成功记录仍在。该 403 只阻断远端源文件回读核验，不改变已接受的 kernel，也不表示其挂载数据不可访问。
+
+## Full-path rehearsal v1 结果
+
+2026-12-06 15:32 CST，`zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200` v1 完成，实际运行约 6,778 秒。基础 S10 的 11 个配置成员、Stage 2 的 Flash 与 GLM-5.3（各 60/60 行）、最终写表和双卡/单卡 parity 均完成。`v1/report.json` 为 `status=applied`、`n_selected=60/200`，已达到 50 行验收门槛；`submission.parquet` 的 200 行 ID 顺序与固定训练集样本完全一致，schema 和 18 类标签均通过。Q8V5 与 LL8V5 的六个 adapter 双卡/单卡最大绝对差异都为 0.0。结论为 **full-path rehearsal PASS / NO_SCORE**，完整指标和工件路径见 [验收报告](kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md)。

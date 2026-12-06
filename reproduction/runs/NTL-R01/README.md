@@ -10,10 +10,10 @@
 | N04 | Lightningv08 GLM PB115 | 原 54 特征 member_logp 组件通过训练集 in-sample 数值检查；V52 受限；无测试行 likelihood，完整路径未运行 |
 | N05 | Alex Chilton What Moved the Board | 原 FAST_COMMIT 简化 SVC 预览本机通过；LR54/LR115 有标签五折诊断；200 行 full-path rehearsal 包已构建、待 Kaggle session slot；当前完整集成仍因本机 CUDA/附件缺失阻塞 |
 | N06 | Alex Chilton All Public What Failed | 输入契约已核实；400 行 full-path rehearsal 包可达 V1 的 50 行门槛，待 Kaggle session slot；没有本机预测或评分 |
-| N07 | Real GLM-5.3 likelihood | Kaggle v1 因 82/101 路径预检失败；当前 82 个路径均在对应数据集清单中，纯路径修复演练可还原原模型代码；pathfix 包已审计，远端推送因批次 GPU 会话上限暂未创建 |
-| N08 | Sibling Odds | Kaggle v1 COMPLETE；预检/单段 Flash smoke 通过，完整推理未运行；`V1_REHEARSAL_N=200` 全路径 rehearsal 已私有推送 v1，当前 QUEUED；评分边界见 `N08/FULLPATH_AUDIT.md` |
-| N09 | Two-stage LoRA | M3 Max MPS 完整融合预览可重复；clean 外部集 5 prompt / 90 行探索性 accuracy 0.533，类别平衡把 log loss 从 1.395 降至 1.304 但轻微降低 accuracy；SVC OOF 0.43646；LoRA Stage 2 用过全量训练集，可信分数需折内重训，见 `N09/local/external-eval-clean-new/REPORT.md` 与 `N09/local/REPRODUCTION_PATH_AUDIT.md` |
-| N10 | Dual-SVC Residual Refinement Apex | Kaggle v1 QUEUED；本机 PB115 五组 split OOF 已完成，SVC 对 log-loss/GLM 排序稳定小幅改善，硬分类增益不稳定；完整推理未跑，见 N10/local-assessment/REPORT.md |
+| N07 | Real GLM-5.3 likelihood | pathfix rehearsal v1 完成：S10 + 两个 GLM member 全路径、60/200 入选、双/单卡 parity 全零差异，输出契约通过；NO_SCORE，详见 `N07/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md` |
+| N08 | Sibling Odds | 原 rehearsal `PASS_WITH_KNOWN_RISK`，因 comp_stack 选中 config-only 路径；已私有推送独立 compfix v1 并运行，等待验证；评分边界见 `N08/FULLPATH_AUDIT.md` |
+| N09 | Two-stage LoRA | M3 Max MPS 完整融合可重复；clean 外部集 5 prompt / 90 行探索性 accuracy 0.533，new2 高风格风险集 8 prompt / 144 行 0.472；类别平衡降低 clean 集 log loss 但轻微降低 accuracy；SVC OOF 0.43646；可信评分需折内重训 LoRA，见两个外部评估报告与 `N09/local/REPRODUCTION_PATH_AUDIT.md` |
+| N10 | Dual-SVC Residual Refinement Apex | full-path rehearsal v1 正在 Kaggle `RUNNING`；本机 PB115 五组 split OOF 已完成，SVC 对 log-loss/GLM 排序稳定小幅改善，硬分类增益不稳定；结果待远端验收，见 N10/local-assessment/REPORT.md |
 
 状态以各目录最新记录及 Kaggle 平台为准。公开作者分数、预览运行和本人正式提交得分分别记录。GPU 会话数上限由平台报告为 2。N10 为用户增加至原 NTL-R01 九项外的第十项。
 
