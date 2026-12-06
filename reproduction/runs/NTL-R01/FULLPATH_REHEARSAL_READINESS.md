@@ -2,7 +2,7 @@
 
 核对时间：2026-12-06 11:10 CST。读取本地 Notebook、metadata、package audit 和 `FULLPATH_REHEARSAL_QUEUE.csv`，确认下一批 Kaggle 私有运行可以直接使用哪些候选。未修改原 Notebook 或官方数据。
 
-状态快照最后更新：2026-12-06 15:34 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前 `RUNNING`，占用两个 GPU 槽。账户 GPU 配额最近一次可核验读数为 15:05 的 `4.88/30.00h`。
+状态快照最后更新：2026-12-06 15:40 CST。N07 full-path rehearsal 已 `COMPLETE / PASS / NO_SCORE`；早期 N08 已 `COMPLETE / PASS_WITH_KNOWN_RISK`；N08 compfix 和 N10 当前 `RUNNING`，占用两个 GPU 槽。15:39 logs/output 查询均无工件；账户 GPU 配额最近一次可核验读数为 15:05 的 `4.88/30.00h`。
 
 ## 逐项启动门槛
 
@@ -47,3 +47,4 @@ N07 已完成验收；N08 compfix 与 N10 当前占用两批次 GPU 槽位。其
 - 15:20 CST 补充：15:19 再查 N07/N10 仍为 `RUNNING`（约 98/103 分钟），普通 logs 仍无正文；未观察到终态或可验收工件。最近一次可核验账户 GPU 配额仍是 15:05 的 `4.88/30.00h`。保持运行并等待，不从静默日志推断卡死。
 - 15:24 CST 补充：15:22 查询 N07/N10 仍为 `RUNNING`（约 101/106 分钟），logs 与 output 查询仍无文件；N07、N10 rehearsal 继续占用两个 GPU 槽。配额最新可核验读数不变；不据此推断执行阶段或单项 GPU 小时。
 - 15:34 CST 补充：N07 full-path v1 已完成验收，总运行约 6,778 秒；V1 `applied` 60/200，Flash/GLM 各处理 60，输出契约及 Q8V5/LL8V5 双/单卡 parity 通过，标 `PASS / NO_SCORE`。N08 compfix v1 于 15:34 推送并首次显示 `RUNNING`，N10 仍 `RUNNING`；两个槽位占满。
+- 15:40 CST 补充：15:39 复查 N08 compfix 与 N10 均仍 `RUNNING`，普通 logs 和 output 查询均无文件；N10 从首次观察起约 124 分钟，N08 compfix 约 6 分钟。未发现失败信号或可验收阶段产物，继续保留两个运行。
