@@ -144,3 +144,4 @@
 - 11:40 CST 状态刷新：N08 已排队约 120 分钟，N07 约 57 分钟，仍均无 logs/运行阶段证据。未取消或重推；等待已有任务释放 batch slot。
 - 11:54 CST 状态刷新：N08 已转 `RUNNING`，N07 仍 `QUEUED`。N08 普通 logs 暂为空，因此还不知道挂载检查、Stage 1、V1 实际选中数或 Stage 3 是否执行。
 - 12:08 CST 状态刷新：N08 持续 `RUNNING` 约 14 分钟，普通 logs 仍空；没有阶段/输出或实际 GPU telemetry 证据。N07 仍 `QUEUED`。维持现有任务，等待 N08 终态释放槽位后再推 N10 full-path rehearsal。
+- 12:20 CST 状态刷新：N08 持续 `RUNNING` 约 26 分钟，普通日志仍空；N07 自 10:43 起排队约 97 分钟。没有阶段/输出或实际 GPU telemetry 证据；未修改已有任务，继续等待。
