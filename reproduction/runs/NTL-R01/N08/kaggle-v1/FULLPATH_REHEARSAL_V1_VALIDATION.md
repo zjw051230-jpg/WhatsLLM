@@ -34,6 +34,8 @@ Stage 1 stack、V1 和 final Parquet SHA-256 依次为：`dbbaec99e368303983c0a2
 
 `comp_stack.py` 子进程以 `--comp_w 0.15` 启动，但退出码为 1。它递归扫描 `/kaggle/input/**/config.json`，找到 Qwen3 的 `base_config` 配置目录后就将其作为 checkpoint；该目录没有 `model.safetensors` 或 `pytorch_model.bin`，所以无法加载权重。主 `infer.py` 将这个可选成员记为 `COMP SKIPPED: no stack output`，随后以其他成员完成 Stage 1 并退出 0。即使整体输出结构有效，也不能把这次运行称为所有原始成员均成功的复现；`comp_stack` 原计划的 0.15 融合权重没有贡献。
 
+同一 Notebook 的说明单元写着 `--comp_w 0.0`，但实际推理命令明确传入 `--comp_w 0.15`。本次以实际执行单元和运行日志为准，按 0.15 记账；该文档/代码不一致也一并保留为源码发现。
+
 下一步保留原 Notebook 和预测/融合算法，在独立修复副本中让 checkpoint 定位器跳过无权重目录，并优先选用主 Notebook 已验证的 Qwen3 8B base 挂载。该候选已在本机准备并通过 AST/源码 diff 与合成路径行为检查：只改 `comp_stack.py` checkpoint resolver 和传给子进程的 `B8` 路径，原 `--comp_w 0.15` 与推理 cell 不变；SHA `eb5c53a2e457b2dfcd7d40559a1d5e75ba3fe05e4baa1d4e5ec8b1bd39cc6bca`。准备脚本和审计见 [`prepare_compfix_rehearsal.py`](../local-assessment/prepare_compfix_rehearsal.py) 与 [`compfix-rehearsal-package-audit.json`](../local-assessment/compfix-rehearsal-package-audit.json)。N07 与 N10 当前占满 Kaggle batch GPU 会话位，故该候选尚未推送；空位释放后再私有复跑同一 200 行样本。必须检查 comp 子进程成功、stack logits 有限且行列/标签顺序一致，并确认其与原目标权重相同后，才能把该成员改记为通过。若模型来源中没有可用权重，应把它作为外部资产阻塞单独记录，不能静默删除 0.15 权重。
 
 ## 验收结论
