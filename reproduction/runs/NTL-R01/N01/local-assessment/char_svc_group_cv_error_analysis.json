@@ -1,0 +1,351 @@
+{
+  "experiment": "N01 character-SVC prompt-group OOF error structure",
+  "scope": "Descriptive analysis of the five saved OOF runs for the exact FAST_COMMIT SVC recipe. The runs reuse the same labeled rows; this is not an independent significance test or full N01 score.",
+  "input": {
+    "path": "char_svc_group_cv_oof.npz",
+    "sha256": "9396f703687479102c0cff79f857ee643f405b851c6306844cb1db18cb1432a7",
+    "seeds": 5
+  },
+  "top_confusions": [
+    {
+      "true_label": "gemini-3.8-flash",
+      "predicted_label": "gemini-3.7-flash",
+      "total_errors_across_seeds": 238,
+      "mean_errors_per_oof_run": 47.6,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        46,
+        46,
+        47,
+        50,
+        49
+      ]
+    },
+    {
+      "true_label": "gemini-3.7-flash",
+      "predicted_label": "gemini-3.8-flash",
+      "total_errors_across_seeds": 185,
+      "mean_errors_per_oof_run": 37.0,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        33,
+        43,
+        38,
+        36,
+        35
+      ]
+    },
+    {
+      "true_label": "gemini-3.6-flash",
+      "predicted_label": "gemini-3.7-flash",
+      "total_errors_across_seeds": 177,
+      "mean_errors_per_oof_run": 35.4,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        36,
+        32,
+        34,
+        40,
+        35
+      ]
+    },
+    {
+      "true_label": "gemini-3.7-flash",
+      "predicted_label": "gemini-3.6-flash",
+      "total_errors_across_seeds": 158,
+      "mean_errors_per_oof_run": 31.6,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        31,
+        33,
+        31,
+        31,
+        32
+      ]
+    },
+    {
+      "true_label": "gpt-5.6-sol",
+      "predicted_label": "gpt-5.6-terra",
+      "total_errors_across_seeds": 132,
+      "mean_errors_per_oof_run": 26.4,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        25,
+        28,
+        23,
+        26,
+        30
+      ]
+    },
+    {
+      "true_label": "gemini-3.8-flash",
+      "predicted_label": "gemini-3.6-flash",
+      "total_errors_across_seeds": 127,
+      "mean_errors_per_oof_run": 25.4,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        23,
+        21,
+        33,
+        25,
+        25
+      ]
+    },
+    {
+      "true_label": "gpt-5.6-sol",
+      "predicted_label": "gpt-5.6-luna",
+      "total_errors_across_seeds": 127,
+      "mean_errors_per_oof_run": 25.4,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        25,
+        25,
+        25,
+        27,
+        25
+      ]
+    },
+    {
+      "true_label": "glm-5.3",
+      "predicted_label": "claude-opus-5",
+      "total_errors_across_seeds": 125,
+      "mean_errors_per_oof_run": 25.0,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        28,
+        24,
+        24,
+        25,
+        24
+      ]
+    },
+    {
+      "true_label": "gemini-3.6-flash",
+      "predicted_label": "gemini-3.1-pro-preview",
+      "total_errors_across_seeds": 117,
+      "mean_errors_per_oof_run": 23.4,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        21,
+        24,
+        21,
+        32,
+        19
+      ]
+    },
+    {
+      "true_label": "glm-5.3",
+      "predicted_label": "glm-5.3-flash",
+      "total_errors_across_seeds": 115,
+      "mean_errors_per_oof_run": 23.0,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        25,
+        24,
+        18,
+        26,
+        22
+      ]
+    },
+    {
+      "true_label": "gpt-5.5",
+      "predicted_label": "kimi-k3",
+      "total_errors_across_seeds": 114,
+      "mean_errors_per_oof_run": 22.8,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        30,
+        19,
+        21,
+        25,
+        19
+      ]
+    },
+    {
+      "true_label": "gpt-5.6-sol",
+      "predicted_label": "gpt-6-astra",
+      "total_errors_across_seeds": 114,
+      "mean_errors_per_oof_run": 22.8,
+      "seeds_with_this_confusion": 5,
+      "seed_error_counts": [
+        22,
+        23,
+        26,
+        21,
+        22
+      ]
+    }
+  ],
+  "lowest_mean_recall_classes": [
+    {
+      "label": "claude-fable-5",
+      "support": 149,
+      "mean_recall": 0.1167785234899329,
+      "min_seed_recall": 0.087248322147651,
+      "max_seed_recall": 0.1342281879194631
+    },
+    {
+      "label": "glm-5.3-flash",
+      "support": 150,
+      "mean_recall": 0.11733333333333333,
+      "min_seed_recall": 0.08666666666666667,
+      "max_seed_recall": 0.13333333333333333
+    },
+    {
+      "label": "glm-5.3",
+      "support": 150,
+      "mean_recall": 0.13866666666666666,
+      "min_seed_recall": 0.11333333333333333,
+      "max_seed_recall": 0.17333333333333334
+    },
+    {
+      "label": "gpt-5.6-sol",
+      "support": 150,
+      "mean_recall": 0.17466666666666666,
+      "min_seed_recall": 0.14,
+      "max_seed_recall": 0.20666666666666667
+    },
+    {
+      "label": "claude-opus-4-8",
+      "support": 150,
+      "mean_recall": 0.18933333333333333,
+      "min_seed_recall": 0.16666666666666666,
+      "max_seed_recall": 0.21333333333333335
+    },
+    {
+      "label": "gpt-5.5",
+      "support": 150,
+      "mean_recall": 0.21333333333333332,
+      "min_seed_recall": 0.18,
+      "max_seed_recall": 0.23333333333333334
+    }
+  ],
+  "per_class": [
+    {
+      "label": "claude-fable-5",
+      "support": 149,
+      "mean_recall": 0.1167785234899329,
+      "min_seed_recall": 0.087248322147651,
+      "max_seed_recall": 0.1342281879194631
+    },
+    {
+      "label": "claude-opus-4-6",
+      "support": 150,
+      "mean_recall": 0.32399999999999995,
+      "min_seed_recall": 0.30666666666666664,
+      "max_seed_recall": 0.36666666666666664
+    },
+    {
+      "label": "claude-opus-4-8",
+      "support": 150,
+      "mean_recall": 0.18933333333333333,
+      "min_seed_recall": 0.16666666666666666,
+      "max_seed_recall": 0.21333333333333335
+    },
+    {
+      "label": "claude-opus-5",
+      "support": 150,
+      "mean_recall": 0.5733333333333335,
+      "min_seed_recall": 0.54,
+      "max_seed_recall": 0.6066666666666667
+    },
+    {
+      "label": "claude-sonnet-5",
+      "support": 150,
+      "mean_recall": 0.22800000000000004,
+      "min_seed_recall": 0.20666666666666667,
+      "max_seed_recall": 0.25333333333333335
+    },
+    {
+      "label": "gemini-3.1-pro-preview",
+      "support": 150,
+      "mean_recall": 0.704,
+      "min_seed_recall": 0.6866666666666666,
+      "max_seed_recall": 0.72
+    },
+    {
+      "label": "gemini-3.6-flash",
+      "support": 150,
+      "mean_recall": 0.38133333333333336,
+      "min_seed_recall": 0.32,
+      "max_seed_recall": 0.44666666666666666
+    },
+    {
+      "label": "gemini-3.7-flash",
+      "support": 150,
+      "mean_recall": 0.352,
+      "min_seed_recall": 0.32,
+      "max_seed_recall": 0.37333333333333335
+    },
+    {
+      "label": "gemini-3.8-flash",
+      "support": 150,
+      "mean_recall": 0.2906666666666667,
+      "min_seed_recall": 0.25333333333333335,
+      "max_seed_recall": 0.31333333333333335
+    },
+    {
+      "label": "glm-5.3",
+      "support": 150,
+      "mean_recall": 0.13866666666666666,
+      "min_seed_recall": 0.11333333333333333,
+      "max_seed_recall": 0.17333333333333334
+    },
+    {
+      "label": "glm-5.3-flash",
+      "support": 150,
+      "mean_recall": 0.11733333333333333,
+      "min_seed_recall": 0.08666666666666667,
+      "max_seed_recall": 0.13333333333333333
+    },
+    {
+      "label": "gpt-5.5",
+      "support": 150,
+      "mean_recall": 0.21333333333333332,
+      "min_seed_recall": 0.18,
+      "max_seed_recall": 0.23333333333333334
+    },
+    {
+      "label": "gpt-5.6-luna",
+      "support": 150,
+      "mean_recall": 0.24800000000000005,
+      "min_seed_recall": 0.21333333333333335,
+      "max_seed_recall": 0.2866666666666667
+    },
+    {
+      "label": "gpt-5.6-sol",
+      "support": 150,
+      "mean_recall": 0.17466666666666666,
+      "min_seed_recall": 0.14,
+      "max_seed_recall": 0.20666666666666667
+    },
+    {
+      "label": "gpt-5.6-terra",
+      "support": 150,
+      "mean_recall": 0.21733333333333332,
+      "min_seed_recall": 0.2,
+      "max_seed_recall": 0.23333333333333334
+    },
+    {
+      "label": "gpt-6-astra",
+      "support": 150,
+      "mean_recall": 0.45466666666666666,
+      "min_seed_recall": 0.43333333333333335,
+      "max_seed_recall": 0.47333333333333333
+    },
+    {
+      "label": "kimi-k3",
+      "support": 150,
+      "mean_recall": 0.25866666666666666,
+      "min_seed_recall": 0.21333333333333335,
+      "max_seed_recall": 0.2866666666666667
+    },
+    {
+      "label": "qwen3.8-max",
+      "support": 150,
+      "mean_recall": 0.3066666666666667,
+      "min_seed_recall": 0.2866666666666667,
+      "max_seed_recall": 0.3333333333333333
+    }
+  ]
+}

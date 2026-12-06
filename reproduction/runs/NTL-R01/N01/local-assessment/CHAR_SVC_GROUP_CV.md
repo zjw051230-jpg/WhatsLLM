@@ -31,3 +31,9 @@
 ```sh
 reproduction/.venv/bin/python reproduction/runs/NTL-R01/N01/local-assessment/run_char_svc_group_cv.py
 ```
+
+## 误差结构补充
+
+对五份已保存 OOF 做逐类审计后，最常见的单向错误是 `gemini-3.8-flash → gemini-3.7-flash`，平均每次 OOF 47.6 条；反向为 37.0 条。前六个混淆中有四个是 Gemini Flash 近邻型号之间的误判，且都在五个 split 中出现。平均召回最低的类别包括 `claude-fable-5`（0.117）、`glm-5.3-flash`（0.117）和 `glm-5.3`（0.139）。
+
+这些模式说明字符级基线的主要难点集中在相似型号/同家族区分；它为 N08 的 sibling-odds 路径提供了一个值得检查的错误类型假设，但不能证明该后处理能修正这些错误。逐类数值和每个 seed 的错分数见 `char_svc_group_cv_error_analysis.json`；可复跑分析脚本为 `analyze_char_svc_oof_errors.py`。

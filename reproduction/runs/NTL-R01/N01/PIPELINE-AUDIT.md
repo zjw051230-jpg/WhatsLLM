@@ -42,6 +42,8 @@ reproduction/.venvs/ntl-r01-n09-mps/bin/python reproduction/runs/NTL-R01/N01/min
 
 随后对 cell 34 的同一字符级 TF-IDF + LinearSVC 参数做了 5 组 `prompt_id` 分组 OOF，词表每折仅在训练组上拟合。18 类 accuracy/balanced accuracy 均值为 0.2939/0.2938、macro-F1 为 0.2839；这是可解释的低成本本地参考线，不代表 N01 主系统或 V22。完整方法、输入 hash 与限制见 [`local-assessment/CHAR_SVC_GROUP_CV.md`](local-assessment/CHAR_SVC_GROUP_CV.md)。
 
+该基线的主要错分集中在相近模型名：前六个混淆中四个为 Gemini Flash 近邻型号互相误判，均在五个切分重复出现；`glm-5.3` 和 `glm-5.3-flash` 的平均召回较低。可以据此提出“家族内赔率/似然校正可能针对这类错误”的待验证假设，不能把它当作 N08 sibling-odds 有效的证据。逐类明细在 `local-assessment/char_svc_group_cv_error_analysis.json`。
+
 ## 远端下一步门槛
 
 私有部署目录已备好但未推送。最近一次只读平台记录（06:24 CST）显示 N02/N03 任务处于 `QUEUED`；父任务确认两个 Kaggle GPU 槽位仍满。本轮没有再查询或改动队列。恢复完整远端执行前，至少要有可用 GPU 槽位、全部模型/数据附件挂载成功，以及能使私有重放显式避开 FAST_COMMIT 的可审计 rehearsal harness。单独 `kaggle kernels push` 配合当前 3 行 test 会得到 CPU 预览结果；不能将其作为原模型运行。不得把格式 proof 或预览行结果记为分数复现。
