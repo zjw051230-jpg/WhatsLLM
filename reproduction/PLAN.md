@@ -106,3 +106,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 12:05 CST：N01 latest fallback 的 cell 34 字符级 TF-IDF + LinearSVC 组件完成五组 `prompt_id` 分组 OOF：accuracy/balanced accuracy 均值 0.2939、macro-F1 0.2839，组间无重叠且词表只在训练折拟合。不是 N01 六读者/GLM 主系统分数，历史 V22 仍 unavailable。报告与复跑脚本/JSON 在 `N01/local-assessment/`。Kaggle 同时刷新为 N08 `RUNNING`（普通日志仍空）、N07 `QUEUED`。
 - 2026-12-06 12:08 CST：N08 仍 `RUNNING`（约 14 分钟），普通日志仍无输出；目前不能确认挂载预检、模型阶段、V1 实际入选数、预测工件或 GPU 遥测。N07 仍 `QUEUED`。状态已同步到 rehearsal 队列、N08 审计和 blockers；继续等，不预判成功/失败。
 - 2026-12-06 12:11 CST：N01 轻量 SVC 的 OOF 错分拆解显示前六个混淆中四个是 Gemini Flash 近邻型号互相误判，且在五次分组切分都复现；GLM 两类召回也偏低。这仅为后续 sibling-odds/似然校正提出可检验假设，并非 N08 效果证据。报告和逐类 JSON 已保存在 N01。Kaggle 刷新：N08 约 17 分钟仍 `RUNNING`，无普通日志；N07 仍 `QUEUED`。
+- 2026-12-06 12:15 CST：用原始 N08 cell 52 做两组合成 Stage 3 边界审计，复现复合标点规则相互覆盖，以及后续规则将概率清零但保留被禁硬标签两种路径。真实出现频率和分数影响未知，不改原 Notebook；脚本、JSON 和边界报告在 `N08/`。Kaggle 仍是 N08 `RUNNING`（约 21 分钟、普通日志空）、N07 `QUEUED`。

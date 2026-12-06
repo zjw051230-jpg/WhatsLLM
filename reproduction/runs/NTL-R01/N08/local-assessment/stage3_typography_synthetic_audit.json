@@ -1,0 +1,29 @@
+{
+  "experiment": "N08 original Stage-3 typography order and zero-mass edge audit",
+  "scope": "Synthetic probabilities only; exact typography loop extracted from the pinned original cell 52. No official labels or prediction frequencies are evaluated.",
+  "source": {
+    "notebook_sha256": "cbc0e9895c52069b2fb94789dd886182239cf0d53d4b4907245766e45392a310",
+    "cell": 52,
+    "cell_sha256": "d9ad64ffc76fcda1fbdfce650c9364386f8ba272aa84b99c996c7e8883fb32b7",
+    "audited_block_sha256": "5b2a86eb37f2adb13a19a24416b233d20e2ec8e353b4835fc64fcd12df504a32"
+  },
+  "findings": [
+    {
+      "initial_prediction": "claude-opus-5",
+      "final_prediction": "gpt-5.5",
+      "final_probability_sum": 1.0,
+      "typo_fixed_counter": 1,
+      "expectation": "Later curly-apostrophe rule changes an allowed spaced-em-dash Claude prediction to GPT, which is forbidden by the earlier spaced-em-dash rule.",
+      "final_has_spaced_dash_violation": true
+    },
+    {
+      "initial_prediction": "gpt-5.5",
+      "final_prediction": "claude-opus-5",
+      "final_probability_sum": 0.0,
+      "typo_fixed_counter": 1,
+      "expectation": "Spaced-dash rule selects Claude; later curly rule zeros all Claude/GLM probabilities, leaving zero total mass and the forbidden Claude hard prediction unchanged.",
+      "final_has_curly_apostrophe_violation": true
+    }
+  ],
+  "interpretation": "These counterexamples establish that sequential typography edits can break an earlier invariant and that zero remaining probability mass leaves a forbidden hard label in place. They do not establish how often such inputs occur or whether full-N08 score is affected."
+}
