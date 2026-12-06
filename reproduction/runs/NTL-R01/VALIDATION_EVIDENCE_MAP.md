@@ -6,7 +6,7 @@
 
 Kaggle 的 [数据说明](https://www.kaggle.com/competitions/name-that-llm/data) 写明：`train.csv` 有 2,699 条、150 个 prompt；交互环境里的 `test.csv` 只有 3 条样例，隐藏重跑约 4,000 条，而且测试 prompt 不出现在训练集。竞赛按 18 类平均召回率计算 balanced accuracy。故 3 行预览、200/400 行训练子集 rehearsal、Notebook 普通运行成功，都只能证明相应的代码/资源/输出路径，不能产生分数。
 
-Kaggle [竞赛页](https://www.kaggle.com/competitions/name-that-llm/overview/abstract)说明这是 Code Competition：评分运行会在隐藏 test 上重跑 Notebook；[Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard)当前说明公开榜约使用 40% test，最终私榜使用其余 60%。Kaggle 的[竞赛提交说明](https://www.kaggle.com/docs/competitions)将 Code Competition 的评分步骤列为先保存并运行 Notebook 版本，再从 Notebook 输出发起 Submit；`kaggle kernels push` 成功或私有 kernel 普通运行完成，不等于已产生竞赛分数。本批 full-path rehearsal 因此仍然是 `NO_SCORE`。实际正式评分应绑定精确候选 Notebook、依赖附件和输入哈希；公开榜是有标签独立样本上的部分估计，私榜则是最终留出的独立评估，不能把任一公开分数当成作者历史版本已复现的证明。
+Kaggle [竞赛页](https://www.kaggle.com/competitions/name-that-llm/overview/abstract)说明这是 Code Competition：评分运行会在隐藏 test 上重跑 Notebook；[Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard)当前说明公开榜约使用 40% test，最终私榜使用其余 60%。Kaggle 的[竞赛提交说明](https://www.kaggle.com/docs/competitions)介绍从 Notebook 输出发起 Submit；本机 Kaggle CLI 2.2.4 的只读帮助也确认支持 `kaggle competitions submit <competition> -k <kernel> -v <version>`，可绑定精确 Notebook 版本。`kaggle kernels push` 成功或私有 kernel 普通运行完成，不等于已产生竞赛分数。本批 full-path rehearsal 因此仍然是 `NO_SCORE`。2026-12-06 14:56 CST 的只读 `kaggle competitions submissions name-that-llm` 返回 `No submissions found`，目前没有任何本账号官方分数可用作比较。实际正式评分应绑定精确候选 Notebook、依赖附件和输入哈希；公开榜是有标签独立样本上的部分估计，私榜则是最终留出的独立评估，不能把任一公开分数当成作者历史版本已复现的证明。
 
 ## 本地可用的带标签证据
 
