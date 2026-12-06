@@ -70,3 +70,7 @@ N05 cell 40 与 N01 cell 34、N03 cell 31 的 SHA-256 相同，预测的三行 `
 ## 全路径 rehearsal 候选（2026-12-06）
 
 已在独立 `deploy-rehearsal/` 复制件 cell 8 加入 200 条固定随机训练文本作为无标签 query；其余单元源码不变，Stage1/PB115/Stage3 的模型和预测逻辑均保留。N05 V1 的实际命令 `max-cover=0.40`、最低 50 行，因此 200 行最多可选 80 行，够触发 Stage2。包审计在 `fullpath-rehearsal-package-audit.json`，构建脚本 `prepare_fullpath_rehearsal.py`。它还没有推送；即使完整跑通也只算 NO_SCORE 运行验收。
+
+## LR54/LR115 分组切分敏感性
+
+cell 15 的轻量头另外用 5 个 shuffled `GroupKFold(prompt_id)` seeds 重复计算。LR115 配方相较 LR54 在 18 类 balanced accuracy、macro-F1 和 GLM 二分类 balanced accuracy 上均 5/5 同向改善；完整数值、seed 范围和限制见 [LR 特征分组敏感性报告](LR_FEATURE_GROUP_SENSITIVITY.md)。这仍是局部 PB115 读出头诊断，不代表 N05 全模型集成，也不能单独归因于增加的 61 个 paired 特征，因为源码同时改变了 LR 正则参数。

@@ -1,0 +1,239 @@
+{
+  "experiment": "N05 cell 15 LR54 vs LR115 prompt-group split sensitivity",
+  "scope": "Component diagnostic only; same N05 source features, LR C values, and fold-local scaling; shuffled GroupKFold changes the fixed source split. Not full N05 ensemble or leaderboard score.",
+  "source": {
+    "analysis_script_sha256": "76e44370242b9a836ee5dc8f74c8c7de671ed66aa1304fa8a56f4de9cd77215b",
+    "notebook_sha256": "c96bc8755c8e96d3bb6d77b9e5db1dac085e22496805f3f01745ed2a1373c3b3",
+    "train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "spec_sha256": "8b9513abdd1c07497a7a11daa3fbaa0c551bf22f120b51a974e8129124521488",
+    "flash_features_sha256": "35c2b383fb45d4797091d401f7e9d951051d68dbed8cb8eb6fd2c66ee5394f36",
+    "glm53_features_sha256": "882b695788b06fdd5717bcab1cce663ea26628cecc6dcca237c3255f92a9817b",
+    "paired_features_sha256": "55860b37a488c5a94533524973666b25b2474df1649a86ba11f1c62f1d61210a",
+    "feature_dimensions": {
+      "lr54": 54,
+      "lr115": 115
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "scikit_learn": "1.8.0"
+  },
+  "split_seeds": [
+    42,
+    123,
+    2026,
+    31415,
+    27182
+  ],
+  "rows": 2699,
+  "prompt_groups": 150,
+  "lr54_parameters": {
+    "C": 0.05,
+    "max_iter": 500
+  },
+  "lr115_parameters": {
+    "C": 0.025,
+    "max_iter": 500
+  },
+  "summary_lr115_minus_lr54": {
+    "accuracy18": {
+      "mean_delta": 0.026454242311967392,
+      "min_delta": 0.0200074101519081,
+      "max_delta": 0.034086698777324925,
+      "positive_seeds": 5,
+      "negative_seeds": 0
+    },
+    "balanced_accuracy18": {
+      "mean_delta": 0.026436490181456624,
+      "min_delta": 0.019977628635346717,
+      "max_delta": 0.03408650260999255,
+      "positive_seeds": 5,
+      "negative_seeds": 0
+    },
+    "macro_f1_18": {
+      "mean_delta": 0.03062138758961727,
+      "min_delta": 0.02527806963551904,
+      "max_delta": 0.037879067175320774,
+      "positive_seeds": 5,
+      "negative_seeds": 0
+    },
+    "log_loss18": {
+      "mean_delta": -0.12553196699191932,
+      "min_delta": -0.13267216861616626,
+      "max_delta": -0.11993086101121708,
+      "positive_seeds": 0,
+      "negative_seeds": 5
+    },
+    "glm_positive_recall": {
+      "mean_delta": 0.17733333333333332,
+      "min_delta": 0.16000000000000003,
+      "max_delta": 0.19333333333333336,
+      "positive_seeds": 5,
+      "negative_seeds": 0
+    },
+    "glm_binary_balanced_accuracy": {
+      "mean_delta": 0.0876662498263165,
+      "min_delta": 0.07874947894956219,
+      "max_delta": 0.09541614561622902,
+      "positive_seeds": 5,
+      "negative_seeds": 0
+    }
+  },
+  "per_split": [
+    {
+      "seed": 42,
+      "folds": 5,
+      "prompt_groups": 150,
+      "max_prompt_overlap": 0,
+      "lr54": {
+        "accuracy18": 0.19859207113745833,
+        "balanced_accuracy18": 0.1985906040268456,
+        "macro_f1_18": 0.17540688542389524,
+        "log_loss18": 2.4799762479474468,
+        "glm_positive_recall": 0.34,
+        "glm_binary_balanced_accuracy": 0.6645810754481034
+      },
+      "lr115": {
+        "accuracy18": 0.23267876991478326,
+        "balanced_accuracy18": 0.23267710663683816,
+        "macro_f1_18": 0.213285952599216,
+        "log_loss18": 2.354670663424708,
+        "glm_positive_recall": 0.51,
+        "glm_binary_balanced_accuracy": 0.7487473947478116
+      },
+      "lr115_minus_lr54": {
+        "accuracy18": 0.034086698777324925,
+        "balanced_accuracy18": 0.03408650260999255,
+        "macro_f1_18": 0.037879067175320774,
+        "log_loss18": -0.12530558452273866,
+        "glm_positive_recall": 0.16999999999999998,
+        "glm_binary_balanced_accuracy": 0.08416631929970819
+      }
+    },
+    {
+      "seed": 123,
+      "folds": 5,
+      "prompt_groups": 150,
+      "max_prompt_overlap": 0,
+      "lr54": {
+        "accuracy18": 0.19970359392367543,
+        "balanced_accuracy18": 0.19971911508824258,
+        "macro_f1_18": 0.17734583579847826,
+        "log_loss18": 2.4756699170137075,
+        "glm_positive_recall": 0.33666666666666667,
+        "glm_binary_balanced_accuracy": 0.6637480894817285
+      },
+      "lr115": {
+        "accuracy18": 0.22712115598369767,
+        "balanced_accuracy18": 0.22712155108128262,
+        "macro_f1_18": 0.20822301261484655,
+        "log_loss18": 2.3429977483975413,
+        "glm_positive_recall": 0.53,
+        "glm_binary_balanced_accuracy": 0.7591642350979575
+      },
+      "lr115_minus_lr54": {
+        "accuracy18": 0.027417562060022244,
+        "balanced_accuracy18": 0.027402435993040042,
+        "macro_f1_18": 0.030877176816368285,
+        "log_loss18": -0.13267216861616626,
+        "glm_positive_recall": 0.19333333333333336,
+        "glm_binary_balanced_accuracy": 0.09541614561622902
+      }
+    },
+    {
+      "seed": 2026,
+      "folds": 5,
+      "prompt_groups": 150,
+      "max_prompt_overlap": 0,
+      "lr54": {
+        "accuracy18": 0.2093367914042238,
+        "balanced_accuracy18": 0.20936365896097436,
+        "macro_f1_18": 0.18511587229242582,
+        "log_loss18": 2.4715886854173954,
+        "glm_positive_recall": 0.33666666666666667,
+        "glm_binary_balanced_accuracy": 0.6637480894817285
+      },
+      "lr115": {
+        "accuracy18": 0.23082623193775473,
+        "balanced_accuracy18": 0.23083022619935367,
+        "macro_f1_18": 0.21039394192794486,
+        "log_loss18": 2.3513473433259837,
+        "glm_positive_recall": 0.5266666666666666,
+        "glm_binary_balanced_accuracy": 0.7579144087814367
+      },
+      "lr115_minus_lr54": {
+        "accuracy18": 0.02148944053353094,
+        "balanced_accuracy18": 0.021466567238379308,
+        "macro_f1_18": 0.02527806963551904,
+        "log_loss18": -0.12024134209141168,
+        "glm_positive_recall": 0.18999999999999995,
+        "glm_binary_balanced_accuracy": 0.0941663192997082
+      }
+    },
+    {
+      "seed": 31415,
+      "folds": 5,
+      "prompt_groups": 150,
+      "max_prompt_overlap": 0,
+      "lr54": {
+        "accuracy18": 0.2097072989996295,
+        "balanced_accuracy18": 0.20973651503852847,
+        "macro_f1_18": 0.1861749011403374,
+        "log_loss18": 2.4594469548304043,
+        "glm_positive_recall": 0.34,
+        "glm_binary_balanced_accuracy": 0.6652063359733222
+      },
+      "lr115": {
+        "accuracy18": 0.2297147091515376,
+        "balanced_accuracy18": 0.2297141436738752,
+        "macro_f1_18": 0.21169028175189147,
+        "log_loss18": 2.3299370761123415,
+        "glm_positive_recall": 0.5133333333333333,
+        "glm_binary_balanced_accuracy": 0.7510393219396971
+      },
+      "lr115_minus_lr54": {
+        "accuracy18": 0.0200074101519081,
+        "balanced_accuracy18": 0.019977628635346717,
+        "macro_f1_18": 0.02551538061155406,
+        "log_loss18": -0.12950987871806285,
+        "glm_positive_recall": 0.17333333333333328,
+        "glm_binary_balanced_accuracy": 0.0858329859663749
+      }
+    },
+    {
+      "seed": 27182,
+      "folds": 5,
+      "prompt_groups": 150,
+      "max_prompt_overlap": 0,
+      "lr54": {
+        "accuracy18": 0.20674323823638385,
+        "balanced_accuracy18": 0.20676112353964704,
+        "macro_f1_18": 0.1826287997932249,
+        "log_loss18": 2.4697309037772994,
+        "glm_positive_recall": 0.3466666666666667,
+        "glm_binary_balanced_accuracy": 0.6693733500069474
+      },
+      "lr115": {
+        "accuracy18": 0.2360133382734346,
+        "balanced_accuracy18": 0.23601043997017154,
+        "macro_f1_18": 0.2161860435025491,
+        "log_loss18": 2.3498000427660823,
+        "glm_positive_recall": 0.5066666666666667,
+        "glm_binary_balanced_accuracy": 0.7481228289565096
+      },
+      "lr115_minus_lr54": {
+        "accuracy18": 0.029270100037050745,
+        "balanced_accuracy18": 0.029249316430524502,
+        "macro_f1_18": 0.0335572437093242,
+        "log_loss18": -0.11993086101121708,
+        "glm_positive_recall": 0.16000000000000003,
+        "glm_binary_balanced_accuracy": 0.07874947894956219
+      }
+    }
+  ],
+  "outputs": {
+    "oof_npz": "reproduction/runs/NTL-R01/N05/local-assessment/lr_feature_group_sensitivity_oof.npz",
+    "oof_sha256": "8e73ddbb5ce411082d0521461610bb8425c5e15dd31578dee50bc1274bf042b4",
+    "elapsed_seconds": 1.2472550829988904
+  }
+}
