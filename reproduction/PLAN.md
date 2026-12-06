@@ -6,6 +6,10 @@
 
 运行记录、依赖清单和当前障碍见 [NTL-R01 记录](runs/NTL-R01/06_BLOCKERS.md)。先前 10 份本地复现计划保留作历史参考。
 
+统一的独立评分来源、已有 OOF 证据和各类结果的判定边界见 [评分证据地图](runs/NTL-R01/VALIDATION_EVIDENCE_MAP.md)。全路径 rehearsal 的状态只能证明工程链路，不计作分数。
+
+N01–N10 哪些已触碰官方训练标签、哪些已有组件级分组 OOF，以及完整评分还缺什么，见[数据接触与 OOF 矩阵](runs/NTL-R01/DATA_TOUCH_AND_OOF_MATRIX.md)。
+
 ### 当前执行状态（2026-12-06）
 
 - N02/N03 Kaggle T4 v1（07:59 CST 状态）：均为 `COMPLETE`，当时累计 GPU 用量 `0.12/30h`。两份输出已下载；N03 三行 char-SVC 预览、N02 三行 `gpt-5.5` 占位均通过格式与本机值核验。N02 另有一个 Flash `[0,8)` 分段的双 T4 GPU smoke（加载 103.7 秒、计算 3.1 秒）和 PB115/Stage3 合成 smoke，但没有跑完整 25 段推理。完整方案仍未获得 Kaggle 分数。
@@ -125,3 +129,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 14:23 CST：只读 Kaggle 配额显示 GPU `3.48/30.00h` 已用、`26.52h` 剩余；N07/N10 均 `RUNNING`。较早排队阶段曾为 `0.00h`，因此当前两个活跃任务已开始消耗账户 GPU 时长。该接口只给账户总量，不提供单 kernel 归因；普通 logs 和运行中 output 仍无正文/文件。
 - 2026-12-06 14:29 CST：N07/N10 状态仍为 `RUNNING`，普通 logs 无正文；GPU 配额刷新为 `3.67/30.00h` 已用、`26.33h` 剩余。配额继续增长但没有阶段/产物遥测，暂不把运行时间解释为某一模型阶段。
 - 2026-12-06 14:40 CST：N07 首次观察 `RUNNING` 后约 59 分钟，N10 约 64 分钟；两者仍在运行，普通 logs 与运行中 output 均无文件。配额 `4.04/30.00h` 已用、`25.96h` 剩余。等待期间重跑 N07 路径 dry-run（82 项清单全命中：50 个目录前缀、32 个精确文件，逆变换后源码一致）和 N10 部署路径归一化差异审计（38 个 cell，差异仅为 3 处 GLM owner/slug 路径，归一化后零差异）；N08 产物契约验收与 compfix 行为检查仍通过。
+- 2026-12-06 14:51 CST：N07/N10 仍 `RUNNING`（首次观察后约 70/75 分钟），两份普通 logs 仍为空，运行中 output 最近一次查询无文件。账户 GPU 配额 `4.43/30.00h` 已用、`25.57h` 剩余；这是账户总量，不能精确分配到单 kernel。核实 Code Competition 需要从已运行 Notebook 输出发起竞赛 Submit，普通私有 kernel 完成不产生榜分。新增[评分证据地图](runs/NTL-R01/VALIDATION_EVIDENCE_MAP.md)与[数据接触/OOF 矩阵](runs/NTL-R01/DATA_TOUCH_AND_OOF_MATRIX.md)，明确 N01–N10 的组件分数和完整分数边界。
