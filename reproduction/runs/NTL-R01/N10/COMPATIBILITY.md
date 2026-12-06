@@ -1,6 +1,6 @@
 # N10 兼容部署包
 
-此包已提交 Kaggle v1（私有），当前状态 `QUEUED`。原作者原件位于 `original/`，部署文件位于 `deploy-compat/`。
+此包已提交 Kaggle v1（私有），当前状态 `COMPLETE`。原作者原件位于 `original/`，部署文件位于 `deploy-compat/`。
 
 - 原 Notebook SHA-256：`4548fd995a2344f59b5c77a0012bc9d76f018898e238a25ec2361943177f2402`
 - 部署 Notebook SHA-256：`f47433285119d8fb0b1e1987ce63c96405e1a1dbd3174f0fbf81c65684f2a53b`
@@ -16,3 +16,5 @@
 - 2026-12-06 09:40 CST：N10 仍为 `QUEUED`。另一个私有 N08 完整路径 rehearsal v1 也已入队；没有 N10 日志或输出。第三个 GPU kernel push 达到 Kaggle `Maximum batch GPU session count of 2 reached`，因此 N07 path-fix 候选仅保存在本地，未产生远端任务。
 - 2026-12-06 09:46 CST：N10 完整路径 rehearsal 候选已在 `deploy-rehearsal/` 准备好，SHA `a4024427e90df944f62450c9f940f1973fc302d5a066829165ac9c569d82d51d`。只在 cell 3 插入 deterministic 200 条 train-text 查询，其它模型和预测单元不变；V1 最多覆盖 80 行，足以达到 50 行阈值。它会产生 NO_SCORE 运行证据。因 N10 v1 与 N08 rehearsal 已占满 Kaggle 两个 batch GPU session 槽，该包尚未推送。构建脚本和审计见 `local-assessment/prepare_fullpath_rehearsal.py`、`fullpath-rehearsal-package-audit.json`。
 - 2026-12-06 09:56 CST：v1 仍 `QUEUED`、日志/输出仍为空；没有新的运行证据。full-path rehearsal 候选继续待 session slot，状态总表在 `../FULLPATH_REHEARSAL_QUEUE.csv`。
+
+- 2026-12-06 10:43 CST：v1 转为 `COMPLETE`，日志与 Parquet 已下载。`FAST_COMMIT True` 产出 3 行固定 `gpt-5.5` 占位；单段 Flash GPU smoke、PB115 合成 smoke、Stage 3 不变量 smoke 均完成。没有完整 N10 预测或评分，验收结论见 [Kaggle v1 验收](kaggle-v1/VALIDATION.md)。

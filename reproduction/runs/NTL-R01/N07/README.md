@@ -54,3 +54,7 @@ Notebook 分成已有分类栈和新增 GLM 似然阶段。作者说明 GLM-5.3 
 ## 后续执行准备
 
 纯路径修复的私有包已准备但 Kaggle 推送碰到两批 GPU session 上限。为一次完成路径校验与真实 Stage1/GLM V1 演练，另准备 `deploy-rehearsal/`：包含五个 namespaced 路径修复和 `V1_REHEARSAL_N=200`，归一化回原代码后仅有这六个预期单元差异。200 行最多覆盖 60 行，满足 V1 的 50 行最小门槛；来自官方训练集的输出只验运行，标记 NO_SCORE。验收包与复跑脚本见 `local-assessment/fullpath-rehearsal-package-audit.json` 和 `prepare_fullpath_rehearsal.py`，仍待 GPU slot 释放后私有推送。
+
+## Kaggle full-path rehearsal v1
+
+2026-12-06 10:43 CST，N10 compatibility v1 完成后释放一个批处理位，随后私有推送 `zhangjiaweii/ntl-r01-n07-fullpath-rehearsal-200` v1 成功。推送前核验 SHA 为 `7742796e8e9cddef6de5f05727fac15d2157f00deeea6ac65f93958d885aba62`，metadata 为 Private、NvidiaTeslaT4，Notebook 共 63 个单元；Kaggle 当前状态 `QUEUED`，尚无运行日志。它将使用 200 条官方训练文本、最多 60 条进入 Stage2，结果仅为 NO_SCORE 执行证据。候选清单见 [`FULLPATH_REHEARSAL_QUEUE.csv`](../FULLPATH_REHEARSAL_QUEUE.csv)。

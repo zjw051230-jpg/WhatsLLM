@@ -130,3 +130,10 @@
 - 10:27 CST 状态复查：N08 full-path rehearsal 与 N10 compatibility v1 仍 `QUEUED`，没有新日志/输出。N09 pool-filter SVC OOF 及 prompt-cluster bootstrap 已完成；差值和限制见 `N09/local/SVC_OOF.md`。没有远端任务变更。
 - 10:28 CST 再查 N08/N10，仍 `QUEUED`。候选清单现将 N09 EOS 诊断副本和 SHA 列入，待有 batch GPU 槽位再执行；未对远端任务做修改。
 - 10:30 CST 尝试下载 N09 引用的 `lightningv08/ntl-lora24-fivefold-training` 训练源，Kaggle API `GetKernel` 返回 403，停止重试。N09 本机只保留已下载的 Lucas Boesen 8B 单阶段 LoRA24 五折源码作结构参考；与目标 N09 配方不同。详见 `N09/REPRODUCTION_PREPARATION.md`。
+
+## Kaggle queue refresh (2026-12-06 10:43 CST)
+
+- N10 compatibility v1 已转 `COMPLETE`；日志最长事件 358.55 秒，三行公开预览、单 Flash 段 smoke、PB115 合成 smoke 与 Stage3 不变量 smoke 已本地验收。完整 N10 仍 `INCONCLUSIVE`，没有真实 ensemble 预测或竞赛分数。可复跑脚本和哈希见 `N10/kaggle-v1/VALIDATION.md`、`output-validation.json`。
+- N10 输出 SHA 与 N02、N08 FAST_COMMIT 输出完全相同：三个公开 ID 都写 `gpt-5.5`。这是共享占位逻辑的证据，不是模型质量证据。
+- N07 路径修复＋200 条官方训练文本 rehearsal v1 已私有推送并为 `QUEUED`；N08 full-path rehearsal v1 仍 `QUEUED`。两者目前占用两个批处理提交位，N10 full-path、N09 EOS audit、N05/N06 rehearsal 仍未推送。队列详情见 `FULLPATH_REHEARSAL_QUEUE.csv`。
+- N10 日志还出现 GGML loader 的 CUDA driver/runtime mismatch，但独立 `ntl-segrun` + CUDA 13 的单段 smoke 随后通过；完整 GLM 分段执行仍未验证。该错误保留为兼容性风险。

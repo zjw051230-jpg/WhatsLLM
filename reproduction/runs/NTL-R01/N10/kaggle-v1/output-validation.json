@@ -1,0 +1,156 @@
+{
+  "checked_at_local": "2026-12-06T10:44:48+08:00",
+  "remote": {
+    "kernel": "zhangjiaweii/ntl-r01-n10-compat",
+    "version": "v1",
+    "status": "COMPLETE"
+  },
+  "evaluation": {
+    "visible_preview_artifact_gate": "PASS",
+    "compatibility_smokes": "PASS_WITH_KNOWN_RISK",
+    "full_n10_reproduction": "INCONCLUSIVE",
+    "scope": "FAST_COMMIT wrote three gpt-5.5 placeholders. One Flash segment GPU smoke, a synthetic PB115 head smoke, and a Stage 3 invariant smoke completed; the complete 25-segment likelihood and full ensemble did not run. No competition score was produced."
+  },
+  "checks": {
+    "schema_id_model": true,
+    "row_count_matches_public_test": true,
+    "unique_ids": true,
+    "id_order_matches_official_test": true,
+    "no_nulls": true,
+    "labels_in_official_train_classes": true,
+    "fast_commit_branch_confirmed": true,
+    "all_rows_are_gpt_5_5_placeholder": true,
+    "glm_runner_segment_smoke_confirmed": true,
+    "pb115_synthetic_smoke_confirmed": true,
+    "stage3_synthetic_smoke_confirmed": true
+  },
+  "artifact": {
+    "path": "reproduction/runs/NTL-R01/N10/kaggle-v1/output/after-queue-run-2026-12-06/submission.parquet",
+    "sha256": "ef94c7669e36a465bbd3e2dd8cf4905b5e1c2e51e18053a588cb56623086170a",
+    "bytes": 1682,
+    "rows": 3,
+    "columns": [
+      "id",
+      "model"
+    ],
+    "predictions": [
+      {
+        "id": "00353fb1c541",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "005f5a9a6139",
+        "model": "gpt-5.5"
+      },
+      {
+        "id": "0062a53d5487",
+        "model": "gpt-5.5"
+      }
+    ],
+    "peer_fast_commit_outputs": {
+      "N02": {
+        "path": "reproduction/runs/NTL-R01/N02/kaggle-v1/output/submission.parquet",
+        "same_rows": true,
+        "same_sha256": true,
+        "sha256": "ef94c7669e36a465bbd3e2dd8cf4905b5e1c2e51e18053a588cb56623086170a"
+      },
+      "N08": {
+        "path": "reproduction/runs/NTL-R01/N08/kaggle-v1/output/submission.parquet",
+        "same_rows": true,
+        "same_sha256": true,
+        "sha256": "ef94c7669e36a465bbd3e2dd8cf4905b5e1c2e51e18053a588cb56623086170a"
+      }
+    }
+  },
+  "component_smokes": {
+    "glm": "The log inventories 6 Flash + 19 GLM segments. ntl-segrun processed one Flash segment [0,8) of 45 layers for 3 texts / 397 rows; load 25.5s, compute 39.9s. CUDA 13 library and runner checks passed. Separate ggml loader attempts emitted a driver/runtime mismatch warning; that path is not cleared by this smoke.",
+    "pb115": "Synthetic end-to-end shape (5,18); tp18=10.0140681479, w18=0.1497892742, tp3=5.2384205701, w3=0.2290766814, hybrid_alpha=0.5. These are synthetic smoke values, not a score.",
+    "stage3": "Three synthetic Residual / All-GLM-Out Guard / typographic-invariant cases completed."
+  },
+  "evidence": {
+    "official_test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "deploy_notebook_sha256": "f47433285119d8fb0b1e1987ce63c96405e1a1dbd3174f0fbf81c65684f2a53b",
+    "original_notebook_sha256": "4548fd995a2344f59b5c77a0012bc9d76f018898e238a25ec2361943177f2402",
+    "kaggle_log_sha256": "cfe352d250d4809e68868de32cc87233a09608df182a7934a3c45b3434f4338d",
+    "kaggle_short_log_sha256": "f17f47bd882a57cdeb451c15db2203b1107e41f1e53ec5a66b4ecee704e5d885",
+    "log_max_event_seconds": 358.552596694,
+    "selected_log_events": [
+      {
+        "seconds": 12.745079957,
+        "stream": "stdout",
+        "message": "FAST_COMMIT True"
+      },
+      {
+        "seconds": 178.070158904,
+        "stream": "stderr",
+        "message": "ggml_cuda_init: failed to initialize CUDA: CUDA driver version is insufficient for CUDA runtime version"
+      },
+      {
+        "seconds": 178.273366762,
+        "stream": "stderr",
+        "message": "ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens"
+      },
+      {
+        "seconds": 178.281444619,
+        "stream": "stderr",
+        "message": "ggml_cuda_init: failed to initialize CUDA: CUDA driver version is insufficient for CUDA runtime version"
+      },
+      {
+        "seconds": 178.281821135,
+        "stream": "stderr",
+        "message": "ggml_cuda_init: failed to initialize CUDA: CUDA driver version is insufficient for CUDA runtime version"
+      },
+      {
+        "seconds": 178.475861718,
+        "stream": "stderr",
+        "message": "ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens"
+      },
+      {
+        "seconds": 178.47589842,
+        "stream": "stderr",
+        "message": "ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens"
+      },
+      {
+        "seconds": 305.479535736,
+        "stream": "stdout",
+        "message": "ntl-segrun: tokenized 3 texts, 397 tokens (prefix 13, suffix 0), 1 cut to 160 text tokens"
+      },
+      {
+        "seconds": 305.479617976,
+        "stream": "stdout",
+        "message": "ntl-segrun: segment layers [0, 8) of 45"
+      },
+      {
+        "seconds": 305.479655511,
+        "stream": "stdout",
+        "message": "ntl-segrun: done. load 25.5 s, compute 39.9 s"
+      },
+      {
+        "seconds": 305.480547231,
+        "stream": "stdout",
+        "message": "V1 checks OK: ntl-glm-prefix-ab binary + CUDA 13 libs, 6 + 19 segments, GPU smoke test"
+      },
+      {
+        "seconds": 349.042586606,
+        "stream": "stdout",
+        "message": "PB115 end-to-end smoke ok: (5, 18) {'tp18': 10.01406814786672, 'w18': 0.14978927423412258, 'tp3': 5.238420570060362, 'w3': 0.22907668140631413, 'hybrid_alpha': 0.5}"
+      },
+      {
+        "seconds": 350.308930399,
+        "stream": "stdout",
+        "message": "Residual, All-GLM-Out Guard & Typographic Invariants commit smoke ok: 3"
+      },
+      {
+        "seconds": 358.552596694,
+        "stream": "stderr",
+        "message": "[NbConvertApp] Writing 1977438 bytes to __results__.html"
+      }
+    ],
+    "local_validation_environment": {
+      "python": "3.12.13",
+      "pandas": "2.3.3",
+      "pyarrow": "22.0.0"
+    }
+  }
+}

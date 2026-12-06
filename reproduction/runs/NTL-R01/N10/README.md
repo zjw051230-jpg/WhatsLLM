@@ -20,6 +20,6 @@
 
 ## 当前状态
 
-- 本人账号下的兼容 kernel zhangjiaweii/ntl-r01-n10-compat v1 仍为 QUEUED，尚无 Kaggle 日志。
+- 本人账号下的兼容 kernel zhangjiaweii/ntl-r01-n10-compat v1 已 `COMPLETE`；运行走 FAST_COMMIT，快速占位输出和单组件 smoke 已验收。完整路径状态见 [Kaggle v1 验收](kaggle-v1/VALIDATION.md)。
 - PB115 数据附件已下载并完成数据契约验收；N10 原 LR+3-seed LightGBM+RBF-SVC PB115 头已完成 3 次五折 prompt-group OOF。相同折分下，N10 与 N03 旧 LR+LightGBM 头的 18 类 accuracy 几乎持平；GLM 二分类排序指标略好，但不足以说明完整 N10 增益。
 - 本地 OOF、同折对比、数据 hash 与验证结果见 [N10 本机报告](local-assessment/REPORT.md)。
