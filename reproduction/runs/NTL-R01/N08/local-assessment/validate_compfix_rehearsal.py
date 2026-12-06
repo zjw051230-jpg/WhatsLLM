@@ -132,8 +132,12 @@ def main() -> None:
         "glm53_completed_all_selected": glm53.get("n_done") == report.get("n_selected"),
         "flash_no_shrinks": flash.get("shrinks") == [],
         "glm53_no_shrinks": glm53.get("shrinks") == [],
+    }
+    v1_summary = {
         "selected_count": report.get("n_selected"),
         "elapsed_seconds": report.get("total_s"),
+        "flash_seconds": report.get("times", {}).get("flash"),
+        "glm53_seconds": report.get("times", {}).get("glm53"),
     }
     log_checks = {
         "fast_commit_disabled": "FAST_COMMIT False" in text,
@@ -173,7 +177,7 @@ def main() -> None:
             "sha256": sha256(required["comp_logit"]),
             "note": "This numeric output is checked for shape/finiteness only; rehearsal labels are not used for scoring.",
         },
-        "v1_summary": v1,
+        "v1_summary": {**v1, **v1_summary},
         "final_stage_label_change_counts": {
             "stage1_to_v1": int((frames["stage1"].model != frames["v1"].model).sum()),
             "v1_to_final": int((frames["v1"].model != frames["final"].model).sum()),
@@ -188,7 +192,7 @@ def main() -> None:
     out = run_dir / "compfix-validation.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": status, "checks": checks, "comp_stack": result["comp_stack"],
-                      "selected_v1_rows": v1["selected_count"], "runtime_seconds": runtime},
+                      "v1_summary": result["v1_summary"], "runtime_seconds": runtime},
                      ensure_ascii=False, indent=2))
     if status != "PASS":
         raise SystemExit(1)

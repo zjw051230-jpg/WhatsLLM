@@ -28,3 +28,5 @@ N08 与 N03 的 `Residual` 源码完全相同（仅末尾换行不同）；N03 �
 2026-12-06 15:34 CST，已推送私有 kernel `zhangjiaweii/ntl-r01-n08-compfix-rehearsal-200` v1。此包针对原全路径 rehearsal 中 `comp_stack` 误选 config-only Qwen3 `base_config` 的问题，只修复 checkpoint 解析与 B8 路径固定；保留 `comp_w=0.15` 和原预测逻辑。Notebook SHA-256 为 `42985807e95b20d17a4d6d22acd2443dcea7e024d1994ab6983b51a210548709`，Private + NvidiaTeslaT4，输入为 200 条训练文本、V1 最高 60 行，故结果标记 `NO_SCORE`。首次查询显示 `RUNNING`，等待其实际权重日志和输出工件后再判断是否修复成功。
 
 终态验收脚本为 [`validate_compfix_rehearsal.py`](local-assessment/validate_compfix_rehearsal.py)。除三阶段 ID/schema 和 V1 行数/完整性外，明确检查 `comp_stack` 退出码为 0、完成标记、`comp_logit.npy` 为有限的 200×18 数组、主推理没有跳过该成员；不读取 rehearsal 标签计算准确率。
+
+下载完成后的运行命令：`reproduction/.venvs/ntl-r01-n09-mps/bin/python reproduction/runs/NTL-R01/N08/local-assessment/validate_compfix_rehearsal.py --run-dir reproduction/runs/NTL-R01/N08/kaggle-v1/compfix-run-2026-12-06`。若另行拉回 Kaggle Notebook，可加 `--remote-notebook <本地文件路径>` 检查每个 cell 的源码一致性。

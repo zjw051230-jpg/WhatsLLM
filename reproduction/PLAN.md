@@ -146,3 +146,4 @@ Windows 使用虚拟环境下的 `Scripts/python.exe`。运行器沿用原 Noteb
 - 2026-12-06 16:11 CST：N08 compfix 与 N10 于 16:11 查询仍 `RUNNING`；16:08 logs 空、16:05 output 快照为空，距首次观测约 37/155 分钟，暂无可读阶段证据。N09 高风格风险 `new2` 样本（8 组）另完成 20,000 次提示组重抽样：accuracy 区间 38.2%–54.9%，留一组范围 45.2%–50.0%；只作为该样本内敏感性，不与 clean-new 合并或解释为竞赛分数。详见 `N09/local/external-eval-new2-style-risk/REPORT.md`。本机敏感性脚本可复用到两个 run 目录，结果已保存。
 - 2026-12-06 16:18 CST：通用提示组敏感性脚本分别在 N09 clean-new（5 组）与高风格风险 new2（8 组）两份结果目录复跑通过，保持 20,000 次固定 seed 输出；两份真值和输入仍只留本机。16:17 Kaggle 状态刷新 N08 compfix、N10 仍 `RUNNING`；最近 16:16 logs 为空、output 无文件。
 - 2026-12-06 16:20 CST：N08 compfix 与 N10 状态仍 `RUNNING`（约 46/164 分钟）；16:16 logs、output 均为空。新增并编译检查 N08 compfix 专用验收脚本：要求 comp_stack 真正完成、产生有限 200×18 `comp_logit.npy`、不被主推理跳过，并通过 V1 与输出契约；不会给训练文本计算分数。待终态和产物返回后立即运行该门。
+- 2026-12-06 16:22 CST：N08 compfix 验收脚本已在现有 MPS Python 环境通过 `--help` 检查，并修正为只对布尔门槛判 PASS；定量行数/耗时放在单独摘要。预期执行命令已写入 N08 README。16:21 两个远端 kernel 仍 `RUNNING`。
