@@ -16,5 +16,7 @@
   "scoring_status": "NO_SCORE; assets may have seen train rows",
   "private_kernel_slug": "zhangjiaweii/ntl-r01-n06-fullpath-rehearsal-400",
   "private": true,
-  "pushed": false
+  "pushed": false,
+  "superseded_by": "ntl-r01-n06-fullpath-rehearsal-400-guarded",
+  "superseded_reason": "Guarded package adds early private-mode, exact-row, ID-uniqueness, and FAST_COMMIT assertions; inference logic is unchanged."
 }

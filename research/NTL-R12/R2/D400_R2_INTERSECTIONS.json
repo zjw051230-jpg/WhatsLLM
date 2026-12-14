@@ -1,0 +1,569 @@
+{
+  "experiment": "NTL-R12-R2",
+  "status": "WAITING_A400",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "baselines": {
+    "r1_audit_zip": {
+      "path": "research/deliverables/WhatsLLM_NTL_R12_R1_Audit_and_Fix_Bundle.zip",
+      "exists": true,
+      "sha256": "11633ee1df47cb6bb0579facaa830506bad506b6eda8895aadff0ed82bc7c0db",
+      "matches_expected": true
+    },
+    "r1_patch": {
+      "path": "research/NTL-R12/R1/r12_r1_engineering.patch",
+      "exists": true,
+      "sha256": "38e06f9aabbdf41ee5b45613b7d9d4ce013ba972066c18b856a8847a4396b2c4",
+      "matches_expected": true
+    },
+    "r12_registry": {
+      "path": "research/NTL-R12/EXPERIMENT_REGISTRY.json",
+      "exists": true,
+      "sha256": "8887aa4fe68a110f15cf6eb7c112a611532c4fe7009ae450929f41ccf734bbae",
+      "matches_expected": null
+    },
+    "a400_wide_csv": {
+      "path": "data/anyrouter/reslut/first400_all_models_merged.csv",
+      "exists": true,
+      "sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+      "matches_expected": true
+    },
+    "r12_scientific_config_sha256": "e697cb316efb4c540383a90deaf2c8a536266619abcb82d71c8c87aa049dc6e2",
+    "r2_attachment_zip": "UNKNOWN (absent on local disk/workspace)"
+  },
+  "snapshots": {
+    "first400_all_models_merged.csv": {
+      "path": "data/anyrouter/reslut/first400_all_models_merged.csv",
+      "bytes": 3911701,
+      "sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83"
+    },
+    "ntl_18model_passages.parquet": {
+      "path": "reproduction/data/n02-fast-smoke/ntl-18-model-corpus/ntl_18model_passages.parquet",
+      "bytes": 7844470,
+      "sha256": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286"
+    },
+    "nonmissing_successes_archive.csv": {
+      "path": "data/anyrouter/log/nonmissing_successes_archive.csv",
+      "bytes": 1286432,
+      "sha256": "0ef3367269259236fd594fbc3e41ba189e70887e19046e6a29b73fe84ae4e25e"
+    },
+    "claude_heavy_supplement_table.csv": {
+      "path": "data/anyrouter/claude_heavy_supplement_table.csv",
+      "bytes": 2202429,
+      "sha256": "ccde6f46a2666836adcac054483a9776e6a6794136e7888db547f8fcee923778"
+    },
+    "openrouter_anthropic_results.csv": {
+      "path": "data/anyrouter/reslut/openrouter_anthropic_results.csv",
+      "bytes": 27624,
+      "sha256": "4dd42358af8bf3076712a42d085c051287274326f39ea762f8f81c498dc2c7f4"
+    },
+    "openrouter_google_results.csv": {
+      "path": "data/anyrouter/reslut/openrouter_google_results.csv",
+      "bytes": 3548305,
+      "sha256": "c3f6a45d3b040eb560bf2d528d1b55e8e6dd9c4d310ff5234382938e79228e3c"
+    },
+    "openrouter_openai_results.csv": {
+      "path": "data/anyrouter/reslut/openrouter_openai_results.csv",
+      "bytes": 2554373,
+      "sha256": "8f2eb9fa3aa3f532bfaa7cdc6535a2051de23d74bf26c770c8f08084d4503828"
+    },
+    "glm_all_results.csv": {
+      "path": "data/anyrouter/reslut/glm_all_results.csv",
+      "bytes": 6085769,
+      "sha256": "e532bce80905c25cc1a311210c5549d1e93b04e2036e64cb61b6e9135d083486"
+    },
+    "kimi_k3_results.csv": {
+      "path": "data/anyrouter/reslut/kimi_k3_results.csv",
+      "bytes": 3431435,
+      "sha256": "3881600728625795ee3fe3d3f46b048513121f810f7ff35159c17c6111fa8d44"
+    },
+    "qwen3_8_max_results.csv": {
+      "path": "data/anyrouter/reslut/qwen3_8_max_results.csv",
+      "bytes": 1106322,
+      "sha256": "753e69a0f543b9057fa4ca286238879acc7b079f0cbb470b9fa915c3c5b153fa"
+    }
+  },
+  "claude_universe_U_cardinalities": {
+    "U_total": 2000,
+    "W_wide_filled": 7,
+    "M_wide_missing": 1993,
+    "O_orig_corpus_nonempty": 1993,
+    "A_archive_nonempty_in_U": 1199,
+    "A_total_rows_outside_U": 0,
+    "A_sha_mismatch_rows": 0,
+    "A_intersect_W": 0,
+    "A_intersect_M": 1199,
+    "O_intersect_W": 0,
+    "O_intersect_M": 1993,
+    "O_intersect_A": 1199,
+    "paradox_resolution": "|A|=1199, |A∩W|=0, |A∩M|=1199, |O∩W|=0, |O∩M|=1993. NONE of the 7 filled claude-opus-5 cells are in O (the original corpus was missing opus-5 on those exact 7 prompts!) and NONE of the 7 are in A (nonmissing_successes_archive.csv)! All 7 filled claude-opus-5 cells came from openrouter_anthropic_results.csv! Therefore ALL 1,199 archive keys lie strictly inside M (|A∩M|=1,199, |A∩W|=0), and inside M: 1 matches O verbatim and 1,198 differ from O!"
+  },
+  "claude_per_model_W_filled": {
+    "claude-fable-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 0,
+      "orig_only": 0,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-4-6": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 0,
+      "orig_only": 0,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-4-8": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 0,
+      "orig_only": 0,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 0,
+      "orig_only": 0,
+      "arch_only": 0,
+      "neither": 7,
+      "multi_text_unresolved": 0
+    },
+    "claude-sonnet-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 0,
+      "orig_only": 0,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    }
+  },
+  "claude_per_model_M_missing": {
+    "claude-fable-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 241,
+      "orig_only": 159,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-4-6": {
+      "orig_and_arch_exact_same": 1,
+      "orig_and_arch_diff": 240,
+      "orig_only": 159,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-4-8": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 241,
+      "orig_only": 159,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-opus-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 236,
+      "orig_only": 157,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    },
+    "claude-sonnet-5": {
+      "orig_and_arch_exact_same": 0,
+      "orig_and_arch_diff": 240,
+      "orig_only": 160,
+      "arch_only": 0,
+      "neither": 0,
+      "multi_text_unresolved": 0
+    }
+  },
+  "error_logs_reconciliation": {
+    "gemini": {
+      "gemini-3.1-pro-preview": {
+        "total_events_all_prompts": 41,
+        "events_in_a400": 22,
+        "unique_keys_in_a400": 22,
+        "unique_keys_still_missing": 21,
+        "unique_keys_later_succeeded_filled": 1,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "openrouter_http_429": 1,
+          "interrupted_process_possible_inflight": 1,
+          "response_quality_rejected": 20
+        }
+      },
+      "gemini-3.6-flash": {
+        "total_events_all_prompts": 48,
+        "events_in_a400": 23,
+        "unique_keys_in_a400": 22,
+        "unique_keys_still_missing": 22,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 1,
+        "error_codes_in_a400": {
+          "interrupted_process_possible_inflight": 1,
+          "response_quality_rejected": 22
+        }
+      },
+      "gemini-3.7-flash": {
+        "total_events_all_prompts": 4,
+        "events_in_a400": 3,
+        "unique_keys_in_a400": 3,
+        "unique_keys_still_missing": 3,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "request_outcome_unknown": 1,
+          "response_quality_rejected": 2
+        }
+      },
+      "gemini-3.8-flash": {
+        "total_events_all_prompts": 6,
+        "events_in_a400": 2,
+        "unique_keys_in_a400": 2,
+        "unique_keys_still_missing": 2,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "response_quality_rejected": 2
+        }
+      }
+    },
+    "openai": {
+      "gpt-5.5": {
+        "total_events_all_prompts": 1,
+        "events_in_a400": 0,
+        "unique_keys_in_a400": 0,
+        "unique_keys_still_missing": 0,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {}
+      },
+      "gpt-5.6-sol": {
+        "total_events_all_prompts": 1,
+        "events_in_a400": 1,
+        "unique_keys_in_a400": 1,
+        "unique_keys_still_missing": 1,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "request_outcome_unknown": 1
+        }
+      },
+      "gpt-5.6-terra": {
+        "total_events_all_prompts": 1,
+        "events_in_a400": 1,
+        "unique_keys_in_a400": 1,
+        "unique_keys_still_missing": 1,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 0,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "interrupted_process_possible_inflight": 1
+        }
+      }
+    },
+    "anthropic": {
+      "claude-fable-5": {
+        "total_events_all_prompts": 11,
+        "events_in_a400": 11,
+        "unique_keys_in_a400": 10,
+        "unique_keys_still_missing": 10,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 390,
+        "repeat_attempt_events_in_a400": 1,
+        "error_codes_in_a400": {
+          "404": 11
+        }
+      },
+      "claude-opus-4-6": {
+        "total_events_all_prompts": 1,
+        "events_in_a400": 0,
+        "unique_keys_in_a400": 0,
+        "unique_keys_still_missing": 0,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 400,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {}
+      },
+      "claude-opus-4-8": {
+        "total_events_all_prompts": 1,
+        "events_in_a400": 0,
+        "unique_keys_in_a400": 0,
+        "unique_keys_still_missing": 0,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 400,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {}
+      },
+      "claude-opus-5": {
+        "total_events_all_prompts": 10,
+        "events_in_a400": 10,
+        "unique_keys_in_a400": 10,
+        "unique_keys_still_missing": 10,
+        "unique_keys_later_succeeded_filled": 0,
+        "missing_keys_without_error_event": 383,
+        "repeat_attempt_events_in_a400": 0,
+        "error_codes_in_a400": {
+          "404": 9,
+          "interrupted_process_possible_inflight": 1
+        }
+      }
+    }
+  },
+  "nonempty_5157_provenance": {
+    "claude-fable-5": {
+      "nonempty": 0,
+      "matched_source_files": {},
+      "unmatched_in_local_csvs": 0
+    },
+    "claude-opus-4-6": {
+      "nonempty": 0,
+      "matched_source_files": {},
+      "unmatched_in_local_csvs": 0
+    },
+    "claude-opus-4-8": {
+      "nonempty": 0,
+      "matched_source_files": {},
+      "unmatched_in_local_csvs": 0
+    },
+    "claude-opus-5": {
+      "nonempty": 7,
+      "matched_source_files": {
+        "openrouter_anthropic_results.csv": 7
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "claude-sonnet-5": {
+      "nonempty": 0,
+      "matched_source_files": {},
+      "unmatched_in_local_csvs": 0
+    },
+    "gemini-3.1-pro-preview": {
+      "nonempty": 379,
+      "matched_source_files": {
+        "openrouter_google_results.csv": 379
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gemini-3.6-flash": {
+      "nonempty": 378,
+      "matched_source_files": {
+        "openrouter_google_results.csv": 378
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gemini-3.7-flash": {
+      "nonempty": 397,
+      "matched_source_files": {
+        "openrouter_google_results.csv": 397
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gemini-3.8-flash": {
+      "nonempty": 398,
+      "matched_source_files": {
+        "openrouter_google_results.csv": 398
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "glm-5.3": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "glm_all_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "glm-5.3-flash": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "glm_all_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gpt-5.5": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "openrouter_openai_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gpt-5.6-luna": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "openrouter_openai_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gpt-5.6-sol": {
+      "nonempty": 399,
+      "matched_source_files": {
+        "openrouter_openai_results.csv": 399
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gpt-5.6-terra": {
+      "nonempty": 399,
+      "matched_source_files": {
+        "openrouter_openai_results.csv": 399
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "gpt-6-astra": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "openrouter_openai_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "kimi-k3": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "kimi_k3_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    },
+    "qwen3.8-max": {
+      "nonempty": 400,
+      "matched_source_files": {
+        "qwen3_8_max_results.csv": 400
+      },
+      "unmatched_in_local_csvs": 0
+    }
+  },
+  "mapping_and_uniqueness_proof": {
+    "wide_rows": 400,
+    "unique_canonical_prompt_id": 400,
+    "unique_source_prompt_id": 400,
+    "unique_exact_prompt_sha256": 400,
+    "bijection_canonical_to_source_max_degree": 1,
+    "bijection_source_to_canonical_max_degree": 1,
+    "bijection_canonical_to_prompt_sha_max_degree": 1,
+    "wide_user_prompt_sha256_mismatches": 0,
+    "nonempty_cells_total": 5157,
+    "nonempty_unique_text_sha256": 5157,
+    "nonempty_duplicate_response_text_groups": 0,
+    "r03_quarantined_prompts_in_a400": 0
+  },
+  "r1_error_index_field_audit": {
+    "r1_json_path": "research/NTL-R12/R1/D400_RECONCILIATION_REPORT.json",
+    "r1_field_error_jsonl_pairs_indexed_value": 0,
+    "r1_field_explanation": "In R1 JSON line 366, 'error_jsonl_pairs_indexed' was an unpopulated leftover counter from an initial scan pass, whereas line 375 'openrouter_error_log_matches' actually indexed the per-model A400 error keys (gemini 22/22/3/2, gpt 1/1). R2 replaces both with exact separated counts of total events, unique keys, missing keys, later-filled keys, repeat attempts, truly_missing vs outcome_unknown.",
+    "r2_non_claude_50_missing_exact_split": {
+      "total_missing_cells": 50,
+      "truly_missing_quality_rejected": 45,
+      "outcome_unknown_inflight_or_incomplete": 5,
+      "missing_without_error_event": 0,
+      "earlier_error_keys_later_filled": 1,
+      "repeat_attempt_events_in_a400": 1,
+      "total_error_events_in_a400_gemini_gpt": 52,
+      "unique_error_keys_in_a400_gemini_gpt": 51,
+      "per_model_exact_key_history": {
+        "gemini-3.1-pro-preview": {
+          "later_filled_from_http_429": 1,
+          "missing_quality_rejected": 20,
+          "missing_outcome_unknown_inflight": 1
+        },
+        "gemini-3.6-flash": {
+          "missing_quality_rejected_single_attempt": 20,
+          "missing_quality_rejected_repeat_2attempts": 1,
+          "missing_outcome_unknown_inflight": 1
+        },
+        "gemini-3.7-flash": {
+          "missing_quality_rejected": 2,
+          "missing_outcome_unknown_request_unknown": 1
+        },
+        "gemini-3.8-flash": {
+          "missing_quality_rejected": 2,
+          "missing_outcome_unknown": 0
+        },
+        "gpt-5.6-sol": {
+          "missing_outcome_unknown_request_unknown": 1
+        },
+        "gpt-5.6-terra": {
+          "missing_outcome_unknown_inflight": 1
+        }
+      }
+    }
+  },
+  "nonempty_5157_credential_and_overlap_status": {
+    "byte_exact_local_csv_match": "5157/5157 (0 unmatched)",
+    "per_cell_route_provider_logged": "UNKNOWN (9-col result CSVs omit route_provider; kimi/openrouter_requests.csv & modal_fill_requests.csv have 0 rows in A400 since rows 1-400 came from earlier native run)",
+    "per_cell_upstream_model_version_logged": "UNKNOWN (9-col result CSVs store short model_id only)",
+    "per_cell_finish_reason_truncation_logged": "UNKNOWN (9-col result CSVs omit finish_reason/token counts; qwen batch outputs/ JSONL not stored locally)",
+    "formal_r12_tos_and_channel_authorization": "UNKNOWN / PENDING_CONTROLLER_AND_D400_SIGN_OFF",
+    "prompt_vs_prompt_exclusion_vs_official_train_holdout_lockbox": "UNKNOWN (r06_dev50_projection.parquet lacks raw prompt text; train.csv/Holdout/Lockbox strictly NOT opened; requires controlled prompt-hash registry proof)"
+  },
+  "log_snapshots": {
+    "anthropic_errors.jsonl": {
+      "path": "data/anyrouter/log/anthropic/errors.jsonl",
+      "bytes": 13938,
+      "sha256": "795ad35bfbc2a92a826434f2e97e673412ff417b402319176e64512fea7ddc11"
+    },
+    "openai_errors.jsonl": {
+      "path": "data/anyrouter/log/openai/errors.jsonl",
+      "bytes": 1728,
+      "sha256": "c766c806f916b3599d5c17bd0e579bcbb7cf46a92a1dd4105bc62cff23641178"
+    },
+    "gemini_errors.jsonl": {
+      "path": "data/anyrouter/log/gemini/errors.jsonl",
+      "bytes": 53959,
+      "sha256": "f10d1e3327904a0e4569f09346677ebdd34a8d42276c400d836f6d30d7266a82"
+    },
+    "openrouter_usage.csv": {
+      "path": "data/anyrouter/log/usage.csv",
+      "bytes": 15221,
+      "sha256": "c17a597b807d95296b76ff7791991bace2f1c13197264068302abe2f496a0f94"
+    },
+    "kimi_errors.jsonl": {
+      "path": "data/anyrouter/log/kimi/errors.jsonl",
+      "bytes": 42712,
+      "sha256": "c279cf0f328ddec2c75d9c740f82797b2e005f20d54c4ac98d804d0853db3a8a"
+    },
+    "kimi_usage_cny.csv": {
+      "path": "data/anyrouter/log/kimi/usage_cny.csv",
+      "bytes": 28781,
+      "sha256": "1cda0f173da165f40cc68370a5bedfa0a5f35b123f1d17253e36d6361993488e"
+    },
+    "kimi_openrouter_requests.csv": {
+      "path": "data/anyrouter/log/kimi/openrouter_requests.csv",
+      "bytes": 698810,
+      "sha256": "6c31b6b25d634ec36124038d9bd1cb57dd496ebfb4a1539e10b46a3abf285734"
+    },
+    "kimi_modal_fill_requests.csv": {
+      "path": "data/anyrouter/log/kimi/modal_fill_requests.csv",
+      "bytes": 16944,
+      "sha256": "39b5161db0b5470db942c83378378ed8e409db287940037ee613de2f27b4213c"
+    }
+  },
+  "seven_filled_opus5_aggregate_receipt": {
+    "count": 7,
+    "model": "claude-opus-5",
+    "in_orig_O_count": 0,
+    "in_archive_A_count": 0,
+    "in_openrouter_anthropic_count": 7,
+    "wide_equals_openrouter_anthropic_count": 7,
+    "routing_and_authorization_status": "UNKNOWN_ISOLATED",
+    "controlled_7cell_detail_sha256": "3c53a8689867fb11b4eb7c2ef89eb8393af0c900e98d17a051eb77d6a52e3057",
+    "note": "Individual prompt identifiers and per-cell text SHA-256 digests are retained in controlled local provenance only and omitted from distributable bundle per R2 desensitization."
+  },
+  "cross_block_duplicates_aggregate_receipt": {
+    "count_in_a400": 2,
+    "a400_block": "claude_5models",
+    "counterpart_block": "other_13models",
+    "counterpart_models_per_prompt": 13,
+    "disposition": "ISOLATED_PENDING_CROSS_BLOCK_AND_P1P2_OVERLAP_DECISION",
+    "controlled_detail_sha256": "9ab81539b6d9c9b89c4cb55be3d5427addee51c5a3c84098f3208d5399ea73a1",
+    "note": "Individual prompt identifiers omitted from distributable summary; retained in controlled environment."
+  }
+}

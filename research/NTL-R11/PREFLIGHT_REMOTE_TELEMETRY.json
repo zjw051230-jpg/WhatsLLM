@@ -1,0 +1,127 @@
+{
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "fp64_replays": {
+    "p0": {
+      "hits": 411,
+      "ba": 0.45666666666666667,
+      "ll": 1.6304149365639864
+    },
+    "C9": {
+      "hits": 406,
+      "ba": 0.45111111111111113,
+      "ll": 1.6987145069241827
+    },
+    "R10-P02": {
+      "hits": 399,
+      "ba": 0.44333333333333336,
+      "ll": 1.6129217470923836
+    },
+    "R10-F02": {
+      "hits": 403,
+      "ba": 0.4477777777777778,
+      "ll": 1.5987309106832996
+    }
+  },
+  "remote": {
+    "allowed_gpus_telemetry": [
+      {
+        "index": 0,
+        "uuid": "GPU-4e3abd3e-d64a-6769-8127-4bb3656d3f2f",
+        "name": "NVIDIA L40",
+        "mem_used": "448 MiB",
+        "mem_total": "46068 MiB",
+        "util": "0 %"
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-2c7aa8aa-778b-bfeb-63be-6b7c69a98e10",
+        "name": "NVIDIA L40",
+        "mem_used": "448 MiB",
+        "mem_total": "46068 MiB",
+        "util": "0 %"
+      },
+      {
+        "index": 2,
+        "uuid": "GPU-75cd9486-7148-0a42-83bc-3eae3cd2b8a2",
+        "name": "NVIDIA L40",
+        "mem_used": "448 MiB",
+        "mem_total": "46068 MiB",
+        "util": "0 %"
+      },
+      {
+        "index": 5,
+        "uuid": "GPU-58fe38d6-37a5-fad6-c356-5396d39b57d0",
+        "name": "NVIDIA L40",
+        "mem_used": "14 MiB",
+        "mem_total": "46068 MiB",
+        "util": "0 %"
+      }
+    ],
+    "deberta_v3_large_files": {
+      ".msc": {
+        "bytes": 451,
+        "sha256": "253321fa0f2632a77abf2b595f1198c4d9ee34169c37e144f522343dd501823d"
+      },
+      ".mv": {
+        "bytes": 36,
+        "sha256": "5066a683aa5a2b76f66c44bb570079bd8c4ebd7264c6b13f17d655ac6fe0ee74"
+      },
+      "config.json": {
+        "bytes": 580,
+        "sha256": "ddec8b81d079d218ce9e54fc0af5d1d5937d6d53b5d42e70c1f251a1cebc830d"
+      },
+      "configuration.json": {
+        "bytes": 67,
+        "sha256": "16875d907246b0542709704ecf62fc1d93c001bc55d6af362ad4c3f8314c0615"
+      },
+      "download_manifest.json": {
+        "bytes": 1260,
+        "sha256": "ca93f4f4fa301a7252cab4bee0260f5d21f3c67c8c321cfd00e5f40eaa044099"
+      },
+      "generator_config.json": {
+        "bytes": 560,
+        "sha256": "36956d8ce96c4a9f3acbb43501394c78756f75f491bb7288cff065ad7636e223"
+      },
+      "pytorch_model.bin": {
+        "bytes": 873673253,
+        "sha256": "dd5b5d93e2db101aaf281df0ea1216c07ad73620ff59c5b42dccac4bf2eef5b5"
+      },
+      "spm.model": {
+        "bytes": 2464616,
+        "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+      },
+      "tokenizer_config.json": {
+        "bytes": 52,
+        "sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+      }
+    },
+    "deberta_v3_large_bundle_sha256": "af1a24a1cb136e2e24f733c460c3b72abf2e8c47ef24abf54c8ef43f0fac8369",
+    "deberta_config": {
+      "model_type": "deberta-v2",
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "vocab_size": 128100
+    },
+    "software": {
+      "torch": "2.11.0+cu130",
+      "cuda_available": true,
+      "bf16_supported": true,
+      "transformers": "5.4.0",
+      "peft": "0.18.1"
+    },
+    "r10_branch_n_artifacts": {
+      "track_f_nested_dag_exists": true,
+      "oof_dirs_count": 50,
+      "carriers_count": 20
+    },
+    "r07_frozen_cache_files": [
+      "deberta-v3-large.npy",
+      "embedding_manifest.json",
+      "modernbert-large.npy",
+      "qwen3-14b-base.npy",
+      "qwen3-8b-base.npy",
+      "row_index.parquet"
+    ]
+  }
+}

@@ -26,7 +26,12 @@
 
 1. **按要求跳过：**V52 历史源，以及无法读取的 `jamesliebel` 镜像版本/内容；不再尝试绕过其 403。
 2. **可继续的 fallback：**对哈希固定的 latest 使用现成公开替代分片，但先把内容等价性作为未决风险。要验证 Kaggle 环境，只能通过一次私有完整路径 rehearsal 检查挂载、CUDA runner、分片 smoke、真实 S10/似然覆盖和输出日志；不能以当前 3 行 FAST_COMMIT 作为结果。运行前还要为缺失的 test token likelihood 准备至少 50 条有标签 holdout 输入，且 holdout 标签不能用于拟合或调参。
-3. **本机继续项：**可继续审计 PB115 特征字段、训练行 ID 覆盖和 54 特征 fallback；若没有 CUDA 运行器或逐 token likelihood，就不能从本机完成 N04 主路径。GSQ 子进程缺少独立硬 timeout 的源码风险也应先解决或明确监控边界。
+3. **本机继续项：**115 维头 OOF 与 54/115 维配对消融均已完成、独立验收通过。相同折分和 LR/LGB 参数下，新增 61 维带来稳定的读出头增量；但特征缓存未按折重算，且高维度改变 L2 几何。没有 CUDA 运行器、25 个 GGUF 分片或逐 token likelihood 时，仍不能从本机完成 N04 主路径。GSQ 子进程缺少独立硬 timeout 的源码风险需保留在运行监控边界。
 4. **当前完成范围：**源码理解、公开替代附件清单核对、54 特征训练内计算。完整 latest 预测、V52 复现和可信分数仍未完成。
 
-证据与可复跑材料见 [源码浅析](REPORT.md)、[流水线审计](PIPELINE-AUDIT.md)、[本机/远端可行性](LOCAL-REMOTE-READINESS.md)、[组件验收](minimal-cpu-check.json)、[附件文件清单](dependency-probes/) 与 [版本/资产 manifest](manifest.json)。
+证据与可复跑材料见 [源码浅析](REPORT.md)、[流水线审计](PIPELINE-AUDIT.md)、[本机/远端可行性](LOCAL-REMOTE-READINESS.md)、[组件验收](minimal-cpu-check.json)、[附件文件清单](dependency-probes/) 与 [版本/资产 manifest](manifest.json)。latest 200 行 full-path rehearsal 候选的静态审计、ID 样本 smoke 与排队门槛见 [推送前审计](local-assessment/PREPUSH_AUDIT.md)；该候选不代表历史 V52，公开镜像权重的内容等价性仍未验证。
+
+
+## 新增的配对读出头实验
+
+同折的 54/115 维特征消融与逐类 recall 复核已完成。总体读出指标稳定改善，但收益集中在少数读者类别：Gemini 3.1 Pro Preview 增幅最大；GPT-6 Astra、Claude Fable 5、Qwen 3.8 Max 在 5 组切分中均未改善。这能指导后续检查新增的 GLM token 对比特征如何影响类别边界，不能视作完整 N04 系统的类别级效果。详情见 [配对消融报告](local-assessment/pb115-head-prompt-group-oof-54-vs-115/REPORT.md)。

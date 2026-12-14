@@ -28,4 +28,4 @@
 2. **可继续的 fallback：**以哈希固定的 latest 作为独立目标，并使用其自身 metadata 已列出的公开 `jinghengwu` 分片；须先在 Kaggle 检查实际挂载、分片内容与 runner，再启动主路径。只凭名称和大小不能宣称附件等价或完整推理成功。
 3. **当前完成范围：**源码阅读、资源清单、CPU 预览与 SVC OOF。完整 latest 本机预测不可执行，V22 复现与分数验证均未完成。
 
-已有细节和可复跑产物见 [源码浅析](REPORT.md)、[流水线审计](PIPELINE-AUDIT.md)、[本机/远端可行性](LOCAL-REMOTE-READINESS.md)、[组件验收](minimal-cpu-check.json)、[分组 OOF 报告](local-assessment/CHAR_SVC_GROUP_CV.md) 与 [版本/资产 manifest](manifest.json)。
+已有细节和可复跑产物见 [源码浅析](REPORT.md)、[流水线审计](PIPELINE-AUDIT.md)、[本机/远端可行性](LOCAL-REMOTE-READINESS.md)、[组件验收](minimal-cpu-check.json)、[分组 OOF 报告](local-assessment/CHAR_SVC_GROUP_CV.md) 与 [版本/资产 manifest](manifest.json)。latest 200 行 full-path rehearsal 候选的静态审计、ID 样本 smoke 与排队门槛见 [推送前审计](local-assessment/PREPUSH_AUDIT.md)；该候选不代表历史 V22，且仍未推送。

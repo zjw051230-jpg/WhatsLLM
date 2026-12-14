@@ -1,0 +1,197 @@
+{
+  "experiment_id": "NTL-R11A",
+  "version": "1.0",
+  "date_local": "2026-12-13",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "execution": "RESEARCH_ONLY_NO_TRAINING",
+  "current_work": "Theory, original reference functions, deterministic synthetic matrix identities, counterexamples and sensitivity bounds only. No fitted coefficients, no temperature optimization, no remote execution, no real predictions.",
+  "hypothesis": "Replacing same-source prompt means before the quadratic lift may reduce unstable class-by-prompt cross moments while retaining enough signal to improve held-out hits.",
+  "baseline": {
+    "name": "r08_Row10_B8",
+    "origin": "archived R10 memo and decision; not replayed",
+    "hits": 411,
+    "rows": 900,
+    "LL": 1.6304149365639862
+  },
+  "primary": "Qswap+p0",
+  "comparison_order": [
+    "p0",
+    "Q0+p0",
+    "Qfake+p0"
+  ],
+  "arms": {
+    "L0": "Original linear",
+    "LS": "Equal-mass source-local mean transport in linear coordinates; identity control",
+    "Q0": "Unchanged quadratic",
+    "Qpost": "Transport means after feature map, independently computed identity control",
+    "Qfake": "Per source order prompts by stable ascending prompt key, columns in canonical label order. Pseudo[t,c] = X[(t+c)%T,c]. Apply Qswap to pseudo groups.",
+    "Qswap": "Replace r_tc+h_t by r_tc+h_u on moved mass before lifting; all u including t within source only.",
+    "Qkeep": "Exploratory only. Use Qswap G with Q0 D. Hessian-only intervention, no label moment replacement. Never eligible as primary."
+  },
+  "contrast_protocol": "Report Q0, Qpost, Qfake, Qswap, Qkeep standalone and at identical fixed pooling weights. Compare Qswap with Qkeep and Qkeep with Q0 on raw scores only for decomposition. Linear arms are identity tests only.",
+  "data_contract": {
+    "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+    "class_order": "src/whatsllm/schema.py CANONICAL_LABELS",
+    "dev": [
+      50,
+      18
+    ],
+    "outer_folds": 5,
+    "outer_official_rows": 720,
+    "inner_official_rows": 540,
+    "p1": [
+      137,
+      18
+    ],
+    "p2_rows": 767,
+    "outer_total": 3953,
+    "inner_total": 3773,
+    "prohibited": "No real row inputs in this study. Any future study requires separate authorization. No sealed data, raw competition files, new corpora, cross-source transport or inferred missing cells."
+  },
+  "carrier": "R10 frozen per exclusion, complete official fit + P1 only for transforms. R10 transform_carrier FP64 z296. P2 transform only. Verify scope, exclusion, IDs, recipe, SHA-256 and ancestry before loading. No global preprocessing or use of historical p0 for fitting.",
+  "mass": "Each class 1/18, official:external 2:1, equal within cells. P1+P2 share external cell. d_s=min(w_i in s)/2 for official and P1 separately; retain w_i-d_s and d_s/T to each donor. P2 original only.",
+  "mapping": {
+    "d": 296,
+    "q": 24,
+    "quadratic_dim": 597,
+    "linear_dim": 297,
+    "linear_divisor": "sqrt(d)",
+    "quadratic_divisor_before_svec": "sqrt(mean squared norm over first 24 coordinates of unmodified complete fit rows)",
+    "svec": "row-major upper, off diagonal sqrt(2)",
+    "labels": "e_c-1/18",
+    "regularization": 0.001,
+    "bias_penalty": 0,
+    "solver": "FP64 Cholesky; no inverse; reference not executed"
+  },
+  "identity_gates": {
+    "max_abs_G_D": 1e-10,
+    "max_abs_scores": 1e-8,
+    "if_failed": "Stop interpretation. Inspect condition, scales, order and mass. Analytical bounds are not measured fitted score errors."
+  },
+  "synthetic": {
+    "seed": 20261207,
+    "repeat": 1,
+    "checks": [
+      "brute-force finite noncentral product vs contraction",
+      "full 597-dimensional map on tiny random blocks",
+      "unequal P2 counts and endpoint masses",
+      "LS=L0; Qpost=Q0",
+      "one-row map, unrelated rows, duplicate, permutation with fixed probes",
+      "K=2 unequal mass failure",
+      "K=18 half-mass pair collapse",
+      "K=18 fake block null in T=40,137",
+      "heteroscedastic 8/9 via exact covariance",
+      "higher moments with homogeneous skew and kurtosis",
+      "Qkeep non-equivalence and amplification"
+    ],
+    "no_solve": "Use positive-definiteness certificates and sensitivity bounds on exact solutions of rounded systems; do not estimate model weights."
+  },
+  "future_only": {
+    "execution": "NOT_AUTHORIZED",
+    "single_row": "Only z, frozen constants and optional historical p0 for that passage. No group statistics, order, IDs, quota, neighbor or prompt information at inference.",
+    "nested": "Five outer exclusions and ten unordered pairs. For outer k use the four 180-row Q0 scores from {k,j} predicting j, excluding both folds for all learned ancestors. Reuse the pair for the reverse direction. No use of outer labels in any ancestor. Freeze all predictions and their digests before opening outer metrics.",
+    "calibration": "Minimum inner Q0 mean NLL for beta in [0,128], ties smallest beta. Use same beta for every quadratic arm. Stable log-softmax of beta*f and 0.9 log(p0)+0.1 log(q). Without ancestry report uncalibrated standalone argmax BA only; LL and fusion unavailable.",
+    "metrics": [
+      "hits",
+      "BA",
+      "LL",
+      "macro-F1",
+      "per-fold paired hits",
+      "18 recalls",
+      "within vendor / cross vendor in group / cross group",
+      "rescued / lost / wrong-to-wrong",
+      "changed and unchanged contributions to delta mean LL divided by 900"
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    "vendors": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ]
+    ],
+    "bootstrap": {
+      "draws": 2000,
+      "unit": "whole prompt",
+      "units": 50,
+      "order": "prompt key ascending",
+      "generator": "NumPy PCG64",
+      "seed": 20261207,
+      "method": "Sample 50 indices with replacement per draw; reuse across comparisons. Sum integer hit deltas first. Percentiles 2.5 and 97.5, linear interpolation, divide by 900. Report ties. No refitting."
+    },
+    "practical": "hits>=420 AND LL-p0.LL<=0.02 AND at least four nonnegative fold hit deltas vs p0",
+    "strong": "practical AND hits>=423 AND lower 95% paired BA bound vs p0 > 0",
+    "attribution": "Require strict hit advantage over both Q0+p0 and Qfake+p0; any interval covering zero is inconclusive. Single pseudo alignment cannot establish causality.",
+    "decision": "Retain p0 unless evidence meets thresholds. Reused Dev is not independent confirmation."
+  },
+  "resources": {
+    "gpu": 0,
+    "fees": 0,
+    "training": 0,
+    "real_rows": 0,
+    "remote_connections": 0,
+    "local_numeric_threads": 1
+  },
+  "stop": "Deliver the research archive and stop. No follow-on campaign.",
+  "versions": "FREEZE.json binds the registry, source inputs, comparison table, tests and reference code.",
+  "outputs": [
+    "R11A_ASTRA_DECISION.md",
+    "EXPERIMENT_REGISTRY.json",
+    "COMPARISONS.md",
+    "FREEZE.json",
+    "synthetic_checks.json",
+    "resource_ledger.json",
+    "WhatsLLM_NTL_R11A_Astra_Bundle.zip"
+  ]
+}

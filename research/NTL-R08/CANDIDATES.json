@@ -1,0 +1,332 @@
+{
+  "schema_version": "ntl_r08_candidates_v1",
+  "experiment": "NTL-R08",
+  "generated_at_cst": "2026-12-11T21:44:00+08:00",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "evaluation_split": {
+    "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+    "dev_prompts": 50,
+    "dev_rows": 900,
+    "classes": 18,
+    "holdout_100_status": "SEALED_UNTOUCHED",
+    "lockbox_status": "SEALED_UNTOUCHED"
+  },
+  "lowest_ll_study_reference": {
+    "predictor_name": "r08_01_f0_raw_ce@seed-20261208__B8_overlay",
+    "dev50_metrics": {
+      "hits": 396,
+      "balanced_accuracy_18": 0.44,
+      "multi_class_log_loss": 1.6172993719683328,
+      "macro_f1": 0.4249448924039091,
+      "within_family_errors": 281,
+      "cross_family_errors": 223
+    },
+    "note": "Lowest multi-class log-loss across all 47 evaluated predictors (1.617299 LL, 396/900 hits)."
+  },
+  "candidates": [
+    {
+      "candidate_id": "R08_C10_B8_OVERLAY",
+      "predictor_name": "r08_10_n_whole_soft_nap__B8_overlay",
+      "role": "NEW_EXPLORATORY_HITS_LEADER_B8_OVERLAY",
+      "status": "RETAINED_EXPLORATORY_CANDIDATE",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": true,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "cpu"
+      ],
+      "dev50_metrics": {
+        "hits": 411,
+        "balanced_accuracy_18": 0.4566666666666667,
+        "multi_class_log_loss": 1.6304149365639862,
+        "macro_f1": 0.44020786477538654,
+        "within_family_errors": 281,
+        "cross_family_errors": 208
+      },
+      "contrasts_2000_prompt_bootstrap": {
+        "vs_ref_7g": {
+          "delta_hits": 40.0,
+          "delta_ba": 0.044444444444444446,
+          "ci_ba": [
+            0.01888888888888889,
+            0.07111111111111111
+          ],
+          "frac_pos": 0.999,
+          "frac_neg": 0.0005,
+          "delta_ll": -0.1313947136866057,
+          "ci_ll": [
+            -0.15288228730810471,
+            -0.10917202752650901
+          ],
+          "frac_ll_neg": 1.0
+        },
+        "vs_ref_B8": {
+          "delta_hits": 27.0,
+          "delta_ba": 0.03,
+          "ci_ba": [
+            0.0033333333333333335,
+            0.056666666666666664
+          ],
+          "frac_pos": 0.986,
+          "frac_neg": 0.0115,
+          "delta_ll": -0.1670913779008442,
+          "ci_ll": [
+            -0.19259658735322924,
+            -0.14035448360369004
+          ],
+          "frac_ll_neg": 1.0
+        },
+        "vs_ref_C9": {
+          "delta_hits": 5.0,
+          "delta_ba": 0.005555555555555556,
+          "ci_ba": [
+            -0.015583333333333331,
+            0.027777777777777776
+          ],
+          "frac_pos": 0.68,
+          "frac_neg": 0.2875,
+          "delta_ll": -0.06829957036019677,
+          "ci_ll": [
+            -0.08762682890636395,
+            -0.04731613346745132
+          ],
+          "frac_ll_neg": 1.0
+        },
+        "vs_r08_11_B8_overlay": {
+          "delta_hits": 13.0,
+          "delta_ba": 0.014444444444444444,
+          "ci_ba": [
+            -0.0044444444444444444,
+            0.035555555555555556
+          ],
+          "frac_pos": 0.9315,
+          "frac_neg": 0.054,
+          "delta_ll": -0.00513177125274126,
+          "ci_ll": [
+            -0.013394602941516868,
+            0.003375628717549622
+          ],
+          "frac_ll_neg": 0.8815
+        }
+      },
+      "rationale": "Highest Dev-50 BA/hits in NTL-R08 (411/900, 0.4567 BA, 1.6304 LL). Strictly significant over both 7g (+4.44 pp) and B8 (+3.00 pp, 95% CI [+0.33, +5.67] pp) and strictly lower LL than archived C9 in 100% of bootstrap draws (-0.0683 LL). Lowest overall LL in the study belongs to r08_01_f0_raw_ce@seed-20261208__B8_overlay (1.6173 LL, 396 hits); vs Row 11+B8 overlay (+13 hits, BA CI [-0.44, +3.56] pp), directional superiority remains imprecise on 50 prompts."
+    },
+    {
+      "candidate_id": "R07_C9_ARCHIVED",
+      "predictor_name": "ref_C9",
+      "role": "INCUMBENT_EXPLORATORY_ANCHOR",
+      "status": "RETAINED_ANCHOR",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": true,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "ARCHIVED_R07_FROZEN"
+      ],
+      "dev50_metrics": {
+        "hits": 406,
+        "balanced_accuracy_18": 0.4511111111111111,
+        "multi_class_log_loss": 1.6987145069241827,
+        "macro_f1": 0.44163387506417123,
+        "within_family_errors": 288,
+        "cross_family_errors": 206
+      },
+      "rationale": "Preserved archived R07 anchor verified to exact FP64 replay (406/900, BA 0.4511111111111112, LL 1.6987145069241831 within 1e-12). Fresh CPU Row 04 parity withheld replication, so archived C9 remains pinned separately."
+    },
+    {
+      "candidate_id": "R08_C06_NO14B_B8_OVERLAY",
+      "predictor_name": "r08_06_f1_f2_no14b_learned__B8_overlay",
+      "role": "LIGHTWEIGHT_NO_14B_B8_OVERLAY",
+      "status": "RETAINED_LIGHTWEIGHT_CANDIDATE",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": false,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "cpu"
+      ],
+      "dev50_metrics": {
+        "hits": 405,
+        "balanced_accuracy_18": 0.45,
+        "multi_class_log_loss": 1.6315921645884472,
+        "macro_f1": 0.436140472310351,
+        "within_family_errors": 277,
+        "cross_family_errors": 218
+      },
+      "contrasts_2000_prompt_bootstrap": {
+        "vs_ref_B8": {
+          "delta_hits": 21.0,
+          "delta_ba": 0.023333333333333334,
+          "ci_ba": [
+            -0.00336111111111111,
+            0.04891666666666652
+          ],
+          "frac_pos": 0.9525,
+          "frac_neg": 0.044,
+          "delta_ll": -0.16591414987638298,
+          "ci_ll": [
+            -0.1916445428670875,
+            -0.13804175989629708
+          ],
+          "frac_ll_neg": 1.0
+        },
+        "vs_ref_C9": {
+          "delta_hits": -1.0,
+          "delta_ba": -0.0011111111111111111,
+          "ci_ba": [
+            -0.02666666666666667,
+            0.023333333333333334
+          ],
+          "frac_pos": 0.4465,
+          "frac_neg": 0.5165,
+          "delta_ll": -0.06712234233573555,
+          "ci_ll": [
+            -0.08703222870184184,
+            -0.045155089029375296
+          ],
+          "frac_ll_neg": 1.0
+        }
+      },
+      "rationale": "Eliminates Qwen3-14B in the 9th voter while trailing archived C9 by 1 hit (-0.11 pp, CI [-2.67, +2.33] pp; IMPRECISE_CI on formal noninferiority) and improving LL by -0.0671 in 100% of bootstrap draws."
+    },
+    {
+      "candidate_id": "R08_G_EQUAL_TEMP",
+      "predictor_name": "G_equal_temp",
+      "role": "TRUE_NESTED_3VOTER_CALIBRATED_PANEL",
+      "status": "RETAINED_CLEAN_NESTED_CANDIDATE",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": true,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "cpu"
+      ],
+      "provenance_dag_nodes": 140,
+      "provenance_dag_status": "SHA256_VERIFIED_AND_PROVENANCE_VERIFIED",
+      "dev50_metrics": {
+        "hits": 385,
+        "balanced_accuracy_18": 0.4277777777777778,
+        "multi_class_log_loss": 1.791032842427687,
+        "macro_f1": 0.4165847173100411,
+        "within_family_errors": 272,
+        "cross_family_errors": 243
+      },
+      "contrasts_2000_prompt_bootstrap": {
+        "vs_G_equal_raw": {
+          "delta_hits": 12.0,
+          "delta_ba": 0.013333333333333334,
+          "ci_ba": [
+            -0.0022222222222222222,
+            0.027777777777777776
+          ],
+          "frac_pos": 0.95,
+          "frac_neg": 0.0385,
+          "delta_ll": -0.173713710547601,
+          "ci_ll": [
+            -0.31329601833220094,
+            -0.0514712827550455
+          ],
+          "frac_ll_neg": 0.9985
+        },
+        "vs_ref_B8": {
+          "delta_hits": 1.0,
+          "delta_ba": 0.0011111111111111111,
+          "ci_ba": [
+            -0.03333333333333333,
+            0.03333333333333333
+          ],
+          "frac_pos": 0.505,
+          "frac_neg": 0.47,
+          "delta_ll": -0.006473472037143569,
+          "ci_ll": [
+            -0.046204201308128606,
+            0.03484715315864376
+          ],
+          "frac_ll_neg": 0.624
+        }
+      },
+      "rationale": "Passed H3 inner temperature scaling gate (-0.1737 LL, upper 95% CI -0.0515 < 0, +12 hits vs raw); retained over G_reliability_gated (386/900, 1.7871 LL, -0.0039 LL) per predeclared H3 fallback rule. Uses 3 voters with 140-node verified zero-leakage provenance DAG."
+    },
+    {
+      "candidate_id": "R07_B8_ANCHOR",
+      "predictor_name": "ref_B8",
+      "role": "CONSERVATIVE_ANCHOR_B8",
+      "status": "RETAINED_ANCHOR",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": false,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "ARCHIVED_R07_FROZEN"
+      ],
+      "dev50_metrics": {
+        "hits": 384,
+        "balanced_accuracy_18": 0.42666666666666664,
+        "multi_class_log_loss": 1.7975063144648304,
+        "macro_f1": 0.41548793907489867,
+        "within_family_errors": 289,
+        "cross_family_errors": 227
+      },
+      "rationale": "Preserved conservative 8-voter anchor (7g + C2) verified to exact 384/900 replay."
+    },
+    {
+      "candidate_id": "R08_ROW07_ENCODERS_ONLY",
+      "predictor_name": "r08_07_f1_encoders_learned",
+      "role": "ULTRA_LIGHTWEIGHT_STANDALONE_ENCODERS_ONLY",
+      "status": "RETAINED_LIGHTWEIGHT_STANDALONE",
+      "scope_tag": "LOCAL_RESEARCH_ONLY",
+      "submission_clearance": "NOT_SUBMISSION_CLEARED",
+      "requires_14b": false,
+      "requires_8b": false,
+      "single_passage_inference": true,
+      "backend_profile": [
+        "cpu"
+      ],
+      "dev50_metrics": {
+        "hits": 377,
+        "balanced_accuracy_18": 0.4188888888888889,
+        "multi_class_log_loss": 2.5607158952202336,
+        "macro_f1": 0.4090596779152904,
+        "within_family_errors": 275,
+        "cross_family_errors": 248
+      },
+      "contrasts_2000_prompt_bootstrap": {
+        "vs_row09_4backbone": {
+          "delta_hits": 0.0,
+          "delta_ba": 0.0,
+          "ci_ba": [
+            -0.03666666666666667,
+            0.03558333333333318
+          ],
+          "frac_pos": 0.4855,
+          "frac_neg": 0.497,
+          "delta_ll": -0.26390436819166385,
+          "ci_ll": [
+            -0.4489905056015342,
+            -0.07455943255807085
+          ],
+          "frac_ll_neg": 0.9965
+        },
+        "vs_ref_7g": {
+          "delta_hits": 6.0,
+          "delta_ba": 0.006666666666666667,
+          "ci_ba": [
+            -0.028888888888888888,
+            0.042222222222222223
+          ],
+          "frac_pos": 0.6175,
+          "frac_neg": 0.3625,
+          "delta_ll": 0.798906244969642,
+          "ci_ll": [
+            0.602983381918598,
+            1.013717734951317
+          ],
+          "frac_ll_neg": 0.0
+        }
+      },
+      "rationale": "Highest-efficiency standalone neural representation (ModernBERT-large + DeBERTa-v3-large only, zero 8B/14B causal LMs). Ties 4-backbone Row 09 at 377/900 standalone BA while improving LL by -0.2639 (99.7% bootstrap draws)."
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "fixture_sources": "Dev-only metadata plus pure synthetic 18-class contract fixtures.",
+  "incomplete_group_scenarios": {
+    "audit_rows": 480,
+    "cluster_sizes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "inference_contains_prompt_id": false,
+    "inference_rows": 480,
+    "scenario_row_counts": {
+      "mixed_sizes": 120,
+      "sibling_heavy": 120,
+      "uniform_n1": 16,
+      "uniform_n2": 32,
+      "uniform_n4": 64,
+      "uniform_n8": 128
+    },
+    "singleton_rows": 32,
+    "singleton_rows_require_row_local_fallback": true
+  },
+  "length_and_composite_shift_scenarios": {
+    "composite_prior_length_incomplete_group": {
+      "all_three_shifts_applied_to_same_rows": true,
+      "audit_group_count": 16,
+      "audit_prompt_clusters": 16,
+      "combined_mean_words": 142.48333333333332,
+      "family_mix": {
+        "anthropic": 0.35,
+        "google": 0.3,
+        "openai": 0.2833333333333333,
+        "zai": 0.06666666666666667
+      },
+      "group_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "incomplete_group_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "inference_rows": 60,
+      "length_bias": "long",
+      "prior_alpha": 0.5,
+      "prior_family_mix": {
+        "anthropic": 0.29870040227135863,
+        "google": 0.4169560779189286,
+        "moonshot": 0.0006833504564520539,
+        "openai": 0.2619287761179238,
+        "qwen": 0.00026042481702200266,
+        "zai": 0.021470968418315018
+      },
+      "prior_within_family_sibling_mix": {
+        "anthropic": {
+          "claude-fable-5": 0.0867308574305336,
+          "claude-opus-4-6": 0.20793289684139224,
+          "claude-opus-4-8": 0.3287779270040526,
+          "claude-opus-5": 0.10538435212246108,
+          "claude-sonnet-5": 0.27117396660156035
+        },
+        "google": {
+          "gemini-3.1-pro-preview": 0.20926799708689808,
+          "gemini-3.6-flash": 0.10192430229856293,
+          "gemini-3.7-flash": 0.09796899062751036,
+          "gemini-3.8-flash": 0.5908387099870286
+        },
+        "moonshot": {
+          "kimi-k3": 1.0
+        },
+        "openai": {
+          "gpt-5.5": 0.15874588770279954,
+          "gpt-5.6-luna": 0.7372372645232428,
+          "gpt-5.6-sol": 0.010902908582030354,
+          "gpt-5.6-terra": 0.019966293217237,
+          "gpt-6-astra": 0.07314764597469041
+        },
+        "qwen": {
+          "qwen3.8-max": 1.0
+        },
+        "zai": {
+          "glm-5.3": 0.046407127616218825,
+          "glm-5.3-flash": 0.9535928723837812
+        }
+      },
+      "sequential_stages": [
+        "family_and_sibling_prior_weighted_draw",
+        "long_biased_selection",
+        "incomplete_prompt_group_subsampling"
+      ]
+    },
+    "long_biased": {
+      "family_mix": {
+        "anthropic": 0.27181467181467184,
+        "google": 0.21698841698841698,
+        "moonshot": 0.05868725868725869,
+        "openai": 0.28957528957528955,
+        "qwen": 0.047104247104247106,
+        "zai": 0.11583011583011583
+      },
+      "mean_words": 129.71042471042472,
+      "median_words": 122.0,
+      "n_rows": 1295
+    },
+    "scope": "Dev-only deterministic stress fixture; no training or model scores.",
+    "seed": 20261207,
+    "short_biased": {
+      "family_mix": {
+        "anthropic": 0.27335907335907333,
+        "google": 0.2254826254826255,
+        "moonshot": 0.050965250965250966,
+        "openai": 0.28416988416988415,
+        "qwen": 0.06023166023166023,
+        "zai": 0.10579150579150579
+      },
+      "mean_words": 95.19150579150579,
+      "median_words": 79.0,
+      "n_rows": 1295
+    }
+  },
+  "negative_failure_injection_suite": {
+    "checks": [
+      {
+        "name": "illegal_label",
+        "passed": true,
+        "rejected_by": "DataContractError"
+      },
+      {
+        "name": "duplicate_id",
+        "passed": true,
+        "rejected_by": "DataContractError"
+      },
+      {
+        "name": "shuffled_ids_align_by_id",
+        "passed": true
+      },
+      {
+        "name": "shuffled_id_mismatch",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "missing_class",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "lockbox_id_in_oof",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "fold_crossing",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "nan_probability",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "infinite_probability",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "negative_probability",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "non_unit_probability_sum",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "wrong_label_order",
+        "passed": true,
+        "rejected_by": "EvaluationContractError"
+      },
+      {
+        "name": "prompt_id_in_inference_input",
+        "passed": true,
+        "rejected_by": "DataContractError"
+      },
+      {
+        "name": "legacy_cache_path",
+        "passed": true,
+        "rejected_by": "LockboxAccessError"
+      }
+    ],
+    "n_checks": 14,
+    "n_passed": 14,
+    "scope": "Synthetic contract checks only; no training, clustering, or model scoring.",
+    "seed": 20261207
+  },
+  "prior_shift_scenarios": {
+    "dev_rows_used_for_metadata_validation": 2159,
+    "n_synthetic_rows_per_scenario": 1800,
+    "scenarios": [
+      {
+        "alpha": 0.5,
+        "family_mix": {
+          "anthropic": 0.29870040227135863,
+          "google": 0.4169560779189286,
+          "moonshot": 0.0006833504564520539,
+          "openai": 0.2619287761179238,
+          "qwen": 0.00026042481702200266,
+          "zai": 0.021470968418315018
+        },
+        "synthetic_class_counts": {
+          "claude-fable-5": 47,
+          "claude-opus-4-6": 118,
+          "claude-opus-4-8": 179,
+          "claude-opus-5": 60,
+          "claude-sonnet-5": 128,
+          "gemini-3.1-pro-preview": 182,
+          "gemini-3.6-flash": 79,
+          "gemini-3.7-flash": 75,
+          "gemini-3.8-flash": 447,
+          "glm-5.3": 3,
+          "glm-5.3-flash": 36,
+          "gpt-5.5": 70,
+          "gpt-5.6-luna": 330,
+          "gpt-5.6-sol": 4,
+          "gpt-5.6-terra": 3,
+          "gpt-6-astra": 36,
+          "kimi-k3": 1,
+          "qwen3.8-max": 2
+        },
+        "within_family_sibling_mix": {
+          "anthropic": {
+            "claude-fable-5": 0.0867308574305336,
+            "claude-opus-4-6": 0.20793289684139224,
+            "claude-opus-4-8": 0.3287779270040526,
+            "claude-opus-5": 0.10538435212246108,
+            "claude-sonnet-5": 0.27117396660156035
+          },
+          "google": {
+            "gemini-3.1-pro-preview": 0.20926799708689808,
+            "gemini-3.6-flash": 0.10192430229856293,
+            "gemini-3.7-flash": 0.09796899062751036,
+            "gemini-3.8-flash": 0.5908387099870286
+          },
+          "moonshot": {
+            "kimi-k3": 1.0
+          },
+          "openai": {
+            "gpt-5.5": 0.15874588770279954,
+            "gpt-5.6-luna": 0.7372372645232428,
+            "gpt-5.6-sol": 0.010902908582030354,
+            "gpt-5.6-terra": 0.019966293217237,
+            "gpt-6-astra": 0.07314764597469041
+          },
+          "qwen": {
+            "qwen3.8-max": 1.0
+          },
+          "zai": {
+            "glm-5.3": 0.046407127616218825,
+            "glm-5.3-flash": 0.9535928723837812
+          }
+        }
+      },
+      {
+        "alpha": 1.0,
+        "family_mix": {
+          "anthropic": 0.05782083417117161,
+          "google": 0.024784141597327523,
+          "moonshot": 0.11347714973078135,
+          "openai": 0.09042721910061188,
+          "qwen": 0.41691116471568246,
+          "zai": 0.2965794906844252
+        },
+        "synthetic_class_counts": {
+          "claude-fable-5": 23,
+          "claude-opus-4-6": 8,
+          "claude-opus-4-8": 8,
+          "claude-opus-5": 45,
+          "claude-sonnet-5": 32,
+          "gemini-3.1-pro-preview": 17,
+          "gemini-3.6-flash": 6,
+          "gemini-3.7-flash": 26,
+          "gemini-3.8-flash": 1,
+          "glm-5.3": 533,
+          "glm-5.3-flash": 39,
+          "gpt-5.5": 6,
+          "gpt-5.6-luna": 3,
+          "gpt-5.6-sol": 102,
+          "gpt-5.6-terra": 0,
+          "gpt-6-astra": 20,
+          "kimi-k3": 169,
+          "qwen3.8-max": 762
+        },
+        "within_family_sibling_mix": {
+          "anthropic": {
+            "claude-fable-5": 0.24007919336481107,
+            "claude-opus-4-6": 0.07382480659452531,
+            "claude-opus-4-8": 0.05016281143145958,
+            "claude-opus-5": 0.3122196089399857,
+            "claude-sonnet-5": 0.3237135796692183
+          },
+          "google": {
+            "gemini-3.1-pro-preview": 0.2770482128078334,
+            "gemini-3.6-flash": 0.09628832470399427,
+            "gemini-3.7-flash": 0.6126278027357809,
+            "gemini-3.8-flash": 0.01403565975239152
+          },
+          "moonshot": {
+            "kimi-k3": 1.0
+          },
+          "openai": {
+            "gpt-5.5": 0.07438983318671202,
+            "gpt-5.6-luna": 0.0199379855311316,
+            "gpt-5.6-sol": 0.7590970965124619,
+            "gpt-5.6-terra": 0.0055321895703620266,
+            "gpt-6-astra": 0.14104289519933233
+          },
+          "qwen": {
+            "qwen3.8-max": 0.9999999999999999
+          },
+          "zai": {
+            "glm-5.3": 0.9464011801597662,
+            "glm-5.3-flash": 0.05359881984023395
+          }
+        }
+      },
+      {
+        "alpha": 2.0,
+        "family_mix": {
+          "anthropic": 0.08222063181671913,
+          "google": 0.0312792965049652,
+          "moonshot": 0.10565641837746129,
+          "openai": 0.22746726113385765,
+          "qwen": 0.22172220379861052,
+          "zai": 0.33165418836838634
+        },
+        "synthetic_class_counts": {
+          "claude-fable-5": 25,
+          "claude-opus-4-6": 16,
+          "claude-opus-4-8": 28,
+          "claude-opus-5": 49,
+          "claude-sonnet-5": 17,
+          "gemini-3.1-pro-preview": 10,
+          "gemini-3.6-flash": 11,
+          "gemini-3.7-flash": 24,
+          "gemini-3.8-flash": 12,
+          "glm-5.3": 201,
+          "glm-5.3-flash": 407,
+          "gpt-5.5": 29,
+          "gpt-5.6-luna": 45,
+          "gpt-5.6-sol": 104,
+          "gpt-5.6-terra": 80,
+          "gpt-6-astra": 159,
+          "kimi-k3": 185,
+          "qwen3.8-max": 398
+        },
+        "within_family_sibling_mix": {
+          "anthropic": {
+            "claude-fable-5": 0.18958231964959535,
+            "claude-opus-4-6": 0.15485714164546768,
+            "claude-opus-4-8": 0.16750687215213497,
+            "claude-opus-5": 0.35121883527162606,
+            "claude-sonnet-5": 0.13683483128117607
+          },
+          "google": {
+            "gemini-3.1-pro-preview": 0.13115312960363704,
+            "gemini-3.6-flash": 0.1182870978892535,
+            "gemini-3.7-flash": 0.5087058394346555,
+            "gemini-3.8-flash": 0.24185393307245387
+          },
+          "moonshot": {
+            "kimi-k3": 1.0
+          },
+          "openai": {
+            "gpt-5.5": 0.08303366695557153,
+            "gpt-5.6-luna": 0.10171581988575332,
+            "gpt-5.6-sol": 0.28141806256953505,
+            "gpt-5.6-terra": 0.16513933982417214,
+            "gpt-6-astra": 0.36869311076496775
+          },
+          "qwen": {
+            "qwen3.8-max": 1.0
+          },
+          "zai": {
+            "glm-5.3": 0.35014296432936864,
+            "glm-5.3-flash": 0.6498570356706312
+          }
+        }
+      }
+    ],
+    "scope": "Synthetic prior-shift fixture only; no fitting, clustering, or scoring.",
+    "seed": 20261207
+  },
+  "scope": "No model training, no fitted clustering, and no model scores are produced.",
+  "seed": 20261207,
+  "suite_version": "NTL-R03-DEV-STRESS-FIXTURES-V1"
+}

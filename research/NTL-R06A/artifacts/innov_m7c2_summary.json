@@ -1,0 +1,140 @@
+{
+  "architecture": {
+    "adapted_module": "final block self_attn.v_proj",
+    "alpha": 4.0,
+    "frozen": "embeddings, blocks 0..26, final norm, lm_head",
+    "rank": 4,
+    "trainable_parameters": 81920
+  },
+  "base_model": "Qwen/Qwen3-1.7B-Base",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261207,
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "dev50_prompts": 50,
+  "dev50_rows": 900,
+  "fixed_blend_deltas": {
+    "M7C2_vs_B03_D2": {
+      "balanced_accuracy": 0.002222222222222181,
+      "log_loss": -0.19699956737803004
+    },
+    "M7C2_vs_MLE_control": {
+      "balanced_accuracy": 0.0022222222222222365,
+      "log_loss": -0.011140493830287701
+    }
+  },
+  "fold_count": 5,
+  "format": "r06a_innov_m7c2_summary_v1",
+  "metrics": {
+    "B03_D2": {
+      "accuracy": 0.33111111111111113,
+      "balanced_accuracy": 0.33111111111111113,
+      "log_loss": 2.1923342312198155,
+      "macro_f1": 0.323737503426012,
+      "within_triple_accuracy": {
+        "claude_opus": 0.6933333333333334,
+        "gemini_flash": 0.46,
+        "gpt56": 0.43333333333333335
+      }
+    },
+    "M7C2_fixed_0_8_B03_D2_plus_0_2_native": {
+      "accuracy": 0.3333333333333333,
+      "balanced_accuracy": 0.3333333333333333,
+      "log_loss": 1.9953346638417855,
+      "macro_f1": 0.3260866919459455,
+      "within_triple_accuracy": {
+        "claude_opus": 0.7266666666666667,
+        "gemini_flash": 0.44,
+        "gpt56": 0.4533333333333333
+      }
+    },
+    "M7C2_native": {
+      "accuracy": 0.21222222222222223,
+      "balanced_accuracy": 0.21222222222222223,
+      "log_loss": 2.4895203829648582,
+      "macro_f1": 0.20996142812767304,
+      "within_triple_accuracy": {
+        "claude_opus": 0.4666666666666667,
+        "gemini_flash": 0.35333333333333333,
+        "gpt56": 0.38666666666666666
+      }
+    },
+    "MLE_control_fixed_0_8_B03_D2_plus_0_2_native": {
+      "accuracy": 0.33111111111111113,
+      "balanced_accuracy": 0.3311111111111111,
+      "log_loss": 2.006475157672073,
+      "macro_f1": 0.3234210313245121,
+      "within_triple_accuracy": {
+        "claude_opus": 0.7133333333333334,
+        "gemini_flash": 0.44666666666666666,
+        "gpt56": 0.43333333333333335
+      }
+    },
+    "MLE_control_native": {
+      "accuracy": 0.1988888888888889,
+      "balanced_accuracy": 0.1988888888888889,
+      "log_loss": 2.546265003132033,
+      "macro_f1": 0.19073258046632083,
+      "within_triple_accuracy": {
+        "claude_opus": 0.5133333333333333,
+        "gemini_flash": 0.36,
+        "gpt56": 0.41333333333333333
+      }
+    }
+  },
+  "objective": {
+    "discriminative": "weighted CE(softmax((S-row_mean(S))/0.05)) - 0.05*S_y",
+    "mle_control": "weighted -S_y",
+    "shrinkage": {
+      "beta_delta": 0.04,
+      "beta_family": 0.01
+    }
+  },
+  "output_files": [
+    "research/NTL-R06A/artifacts/innov_m7c2_summary.json",
+    "research/NTL-R06A/artifacts/innov_m7c2_metrics.csv",
+    "research/NTL-R06A/artifacts/innov_m7c2_paired_bootstrap.csv"
+  ],
+  "paired_prompt_cluster_bootstrap": {
+    "M7C2_fixed_blend_vs_B03_D2": {
+      "delta_balanced_accuracy_ci95": [
+        -0.004444444444444419,
+        0.0022222222222222365,
+        0.00888888888888889
+      ],
+      "delta_log_loss_ci95": [
+        -0.5534000309089178,
+        -0.1902720877596984,
+        -0.005516528863934991
+      ],
+      "draws": 2000,
+      "probability_delta_balanced_accuracy_gt_zero": 0.715,
+      "probability_delta_log_loss_le_zero": 0.991,
+      "seed": 20261207
+    },
+    "M7C2_fixed_blend_vs_MLE_control_fixed_blend": {
+      "delta_balanced_accuracy_ci95": [
+        -0.0033333333333332993,
+        0.0022222222222222365,
+        0.007777777777777772
+      ],
+      "delta_log_loss_ci95": [
+        -0.016357902187240602,
+        -0.011187446234689591,
+        -0.005770013269469069
+      ],
+      "draws": 2000,
+      "probability_delta_balanced_accuracy_gt_zero": 0.7605,
+      "probability_delta_log_loss_le_zero": 1.0,
+      "seed": 20261207
+    }
+  },
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "token_window": {
+    "add_special_tokens": false,
+    "content_tokens": 127,
+    "left_context": "eos_token_id",
+    "raw_text": true,
+    "sequence_length": 128
+  },
+  "training_scope": "LOCAL_RESEARCH_ONLY"
+}

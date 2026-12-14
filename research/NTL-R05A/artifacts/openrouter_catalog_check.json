@@ -1,0 +1,210 @@
+{
+  "checked_at": "2026-12-08",
+  "source": "https://openrouter.ai/api/v1/models (public unauthenticated catalog, 0 API keys, 0 generation calls)",
+  "total_catalog_models": 470,
+  "est_usd_per_18model_prompt_group_no_retry": 0.21723,
+  "est_usd_per_100_groups_10pct_to_20pct_retry": [
+    23.89,
+    26.07
+  ],
+  "models": {
+    "claude-fable-5": {
+      "openrouter_slug": "anthropic/claude-fable-5",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 10.0,
+      "completion_usd_per_1m": 50.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 99.7,
+      "empirical_mean_out_tokens": 286.9,
+      "empirical_mean_reasoning_tokens": 51.9,
+      "est_usd_per_call_live_openrouter": 0.01534
+    },
+    "claude-opus-4-6": {
+      "openrouter_slug": "anthropic/claude-opus-4.6",
+      "match_kind": "DOT_ALIAS_EXACT",
+      "prompt_usd_per_1m": 5.0,
+      "completion_usd_per_1m": 25.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 74.3,
+      "empirical_mean_out_tokens": 167.2,
+      "empirical_mean_reasoning_tokens": NaN,
+      "est_usd_per_call_live_openrouter": 0.00455
+    },
+    "claude-opus-4-8": {
+      "openrouter_slug": "anthropic/claude-opus-4.8",
+      "match_kind": "DOT_ALIAS_EXACT",
+      "prompt_usd_per_1m": 5.0,
+      "completion_usd_per_1m": 25.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 99.7,
+      "empirical_mean_out_tokens": 221.6,
+      "empirical_mean_reasoning_tokens": 0.0,
+      "est_usd_per_call_live_openrouter": 0.00604
+    },
+    "claude-opus-5": {
+      "openrouter_slug": "anthropic/claude-opus-5",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 5.0,
+      "completion_usd_per_1m": 25.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 99.7,
+      "empirical_mean_out_tokens": 399.4,
+      "empirical_mean_reasoning_tokens": 171.7,
+      "est_usd_per_call_live_openrouter": 0.01048
+    },
+    "claude-sonnet-5": {
+      "openrouter_slug": "anthropic/claude-sonnet-5",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 2.0,
+      "completion_usd_per_1m": 10.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 99.7,
+      "empirical_mean_out_tokens": 243.9,
+      "empirical_mean_reasoning_tokens": 0.6,
+      "est_usd_per_call_live_openrouter": 0.00264
+    },
+    "gemini-3.1-pro-preview": {
+      "openrouter_slug": "google/gemini-3.1-pro-preview",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 2.0,
+      "completion_usd_per_1m": 12.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 61.2,
+      "empirical_mean_out_tokens": 3637.9,
+      "empirical_mean_reasoning_tokens": 3499.5,
+      "est_usd_per_call_live_openrouter": 0.04378
+    },
+    "gemini-3.6-flash": {
+      "openrouter_slug": "google/gemini-3.6-flash",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.75,
+      "completion_usd_per_1m": 3.75,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 61.1,
+      "empirical_mean_out_tokens": 2843.7,
+      "empirical_mean_reasoning_tokens": 2715.5,
+      "est_usd_per_call_live_openrouter": 0.01071
+    },
+    "gemini-3.7-flash": {
+      "openrouter_slug": "google/gemini-3.7-flash",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.75,
+      "completion_usd_per_1m": 3.75,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 60.8,
+      "empirical_mean_out_tokens": 2264.9,
+      "empirical_mean_reasoning_tokens": 2129.6,
+      "est_usd_per_call_live_openrouter": 0.00854
+    },
+    "gemini-3.8-flash": {
+      "openrouter_slug": "google/gemini-3.8-flash",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.825,
+      "completion_usd_per_1m": 4.125,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 61.1,
+      "empirical_mean_out_tokens": 2852.7,
+      "empirical_mean_reasoning_tokens": 2712.4,
+      "est_usd_per_call_live_openrouter": 0.01182
+    },
+    "glm-5.3": {
+      "openrouter_slug": "z-ai/glm-5.3",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.0697,
+      "completion_usd_per_1m": 1.4,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 72.1,
+      "empirical_mean_out_tokens": 2153.0,
+      "empirical_mean_reasoning_tokens": 2004.9,
+      "est_usd_per_call_live_openrouter": 0.00302
+    },
+    "glm-5.3-flash": {
+      "openrouter_slug": "z-ai/glm-5.3-flash",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.0356,
+      "completion_usd_per_1m": 0.0784,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 72.1,
+      "empirical_mean_out_tokens": 2302.8,
+      "empirical_mean_reasoning_tokens": 2156.1,
+      "est_usd_per_call_live_openrouter": 0.00018
+    },
+    "gpt-5.5": {
+      "openrouter_slug": "openai/gpt-5.5",
+      "match_kind": "EXACT_NO_DATE_SNAPSHOT_PIN",
+      "prompt_usd_per_1m": 5.0,
+      "completion_usd_per_1m": 30.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 64.8,
+      "empirical_mean_out_tokens": 308.0,
+      "empirical_mean_reasoning_tokens": 145.9,
+      "est_usd_per_call_live_openrouter": 0.00957
+    },
+    "gpt-5.6-luna": {
+      "openrouter_slug": "openai/gpt-5.6-luna",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.2,
+      "completion_usd_per_1m": 1.2,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 64.8,
+      "empirical_mean_out_tokens": 698.1,
+      "empirical_mean_reasoning_tokens": 545.2,
+      "est_usd_per_call_live_openrouter": 0.00085
+    },
+    "gpt-5.6-sol": {
+      "openrouter_slug": "openai/gpt-5.6-sol",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 5.0,
+      "completion_usd_per_1m": 30.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 64.8,
+      "empirical_mean_out_tokens": 593.1,
+      "empirical_mean_reasoning_tokens": 441.1,
+      "est_usd_per_call_live_openrouter": 0.01812
+    },
+    "gpt-5.6-terra": {
+      "openrouter_slug": "openai/gpt-5.6-terra",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 2.0,
+      "completion_usd_per_1m": 12.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 64.8,
+      "empirical_mean_out_tokens": 456.2,
+      "empirical_mean_reasoning_tokens": 323.0,
+      "est_usd_per_call_live_openrouter": 0.0056
+    },
+    "gpt-6-astra": {
+      "openrouter_slug": "openai/gpt-6-astra",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 10.0,
+      "completion_usd_per_1m": 50.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 64.8,
+      "empirical_mean_out_tokens": 311.3,
+      "empirical_mean_reasoning_tokens": 161.5,
+      "est_usd_per_call_live_openrouter": 0.01621
+    },
+    "kimi-k3": {
+      "openrouter_slug": "moonshotai/kimi-k3",
+      "match_kind": "EXACT",
+      "prompt_usd_per_1m": 0.192,
+      "completion_usd_per_1m": 15.9,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 144.0,
+      "empirical_mean_out_tokens": 2227.5,
+      "empirical_mean_reasoning_tokens": 2059.5,
+      "est_usd_per_call_live_openrouter": 0.03545
+    },
+    "qwen3.8-max": {
+      "openrouter_slug": "qwen/qwen3.8-max-0902",
+      "match_kind": "DATED_SNAPSHOT_MATCH",
+      "prompt_usd_per_1m": 2.0,
+      "completion_usd_per_1m": 6.0,
+      "batch_endpoint_available": true,
+      "empirical_mean_in_tokens": 122.7,
+      "empirical_mean_out_tokens": 2348.5,
+      "empirical_mean_reasoning_tokens": 2204.9,
+      "est_usd_per_call_live_openrouter": 0.01434
+    }
+  }
+}

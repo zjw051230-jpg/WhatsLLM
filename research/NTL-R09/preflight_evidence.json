@@ -1,0 +1,69 @@
+{
+  "schema_version": "ntl_r09_preflight_v1",
+  "experiment": "NTL-R09",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "checked_at_cst": "2026-12-12T03:33:00+08:00",
+  "historical_cache_audit": {
+    "r06a_m7b_uid": "Document-level marginal summary scalars only; no per-token sequence cache.",
+    "r07_ct_cache_v1": "Punctuation-boundary event slices only (event_u, event_H, event_logr, event_cov_frac); no full token-to-token trajectory, no top1_gap, no token-category mask.",
+    "r07_frozen_embeddings_v2": "4,133 rows x 4 backbones (modernbert-large, deberta-v3-large, qwen3-8b-base, qwen3-14b-base), FP32, SHA-256 verified in R08.",
+    "r08_bundle_sha256": "17d2338960a5a1e1d00e548d99b5200d97257f83484e4d404eed7639c8cfe26b",
+    "r08_anchors": {
+      "ref_7g": {"hits": 371, "ba": 0.4122222222222222, "ll": 1.761810},
+      "ref_B8": {"hits": 384, "ba": 0.4266666666666667, "ll": 1.797506},
+      "ref_C9": {"hits": 406, "ba": 0.4511111111111112, "ll": 1.6987145069241831},
+      "r08_row10_b8": {"hits": 411, "ba": 0.4566666666666667, "ll": 1.630381},
+      "r08_row06_b8": {"hits": 405, "ba": 0.4500000000000000, "ll": 1.631592},
+      "r08_row07_standalone": {"hits": 377, "ba": 0.4188888888888889, "ll": 2.560716}
+    }
+  },
+  "remote_hardware_snapshot": {
+    "idle_authorized_gpus": [4],
+    "gpu4_idle_mib": 448,
+    "gpu4_host_stub_mib": 426,
+    "occupied_gpus_do_not_touch": [0, 1, 2, 3, 5, 6, 7],
+    "excluded_gpus_permanent": [3, 6, 7],
+    "cpu_cores_total": 128,
+    "cpu_load_1m": 7.75,
+    "disk_free_tb": 11.0,
+    "tmux_sessions": "NONE"
+  },
+  "local_cached_models_remote": [
+    "qwen3-1.7b-base",
+    "smollm2-1.7b",
+    "qwen3-8b-base",
+    "qwen3-14b-base",
+    "modernbert-base",
+    "modernbert-large",
+    "deberta-v3-large"
+  ],
+  "gpu4_p1_only_64doc_benchmark": {
+    "dataset": "P1 only (64 rows, 0 Dev rows touched)",
+    "word_len_stats": {"min": 43, "median": 79, "p95": 201, "max": 249},
+    "qwen3-1.7b-base": {
+      "load_sec": 3.70,
+      "fwd64_sec": 2.19,
+      "tokens": 7706,
+      "tok_per_sec": 3520,
+      "peak_vram_mb": 4353,
+      "est_4133_track_a_sec": 141.4,
+      "est_track_a_disk_mb": 8.5,
+      "condlik_1doc_18cls_sec": 0.34,
+      "condlik_seqlen_sample": 248,
+      "est_900docs_1ref_min": 5.2
+    },
+    "smollm2-1.7b": {
+      "load_sec": 2.90,
+      "fwd64_sec": 0.93,
+      "tokens": 7731,
+      "tok_per_sec": 8346,
+      "peak_vram_mb": 3773,
+      "est_4133_track_a_sec": 59.8,
+      "est_track_a_disk_mb": 8.5,
+      "condlik_1doc_18cls_sec": 0.25,
+      "condlik_seqlen_sample": 257,
+      "est_900docs_1ref_min": 3.8
+    }
+  }
+}

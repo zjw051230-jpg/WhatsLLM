@@ -1,0 +1,83 @@
+[
+  {
+    "elapsed_sec": 323,
+    "risks_or_blockers": [
+      "HIGH \u00b7 src/whatsllm/baselines/m2_sparse.py:77, src/whatsllm/baselines/m5b_ngram_lm.py:227, and src/whatsllm/baselines/common.py:199. Supplied text can reach fitting under authentic metadata and pass the OOF contract. Authenticate the full fit frame before training or saving fold models.",
+      "HIGH \u00b7 src/whatsllm/baselines/infer.py:84\u2013106 and :125. The two-name remap is narrow, but ordinary joblib loading and delegated class resolution are unrestricted. M3 also opts out of weights-only loading. Use authenticated, non-executable model formats and weights-only loading for M3.",
+      "MEDIUM \u00b7 src/whatsllm/baselines/m5b_ngram_lm.py:184 and :275. Changing __module__ leaves a different class object from the one in the importable module, causing the CLI save to fail. Define the model class in a stable importable module and use it from both training and inference.",
+      "MEDIUM \u00b7 src/whatsllm/baselines/m3_encoder.py:367\u2013385. Resume checks fold IDs but does not bind cached predictions and checkpoint bytes to the current protocol or pinned base assets. Record and verify those digests before reusing a fold.",
+      "LOW \u00b7 src/whatsllm/baselines/infer.py:27\u201334 and :72. B00 is missing from cold-start dispatch. Add its uniform predictor under the same input contract.",
+      "LOW \u00b7 runs/NTL-R04/M3_modernbert_base/fold_0/fold_report.json:43, research/NTL-R04/artifacts/B01_char_tfidf_lr_metrics.json:1339, and research/NTL-R04/artifacts/M5b_byte_ngram5_interp_metrics.json:1348. Earlier macOS RSS values are inflated by 1,024. Correct the affected telemetry fields with provenance."
+    ],
+    "status": "COMPLETED",
+    "summary": "NTL-R04 audit verdict: FAIL. All nine saved OOFs match authenticated Dev and reproduce the published analysis. All 47 tests passed, and the Lockbox remains sealed. The release gate fails because training accepts unauthenticated text, inference uses unrestricted deserialization, and the M5b CLI fails when saving a fold model. Two R03 closure checks also failed on synthetic inputs.",
+    "task_id": "ntl-r04-sol-review-v1",
+    "thread_id": "01a24d4b-c6d1-7d41-8da7-09ae53a2ad2b",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 6462720,
+      "input_tokens": 6718365,
+      "note": "output_tokens and reasoning_output_tokens reported separately; do NOT sum them.",
+      "output_tokens": 22806,
+      "reasoning_output_tokens": 2810
+    },
+    "verdict_status": "FAILED"
+  },
+  {
+    "elapsed_sec": 223,
+    "risks_or_blockers": [
+      "Sampling without replacement can still repeat a source row when the input contains duplicate IDs.",
+      "Fractional fold values can reach training under a different route from the one authentication checked.",
+      "Artifact loaders verify listed files but do not require every consumed file to be listed."
+    ],
+    "status": "COMPLETED",
+    "summary": "overall_status: FAIL. All 51 tests passed, all nine models matched sampled OOF predictions, and the Lockbox remains sealed. Four closure items still have gaps: duplicate stress rows, fractional fold routing, and missing checksum coverage in inference and M3 resume.",
+    "task_id": "ntl-r04-sol-review-v2",
+    "thread_id": "01a24d4b-c6d1-7d41-8da7-09ae53a2ad2b",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 11212032,
+      "input_tokens": 11503459,
+      "note": "output_tokens and reasoning_output_tokens reported separately; do NOT sum them.",
+      "output_tokens": 30987,
+      "reasoning_output_tokens": 3922
+    },
+    "verdict_status": "FAILED"
+  },
+  {
+    "elapsed_sec": 95,
+    "risks_or_blockers": [
+      "The exact-integer check occurs after a lossy numeric conversion."
+    ],
+    "status": "COMPLETED",
+    "summary": "overall_status: FAIL. Three of four guards passed. Fold authentication returns the canonical frame, but it still accepts fractional values that round to an integer during numeric conversion. All 51 tests passed. The Lockbox remains sealed.",
+    "task_id": "ntl-r04-sol-review-v3",
+    "thread_id": "01a24d4b-c6d1-7d41-8da7-09ae53a2ad2b",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 12912128,
+      "input_tokens": 13213549,
+      "note": "output_tokens and reasoning_output_tokens reported separately; do NOT sum them.",
+      "output_tokens": 34427,
+      "reasoning_output_tokens": 4157
+    },
+    "verdict_status": "FAILED"
+  },
+  {
+    "elapsed_sec": 112,
+    "risks_or_blockers": [],
+    "status": "COMPLETED",
+    "summary": "overall_status: PASS. The fold-integrality fix and regression passed. All 51 tests passed, and the Lockbox remains sealed.",
+    "task_id": "ntl-r04-sol-review-v4",
+    "thread_id": "01a24d4b-c6d1-7d41-8da7-09ae53a2ad2b",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 14902912,
+      "input_tokens": 15211229,
+      "note": "output_tokens and reasoning_output_tokens reported separately; do NOT sum them.",
+      "output_tokens": 38607,
+      "reasoning_output_tokens": 4522
+    },
+    "verdict_status": "OK"
+  }
+]

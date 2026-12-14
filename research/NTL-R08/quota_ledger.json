@@ -1,0 +1,80 @@
+{
+  "experiment": "NTL-R08",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "created_at_cst": "2026-12-11T01:36:00+08:00",
+  "updated_at_cst": "2026-12-11T21:43:00+08:00",
+  "planned_window_hours": "8h nominal / 10h hard stop",
+  "clock_boundaries": {
+    "w0_preflight_cst": "2026-12-11T01:34:32+08:00 to 2026-12-11T01:37:00+08:00 (~3 min; paused overnight awaiting user resume)",
+    "active_session_w1_w2_cst": "2026-12-11T14:34:00+08:00 to 2026-12-11T21:43:00+08:00 (~7h 09m active elapsed, within 8h nominal / 10h hard stop)",
+    "remote_execution_cst": "2026-12-11T19:51:09+08:00 to 2026-12-11T21:17:31+08:00 (1h 26m 22s)"
+  },
+  "incremental_paid_cloud_budget_usd": 0.0,
+  "incremental_paid_cloud_spent_usd": 0.0,
+  "modal_state": "CLEANED_ZERO_RESOURCES_DO_NOT_RECREATE",
+  "astra_calls_total": 0,
+  "remote_l40_execution": {
+    "started_at_cst": "2026-12-11T19:51:09+08:00",
+    "ended_at_cst": "2026-12-11T21:17:31+08:00",
+    "elapsed_seconds": 5182,
+    "backend": "remote_cpu_16_threads",
+    "reason_cpu_fallback": "Physical GPU 4 was occupied by an existing user process (14,790 MiB / 87%); zero interference enforced per safety rules and R08_DESIGN_MEMO.md compute contract",
+    "completed_stages": ["replay", "f0", "f1_f2", "n", "g", "eval"],
+    "status": "COMPLETE",
+    "exit_code": 0,
+    "other_user_tasks_untouched": true,
+    "remote_deletes_performed": 0
+  },
+  "windows": [
+    {
+      "window_id": "R08_W0_PRE_RESET",
+      "started_at_cst": "2026-12-11T01:34:32+08:00",
+      "oai_account": "oai_acct_3",
+      "oai_start": {"five_hour_pct": 22, "weekly_pct": 37, "reset_in_min": 85.6},
+      "google_start": {"gemini_5h_pct": 52, "gemini_weekly_pct": 58, "reset_in_min": 54.5},
+      "tasks": [
+        {"task_id": "r08_f3_cpu_diagnostics", "executor": "remote_cpu_zero_oai", "status": "DONE", "sha256": "a33ab97f825658b6dcec473091b3675ef74d6edcc971a219271aaf95c110c30b"}
+      ]
+    },
+    {
+      "window_id": "R08_W1_DESIGN_AND_BUILD",
+      "started_at_cst": "2026-12-11T14:34:00+08:00",
+      "oai_account": "oai_acct_3",
+      "oai_start": {"five_hour_pct": 99, "weekly_pct": 37},
+      "oai_end_pre_reset": {"five_hour_pct": 61, "weekly_pct": 31},
+      "tasks": [
+        {"task_id": "ntl-r08-sol-design-v1", "role": "GPT-6.2 Sol high", "elapsed_sec": 422, "status": "OK"},
+        {"task_id": "ntl-r08-luna-order1-contracts", "role": "GPT-6 Luna Max", "elapsed_sec": 1812, "status": "OK"},
+        {"task_id": "ntl-r08-luna-order2-factorial", "role": "GPT-6 Luna Max", "elapsed_sec": 1618, "status": "OK"},
+        {"task_id": "ntl-r08-luna-order3-mixer", "role": "GPT-6 Luna Max", "elapsed_sec": 1280, "status": "OK"},
+        {"task_id": "ntl-r08-luna-order4-bounded", "role": "GPT-6 Luna Max", "elapsed_sec": 1417, "status": "OK"},
+        {"task_id": "ntl-r08-luna-order5-nested", "role": "GPT-6 Luna Max", "elapsed_sec": 3132, "status": "OK"}
+      ]
+    },
+    {
+      "window_id": "R08_W2_AUDIT_FIX_EXEC_AND_FINAL_AUDIT",
+      "started_at_cst": "2026-12-11T17:20:00+08:00",
+      "oai_account": "oai_acct_3",
+      "oai_post_reset_snapshot": {"checked_at_cst": "2026-12-11T18:05:54+08:00", "five_hour_pct": 95, "weekly_pct": 30},
+      "oai_pre_final_audit": {"checked_at_cst": "2026-12-11T21:22:49+08:00", "five_hour_pct": 53, "weekly_pct": 23, "reset_in_min": 58.2},
+      "google_pre_final_audit": {"checked_at_cst": "2026-12-11T21:22:49+08:00", "gemini_5h_pct": 87, "gemini_weekly_pct": 46, "reset_in_min": 186.5},
+      "oai_final_snapshot": {"checked_at_cst": "2026-12-11T21:34:02+08:00", "five_hour_pct": 42, "weekly_pct": 22, "reset_in_min": 47.0},
+      "google_final_snapshot": {"checked_at_cst": "2026-12-11T21:34:02+08:00", "gemini_5h_pct": 84, "gemini_weekly_pct": 45, "reset_in_min": 175.2},
+      "tasks": [
+        {"task_id": "ntl-r08-luna-order6-evaluate", "role": "GPT-6 Luna Max", "elapsed_sec": 4071, "status": "OK"},
+        {"task_id": "ntl-r08-sol-prerun-v1", "role": "GPT-6.2 Sol high", "elapsed_sec": 400, "status": "NEEDS_FIX_14_ITEMS"},
+        {"task_id": "ntl-r08-luna-fix-a-contracts", "role": "GPT-6 Luna Max", "elapsed_sec": 755, "status": "OK"},
+        {"task_id": "ntl-r08-luna-fix-b-factorial", "role": "GPT-6 Luna Max", "elapsed_sec": 834, "status": "OK"},
+        {"task_id": "ntl-r08-luna-fix-c-mixer", "role": "GPT-6 Luna Max", "elapsed_sec": 524, "status": "OK"},
+        {"task_id": "ntl-r08-luna-fix-d-bounded", "role": "GPT-6 Luna Max", "elapsed_sec": 664, "status": "OK"},
+        {"task_id": "ntl-r08-luna-fix-e-nested", "role": "GPT-6 Luna Max", "elapsed_sec": 646, "status": "OK"},
+        {"task_id": "ntl-r08-luna-fix-f-evaluate-run", "role": "GPT-6 Luna Max", "elapsed_sec": 2534, "status": "OK"},
+        {"task_id": "ntl-r08-sol-prerun-v2", "role": "GPT-6.2 Sol high", "elapsed_sec": 286, "status": "NEEDS_FIX_4_ITEMS"},
+        {"task_id": "ntl-r08-luna-fix-f2-polish", "role": "GPT-6 Luna Max", "elapsed_sec": 1289, "status": "OK"},
+        {"task_id": "r08_remote_pipeline_cpu16", "role": "remote_cpu_zero_oai", "elapsed_sec": 5182, "status": "COMPLETE"},
+        {"task_id": "ntl-r08-sol-final-r08", "role": "GPT-6.2 Sol high", "elapsed_sec": 547, "status": "COMPLETED_ZERO_HIGH_POLISH_APPLIED"}
+      ]
+    }
+  ]
+}

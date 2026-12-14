@@ -77,3 +77,13 @@ cell 31 要求 6 个 GLM-5.3-Flash 与 19 个 GLM-5.3 IQ3_XXS 分段、指定 `n
 5. 输出标注 `NO_SCORE`，不对用于 rehearsal 的训练文本计算准确率/leaderboard 分数。
 
 此前三个本机 smoke 的复现证据和完整字段仍由 [本机可行性报告](local-assessment/REPORT.md) 维护；本文件只汇总版本边界、400 行阈值和下一步全链验收要求。
+
+
+## Guarded full-path rehearsal（2026-12-06）
+
+先前 `deploy-rehearsal-400/` 有 400 行确定性 train-text 输入，容量足以跨过 V1 的 50 行下限，但没有在重型附件读取前核对真实行数、唯一 ID 和 scoring mode。现在保留它作历史审计副本，新增 `deploy-rehearsal-400-guarded/`；只增加 cell 7 早期断言，推理代码不变。新候选 SHA `b1384bb351d06549e8b7b1a10df071fcbb6decb14e31c9793763149ee6caad4b`，Private/T4/offline，未推送。400 行的 V1 上限是 60 行，且仅有 10 行容量余量；实际至少 50 行才算 Stage2 验收。详见 [推送前审计](local-assessment/PREPUSH_AUDIT.md)。
+
+
+### 本机对真实 rehearsal 文本的 readout 接口验证
+
+2026-12-06 又将原 cell 13 `ntl660_readout.py` 和本地 NTL666 v13 cache 组合，在确定性 400 行样本上运行，仅读取 train 的 `id,text`。三路输出均为有限 `(400,18)`，按各自融合权重归一化的误差低于 `4.5e-16`；脚本和 hash manifest 见 `local-assessment/run_prefit_core_train_rehearsal_smoke.py` 与 `prefit_core_train_400_manifest.json`。由于 cache provenance 包含官方 train，这只是组件/输入格式验证，不是留出预测、完整 N06 或可报告分数。

@@ -1,0 +1,302 @@
+{
+  "schema_version": "ntl_r09_registry_v1",
+  "experiment": "NTL-R09",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "frozen_at_cst": "2026-12-12T03:43:00+08:00",
+  "design_memo_path": "research/NTL-R09/R09_DESIGN_MEMO.md",
+  "design_memo_sha256": "af10fd476488adf2b9f0b6fbf91be017776067946018565c81664eca06c6547b",
+  "preflight_path": "research/NTL-R09/preflight_evidence.json",
+  "r08_bundle_sha256": "17d2338960a5a1e1d00e548d99b5200d97257f83484e4d404eed7639c8cfe26b",
+  "split_contract": {
+    "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+    "dev_prompts": 50,
+    "classes": 18,
+    "dev_rows": 900,
+    "folds": 5,
+    "admitted_external_pools": [
+      "P1",
+      "P2"
+    ],
+    "p1_rows": 2466,
+    "p1_prompts": 137,
+    "p2_rows": 767,
+    "p2_prompts": 69,
+    "total_cached_rows": 4133,
+    "forbidden_inputs": [
+      "reproduction/data/official/train.csv",
+      "100_holdout_prompts",
+      "prospective_lockbox",
+      "anyrouter",
+      "925_quarantined_rows",
+      "claude_heavy_unadmitted"
+    ]
+  },
+  "discrepancy_log": [
+    {
+      "item": "r08_10_n_whole_soft_nap__B8_overlay multi_class_log_loss",
+      "preflight_value": 1.630381,
+      "authoritative_r08_metrics_value": 1.6304149365639862,
+      "resolution": "Pin authoritative R08 metrics/candidates value 1.6304149365639862 for replay and LL gates; 411/900 hits identical across all records."
+    }
+  ],
+  "archived_anchors": {
+    "ref_7g": {
+      "hits": 371,
+      "ba": 0.4122222222222222,
+      "ll": 1.76181
+    },
+    "ref_B8": {
+      "hits": 384,
+      "ba": 0.4266666666666667,
+      "ll": 1.797506
+    },
+    "ref_C9": {
+      "hits": 406,
+      "ba": 0.4511111111111112,
+      "ll": 1.6987145069241831
+    },
+    "r08_Row10_B8": {
+      "hits": 411,
+      "ba": 0.4566666666666667,
+      "ll": 1.6304149365639862
+    },
+    "r08_Row06_B8": {
+      "hits": 405,
+      "ba": 0.45,
+      "ll": 1.631592
+    },
+    "r08_Row07_standalone": {
+      "hits": 377,
+      "ba": 0.4188888888888889,
+      "ll": 2.560716
+    }
+  },
+  "bootstrap_contract": {
+    "rng": "numpy.random.PCG64",
+    "seed": 20261207,
+    "num_draws": 2000,
+    "unit": "dev_prompt",
+    "prompts_per_draw": 50,
+    "with_replacement": true,
+    "integer_hit_sum_first": true,
+    "prob_floor": 1e-12
+  },
+  "primary_contrast": {
+    "candidate": "R09-D04_temp__B8_overlay",
+    "seed": 20261207,
+    "control": "r08_Row10_B8"
+  },
+  "frozen_base_configs": [
+    {
+      "config_id": "R09-A01",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "M0 marginal-only with dimension-matched padding"
+    },
+    {
+      "config_id": "R09-A02",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "M1 ordered dynamics plus fixed M7B summaries"
+    },
+    {
+      "config_id": "R09-A03",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "M1 permuted dynamics plus the same fixed M7B summaries"
+    },
+    {
+      "config_id": "R09-A04",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": false,
+      "conditional": true,
+      "description": "M2 type-conditioned and directed cross-variable additions"
+    },
+    {
+      "config_id": "R09-A05",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": false,
+      "conditional": true,
+      "description": "Hierarchical Markov generative scoring"
+    },
+    {
+      "config_id": "R09-A06",
+      "track": "A",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "astra_addition": true,
+      "outside_g_r09_panel": true,
+      "description": "Astra temperature-invariant conditional tail-probability / decoding-shape score"
+    },
+    {
+      "config_id": "R09-B01",
+      "track": "B",
+      "seeds": [
+        20261207
+      ],
+      "b8_overlay": true,
+      "conditional_on_pilot": true,
+      "description": "B1 same-class reference bank conditional likelihood"
+    },
+    {
+      "config_id": "R09-B02",
+      "track": "B",
+      "seeds": [
+        20261207
+      ],
+      "b8_overlay": true,
+      "conditional_on_pilot": true,
+      "description": "B1 balanced wrong-class derangement assignment of B01 scores"
+    },
+    {
+      "config_id": "R09-B03",
+      "track": "B",
+      "seeds": [
+        20261207
+      ],
+      "b8_overlay": true,
+      "conditional_on_pilot": true,
+      "description": "Cosine control on the identical B01 references"
+    },
+    {
+      "config_id": "R09-C01",
+      "track": "C",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "Shared-covariance Gaussian LDA on fold-only PCA"
+    },
+    {
+      "config_id": "R09-C02",
+      "track": "C",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "Hierarchical random-effects class-covariance Gaussian"
+    },
+    {
+      "config_id": "R09-C03",
+      "track": "C",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "C02 with prompt pairing broken within source"
+    },
+    {
+      "config_id": "R09-C04",
+      "track": "C",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": false,
+      "conditional": true,
+      "description": "Guarded two-component Student-t mixture"
+    },
+    {
+      "config_id": "R09-C05",
+      "track": "C",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "astra_addition": true,
+      "outside_g_r09_panel": true,
+      "description": "Astra empirical-Bayes jackknife-shrinkage diagonal + rank<=4 class-conditional covariance"
+    },
+    {
+      "config_id": "R09-D01",
+      "track": "D",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": false,
+      "description": "Uniform mixer x raw"
+    },
+    {
+      "config_id": "R09-D02",
+      "track": "D",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "Learned mixer x raw"
+    },
+    {
+      "config_id": "R09-D03",
+      "track": "D",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "description": "Uniform mixer x whole Soft-NAP"
+    },
+    {
+      "config_id": "R09-D04",
+      "track": "D",
+      "seeds": [
+        20261207,
+        20261208
+      ],
+      "b8_overlay": true,
+      "inner_temp_calibrated": true,
+      "description": "Learned mixer x whole Soft-NAP (raw & strict inner-OOF temp calibrated)"
+    }
+  ],
+  "nested_panel": {
+    "id": "G_r09",
+    "description": "True 10-pair / 20-slice nested cross-track panel with strict transitive ancestor verification"
+  },
+  "promotion_gates": {
+    "practical_confirmation": {
+      "min_hits": 420,
+      "min_gain_vs_row10_b8_hits": 9,
+      "max_delta_ll_vs_row10_b8": 0.02,
+      "max_single_class_hit_loss": 5,
+      "max_family_recall_loss_pp": 5.0,
+      "min_nonnegative_folds_or_seed2_positive": 4
+    },
+    "strong_evidence": {
+      "min_hits": 423,
+      "min_ba": 0.47,
+      "ci_lower_vs_row10_b8_gt_zero": true,
+      "requires_same_backend_mechanism_pass": true
+    }
+  },
+  "astra_addendum_task_id": "ntl-r09-astra-innovation-v1",
+  "frozen_base_config_count": 18
+}

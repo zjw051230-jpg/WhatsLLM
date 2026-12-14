@@ -1,0 +1,30 @@
+# OS & caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local runtime state & private artifacts (never push)
+.anti-codex-state/
+research/codex_threads.json
+research/NTL-R05B-DATA01/prompt_bank/
+research/NTL-R05B-DATA01/claude_heavy_supplement_table.csv
+
+# Raw / curated datasets, external downloads, model checkpoints & run outputs
+data/
+downloads/
+outputs/
+runs/
+reproduction/metadata/
+reproduction/runs/**/output/
+reproduction/runs/**/live-snapshots/
+reproduction/runs/**/rehearsal-fullpath-*/
+reproduction/runs/**/deploy-rehearsal*/
+*.parquet
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.tar.gz
+*.ckpt

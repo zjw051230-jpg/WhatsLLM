@@ -1,0 +1,82 @@
+{
+  "audit_rounds": [
+    {
+      "cached_input_tokens": 2692480,
+      "elapsed_sec": 469,
+      "input_tokens": 2792529,
+      "output_tokens": 16148,
+      "reasoning_output_tokens": 1186,
+      "risks_or_blockers": [
+        "1. CRITICAL \u2014 Track B\u2019s normal loader calls an overlap gate that parses the official text and model columns and materializes all 2,699 texts, including 540 Lockbox texts. The manifest claims Lockbox plaintext and labels were unread. This audit did not invoke that gate. [Track B loader](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_b_prompt_bank.py:426) \u00b7 [Official row reader](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/lockbox.py:443) \u00b7 [Manifest assertion](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_b_prompt_bank.py:1583)",
+        "2. HIGH \u2014 Track A\u2019s callable fit_paired_cv accepts a raw candidate frame without checking admission. A synthetic probe reached D1 estimator.fit without invoking the gate. The file gate also accepted a synthetic ADMITTED manifest that explicitly said no_training_authorized=true and Controller approval was NOT_GRANTED. The actual saved manifest remains pending. [File admission gate](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:62) \u00b7 [Callable fit entry](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:361) \u00b7 [D1 estimator fit](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:447)",
+        "3. MEDIUM \u2014 A singleton PARTIAL recovery can enter the future collection plan. The representative selection admits a singleton before checking recovery status, and the plan writer checks only text presence, quarantine, and missing labels. A synthetic CSV-only prompt reproduced this. The saved plan contains zero partial entries. [Singleton selection](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_b_prompt_bank.py:1019) \u00b7 [Plan writer](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_b_prompt_bank.py:1112)"
+      ],
+      "status": "FAILED",
+      "summary": "overall_status: FAIL. Track A curation and Track B\u2019s saved prompt bank reconciled independently. Release is blocked by Track B\u2019s normal loader reading sealed official rows and Track A\u2019s callable D1 fit bypassing admission. All 15 targeted assertions passed with in-memory fixtures and a frozen-evidence substitute for the prohibited overlap scan. The real pending CLI reported zero external rows fitted, and I found no local evidence of a real D1 run.",
+      "task_id": "ntl-r05b-data01-sol-review-v1",
+      "thread_id": "01a2565f-0b48-7832-afdb-40d56c07c37a",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 4418176,
+      "elapsed_sec": 227,
+      "input_tokens": 4546025,
+      "output_tokens": 22710,
+      "reasoning_output_tokens": 1428,
+      "risks_or_blockers": [
+        "1. HIGH \u2014 Track A accepts contradictory checklist data. An otherwise approved synthetic manifest passed with verified.exact_source_file_sha256=false. Another passed with top-level Controller approval GRANTED and nested approval DENIED. The gate checks selected strings for rejection markers and gives top-level values precedence. [Checklist scan](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:109) \u00b7 [Approval lookup](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:137)",
+        "2. HIGH \u2014 Track A hashes the candidate path and reopens it for Parquet decoding. A synthetic replacement between these reads issued a token that passed bundle validation while carrying rows from a different payload. The token recorded the first payload\u2019s SHA-256. [Hash and reopen](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:209) \u00b7 [Token issuance](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:217)"
+      ],
+      "status": "FAILED",
+      "summary": "overall_status: FAIL. Track B fixes 1 and 3 and the Track A companion-path fix passed. Track A now rejects raw DataFrames and modified bundles before fitting, but two fail-closed admission gaps remain. All 21 targeted tests passed and all 17 deliverables rebuilt byte-for-byte. The real manifest remains ADMISSION_PENDING, and the CLI reported zero external rows fitted.",
+      "task_id": "ntl-r05b-data01-sol-review-v2",
+      "thread_id": "01a2565f-0b48-7832-afdb-40d56c07c37a",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 5537152,
+      "elapsed_sec": 115,
+      "input_tokens": 5674436,
+      "output_tokens": 25527,
+      "reasoning_output_tokens": 1603,
+      "risks_or_blockers": [
+        "1. HIGH \u2014 The checklist validates only the exact top-level key unverified, then removes all case- and whitespace-normalized variants before validation. Synthetic manifests with Unverified containing a false entry, or a padded mixed-case key set to false, were admitted. [Exact-key check](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:109) \u00b7 [Normalized removal](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:186)",
+        "2. HIGH \u2014 The manifest JSON parser silently collapses duplicate keys before contradiction validation. A synthetic checklist containing Controller approval DENIED followed by the same key with GRANTED was admitted. [Manifest parsing](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:253)"
+      ],
+      "status": "FAILED",
+      "summary": "overall_status: FAIL. The single-read Parquet snapshot fix passed. The checklist rejected the original false value and both GRANTED/DENIED nesting orders, but independent probes found two ways it still accepts invalid approval data. The real manifest remains ADMISSION_PENDING with no_training_authorized=true. The guarded CLI reported zero external D1 rows fitted.",
+      "task_id": "ntl-r05b-data01-sol-review-v3",
+      "thread_id": "01a2565f-0b48-7832-afdb-40d56c07c37a",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 6730112,
+      "elapsed_sec": 85,
+      "input_tokens": 6875457,
+      "output_tokens": 28048,
+      "reasoning_output_tokens": 1629,
+      "risks_or_blockers": [],
+      "status": "OK",
+      "summary": "overall_status: PASS. Both parser fixes are closed. The gate rejected noncanonical and non-empty unverified entries at every tested depth, as well as exact duplicate JSON keys and stripped/casefolded key collisions. Zero remaining blockers.",
+      "task_id": "ntl-r05b-data01-sol-review-v4",
+      "thread_id": "01a2565f-0b48-7832-afdb-40d56c07c37a",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    }
+  ],
+  "final_verdict": "PASS",
+  "goal": "NTL-R05B-DATA01",
+  "open_blockers": 0,
+  "unit_tests_passed": 96
+}

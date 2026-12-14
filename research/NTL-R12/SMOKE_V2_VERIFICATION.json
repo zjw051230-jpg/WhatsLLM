@@ -1,0 +1,12 @@
+{
+  "experiment_id": "NTL-R12",
+  "gpu_id": 5,
+  "heldout_rows_read": 0,
+  "loss": 0.7626131623983383,
+  "mode": "smoke",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "status": "SMOKE_COMPLETE",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "training_rows": 16,
+  "updates": 1
+}

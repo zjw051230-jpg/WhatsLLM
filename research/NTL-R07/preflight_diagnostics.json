@@ -1,0 +1,1127 @@
+{
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "training_scope": "LOCAL_RESEARCH_ONLY",
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "verified_wave1_shas": {
+    "R06_D2_b03_p1p2_2to1": "10263a46379991eb8e1427fb8dcb26dc866d1f2b7c7c9f3bb2adba799814bd55",
+    "R06_D2_modernbert_p1p2_2to1_l4": "0354988409e8b8ce77cf2c4480a2bd952f05dc017a986c33e96640b12257cbd6",
+    "E1a_modernbert_large_d2_512": "74f6c9d285aa861c434f0a5f31aee7aa8854ec5a3d97973d2f3d1210c6369dac",
+    "E1b_modernbert_large_h4_conf_512": "5dd2eac13d06461c259a5c87ab9a368f004b042992de4be3e9ca9991b6b9acbd",
+    "E4_hier_margin": "3f932740f5c929938cff67a38297b14a9b3d1eaa21f4e2a6ff2493e27766fedd",
+    "E5_span_uid_fusion": "3cbc2f133c3f6c38acfc26794d4fef5e6e8d4742ff0a2bc62c499e7ffc3b8cad",
+    "E1c_deberta_v3_large_d2_512": "1efd5c9a99d501915e649da69aaa9327bbd02974a91b7f4904aaa899c000a1a6",
+    "E2a_qwen3_4b_lora_d2_512": "4d4db34b1c3f30ef7d8557240198c7cd4c169c0b990a6fc66dddde6c183307cf",
+    "M7B_tri_90_lr": "e33bd9b8bbe6288a4afac1adde711c599c8f492e51b33dc639887bca7aba636e",
+    "M7B_tri_90_hgb": "6450ad6236d6efaee27c078f4586676521dc40224cee07e0de1c32f77f21bead",
+    "M7C0_byte_C0": "e958e4546c0bce7bbbbb3097553884a305b08a500023ba523258dfabbc20b7a5",
+    "M7C1_qwen3_1p7b_C1n_l40s": "b7d320b2553d575b53cf63677ae8476cea5cf7964123edf43454d10c474720a5",
+    "M7C2_qwen3_1p7b_discrim_l40s": "9ee2e5a43ff2f8530f3ecdb242811e4bb1ac7ffc97bc7498ee2ad9d0f24b33d2"
+  },
+  "verified_wave2_shas": {
+    "E8a": "6813b9e58724374aa8c42272f841f40e89e85a4ce53c0eb16396383822fd5c0c",
+    "E8b": "96433322471935d0cb6cd5b408e4f896dcc88c746520a2f255ac93e66502a007",
+    "E6a": "c4d2a697c244bd819f76e7dff2908a95d4bc158e5d82076bb3b13c62f9b9a430",
+    "E6b": "cfe565bbbb80cfcd486072e6d1ce3eaf7d32c4c2bb8db4c674de07d254cd90f5"
+  },
+  "baseline_7group_replay": {
+    "name": "logpool_7group_equal",
+    "ba": 0.4122222222222222,
+    "macro_f1": 0.3984037183691089,
+    "ll": 1.761809650250592,
+    "exact_hits": 371,
+    "family_hits": 673,
+    "within_family_errors": 302,
+    "cross_family_errors": 227,
+    "per_class_recall": {
+      "claude-fable-5": 0.32,
+      "claude-opus-4-6": 0.76,
+      "claude-opus-4-8": 0.3,
+      "claude-opus-5": 0.64,
+      "claude-sonnet-5": 0.48,
+      "gemini-3.1-pro-preview": 0.72,
+      "gemini-3.6-flash": 0.32,
+      "gemini-3.7-flash": 0.52,
+      "gemini-3.8-flash": 0.36,
+      "glm-5.3": 0.14,
+      "glm-5.3-flash": 0.1,
+      "gpt-5.5": 0.4,
+      "gpt-5.6-luna": 0.54,
+      "gpt-5.6-sol": 0.28,
+      "gpt-5.6-terra": 0.22,
+      "gpt-6-astra": 0.5,
+      "kimi-k3": 0.24,
+      "qwen3.8-max": 0.58
+    },
+    "confusion_matrix_18": [
+      [
+        16,
+        5,
+        8,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        7,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        38,
+        2,
+        1,
+        4,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        14,
+        15,
+        1,
+        7,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        8,
+        1,
+        1,
+        32,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        4,
+        9,
+        2,
+        1,
+        24,
+        0,
+        4,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        36,
+        5,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        13,
+        16,
+        13,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        7,
+        26,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        5,
+        21,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        9,
+        7,
+        5,
+        7,
+        8,
+        0,
+        1,
+        0,
+        0,
+        7,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        9,
+        5,
+        4,
+        3,
+        9,
+        0,
+        1,
+        0,
+        1,
+        8,
+        5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        5,
+        7,
+        6,
+        1,
+        3,
+        7
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        27,
+        5,
+        2,
+        4,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        14,
+        14,
+        6,
+        4,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        13,
+        6,
+        11,
+        5,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3,
+        8,
+        3,
+        25,
+        2,
+        5
+      ],
+      [
+        5,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        13,
+        3,
+        3,
+        4,
+        1,
+        12,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        6,
+        6,
+        1,
+        1,
+        0,
+        29
+      ]
+    ]
+  },
+  "per_class_diag": {
+    "claude-fable-5": {
+      "recall": 0.32,
+      "exact": 16,
+      "family_hit": 36,
+      "top_err": [
+        [
+          "claude-opus-4-8",
+          8
+        ],
+        [
+          "glm-5.3",
+          7
+        ],
+        [
+          "claude-opus-4-6",
+          5
+        ],
+        [
+          "claude-sonnet-5",
+          4
+        ]
+      ]
+    },
+    "claude-opus-4-6": {
+      "recall": 0.76,
+      "exact": 38,
+      "family_hit": 45,
+      "top_err": [
+        [
+          "claude-sonnet-5",
+          4
+        ],
+        [
+          "claude-opus-4-8",
+          2
+        ],
+        [
+          "gemini-3.7-flash",
+          2
+        ],
+        [
+          "claude-opus-5",
+          1
+        ]
+      ]
+    },
+    "claude-opus-4-8": {
+      "recall": 0.3,
+      "exact": 15,
+      "family_hit": 43,
+      "top_err": [
+        [
+          "claude-opus-4-6",
+          14
+        ],
+        [
+          "claude-sonnet-5",
+          7
+        ],
+        [
+          "claude-fable-5",
+          6
+        ],
+        [
+          "gemini-3.6-flash",
+          2
+        ]
+      ]
+    },
+    "claude-opus-5": {
+      "recall": 0.64,
+      "exact": 32,
+      "family_hit": 44,
+      "top_err": [
+        [
+          "claude-fable-5",
+          8
+        ],
+        [
+          "kimi-k3",
+          3
+        ],
+        [
+          "claude-sonnet-5",
+          2
+        ],
+        [
+          "glm-5.3-flash",
+          2
+        ]
+      ]
+    },
+    "claude-sonnet-5": {
+      "recall": 0.48,
+      "exact": 24,
+      "family_hit": 40,
+      "top_err": [
+        [
+          "claude-opus-4-6",
+          9
+        ],
+        [
+          "claude-fable-5",
+          4
+        ],
+        [
+          "gemini-3.6-flash",
+          4
+        ],
+        [
+          "claude-opus-4-8",
+          2
+        ]
+      ]
+    },
+    "gemini-3.1-pro-preview": {
+      "recall": 0.72,
+      "exact": 36,
+      "family_hit": 49,
+      "top_err": [
+        [
+          "gemini-3.6-flash",
+          5
+        ],
+        [
+          "gemini-3.8-flash",
+          5
+        ],
+        [
+          "gemini-3.7-flash",
+          3
+        ],
+        [
+          "claude-sonnet-5",
+          1
+        ]
+      ]
+    },
+    "gemini-3.6-flash": {
+      "recall": 0.32,
+      "exact": 16,
+      "family_hit": 49,
+      "top_err": [
+        [
+          "gemini-3.1-pro-preview",
+          13
+        ],
+        [
+          "gemini-3.7-flash",
+          13
+        ],
+        [
+          "gemini-3.8-flash",
+          7
+        ],
+        [
+          "claude-sonnet-5",
+          1
+        ]
+      ]
+    },
+    "gemini-3.7-flash": {
+      "recall": 0.52,
+      "exact": 26,
+      "family_hit": 49,
+      "top_err": [
+        [
+          "gemini-3.8-flash",
+          15
+        ],
+        [
+          "gemini-3.6-flash",
+          7
+        ],
+        [
+          "claude-sonnet-5",
+          1
+        ],
+        [
+          "gemini-3.1-pro-preview",
+          1
+        ]
+      ]
+    },
+    "gemini-3.8-flash": {
+      "recall": 0.36,
+      "exact": 18,
+      "family_hit": 48,
+      "top_err": [
+        [
+          "gemini-3.7-flash",
+          21
+        ],
+        [
+          "gemini-3.6-flash",
+          5
+        ],
+        [
+          "gemini-3.1-pro-preview",
+          4
+        ],
+        [
+          "claude-sonnet-5",
+          1
+        ]
+      ]
+    },
+    "glm-5.3": {
+      "recall": 0.14,
+      "exact": 7,
+      "family_hit": 10,
+      "top_err": [
+        [
+          "claude-fable-5",
+          9
+        ],
+        [
+          "claude-sonnet-5",
+          8
+        ],
+        [
+          "claude-opus-4-6",
+          7
+        ],
+        [
+          "claude-opus-5",
+          7
+        ]
+      ]
+    },
+    "glm-5.3-flash": {
+      "recall": 0.1,
+      "exact": 5,
+      "family_hit": 13,
+      "top_err": [
+        [
+          "claude-fable-5",
+          9
+        ],
+        [
+          "claude-sonnet-5",
+          9
+        ],
+        [
+          "glm-5.3",
+          8
+        ],
+        [
+          "claude-opus-4-6",
+          5
+        ]
+      ]
+    },
+    "gpt-5.5": {
+      "recall": 0.4,
+      "exact": 20,
+      "family_hit": 39,
+      "top_err": [
+        [
+          "gpt-5.6-sol",
+          7
+        ],
+        [
+          "qwen3.8-max",
+          7
+        ],
+        [
+          "gpt-5.6-terra",
+          6
+        ],
+        [
+          "gpt-5.6-luna",
+          5
+        ]
+      ]
+    },
+    "gpt-5.6-luna": {
+      "recall": 0.54,
+      "exact": 27,
+      "family_hit": 44,
+      "top_err": [
+        [
+          "gpt-5.5",
+          6
+        ],
+        [
+          "gpt-5.6-sol",
+          5
+        ],
+        [
+          "gpt-6-astra",
+          4
+        ],
+        [
+          "qwen3.8-max",
+          3
+        ]
+      ]
+    },
+    "gpt-5.6-sol": {
+      "recall": 0.28,
+      "exact": 14,
+      "family_hit": 41,
+      "top_err": [
+        [
+          "gpt-5.6-luna",
+          14
+        ],
+        [
+          "gpt-5.6-terra",
+          6
+        ],
+        [
+          "gpt-6-astra",
+          4
+        ],
+        [
+          "gpt-5.5",
+          3
+        ]
+      ]
+    },
+    "gpt-5.6-terra": {
+      "recall": 0.22,
+      "exact": 11,
+      "family_hit": 42,
+      "top_err": [
+        [
+          "gpt-5.6-luna",
+          13
+        ],
+        [
+          "gpt-5.5",
+          7
+        ],
+        [
+          "gpt-5.6-sol",
+          6
+        ],
+        [
+          "gpt-6-astra",
+          5
+        ]
+      ]
+    },
+    "gpt-6-astra": {
+      "recall": 0.5,
+      "exact": 25,
+      "family_hit": 40,
+      "top_err": [
+        [
+          "gpt-5.6-sol",
+          8
+        ],
+        [
+          "qwen3.8-max",
+          5
+        ],
+        [
+          "gpt-5.6-luna",
+          3
+        ],
+        [
+          "gpt-5.6-terra",
+          3
+        ]
+      ]
+    },
+    "kimi-k3": {
+      "recall": 0.24,
+      "exact": 12,
+      "family_hit": 12,
+      "top_err": [
+        [
+          "gpt-5.5",
+          13
+        ],
+        [
+          "claude-fable-5",
+          5
+        ],
+        [
+          "gpt-5.6-terra",
+          4
+        ],
+        [
+          "claude-sonnet-5",
+          3
+        ]
+      ]
+    },
+    "qwen3.8-max": {
+      "recall": 0.58,
+      "exact": 29,
+      "family_hit": 29,
+      "top_err": [
+        [
+          "gpt-5.6-luna",
+          6
+        ],
+        [
+          "gpt-5.6-sol",
+          6
+        ],
+        [
+          "claude-sonnet-5",
+          3
+        ],
+        [
+          "gpt-5.5",
+          3
+        ]
+      ]
+    }
+  },
+  "top_30_confusion_pairs": [
+    {
+      "true": "gemini-3.8-flash",
+      "pred": "gemini-3.7-flash",
+      "count": 21,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "gemini-3.7-flash",
+      "pred": "gemini-3.8-flash",
+      "count": 15,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "claude-opus-4-8",
+      "pred": "claude-opus-4-6",
+      "count": 14,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "gpt-5.6-sol",
+      "pred": "gpt-5.6-luna",
+      "count": 14,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "gemini-3.6-flash",
+      "pred": "gemini-3.1-pro-preview",
+      "count": 13,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "gemini-3.6-flash",
+      "pred": "gemini-3.7-flash",
+      "count": 13,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "gpt-5.6-terra",
+      "pred": "gpt-5.6-luna",
+      "count": 13,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "kimi-k3",
+      "pred": "gpt-5.5",
+      "count": 13,
+      "same_family": false,
+      "true_family": "moonshot",
+      "pred_family": "openai"
+    },
+    {
+      "true": "claude-sonnet-5",
+      "pred": "claude-opus-4-6",
+      "count": 9,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3",
+      "pred": "claude-fable-5",
+      "count": 9,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3-flash",
+      "pred": "claude-fable-5",
+      "count": 9,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3-flash",
+      "pred": "claude-sonnet-5",
+      "count": 9,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "claude-fable-5",
+      "pred": "claude-opus-4-8",
+      "count": 8,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "claude-opus-5",
+      "pred": "claude-fable-5",
+      "count": 8,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3",
+      "pred": "claude-sonnet-5",
+      "count": 8,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3-flash",
+      "pred": "glm-5.3",
+      "count": 8,
+      "same_family": true,
+      "true_family": "zai",
+      "pred_family": "zai"
+    },
+    {
+      "true": "gpt-6-astra",
+      "pred": "gpt-5.6-sol",
+      "count": 8,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "claude-fable-5",
+      "pred": "glm-5.3",
+      "count": 7,
+      "same_family": false,
+      "true_family": "anthropic",
+      "pred_family": "zai"
+    },
+    {
+      "true": "claude-opus-4-8",
+      "pred": "claude-sonnet-5",
+      "count": 7,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "gemini-3.6-flash",
+      "pred": "gemini-3.8-flash",
+      "count": 7,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "gemini-3.7-flash",
+      "pred": "gemini-3.6-flash",
+      "count": 7,
+      "same_family": true,
+      "true_family": "google",
+      "pred_family": "google"
+    },
+    {
+      "true": "glm-5.3",
+      "pred": "claude-opus-4-6",
+      "count": 7,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "glm-5.3",
+      "pred": "claude-opus-5",
+      "count": 7,
+      "same_family": false,
+      "true_family": "zai",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "gpt-5.5",
+      "pred": "gpt-5.6-sol",
+      "count": 7,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "gpt-5.5",
+      "pred": "qwen3.8-max",
+      "count": 7,
+      "same_family": false,
+      "true_family": "openai",
+      "pred_family": "alibaba"
+    },
+    {
+      "true": "gpt-5.6-terra",
+      "pred": "gpt-5.5",
+      "count": 7,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "claude-opus-4-8",
+      "pred": "claude-fable-5",
+      "count": 6,
+      "same_family": true,
+      "true_family": "anthropic",
+      "pred_family": "anthropic"
+    },
+    {
+      "true": "gpt-5.5",
+      "pred": "gpt-5.6-terra",
+      "count": 6,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "gpt-5.6-luna",
+      "pred": "gpt-5.5",
+      "count": 6,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    },
+    {
+      "true": "gpt-5.6-sol",
+      "pred": "gpt-5.6-terra",
+      "count": 6,
+      "same_family": true,
+      "true_family": "openai",
+      "pred_family": "openai"
+    }
+  ],
+  "wave2_fixed_add_diagnostics": {
+    "7g_plus_E8a_8group_equal": {
+      "ba": 0.41,
+      "macro_f1": 0.39735707356893624,
+      "ll": 1.7824620882656337,
+      "within_family_errors": 297,
+      "cross_family_errors": 234
+    },
+    "7g_G1_blend_B03_E8a_equal": {
+      "ba": 0.40555555555555556,
+      "macro_f1": 0.39419392460695923,
+      "ll": 1.7848011879756374,
+      "within_family_errors": 310,
+      "cross_family_errors": 225
+    },
+    "7g_plus_E8b_8group_equal": {
+      "ba": 0.41333333333333333,
+      "macro_f1": 0.3990556346142598,
+      "ll": 1.8013133529985024,
+      "within_family_errors": 298,
+      "cross_family_errors": 230
+    },
+    "7g_plus_E8a_E8b_9group_equal": {
+      "ba": 0.4166666666666667,
+      "macro_f1": 0.4036761535868993,
+      "ll": 1.8200222022131836,
+      "within_family_errors": 296,
+      "cross_family_errors": 229
+    },
+    "7g_plus_E6a_8group_equal": {
+      "ba": 0.41444444444444445,
+      "macro_f1": 0.402653260021384,
+      "ll": 1.7945539457284188,
+      "within_family_errors": 304,
+      "cross_family_errors": 223
+    },
+    "7g_plus_E6b_8group_equal": {
+      "ba": 0.41000000000000003,
+      "macro_f1": 0.3956067866276776,
+      "ll": 1.7893068703686055,
+      "within_family_errors": 301,
+      "cross_family_errors": 230
+    },
+    "B03_plus_E8a_equal": {
+      "ba": 0.35777777777777775,
+      "macro_f1": 0.34549460921646735,
+      "ll": 2.023594976877523,
+      "within_family_errors": 271,
+      "cross_family_errors": 307
+    }
+  }
+}

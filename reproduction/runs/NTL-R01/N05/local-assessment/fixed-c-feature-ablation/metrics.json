@@ -2,7 +2,7 @@
   "experiment": "N05 LR54 versus LR115 at matched logistic-regression C",
   "scope": "Component OOF over precomputed PB115 training features only. Upstream feature provenance is not re-fit per fold; not full N05 inference, not leaderboard scoring.",
   "source": {
-    "analysis_script_sha256": "e24508729df7f3ef3c530bec97a0352ee48eb9e1bf6b5c9590cdaaa66a76d8cc",
+    "analysis_script_sha256": "1f8008b39fe50b1442952eb5eea66eee562e3f2f94552de0da35339377f6b8c6",
     "notebook_sha256": "c96bc8755c8e96d3bb6d77b9e5db1dac085e22496805f3f01745ed2a1373c3b3",
     "train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
     "spec_sha256": "8b9513abdd1c07497a7a11daa3fbaa0c551bf22f120b51a974e8129124521488",
@@ -437,7 +437,7 @@
   ],
   "outputs": {
     "oof_npz": "reproduction/runs/NTL-R01/N05/local-assessment/fixed-c-feature-ablation/oof-probabilities.npz",
-    "oof_sha256": "20bf2c3e2afae5f7b5864901e69d8204d048e58f6065fc517bee01129adc9aa9",
-    "elapsed_seconds": 2.4660188749985537
+    "oof_sha256": "20986d5544be8c1e567489e42d376ed0e6c750dcaaa631ba1cf58faa634bf906",
+    "elapsed_seconds": 2.447755583008984
   }
 }

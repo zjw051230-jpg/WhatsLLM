@@ -1,0 +1,99 @@
+{
+  "protocol_version": "NTL-R05A-v1",
+  "created_at": "2026-12-08T04:40:00+08:00",
+  "controller_authorization": "ACCEPT_R04_REPORTED_EVIDENCE / APPROVE_R05A_WITH_PREFLIGHT",
+  "global_seed": 20261207,
+  "data_contract": {
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "canonical_split_sha256": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+    "r04_protocol_sha256": "1f0dd38238a34f75fbaed582d95e5a3ec3408665971eaecd05e29bfdf4cea63d",
+    "r04_zip_sha256": "583209de46044fd816679c0a0777f438197084433c18abde9dc67b12691741d4",
+    "dev_rows": 2159,
+    "dev_prompts": 120,
+    "dev_fold_counts": [432, 432, 432, 432, 431],
+    "external_data_admitted_rows": 0,
+    "lockbox_status": "SEALED"
+  },
+  "a1_m5b_calibration": {
+    "primary_source_model": "M5b_byte_ngram5_interp",
+    "secondary_source_model": "M5b_char_ngram4_add_alpha",
+    "nested_cv_structure": "outer_train_4_original_dev_folds_72_train_24_val_prompts_each",
+    "objective": "fold_internal_class_balanced_nll",
+    "temperature_bounds": [0.005, 50.0],
+    "bias_constraint": "sum_to_zero_18d",
+    "bias_abs_bound": 5.0,
+    "bias_l2_reg": 0.05,
+    "experiments": {
+      "A1_T_byte": {"source_model": "M5b_byte_ngram5_interp", "fit_bias": false, "bias_l2_reg": 0.0},
+      "A1_TB_byte": {"source_model": "M5b_byte_ngram5_interp", "fit_bias": true, "bias_l2_reg": 0.05},
+      "A1_T_char": {"source_model": "M5b_char_ngram4_add_alpha", "fit_bias": false, "bias_l2_reg": 0.0},
+      "A1_TB_char": {"source_model": "M5b_char_ngram4_add_alpha", "fit_bias": true, "bias_l2_reg": 0.05}
+    }
+  },
+  "a2_m4_supcon": {
+    "base_model_repo_id": "answerdotai/ModernBERT-base",
+    "base_model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    "base_model_dir": "runs/NTL-R04/base_models/modernbert-base",
+    "max_length": 384,
+    "dynamic_padding": true,
+    "epochs": 6,
+    "prompts_per_batch": 4,
+    "classes_per_batch": 4,
+    "microbatch_size": 16,
+    "contrastive_batch_size": 16,
+    "grad_accum_steps": 2,
+    "effective_ce_batch_size": 32,
+    "batches_per_epoch": 108,
+    "learning_rate": 3e-5,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.10,
+    "max_grad_norm": 1.0,
+    "dtype": "float32",
+    "seed_base": 20261207,
+    "checkpoint_selection": "fixed_final_epoch_no_outer_peeking",
+    "supcon_lambda": 0.10,
+    "supcon_temperature": 0.10,
+    "proj_hidden_dim": 256,
+    "proj_output_dim": 128,
+    "experiments": {
+      "A2_CE_modernbert": {"use_supcon": false, "supcon_lambda": 0.0},
+      "A2_SC_modernbert": {"use_supcon": true, "supcon_lambda": 0.10, "supcon_temperature": 0.10}
+    }
+  },
+  "a3_hierarchical_family": {
+    "optional": true,
+    "experiment_id": "A3_hier_family_b03_lr",
+    "feature_base": "B03_combined_sparse_xrtok_lr",
+    "family_C": 1.5,
+    "within_family_C": 1.5,
+    "max_iter": 1000,
+    "soft_combination": "p(y|x) = p(f(y)|x) * p(y|f(y), x)"
+  },
+  "fixed_comparison_blends_not_m6": {
+    "F0_r04_ref": ["R04:B03_combined_sparse_xrtok_lr", "R04:M5b_byte_ngram5_interp", "R04:M3_modernbert_base"],
+    "F1_a1_t": ["R04:B03_combined_sparse_xrtok_lr", "R05A:A1_T_byte", "R04:M3_modernbert_base"],
+    "F2_a1_tb": ["R04:B03_combined_sparse_xrtok_lr", "R05A:A1_TB_byte", "R04:M3_modernbert_base"],
+    "F_CE_a2_ce": ["R04:B03_combined_sparse_xrtok_lr", "R04:M5b_byte_ngram5_interp", "R05A:A2_CE_modernbert"],
+    "F3_a2_sc": ["R04:B03_combined_sparse_xrtok_lr", "R04:M5b_byte_ngram5_interp", "R05A:A2_SC_modernbert"],
+    "F4_a1tb_a2sc": ["R04:B03_combined_sparse_xrtok_lr", "R05A:A1_TB_byte", "R05A:A2_SC_modernbert"]
+  },
+  "primary_bootstrap_comparisons": [
+    ["A1_TB_byte", "A1_T_byte"],
+    ["F2_a1_tb", "F0_r04_ref"],
+    ["A2_SC_modernbert", "A2_CE_modernbert"],
+    ["F3_a2_sc", "F_CE_a2_ce"]
+  ],
+  "secondary_bootstrap_comparisons": [
+    ["A1_TB_byte", "R04_M5b_byte"],
+    ["A1_TB_char", "A1_T_char"],
+    ["F1_a1_t", "F0_r04_ref"],
+    ["A2_CE_modernbert", "R04_M3"],
+    ["F4_a1tb_a2sc", "F0_r04_ref"],
+    ["A3_hier_family_b03_lr", "R04_B03"]
+  ],
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 20261207,
+    "cluster_column": "prompt_id"
+  }
+}

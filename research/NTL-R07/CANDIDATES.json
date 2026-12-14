@@ -1,0 +1,306 @@
+{
+  "schema": "ntl_r07_candidates_v1",
+  "generated_at_cst": "2026-12-11T00:32:00+08:00",
+  "training_scope": "LOCAL_RESEARCH_ONLY",
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "holdout_lockbox_status": "STRICTLY_SEALED_UNTOUCHED",
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "evaluator_source": "src/whatsllm/experiments/r07/astra_panel_eval.py",
+  "bootstrap_protocol": {
+    "unit": "50 whole official Dev prompts (900 rows)",
+    "draws": 2000,
+    "seed": 20261207
+  },
+  "candidates": [
+    {
+      "candidate_id": "R07_CAND_01_CHAMPION_B8_PLUS_A2_SUPCON",
+      "predictor_name": "B8_plus_A2_ctrl_random_neg_supcon",
+      "role": "STRONG_NEW_CHAMPION",
+      "composition": "Equal 9-voter FP64 log-pool: 7g baseline + C2 (lexical multi-prototype patch MaxSim) + A2_ctrl_random_neg_supcon (4-backbone frozen ModernBERT-L + DeBERTa-v3-L + Qwen3-8B-Base + Qwen3-14B-Base multi-layer embeddings + SupCon projection MLP)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 406,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.451111,
+        "macro_f1": 0.441634,
+        "multi_class_log_loss": 1.698715,
+        "family_hits": 694,
+        "within_family_errors": 288,
+        "cross_family_errors": 206,
+        "folds_ba_gt_7g": 5,
+        "folds_ba_gt_b8": 3
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.038889,
+        "ci95_low": 0.014444,
+        "ci95_high": 0.063333,
+        "prob_gt_0": 0.9985,
+        "delta_ll": -0.063095,
+        "ll_ci95_low": -0.076408,
+        "ll_ci95_high": -0.048728,
+        "prob_ll_lt_0": 1.0
+      },
+      "paired_bootstrap_vs_b8": {
+        "delta_ba": 0.024444,
+        "ci95_low": -0.001139,
+        "ci95_high": 0.048889,
+        "prob_gt_0": 0.968,
+        "delta_ll": -0.098792,
+        "ll_ci95_low": -0.112694,
+        "ll_ci95_high": -0.084715,
+        "prob_ll_lt_0": 1.0
+      },
+      "audited_errors": {
+        "glm_to_claude": 49,
+        "claude_to_glm": 17,
+        "kimi_to_openai": 19,
+        "kimi_to_claude": 7,
+        "gemini_38_37": 34,
+        "gpt_sol_terra_luna": 19,
+        "claude_48_46": 9
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "measured_l40_component_seconds_for_4133_rows": {
+          "modernbert_large_frozen": 148.0,
+          "deberta_v3_large_frozen": 260.0,
+          "qwen3_8b_base_frozen": 190.0,
+          "qwen3_14b_base_frozen": 279.7,
+          "c2_lexical_patch_cpu": 25.0,
+          "a2_supcon_mlp_inference_5fold": 3.0
+        },
+        "estimated_kaggle_t4_2x_or_p100_wall_minutes_for_4000_rows": 75.0,
+        "note": "7g baseline (~65 min on Kaggle GPU) + frozen 4-backbone single-pass extraction (~45-75 min on 2xT4 with 14B 4-bit/fp16 or L4, ~15 min on L40) fits well inside 9h (540 min) offline limit, BUT Qwen3-14B weight footprint (~28 GB BF16) exceeds 1xT4/P100 16 GB VRAM unless sharded across 2xT4 (32 GB) or quantized; requires Kaggle hardware verification before any future submission clearance."
+      },
+      "status_tag": "DEV_SHORTLIST_STRONG_CHAMPION_B8_CI_BORDERLINE",
+      "astra1_strict_b8_portfolio_gate_pass": false,
+      "astra1_gate_note": "Passes hits>=396 (406), dLL_vs_B8<=-0.0988, folds_gt_B8>=3 (3/5), and 7g-relative 95% CI [+1.44,+6.33]pp (p=0.9985, 5/5 folds); B8-relative 95% CI [-0.11,+4.89]pp (p=0.968) crosses zero by 1 hit, so metrics.csv records promotion_rule_pass=False.",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_02_LL_CHAMPION_7G_PLUS_A2_SUPCON",
+      "predictor_name": "7g_plus_A2_ctrl_random_neg_supcon",
+      "role": "STRONG_LOG_LOSS_CHAMPION",
+      "composition": "Equal 8-voter FP64 log-pool: 7g baseline + A2_ctrl_random_neg_supcon (4-backbone frozen multi-layer embeddings + SupCon projection MLP)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 392,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.435556,
+        "macro_f1": 0.425781,
+        "multi_class_log_loss": 1.66554,
+        "family_hits": 690,
+        "within_family_errors": 298,
+        "cross_family_errors": 210,
+        "folds_ba_gt_7g": 4,
+        "folds_ba_gt_b8": 3
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.023333,
+        "ci95_low": -0.001111,
+        "ci95_high": 0.047806,
+        "prob_gt_0": 0.9675,
+        "delta_ll": -0.096269,
+        "ll_ci95_low": -0.111411,
+        "ll_ci95_high": -0.080893,
+        "prob_ll_lt_0": 1.0
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "estimated_kaggle_t4_2x_wall_minutes_for_4000_rows": 72.0,
+        "note": "Best overall Multi-Class Log-Loss (1.665540, -0.0963 vs 7g) across all 65 evaluated predictors; shares same 2xT4 sharding note for Qwen3-14B."
+      },
+      "status_tag": "PROMOTED_LL_CHAMPION_LOCAL_RESEARCH",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_03_ENCODER_ONLY_STRONG_B8_PLUS_DEBERTA_SR_SHUF_OFF",
+      "predictor_name": "B8_plus_ctrl_deberta_shuffled_res_off",
+      "role": "STRONG_ENCODER_ONLY_CANDIDATE_NO_14B_LM",
+      "composition": "Equal 9-voter FP64 log-pool: 7g baseline + C2 + DeBERTa-v3-large LoRA (shuffled grouped PC-CFE regularizer, flat head z replay)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 394,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.437778,
+        "macro_f1": 0.424522,
+        "multi_class_log_loss": 1.763535,
+        "family_hits": 680,
+        "within_family_errors": 286,
+        "cross_family_errors": 220,
+        "folds_ba_gt_7g": 4,
+        "folds_ba_gt_b8": 3
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.025556,
+        "ci95_low": 0.007778,
+        "ci95_high": 0.044444,
+        "prob_gt_0": 0.9975,
+        "delta_ll": 0.001725,
+        "ll_ci95_low": -0.0084,
+        "ll_ci95_high": 0.0107,
+        "prob_ll_lt_0": 0.3445
+      },
+      "paired_bootstrap_vs_b8": {
+        "delta_ba": 0.011111,
+        "ci95_low": -0.002222,
+        "ci95_high": 0.025556,
+        "prob_gt_0": 0.9535,
+        "delta_ll": -0.033971,
+        "ll_ci95_low": -0.0406,
+        "ll_ci95_high": -0.0279,
+        "prob_ll_lt_0": 1.0
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "measured_l40_single_passage_seconds_for_32_rows": 1.669,
+        "estimated_l40_minutes_5fold_4000_rows": 17.4,
+        "estimated_kaggle_t4_minutes_5fold_4000_rows": 45.0,
+        "note": "Fits comfortably on a SINGLE 16 GB T4/P100 GPU (DeBERTa-v3-large + LoRA peak 3.80 GiB VRAM), zero 8B/14B causal LM dependency; ~110 min total with 7g well inside 9h limit."
+      },
+      "status_tag": "PROMOTED_SINGLE_GPU_ENCODER_CANDIDATE",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_04_LIGHTWEIGHT_SOFTNAP_B8_PLUS_WHOLE_PROTOS",
+      "predictor_name": "B8_plus_ctrl_whole_only_softnap",
+      "role": "LIGHTWEIGHT_ROBUST_CANDIDATE",
+      "composition": "Equal 9-voter FP64 log-pool: 7g baseline + C2 + Bounded Soft-NAP (singular values in [0.25, 1.0]) spherical whole-passage prototypes on frozen ModernBERT-large + DeBERTa-v3-large",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 390,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.433333,
+        "macro_f1": 0.420946,
+        "multi_class_log_loss": 1.784733,
+        "family_hits": 670,
+        "within_family_errors": 280,
+        "cross_family_errors": 230,
+        "folds_ba_gt_7g": 5,
+        "folds_ba_gt_b8": 3
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.021111,
+        "ci95_low": 0.005556,
+        "ci95_high": 0.036667,
+        "prob_gt_0": 0.996,
+        "delta_ll": 0.022923
+      },
+      "paired_bootstrap_vs_b8": {
+        "delta_ba": 0.006667,
+        "ci95_low": -0.004444,
+        "ci95_high": 0.018889,
+        "prob_gt_0": 0.8415,
+        "delta_ll": -0.012773
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "measured_l40_minutes_4133_rows": 6.8,
+        "estimated_kaggle_t4_minutes_4000_rows": 18.0,
+        "note": "Extremely fast (1.7 GiB VRAM per frozen encoder, single forward shared across all 5 folds, 5/5 folds > 7g, lowest within-family error count 280 among all 7g/B8-based ensembles)."
+      },
+      "status_tag": "PROMOTED_LIGHTWEIGHT_CANDIDATE",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_05_CAUSAL_PCCFE_B8_PLUS_MB_MATCHED",
+      "predictor_name": "B8_plus_A2_gpu_modernbert_large_matched_pccfe",
+      "role": "CAUSALLY_VALIDATED_PROMPT_INVARIANT_ENCODER",
+      "composition": "Equal 9-voter FP64 log-pool: 7g baseline + C2 + ModernBERT-large full fine-tune with true same-prompt PC-CFE (beta=0.50)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 388,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.431111,
+        "macro_f1": 0.421414,
+        "multi_class_log_loss": 1.742003,
+        "family_hits": 673,
+        "within_family_errors": 285,
+        "cross_family_errors": 227,
+        "folds_ba_gt_7g": 4,
+        "folds_ba_gt_b8": 3
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.018889,
+        "ci95_low": 0.001111,
+        "ci95_high": 0.036667,
+        "prob_gt_0": 0.9795,
+        "delta_ll": -0.019806,
+        "ll_ci95_low": -0.034525,
+        "ll_ci95_high": -0.006194,
+        "prob_ll_lt_0": 0.9975
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "measured_l40_throughput_doc_per_sec": 71.2,
+        "estimated_kaggle_t4_minutes_5fold_4000_rows": 14.0,
+        "note": "Outperforms both matched flat_ce (+9 hits on B8, +11 on 7g) and shuffled_pccfe (+13 hits on B8, +14 on 7g) while improving LL by -0.0198 vs 7g and -0.0555 vs B8."
+      },
+      "status_tag": "PROMOTED_CAUSAL_PCCFE_CANDIDATE",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_06_BASELINE_INCUMBENT_7G",
+      "predictor_name": "7g",
+      "role": "RETAINED_STRONG_BASELINE",
+      "composition": "Frozen Wave-1 7-group equal geometric pool (logpool_7group_equal)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 371,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.412222,
+        "macro_f1": 0.398404,
+        "multi_class_log_loss": 1.76181,
+        "family_hits": 673,
+        "within_family_errors": 302,
+        "cross_family_errors": 227
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "estimated_kaggle_t4_minutes_4000_rows": 65.0,
+        "note": "Frozen R06/R06A reference incumbent."
+      },
+      "status_tag": "RETAINED_BASELINE_INCUMBENT",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    },
+    {
+      "candidate_id": "R07_CAND_07_ULTRA_LIGHTWEIGHT_CPU_B8",
+      "predictor_name": "B8",
+      "role": "ULTRA_LIGHTWEIGHT_CPU_ADDON_INCUMBENT",
+      "composition": "Equal 8-voter FP64 log-pool: 7g baseline + C2 (CPU-only lexical/style multi-prototype patch MaxSim)",
+      "post_hoc_weight_tuning": false,
+      "single_passage_invariant": true,
+      "metrics": {
+        "hits": 384,
+        "n_rows": 900,
+        "balanced_accuracy_18": 0.426667,
+        "macro_f1": 0.415488,
+        "multi_class_log_loss": 1.797506,
+        "family_hits": 673,
+        "within_family_errors": 289,
+        "cross_family_errors": 227,
+        "folds_ba_gt_7g": 4
+      },
+      "paired_bootstrap_vs_7g": {
+        "delta_ba": 0.014444,
+        "ci95_low": 0.001111,
+        "ci95_high": 0.028889,
+        "prob_gt_0": 0.9815,
+        "delta_ll": 0.035697
+      },
+      "kaggle_offline_feasibility_4000_passages": {
+        "estimated_extra_cpu_seconds_4000_rows": 25.0,
+        "note": "Zero extra GPU VRAM or runtime beyond 7g; +13 pure within-family hits, though +0.0357 temperature-dilution LL penalty."
+      },
+      "status_tag": "RETAINED_LIGHTWEIGHT_CPU_ADDON",
+      "training_scope": "LOCAL_RESEARCH_ONLY",
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED"
+    }
+  ]
+}

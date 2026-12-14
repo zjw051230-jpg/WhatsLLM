@@ -1,0 +1,406 @@
+--- a/src/whatsllm/experiments/d400/s2_gbul_runner.py
++++ b/src/whatsllm/experiments/d400/s2_gbul_runner.py
+@@ -23,6 +23,7 @@
+ import sys
+ import tempfile
+ import time
++import uuid
+ from dataclasses import dataclass
+ from pathlib import Path
+ from typing import Any, Callable, Mapping, Sequence
+@@ -110,6 +111,42 @@
+     """Raised when a label access intersects a fold excluded from the task."""
+ 
+ 
++_GPU_UUID_RE = re.compile(r"^GPU-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$")
++_BARE_UUID_RE = re.compile(r"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$")
++
++
++def _normalize_cuda_uuid(raw_uuid: Any, *, allow_bare_uuid: bool = False) -> str:
++    """Return a strict canonical CUDA UUID without accepting indices or prefixes."""
++    if isinstance(raw_uuid, (bytes, bytearray)):
++        if allow_bare_uuid and len(raw_uuid) == 16:
++            raw_uuid = f"GPU-{str(uuid.UUID(bytes=bytes(raw_uuid))).lower()}"
++        else:
++            try:
++                raw_uuid = raw_uuid.decode("ascii")
++            except UnicodeDecodeError as exc:
++                raise AuthorizationError("CUDA UUID is not valid ASCII") from exc
++    elif isinstance(raw_uuid, str):
++        raw_uuid = raw_uuid.strip()
++    elif (
++        allow_bare_uuid
++        and raw_uuid is not None
++        and not isinstance(raw_uuid, (bool, int, float, list, dict, tuple, set))
++    ):
++        raw_uuid = str(raw_uuid).strip()
++    else:
++        raise AuthorizationError("CUDA UUID has an unsupported value type")
++    if not raw_uuid:
++        raise AuthorizationError("CUDA UUID is empty")
++    match = _GPU_UUID_RE.fullmatch(raw_uuid)
++    if match:
++        return f"GPU-{match.group(1).lower()}"
++    if allow_bare_uuid:
++        bare_match = _BARE_UUID_RE.fullmatch(raw_uuid)
++        if bare_match:
++            return f"GPU-{bare_match.group(1).lower()}"
++    raise AuthorizationError("CUDA UUID is malformed or non-canonical")
++
++
+ @dataclass(frozen=True)
+ class Calibration:
+     inverse_temperature: float
+@@ -2416,13 +2453,22 @@
+     actual_device_id = manifest.get("actual_device_id")
+     wall_sec = manifest.get("extraction_wall_sec")
+     gpu_hours = manifest.get("gpu_hours_used")
++    canonical_actual_device_id = None
++    canonical_expected_gpu_uuid = None
++    if actual_device == "cuda":
++        if expected_gpu_uuid is None:
++            raise GBULError("Route 2 CUDA feature cache has no authorized GPU UUID")
++        canonical_expected_gpu_uuid = _normalize_cuda_uuid(expected_gpu_uuid)
++        try:
++            canonical_actual_device_id = _normalize_cuda_uuid(actual_device_id)
++        except AuthorizationError as exc:
++            raise GBULError("Route 2 CUDA feature-cache GPU UUID is malformed") from exc
+     if (
+         actual_device not in {"cpu", "cuda"}
+         or actual_device != expected_device_mode
+         or not isinstance(actual_device_id, str)
+         or (actual_device == "cpu" and actual_device_id != "cpu")
+-        or (actual_device == "cuda" and not re.fullmatch(r"GPU-[A-Fa-f0-9-]+", actual_device_id))
+-        or (actual_device == "cuda" and (not expected_gpu_uuid or actual_device_id != expected_gpu_uuid))
++        or (actual_device == "cuda" and canonical_actual_device_id != canonical_expected_gpu_uuid)
+         or isinstance(wall_sec, bool)
+         or not isinstance(wall_sec, (int, float))
+         or not math.isfinite(float(wall_sec))
+@@ -2701,7 +2747,9 @@
+         try:
+             host_index = int(fields[0])
+             memory_text = re.sub(r"[^0-9.]", "", fields[2])
+-            devices.append((host_index, fields[1], float(memory_text)))
++            devices.append((host_index, _normalize_cuda_uuid(fields[1]), float(memory_text)))
++        except AuthorizationError:
++            raise
+         except ValueError:
+             continue
+     matching = [(host_index, memory) for host_index, uuid, memory in devices if uuid == authorized_uuid]
+@@ -2719,8 +2767,9 @@
+             used_memory = float(memory_text)
+         except ValueError as exc:
+             raise AuthorizationError("nvidia-smi compute-process memory is unavailable") from exc
+-        if fields[0] == authorized_uuid:
+-            active_compute_apps.append((fields[0], used_memory))
++        app_uuid = _normalize_cuda_uuid(fields[0])
++        if app_uuid == authorized_uuid:
++            active_compute_apps.append((app_uuid, used_memory))
+     if active_compute_apps:
+         raise AuthorizationError("authorized physical GPU has an active competing compute process")
+ 
+@@ -2747,9 +2796,7 @@
+             except Exception as exc:
+                 raise AuthorizationError("visible CUDA device UUIDs could not be resolved") from exc
+             visible_uuid = getattr(properties, "uuid", None)
+-            if isinstance(visible_uuid, bytes):
+-                visible_uuid = visible_uuid.decode("ascii", errors="ignore")
+-            if visible_uuid is not None and str(visible_uuid) == authorized_uuid:
++            if visible_uuid is not None and _normalize_cuda_uuid(visible_uuid, allow_bare_uuid=True) == authorized_uuid:
+                 if process_index is not None:
+                     raise AuthorizationError("authorized UUID is ambiguous in the process CUDA namespace")
+                 process_index = ordinal
+@@ -2758,11 +2805,9 @@
+     try:
+         properties = torch.cuda.get_device_properties(process_index)
+         visible_uuid = getattr(properties, "uuid", None)
+-        if isinstance(visible_uuid, bytes):
+-            visible_uuid = visible_uuid.decode("ascii", errors="ignore")
+-        if not isinstance(visible_uuid, str) or not visible_uuid.strip():
++        if visible_uuid is None or (isinstance(visible_uuid, str) and not visible_uuid.strip()):
+             raise AuthorizationError("cannot verify physical GPU UUID for selected process-visible CUDA ordinal")
+-        if visible_uuid != authorized_uuid:
++        if _normalize_cuda_uuid(visible_uuid, allow_bare_uuid=True) != _normalize_cuda_uuid(authorized_uuid):
+             raise AuthorizationError("process-visible CUDA ordinal does not match the authorized UUID")
+     except AuthorizationError:
+         raise
+@@ -2775,12 +2820,15 @@
+     """Resolve the canonical CUDA UUID while supporting both historical lock keys."""
+     legacy_uuid = execution_lock.get("authorized_gpu_uuid")
+     physical_uuid = execution_lock.get("authorized_physical_gpu_uuid")
+-    if legacy_uuid is not None and physical_uuid is not None and legacy_uuid != physical_uuid:
+-        raise AuthorizationError("CUDA execution lock contains conflicting authorized GPU UUIDs")
++    if legacy_uuid is not None and physical_uuid is not None:
++        legacy_canonical = _normalize_cuda_uuid(legacy_uuid)
++        physical_canonical = _normalize_cuda_uuid(physical_uuid)
++        if legacy_canonical != physical_canonical:
++            raise AuthorizationError("CUDA execution lock contains conflicting authorized GPU UUIDs")
+     authorized_uuid = legacy_uuid if legacy_uuid is not None else physical_uuid
+-    if not isinstance(authorized_uuid, str) or not re.fullmatch(r"GPU-[A-Fa-f0-9-]+", authorized_uuid):
++    if authorized_uuid is None:
+         raise AuthorizationError("CUDA execution lock must bind an authorized physical GPU UUID")
+-    return authorized_uuid
++    return _normalize_cuda_uuid(authorized_uuid)
+ 
+ 
+ def _budget_ledger_update(
+@@ -3212,8 +3260,8 @@
+                 use_fast=True,
+             )
+         encoder_ref.to(target)
+-        for parameter in encoder_ref.parameters():
+-            parameter.requires_grad_(False)
++        # The loop variable in this frame would keep the final CUDA parameter alive.
++        encoder_ref.requires_grad_(False)
+         encoder_ref.eval()
+         if encoder_ref.training or any(parameter.requires_grad for parameter in encoder_ref.parameters()):
+             raise GBULError("locked encoder must be frozen and in eval mode")
+--- a/tests/test_s3_route2_gbul.py
++++ b/tests/test_s3_route2_gbul.py
+@@ -8,6 +8,8 @@
+ import os
+ import tempfile
+ import unittest
++import uuid
++import weakref
+ from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ from typing import Any, Mapping, Sequence
+@@ -51,7 +53,7 @@
+ 
+ 
+ REPO_ROOT = Path(__file__).resolve().parents[4]
+-SOURCE_ROOT = REPO_ROOT / "runs/NTL-D400/S3_backend_copy/src/whatsllm/experiments/d400"
++SOURCE_ROOT = Path(__file__).resolve().parents[1] / "src"
+ SEEDS = (20261207, 20261208)
+ N_CLASSES = 18
+ 
+@@ -612,6 +614,107 @@
+ 
+ 
+ class TestRoute2ExtractionBudget(unittest.TestCase):
++    def test_frozen_extraction_preserves_two_hidden_features_and_freezes_encoder(self):
++        with tempfile.TemporaryDirectory(prefix="route2-frozen-features-", dir="/private/tmp") as temp:
++            root = Path(temp)
++            model_dir = root / "model"
++            tokenizer_dir = root / "tokenizer"
++            model_dir.mkdir()
++            tokenizer_dir.mkdir()
++            (model_dir / "marker").write_bytes(b"m")
++            (tokenizer_dir / "marker").write_bytes(b"t")
++            encoder, tokenizer, _ = _synthetic_problem()
++            lock = {
++                "max_length": 512,
++                "allowed_device_mode": "cpu",
++                "max_gpu_hours": 0.25,
++                "model_dir": str(model_dir),
++                "tokenizer_dir": str(tokenizer_dir),
++                "model_tree_sha256": _sha256_tree(model_dir),
++                "tokenizer_tree_sha256": _sha256_tree(tokenizer_dir),
++            }
++            encoded = tokenizer("synthetic passage row 0", return_tensors="pt")
++            with torch.inference_mode():
++                expected = extract_single_passage_features(
++                    encoder, encoded["input_ids"], encoded["attention_mask"],
++                    encoded["special_tokens_mask"], batch_size=1,
++                )
++            result = extract_frozen_representations_and_release(
++                ["synthetic passage row 0"], execution_lock=lock, encoder=encoder, tokenizer=tokenizer,
++            )
++            self.assertEqual(result["status"], "COMPLETED")
++            self.assertEqual(result["features"].shape, (1, 2 * encoder.config.hidden_size))
++            np.testing.assert_array_equal(result["features"], expected)
++            self.assertTrue(all(not parameter.requires_grad for parameter in encoder.parameters()))
++
++    def test_frozen_extraction_releases_loaded_cuda_parameters_before_memory_probe(self):
++        from transformers import AutoTokenizer
++
++        with tempfile.TemporaryDirectory(prefix="route2-release-probe-", dir="/private/tmp") as temp:
++            root = Path(temp)
++            model_dir = root / "model"
++            tokenizer_dir = root / "tokenizer"
++            model_dir.mkdir()
++            tokenizer_dir.mkdir()
++            (model_dir / "marker").write_bytes(b"m")
++            (tokenizer_dir / "marker").write_bytes(b"t")
++            parameter_refs = []
++            tokenizer = SyntheticTokenizer({"synthetic": [1, 3, 4, 5, 6, 2]})
++
++            class SimulatedCudaEncoder(DebertaV2Model):
++                def to(self, *_args, **_kwargs):
++                    # Keep synthetic parameters on CPU while exercising the CUDA release path.
++                    return self
++
++            def load_trainable_encoder(*_args, **_kwargs):
++                encoder = SimulatedCudaEncoder(DebertaV2Config(
++                    vocab_size=16,
++                    hidden_size=4,
++                    num_hidden_layers=1,
++                    num_attention_heads=2,
++                    intermediate_size=8,
++                    max_position_embeddings=16,
++                ))
++                self.assertTrue(any(parameter.requires_grad for parameter in encoder.parameters()))
++                parameter_refs.extend(weakref.ref(parameter) for parameter in encoder.parameters())
++                return encoder
++
++            def verify_released(_device):
++                # The old in-frame `for param in encoder.parameters()` loop kept its final
++                # parameter alive here unless that loop variable was explicitly deleted.
++                live_parameters = [index for index, reference in enumerate(parameter_refs) if reference() is not None]
++                self.assertEqual(live_parameters, [])
++                return 0
++
++            lock = {
++                "max_length": 512,
++                "allowed_device_mode": "cuda",
++                "authorized_gpu_uuid": "GPU-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
++                "max_gpu_hours": 0.25,
++                "model_dir": str(model_dir),
++                "tokenizer_dir": str(tokenizer_dir),
++                "model_tree_sha256": _sha256_tree(model_dir),
++                "tokenizer_tree_sha256": _sha256_tree(tokenizer_dir),
++            }
++            with patch.object(DebertaV2Model, "from_pretrained", side_effect=load_trainable_encoder), \
++                 patch.object(AutoTokenizer, "from_pretrained", return_value=tokenizer), \
++                 patch.object(torch.cuda, "is_available", return_value=True), \
++                 patch.object(torch.cuda, "empty_cache"):
++                result = extract_frozen_representations_and_release(
++                    ["synthetic"],
++                    execution_lock=lock,
++                    device_preflight={
++                        "actual_device": "cuda",
++                        "actual_device_id": lock["authorized_gpu_uuid"],
++                        "device_index": 0,
++                    },
++                    gpu_memory_probe=verify_released,
++                )
++
++            self.assertEqual(result["status"], "COMPLETED")
++            self.assertEqual(result["features"].shape, (1, 8))
++            self.assertTrue(result["runtime_telemetry"]["gpu_released_verified"])
++
+     def test_budget_cap_returns_partial_artifact_without_cleanup(self):
+         with tempfile.TemporaryDirectory(prefix="route2-budget-", dir="/private/tmp") as temp:
+             root = Path(temp)
+@@ -1089,6 +1192,86 @@
+         self.assertTrue(canonical_entry.is_file())
+         self.assertFalse(output_entry.exists())
+ 
++    def test_cuda_uuid_normalization_is_lossless_and_strict(self):
++        from types import SimpleNamespace
++        from unittest.mock import patch as mock_patch
++
++        expected = "GPU-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
++        bare = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
++
++        class _FakeCUuuid:
++            def __str__(self):
++                return bare
++
++        gpu_output = SimpleNamespace(stdout=f"1, GPU-{bare.upper()}, 600 MiB\n")
++        no_apps = SimpleNamespace(stdout="")
++        for visible_uuid in (_FakeCUuuid(), bare.upper(), bytes.fromhex("aaaaaaaabbbbccccddddeeeeeeeeeeee")):
++            with self.subTest(visible_uuid=type(visible_uuid).__name__), \
++                 mock_patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": "1"}), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "is_available", return_value=True), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "device_count", return_value=1), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "get_device_properties", return_value=type("Props", (), {"uuid": visible_uuid})()), \
++                 mock_patch.object(s2_gbul_runner.subprocess, "run", side_effect=[gpu_output, no_apps]):
++                result = s2_gbul_runner._route2_device_preflight({
++                    "allowed_device_mode": "cuda", "authorized_gpu_uuid": "GPU-aaaaaaaa-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
++                })
++                self.assertEqual(result["actual_device_id"], expected)
++
++        nonmatching_uuid = "GPU-11111111-2222-3333-4444-555555555555"
++        for ordinal_uuid in (
++            bytes.fromhex("aaaaaaaabbbbccccddddeeeeeeeeeeee"),
++            uuid.UUID("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"),
++        ):
++            def properties_for_ordinal(ordinal):
++                return type("Props", (), {
++                    "uuid": nonmatching_uuid if ordinal == 0 else ordinal_uuid,
++                })()
++
++            with self.subTest(enumerated_uuid=type(ordinal_uuid).__name__), \
++                 mock_patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": "0,2"}), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "is_available", return_value=True), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "device_count", return_value=2), \
++                 mock_patch.object(s2_gbul_runner.torch.cuda, "get_device_properties", side_effect=properties_for_ordinal), \
++                 mock_patch.object(s2_gbul_runner.subprocess, "run", side_effect=[gpu_output, no_apps]):
++                result = s2_gbul_runner._route2_device_preflight({
++                    "allowed_device_mode": "cuda", "authorized_gpu_uuid": expected,
++                })
++                self.assertEqual(result["actual_device_id"], expected)
++                self.assertEqual(result["device_index"], 1)
++
++        self.assertEqual(s2_gbul_runner._normalize_cuda_uuid(expected.upper()), expected)
++        self.assertEqual(s2_gbul_runner._normalize_cuda_uuid(bytes.fromhex("aaaaaaaabbbbccccddddeeeeeeeeeeee"), allow_bare_uuid=True), expected)
++        self.assertEqual(s2_gbul_runner._normalize_cuda_uuid(bare, allow_bare_uuid=True), expected)
++        invalid_values = (
++            "aaaaaaaa-bbbb", "GPU-aaaaaaaa", "0", "5",
++            None, "", "   ", True, 123,
++        )
++        for invalid in invalid_values:
++            with self.subTest(invalid=invalid), self.assertRaises(AuthorizationError):
++                s2_gbul_runner._normalize_cuda_uuid(invalid, allow_bare_uuid=True)
++        different = "GPU-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeef"
++        self.assertNotEqual(s2_gbul_runner._normalize_cuda_uuid(different), expected)
++        with mock_patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": "1"}), \
++             mock_patch.object(s2_gbul_runner.torch.cuda, "is_available", return_value=True), \
++             mock_patch.object(s2_gbul_runner.torch.cuda, "device_count", return_value=1), \
++             mock_patch.object(s2_gbul_runner.torch.cuda, "get_device_properties", return_value=type("Props", (), {"uuid": different})()), \
++             mock_patch.object(s2_gbul_runner.subprocess, "run", side_effect=[gpu_output, no_apps]), \
++             self.assertRaises(AuthorizationError):
++            s2_gbul_runner._route2_device_preflight({
++                "allowed_device_mode": "cuda", "authorized_gpu_uuid": expected,
++            })
++        malformed_gpu_output = SimpleNamespace(stdout="1, GPU-not-a-valid-uuid, 600 MiB\n")
++        with mock_patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": "1"}), \
++             mock_patch.object(s2_gbul_runner.torch.cuda, "is_available", return_value=True), \
++             mock_patch.object(s2_gbul_runner.subprocess, "run", side_effect=[malformed_gpu_output, no_apps]), \
++             self.assertRaises(AuthorizationError):
++            s2_gbul_runner._route2_device_preflight({
++                "allowed_device_mode": "cuda", "authorized_gpu_uuid": expected,
++            })
++        for invalid_lock_uuid in (bare, "GPU-11111111", "0", None):
++            with self.subTest(lock_uuid=invalid_lock_uuid), self.assertRaises(AuthorizationError):
++                s2_gbul_runner._resolved_authorized_gpu_uuid({"authorized_gpu_uuid": invalid_lock_uuid})
++
+     def test_cuda_preflight_maps_host_uuid_to_visible_ordinal_and_rejects_compute_apps(self):
+         from types import SimpleNamespace
+         from unittest.mock import patch as mock_patch
+@@ -1643,7 +1826,7 @@
+         output.mkdir()
+         telemetry = {
+             "actual_device": "cuda",
+-            "actual_device_id": authorized_uuid,
++            "actual_device_id": authorized_uuid.upper(),
+             "extraction_wall_sec": 1.0,
+             "gpu_hours_used": 0.01,
+             "gpu_released_before_head_fit": True,
+@@ -1699,7 +1882,10 @@
+             )
+         self.assertEqual(resumed["status"], "SEALED")
+         self.assertEqual(resumed["runtime_telemetry"]["gpu_hours_used_this_invocation"], 0.0)
+-        self.assertEqual(resumed["runtime_telemetry"]["actual_device_id"], authorized_uuid)
++        self.assertEqual(
++            s2_gbul_runner._normalize_cuda_uuid(resumed["runtime_telemetry"]["actual_device_id"]),
++            authorized_uuid,
++        )
+ 
+         feature_manifest_path = resume_path.parent / "feature_cache_manifest.json"
+         original_raw = feature_manifest_path.read_bytes()
+@@ -2261,7 +2447,11 @@
+ 
+     def test_static_ast_contains_no_forbidden_serialization_or_deletion_calls(self):
+         forbidden_names = {"unlink", "remove", "rmtree"}
+-        for path in sorted(SOURCE_ROOT.glob("*.py")):
++        source_files = sorted(SOURCE_ROOT.rglob("*.py"))
++        runner_path = SOURCE_ROOT / "whatsllm/experiments/d400/s2_gbul_runner.py"
++        self.assertTrue(runner_path.is_file())
++        self.assertIn(runner_path, source_files)
++        for path in source_files:
+             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+             for node in ast.walk(tree):
+                 if isinstance(node, ast.Import):

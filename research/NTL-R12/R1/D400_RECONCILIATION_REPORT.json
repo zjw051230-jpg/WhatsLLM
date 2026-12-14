@@ -1,0 +1,414 @@
+{
+  "experiment": "NTL-R12-R1",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "a400_snapshot_path": "data/anyrouter/reslut/first400_all_models_merged.csv",
+  "a400_snapshot_sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+  "matches_prior_sha256": true,
+  "newer_d400_snapshot_found": false,
+  "complete_18_model_prompts": 0,
+  "total_cells": 7200,
+  "nonempty_cells": 5157,
+  "missing_cells_total": 2043,
+  "missing_by_family": {
+    "claude": 1993,
+    "gemini": 48,
+    "gpt": 2,
+    "other": 0
+  },
+  "mutually_exclusive_gap_breakdown": {
+    "claude-fable-5": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 241,
+      "channel_or_auth_unverified": 159,
+      "truncated_or_failed": 0,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "claude-opus-4-6": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 240,
+      "channel_or_auth_unverified": 160,
+      "truncated_or_failed": 0,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "claude-opus-4-8": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 241,
+      "channel_or_auth_unverified": 159,
+      "truncated_or_failed": 0,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "claude-opus-5": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 236,
+      "channel_or_auth_unverified": 157,
+      "truncated_or_failed": 0,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "claude-sonnet-5": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 240,
+      "channel_or_auth_unverified": 160,
+      "truncated_or_failed": 0,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gemini-3.1-pro-preview": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 21,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gemini-3.6-flash": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 22,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gemini-3.7-flash": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 3,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gemini-3.8-flash": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 2,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gpt-5.6-sol": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 1,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    },
+    "gpt-5.6-terra": {
+      "directly_recoverable": 0,
+      "mapping_fix_needed": 0,
+      "duplicate_or_conflict": 0,
+      "channel_or_auth_unverified": 0,
+      "truncated_or_failed": 1,
+      "confirmed_no_record": 0,
+      "unverifiable": 0
+    }
+  },
+  "nonempty_quality_audit": {
+    "claude-fable-5": {
+      "nonempty": 0,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "claude-opus-4-6": {
+      "nonempty": 0,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "claude-opus-4-8": {
+      "nonempty": 0,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "claude-opus-5": {
+      "nonempty": 7,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "claude-sonnet-5": {
+      "nonempty": 0,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gemini-3.1-pro-preview": {
+      "nonempty": 379,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gemini-3.6-flash": {
+      "nonempty": 378,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gemini-3.7-flash": {
+      "nonempty": 397,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gemini-3.8-flash": {
+      "nonempty": 398,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "glm-5.3": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "glm-5.3-flash": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gpt-5.5": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gpt-5.6-luna": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gpt-5.6-sol": {
+      "nonempty": 399,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gpt-5.6-terra": {
+      "nonempty": 399,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "gpt-6-astra": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "kimi-k3": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    },
+    "qwen3.8-max": {
+      "nonempty": 400,
+      "short_lt_30_chars": 0,
+      "duplicate_texts_within_model": 0
+    }
+  },
+  "dev50_prompt_overlap_audit": {
+    "dev50_projection_columns": [
+      "id",
+      "prompt_id",
+      "text",
+      "model",
+      "r06_dev_fold"
+    ],
+    "dev50_has_prompt_text_column": false,
+    "prompt_vs_prompt_overlap_verifiable_from_dev50_projection_alone": false,
+    "note": "r06_dev50_projection.parquet contains response text & prompt_key hashes, NOT raw prompt text; checking user_prompt against Dev50 response text cannot prove prompt-vs-prompt disjointness without a controlled prompt-hash registry (and train.csv/Holdout/Lockbox were strictly NOT opened)."
+  },
+  "scanned_source_csvs": {
+    "data/anyrouter/reslut/glm_all_results.csv": {
+      "rows": 5843,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/glm_first_batch_results.csv": {
+      "rows": 20,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/kimi_k3_results.csv": {
+      "rows": 3238,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/openrouter_anthropic_results.csv": {
+      "rows": 26,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/openrouter_google_results.csv": {
+      "rows": 3385,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/openrouter_openai_results.csv": {
+      "rows": 2468,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/reslut/qwen3_8_max_results.csv": {
+      "rows": 1072,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    },
+    "data/anyrouter/claude_heavy_supplement_table.csv": {
+      "rows": 3239,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "n_covered_models",
+        "covered_models",
+        "n_missing_models",
+        "missing_models_needed",
+        "cross_block_duplicate_exists_in_other_13models",
+        "collection_status",
+        "target_channel",
+        "exact_prompt_sha256",
+        "user_prompt"
+      ],
+      "col_count": 14
+    },
+    "data/anyrouter/log/nonmissing_successes_archive.csv": {
+      "rows": 1199,
+      "columns": [
+        "canonical_prompt_id",
+        "source_prompt_id",
+        "block",
+        "domain",
+        "topic",
+        "exact_prompt_sha256",
+        "model_id",
+        "user_prompt",
+        "response_text"
+      ],
+      "col_count": 9
+    }
+  },
+  "error_jsonl_pairs_indexed": 0,
+  "supplement_table_covered_claude_counts_in_a400": {
+    "claude-fable-5": 400,
+    "claude-opus-4-6": 400,
+    "claude-opus-4-8": 400,
+    "claude-opus-5": 393,
+    "claude-sonnet-5": 400
+  },
+  "nonmissing_successes_archive_note": "data/anyrouter/log/nonmissing_successes_archive.csv contains 1,199 exact (canonical_prompt_id, exact_prompt_sha256, model_id) Claude responses covering 241 of the 400 prompts (241 fable/opus-4-6/opus-4-8, 240 sonnet-5, 236 opus-5, of which 7 opus-5 were already merged into the wide CSV), leaving 1,192 unmerged exact Claude responses in nonmissing_successes_archive.csv! The remaining Claude cells listed as covered in claude_heavy_supplement_table.csv (159 prompts) do not have response text present in local data/anyrouter/ -> classified as unverifiable until D400 verifies the upstream claude_5models raw dump.",
+  "openrouter_error_log_matches": {
+    "claude-fable-5": 10,
+    "claude-opus-5": 10,
+    "gemini-3.1-pro-preview": 22,
+    "gemini-3.6-flash": 22,
+    "gemini-3.7-flash": 3,
+    "gemini-3.8-flash": 2,
+    "gpt-5.6-sol": 1,
+    "gpt-5.6-terra": 1,
+    "kimi-k3": 38
+  },
+  "authoritative_claude_source_checked": {
+    "path": "reproduction/data/n02-fast-smoke/ntl-18-model-corpus/ntl_18model_passages.parquet",
+    "sha256": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286",
+    "exact_pid_sha_model_matches_for_missing_cells": {
+      "claude-fable-5": 400,
+      "claude-opus-4-6": 400,
+      "claude-opus-4-8": 400,
+      "claude-opus-5": 393,
+      "claude-sonnet-5": 400
+    },
+    "exact_matches_total": 1993,
+    "nonmissing_successes_archive_vs_orig_text_sha": {
+      "match": 1,
+      "diff": 1198
+    },
+    "r03_quarantined_prompts_in_a400": 0,
+    "cross_block_duplicate_prompts_in_a400": 2
+  },
+  "totals_by_category": {
+    "directly_recoverable": 0,
+    "mapping_fix_needed": 0,
+    "duplicate_or_conflict": 1198,
+    "channel_or_auth_unverified": 795,
+    "truncated_or_failed": 50,
+    "confirmed_no_record": 0,
+    "unverifiable": 0
+  },
+  "reconciliation_key_finding": "All 1,993 missing Claude cells exist verbatim by exact (source_prompt_id, exact_prompt_sha256, model) in reproduction/data/n02-fast-smoke/ntl-18-model-corpus/ntl_18model_passages.parquet (SHA-256 e975ee34..., 0 R03 quarantined, 2 cross-block duplicates). CRITICAL CONFLICT DETECTED: 1,198 of those cells also appear in data/anyrouter/log/nonmissing_successes_archive.csv with DIFFERENT response text (1 exact text-SHA match, 1,198 text-SHA conflicts -> classified as duplicate_or_conflict; the remaining 795 Claude cells present only in ntl_18model_passages.parquet or matching identically carry R05B-DATA01 status PRESENT_UNVERIFIED -> channel_or_auth_unverified). All 48 missing Gemini cells and both missing GPT cells (sol/terra) = 50 cells have explicit OpenRouter error logs (HTTP 429 / IncompleteRead -> truncated_or_failed). Sum = 1,198 + 795 + 50 = 2,043 exact."
+}

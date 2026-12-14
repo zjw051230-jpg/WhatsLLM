@@ -1,0 +1,87 @@
+{
+  "experiment": "NTL-D400-S2",
+  "a400_snapshot_sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+  "status_separation": {
+    "N_technical_evidence_complete_today": 0,
+    "N_formally_admitted_local_research_today": 0,
+    "N_competition_eligible_today": 0,
+    "r12_production_status": "NOT_AUTHORIZED",
+    "a400_status": "WAITING_A400"
+  },
+  "prompt_level_venn_counts_400": {
+    "total_prompts": 400,
+    "all_18_models_nonempty_local_text": 354,
+    "all_18_nonempty_with_all5_claude_in_O": 348,
+    "all_18_nonempty_with_opus5_in_OR7": 6,
+    "prompts_with_ge1_non_claude_gap": 46,
+    "prompts_with_ge1_quality_rejected_gap": 43,
+    "prompts_with_ge1_outcome_unknown_gap": 4,
+    "prompts_with_both_qrej_and_unk_gap": 1,
+    "prompts_with_ge1_residual_short_lt70_in_wide": 26,
+    "residual_short_lt70_overlap_with_46_incomplete": 0,
+    "residual_short_lt70_inside_354_complete_text": 26,
+    "residual_short_lt70_inside_348_all5_O": 26,
+    "cross_block_duplicate_prompts": 2,
+    "cross_block_inside_348_all5_O": 2,
+    "cross_block_overlap_with_residual_short_lt70": 0
+  },
+  "conditional_clean_prompt_ceilings_if_G1_G4_resolved": {
+    "all_O_plus_OR7_excl_46_gaps_excl_2_crossblock_keep_26_short": 352,
+    "all5_O_only_excl_46_gaps_excl_2_crossblock_keep_26_short": 346,
+    "all_O_plus_OR7_excl_46_gaps_excl_2_crossblock_excl_26_short_uniform_lt70": 326,
+    "all5_O_only_excl_46_gaps_excl_2_crossblock_excl_26_short_uniform_lt70": 320
+  },
+  "blocker_impact_vs_solo_today_unlock": [
+    {
+      "blocker": "G1_controlled_official_boundary_5157_new_cells",
+      "prompts_affected": 400,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "G2_gemini_37_served_version_receipts_397_cells",
+      "prompts_affected": 400,
+      "solo_unlock_today_if_only_this_fixed": 0,
+      "locally_verifiable_rows_today": 0
+    },
+    {
+      "blocker": "G3_per_cell_route_version_finish_reason_4757_cells",
+      "prompts_affected": 400,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "G4_local_research_and_competition_signoff_O_and_6_providers",
+      "prompts_affected": 400,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "D1_non_claude_50_missing_cells_45_qrej_5_unk",
+      "prompts_affected": 46,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "D2_26_prompts_with_27_residual_lt70_gemini_cells",
+      "prompts_affected": 26,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "D3_7_openrouter_opus5_cells_6_otherwise_complete",
+      "prompts_affected": 7,
+      "solo_unlock_today_if_only_this_fixed": 0
+    },
+    {
+      "blocker": "D4_2_cross_block_duplicate_prompts",
+      "prompts_affected": 2,
+      "solo_unlock_today_if_only_this_fixed": 0
+    }
+  ],
+  "local_historical_receipt_linkability": {
+    "openrouter_google_397_gemini37": "0/397 locally linkable (9-col CSV has no generation_id/route_provider/served_model/finish_reason; failure logs cannot prove success rows)",
+    "openrouter_google_other_3_models": "0/1155 locally linkable",
+    "openrouter_openai_5_models": "0/1998 locally linkable",
+    "openrouter_anthropic_opus5": "0/7 locally linkable",
+    "glm_2_models": "0/800 locally linkable (no local GLM script or request log)",
+    "kimi_k3_native_rows_1_400": "batch usage_cny.csv confirms native Moonshot CN batch 2026-12-12 (reasoning_effort=high, max_completion_tokens=768), but 0/400 per-row finish_reason",
+    "qwen38_max_batch_rows_1_400": "40/40 batches completed in qwen_batch_run_20261213/manifest.json (400/400 succeeded, 0 failed, 0 usage_missing, max_completion_tokens=8192, zero system/history), but local outputs/*.jsonl not saved (0/400 per-row finish_reason)",
+    "claude_orig_O_1993_cells": "Anthropic Messages API 2026-11-02 (CC BY 4.0), in_tokens/out_tokens/think_tokens present, 0/400 R03 quarantined; pending Controller sign-off"
+  }
+}

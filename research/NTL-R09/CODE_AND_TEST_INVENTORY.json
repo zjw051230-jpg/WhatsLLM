@@ -1,0 +1,117 @@
+{
+  "schema_version": "ntl_r09_code_and_test_inventory_v1",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "source_modules": [
+    {
+      "path": "src/whatsllm/experiments/r09/__init__.py",
+      "bytes": 175,
+      "lines": 7,
+      "sha256": "c0576f3225b8b43fe41e9da9f0b7ef9e1345e2deb506e33a3252b33849e4c580"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/contracts.py",
+      "bytes": 68329,
+      "lines": 1593,
+      "sha256": "cd8fc97e35181aaa30c2731f2f6d0e707b2dc6a2b86415a92469978a8b58bc69"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/evaluate.py",
+      "bytes": 83866,
+      "lines": 1642,
+      "sha256": "e2952a66b69b3f3251dc3dba10538a818cb2417da665480c8bc8639ad84ee4fa"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/run.py",
+      "bytes": 118827,
+      "lines": 2139,
+      "sha256": "8d7f19430fe6fe7c485a5c5ae9b5d590090d7248e3ebff2508f137b9e2a27f2c"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/track_a_dynamics.py",
+      "bytes": 128443,
+      "lines": 2680,
+      "sha256": "b86b8369e684deb3c607adfbee1de8ea95745f8528ce863ce9ec682d074b056c"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/track_b_condlik.py",
+      "bytes": 90039,
+      "lines": 2105,
+      "sha256": "1b95241336531bbdbe94c8ad4a2d0fdc6b3036d77e568d7041341bae4dceb92a"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/track_c_generative.py",
+      "bytes": 101264,
+      "lines": 2278,
+      "sha256": "19777ffb9e120af9dbf1c9e85575341c5af46ccc3d58369ac717294d48e14b68"
+    },
+    {
+      "path": "src/whatsllm/experiments/r09/track_d_convergence.py",
+      "bytes": 117331,
+      "lines": 2008,
+      "sha256": "4b73e720f9f3f060ef9468334d6f0d7dac2f41e0da6b2563f963adfebee06ec7"
+    }
+  ],
+  "test_modules": [
+    {
+      "path": "tests/test_r09_a_dynamics.py",
+      "bytes": 44284,
+      "lines": 851,
+      "sha256": "cf6d8251f1d049866392e3b582077e9b70aedd6f8601d1908d13f6e4c7a35514"
+    },
+    {
+      "path": "tests/test_r09_b_condlik.py",
+      "bytes": 20978,
+      "lines": 469,
+      "sha256": "38f1df992b55660bbf733b6ae4ffceaa16905aa8ff3e418e8aeddbf2c8ed517f"
+    },
+    {
+      "path": "tests/test_r09_c_generative.py",
+      "bytes": 37819,
+      "lines": 777,
+      "sha256": "571995a36327da3b909a2276a441dbcd16fd60adb003aa5ab96ab77c02a63846"
+    },
+    {
+      "path": "tests/test_r09_contracts.py",
+      "bytes": 26480,
+      "lines": 519,
+      "sha256": "dfeb3b5433988aad384b0bfd2943c1df48924488d8d32402c4fe1f8edab4b951"
+    },
+    {
+      "path": "tests/test_r09_d_convergence.py",
+      "bytes": 39981,
+      "lines": 703,
+      "sha256": "d488c21e20544a9791e7c637c0e58541bb964fc961d87038c375d737bb0f0ba8"
+    },
+    {
+      "path": "tests/test_r09_evaluate.py",
+      "bytes": 74203,
+      "lines": 1394,
+      "sha256": "6a6044b639a2a8547884632bef7b81452348964d51af733aceae89da71288058"
+    }
+  ],
+  "local_unittest_summary": {
+    "command": "PYTHONPATH=src reproduction/.venvs/ntl-r01-n09-mps/bin/python -m unittest discover -s tests -p 'test_r09_*.py' -v",
+    "tests_run": 98,
+    "passed": 97,
+    "skipped": 1,
+    "skip_reason": "test_real_r07_cache_files_when_present requires remote frozen R07 cache files",
+    "failures": 0,
+    "errors": 0
+  },
+  "remote_real_cache_test_summary": {
+    "command": "PYTHONPATH=src ~/文档/WLLM/venv/bin/python -m unittest -v tests/test_r09_contracts.py",
+    "tests_run": 15,
+    "passed": 15,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "note": "Verified real 4,133-row frozen R07 4-backbone cache join on remote 8xL40 host."
+  },
+  "safety_invariants": {
+    "pickle_or_joblib_references": 0,
+    "remote_or_local_delete_calls": 0,
+    "lockbox_or_train_csv_access": 0,
+    "cloud_spend_usd": 0.0
+  }
+}

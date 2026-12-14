@@ -56,3 +56,9 @@ cell 27 内嵌 tar 的 SHA-256 为 `8e955eb2ef8056a6994ea6ed9ae184f33646f8f50dee
 ## Stage3 静态风险
 
 详见 [`POSTPROCESSING-AUDIT.md`](POSTPROCESSING-AUDIT.md)。源码显示 residual 的 10% 家族混合守恒，但后续 sibling 重排改硬标签而不改概率，typo mask 可打破家族质量且复合约束可能无可行类；GLM 保护只覆盖部分写入路径。Stage3 不在 FAST_COMMIT 执行，当前结论是代码风险审阅，不是运行时故障或分数退化证据。
+
+本机另对 cell30 选定逻辑做了合成 smoke，没有执行 Notebook 或模型推理。三组构造输入分别复现了空的组合标点允许集及违反弯引号约束的 fallback、非 GLM→GLM 的 residual 更新，以及 sibling 硬标签与概率 argmax 分离。详情和脚本见 `POSTPROCESSING-AUDIT.md` 与 `local-assessment/stage3_synthetic_smoke.json`；这些逻辑边界不代表真实数据上的频率或分数影响。
+
+## N03 guarded full-path rehearsal 候选
+
+旧候选 SHA `849f6666…de4a` 保留作审计对象但不推送：其临时 200 行 rehearsal 更新了 `DATA`，没有同步 `V1_TEST_CSV`，因此最后的 cell32 会用 3 行公开 test IDs 校验 rehearsal 输出。新的 guarded 候选 SHA `a8f11e1f…cb63` 修复该路径，并在 Stage1 前断言 200 个唯一 query IDs、rehearsal 开启、`FAST_COMMIT=False`。仅 cell2/6 有 rehearsal 门控改动，模型和预测逻辑不变；私有 T4 / offline metadata 不变。专用输出验收器见 `local-assessment/validate_guarded_fullpath_rehearsal.py`，推送前审计见 `local-assessment/PREPUSH_AUDIT.md`，推送记录见 `local-assessment/fullpath-push-record.json`。Kaggle v1 于 19:12 成功推送，初始状态 `QUEUED`；训练文本结果必须保持 `NO_SCORE`。

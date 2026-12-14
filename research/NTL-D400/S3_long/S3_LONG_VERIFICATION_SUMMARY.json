@@ -1,0 +1,53 @@
+{
+  "ast_safety": {
+    "files_checked": 13,
+    "prohibited_calls": 0
+  },
+  "independent_final_review": {
+    "final_task_id": "ntl-d400-s3long-sol-r4-approve",
+    "open_findings": {
+      "HIGH": 0,
+      "LOW": 0,
+      "MEDIUM": 0
+    },
+    "re_review_required": false,
+    "reviewer": "GPT-6.2 Sol (fresh ephemeral read-only)",
+    "verdict": "PASS"
+  },
+  "patches_dry_run": {
+    "backend_patch_files": 12,
+    "backend_patch_sha256": "a383afdb6d91158ed5a69aa9fd39bec9eef4d8c09cf372a3783d846fef6973b6",
+    "proto_patch_files": 3,
+    "proto_patch_sha256": "3d9b4368c13ae81fb63ae72fa33f25dac4dc5ace90f726e1f5c27a1d2ed89687",
+    "status": "PASS"
+  },
+  "real_readonly_evidence": {
+    "a400_complete_prompts_admitted": 0,
+    "bailian_qwen_40_batches_preserved_and_verified": "400/400 PASS (1d025a4a...)",
+    "kaggle_public_sources_audited_readonly": 12,
+    "p137_complete_groups_verified": 137,
+    "remote_l40_gpu5_idle_mib": 14
+  },
+  "remote_deberta_v3_large_safetensors_tree_sha256": "f2ad441ecb51a4781a9fe2a32f4d6cf09f48b4bba63abbd8c993ff964a69fb5b",
+  "route2_scientific_config_sha256": "a4945f12d53d1e81a2fe66f2eb97c1e75df0ae56a93d3d0b3c3add301ee2ab30",
+  "safety": {
+    "gpu_hours_used": 0.0,
+    "new_paid_spend_usd": 0.0,
+    "protected_sets_accessed": false,
+    "real_dev50_scoring_executed": false,
+    "real_training_executed": false,
+    "status_labels": [
+      "LOCAL_RESEARCH_ONLY",
+      "NOT_SUBMISSION_CLEARED"
+    ]
+  },
+  "schema": "NTL-D400-S3-Long-verification-summary-v1",
+  "status": "PASS_SYNTHETIC_AND_READONLY_ONLY",
+  "tests_passed": {
+    "astra_proto_suite": 17,
+    "backend_suite": 107,
+    "errors": 0,
+    "failed": 0,
+    "total": 124
+  }
+}

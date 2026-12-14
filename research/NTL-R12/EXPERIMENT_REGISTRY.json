@@ -1,0 +1,528 @@
+{
+  "experiment_id": "NTL-R12",
+  "schema_version": 1,
+  "status": "SIGNED_WAITING_A400",
+  "execution_status": "WAITING_A400",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "signoff": {
+    "date": "2026-12-13",
+    "model_slug": "gpt-6.3-astra",
+    "effort": "high",
+    "verification": "Current turn_context model and effort",
+    "scope": "Design only. No execution, admission, acquisition or promotion authority."
+  },
+  "scientific_config_sha256": "e697cb316efb4c540383a90deaf2c8a536266619abcb82d71c8c87aa049dc6e2",
+  "allowed_runtime_fill_fields": [
+    "a400_manifest_sha256",
+    "a400_snapshot_sha256",
+    "a400_source_folds_sha256",
+    "execution_lock_sha256"
+  ],
+  "a400_manifest_sha256": null,
+  "a400_snapshot_sha256": null,
+  "a400_source_folds_sha256": null,
+  "execution_lock_sha256": null,
+  "signature_contract": {
+    "canonical_bytes": "UTF-8 of Python json.dumps(projected, sort_keys=True, separators=(',',':'), ensure_ascii=False, allow_nan=False), no newline. Reject duplicate keys and non-finite values.",
+    "projected": "Remove only the top-level scientific_config_sha256 and the four exact top-level keys in allowed_runtime_fill_fields. Include the allowlist itself, every other field, the signing status and both explorations.",
+    "verify": "Pin the original allowlist and digest in ASTRA_DECISION.md independently. Require identical signed projection bytes and key set. Verify SHA-256 against both copies before use.",
+    "fill": "Signed original is immutable. Only on a runtime copy after admission, replace nulls once with verified lowercase 64-hex SHA-256 digests. Reject missing, extra, wildcard or overwritten fields. No main or source run until all four evidence objects verify. Log transitions and results separately.",
+    "bindings": [
+      "Accepted manifest bytes including authorization, exclusion certificates, provenance, schema and linked hashes",
+      "Actual approved complete snapshot bytes referenced by that manifest",
+      "Frozen cluster-to-fold mapping bound to snapshot and R06",
+      "Pre-score execution manifest binding implementation, dependencies, hardware, deterministic settings, model revisions and file digests, tokenizer, labels, row order, tests, data and split digests to this scientific hash. Cannot override configuration."
+    ]
+  },
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "dev50_projection_sha256": "9f2444495407d019be8881f3b6fd33e87a1d88b9e9f48f518e8c43dee9e3ad2f",
+  "r11b_zip_sha256": "73aff514cbf60ac7bcdabc4998bbffb25c0a2d6408d0b7eb6ff870e194ab8fb1",
+  "evidence": {
+    "r11b_members": {
+      "07_TOP3_ALGORITHMS.md": "eb6393e7d83aebce584ef00b4980fa9fa4e2e959c401746ff7732fbe716a03a5",
+      "08_RECOMMENDED_EXPERIMENT.md": "a40f13e6199c1a43b974e18d79ebf94dc930d3346ff25394d110a653117f9c8c",
+      "09_LUNA_MAX_IMPLEMENTATION_GOAL.md": "58ca962177c5de8863a1b054096a7c80b5d5b8dbb1b503d7fa7538f93b1333b2"
+    },
+    "r11b_verified_members": 16,
+    "r11a_zip_sha256": "ff742ab8e11c9004177169549326720af9f62ae1861ed5488578e30b06cd3fc9",
+    "championship_review_sha256": "830f70d4b98d94900fbdebbd27e0de0ae8a32289dde9da82dea43651416c9dc7",
+    "model_telemetry_sha256": "3c62894b9b64467252c4042ea50e530150f0c7e669ae0c4e351cd27e70505905",
+    "preflight_a400_audit_sha256": "1711020b7921445c83ae0cba8a347da128accbb266bbfd650db13121470f7745",
+    "model_evidence": "Local telemetry reports matching reader and equal converted D weights. Reverify safe files, licensing, revision and tokenizer before use. No weights opened at signing.",
+    "waiting_snapshot": {
+      "admitted_external_rows": 0,
+      "incomplete_csv_sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+      "prompts": 400,
+      "complete_18_model_prompts": 0,
+      "rows_with_missing_models_needed": 400,
+      "empty_cells_by_model": {
+        "claude-fable-5": 400,
+        "claude-opus-4-6": 400,
+        "claude-opus-4-8": 400,
+        "claude-opus-5": 393,
+        "claude-sonnet-5": 400,
+        "gemini-3.1-pro-preview": 21,
+        "gemini-3.6-flash": 22,
+        "gemini-3.7-flash": 3,
+        "gemini-3.8-flash": 2,
+        "gpt-5.6-sol": 1,
+        "gpt-5.6-terra": 1
+      },
+      "missing_cells": 2043,
+      "implied_nonempty_cells": 5157,
+      "complete_group_cells": 0,
+      "exact_prompt_overlap_dev50": 0,
+      "exact_response_overlap_dev50": 0,
+      "within_a400_duplicate_responses": 0,
+      "note": "Preflight aggregates only. Nonempty does not imply valid. Zero exact matches does not certify near-duplicate or protected-set isolation."
+    }
+  },
+  "primary": "BA18(P) - BA18(R)",
+  "hypothesis": "At identical training mass and capacity, jointly centering selected words and projecting out local inverse temperature improves held-out Dev50 BA18 over raw word-prefix interactions.",
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "seeds": [
+    20261207,
+    20261208
+  ],
+  "data": {
+    "dev50_projection": "data/curated/NTL-R06/r06_dev50_projection.parquet",
+    "rows": 900,
+    "prompts": 50,
+    "classes": 18,
+    "rows_per_class": 50,
+    "split": "Frozen R06 GroupKFold by prompt, reuse assignments without regeneration",
+    "outer_folds": 5,
+    "fold_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_fold": {
+      "official_train_prompts": 40,
+      "official_train_rows": 720,
+      "official_validation_prompts": 10,
+      "official_validation_rows": 180,
+      "external_train_prompts": 400,
+      "external_train_rows": 7200,
+      "train_rows": 7920
+    },
+    "checks": "Verify both pinned R06 digests, unique row alignment, one row per canonical class per prompt, fold disjointness, exactly one OOF prediction per row per arm per seed.",
+    "weights": {
+      "official_to_external_total_loss_mass": "1:2",
+      "official_per_row": "1/(3*720)",
+      "external_per_row": "2/(3*18*T_ext_train)",
+      "main_external_per_row": "1/10800",
+      "verify": "Uniform within source, prompt and class. Sum w=1. Each class gets 1/54 official plus 1/27 external. Use identical w for D, scaling and M."
+    },
+    "admitted_only": "Dev50 and accepted A400 only. No partial, public, P1/P2, replacement or supplemental pools.",
+    "input": "One unmodified passage. Preserve whitespace, case, punctuation and line breaks. No prompt, ID, metadata, route, source, row order, neighbor, batch statistics or quotas. IDs only for split, alignment and evaluation. Empty inference returns counted uniform 1/18. Stop on any empty study input."
+  },
+  "a400_acceptance_criteria": {
+    "all_required": true,
+    "required_prompts": 400,
+    "unique_canonical_prompt_ids": 400,
+    "unique_exact_prompt_sha256": 400,
+    "models_per_prompt": 18,
+    "required_rows": 7200,
+    "rows_per_label": 400,
+    "max_empty_cells": 0,
+    "missing_models_needed_nonempty_rows": 0,
+    "max_duplicate_keys": 0,
+    "max_duplicate_response_texts": 0,
+    "max_dev50_prompt_overlap": 0,
+    "max_dev50_response_overlap": 0,
+    "membership": "Same designated first 400 prompts as the audit. Verify ordered IDs and recomputed exact prompt hashes against approved source index, fixed schema and normalization. Exactly one successful nonempty final response per (prompt,canonical label), no errors, substitutions, truncation artifacts or reconstructed tasks.",
+    "provenance": "Document actual version, route, time window, system and sampling protocol, independence, source and lawful use per cell. Resolve unknown versions, mixed generations and conflicting provenance before acceptance.",
+    "isolation": "Require signed upstream exclusion evidence for protected and test sets without accessing them. Check exact, near-duplicate and template clusters within and across approved sources. No unresolved leakage or crossing of train/validation boundaries. Keep allowed related external prompts grouped.",
+    "authorization": "Controller approval for this exact snapshot and use, licensing and provenance review, hashes and exclusion audit must all pass before any external fitting, calibration or evaluation.",
+    "on_failure": "WAITING_A400, admit zero. Even 399/400 fails. Never backfill, drop or replace groups, infer approval from coverage, use the incomplete CSV digest as a manifest or launch automatically."
+  },
+  "outputs": {
+    "D": "D",
+    "R": "0.75 D + 0.25 M_R",
+    "P": "0.75 D + 0.25 M_P",
+    "C": "0.75 D + 0.25 M_C",
+    "S": "0.75 D + 0.25 M_S",
+    "Z": "0.75 D + 0.25 M_Z"
+  },
+  "fusion": {
+    "space": "18-class arithmetic probabilities",
+    "D_weight": 0.75,
+    "M_weight": 0.25,
+    "seed_reduction": "Blend per seed first, then arithmetic mean of both probability vectors per row. No logit averaging, log pool, tuning, calibration or p0 input.",
+    "sharing": "Same D per fold/seed for all arms. Each M deterministic once per fold and arm, reused across both seeds. M alone diagnostic only."
+  },
+  "D": {
+    "model": "microsoft/deberta-v3-base",
+    "revision": "2c19ca067c27528cae4ea58875c346d2f91e9bc6",
+    "safe_file_sha256": {
+      "config.json": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b",
+      "model.safetensors": "13a2c5067f5cb6b95c1d95dceb32cff413d362282832602c61cde4d58ba4ca1b",
+      "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+      "tokenizer_config.json": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+    },
+    "objective": "Full fine-tuning, weighted 18-class CE",
+    "max_length": 384,
+    "special_tokens_included": true,
+    "truncation": "right",
+    "pooling": "last layer first position, 768",
+    "dropout": 0.1,
+    "head": "fresh linear 768 to 18, dropout train only",
+    "epochs": 2,
+    "lr_enc": 1.5e-05,
+    "lr_head": 0.0001,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "no_decay": [
+      "bias",
+      "normalization"
+    ],
+    "micro_batch": 4,
+    "accum": 4,
+    "effective_batch": 16,
+    "grad_clip_norm": 1.0,
+    "clip": "once after accumulation before update",
+    "schedule": "Single linear warmup over first 10% of total updates then linear decay to zero across both epochs",
+    "sampling": "Uniform random permutation without replacement each epoch. Sum N*w_i*CE_i over accumulated rows divided by 16. No within-batch source normalization.",
+    "updates_per_main_fit": 990,
+    "fits": 10,
+    "selection": "Independent fresh initializations for both seeds. Final epoch only. No early stopping, seed selection, hyperparameter changes or observer substitution."
+  },
+  "reader": {
+    "model": "HuggingFaceTB/SmolLM2-360M",
+    "safe_file_sha256": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+      "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    },
+    "frozen": true,
+    "mode": "eval, causal base, no gradients",
+    "max_body_tokens": 384,
+    "bos": 0,
+    "eos": 0,
+    "hidden": 960,
+    "vocab": 49152,
+    "tokens": "Independent tokenizer, add_special_tokens=False, first L<=384 body tokens. Predict y[1:L] inclusive from [BOS,y1,...,y(L-1)] with final normalized state and logits at aligned positions. No synthetic EOS. Length masks only. Exclude BOS and pads as targets.",
+    "projection": {
+      "rng": "numpy.random.Generator(PCG64(20261213))",
+      "seed": 20261213,
+      "A": [
+        960,
+        32
+      ],
+      "B": [
+        960,
+        64
+      ],
+      "draw": "One stream, A then B, C order integers(0,2,size=shape,dtype=int64). Map 2*x-1. FP64 divide A by sqrt(32), B by sqrt(960). Reuse across all folds and seeds.",
+      "hash_encoding": "C-contiguous little-endian float64 raw bytes",
+      "A_sha256": "f8691aa2012f7c1a9d85e268e654a6eceb9fe3f73b2c281b3a1a8e58ed234a09",
+      "B_sha256": "68053f51bbeaae2cd685c53025dde041f78a6907511299d9002fc31d010b3d5d",
+      "V": "For each output weight row subtract the unweighted vocabulary mean row, divide by max(centered row L2 norm,1e-12), then multiply by A.",
+      "u": "tanh((h/max(RMS(h),1e-12)) @ B)",
+      "g": "u[0:8]"
+    },
+    "moments": {
+      "precision": "R11B 09-B4 FP32 log_softmax on logits, then FP64 logsumexp renormalization to ell=log q. Exact full vocabulary, temperature 1, no top-k. Use q=exp(ell). All moment products, sums, residuals and pooling FP64.",
+      "mu": "E_q[V]",
+      "m": "E_q[ell]",
+      "a": "E_q[V*ell]-mu*m",
+      "sigma2": "E_q[ell^2]-m^2",
+      "s": "ell_y-m",
+      "r": "V_y-mu",
+      "e": "r-a*s/sigma2 on valid positions only",
+      "guard": "Abort on nonfinite values or sigma2 < -1e-8. Clamp other negative variances to zero. Branch before division.",
+      "valid_sigma2_min_inclusive": 0.0001
+    },
+    "common_dim": 107,
+    "common_order": [
+      "mean(V_y) [32]",
+      "mean(u) [64]",
+      "five scalar means [5]",
+      "five scalar population SDs, denominator L [5]",
+      "log1p(L) [1]"
+    ],
+    "scalars_all_body_positions": [
+      "-ell_y",
+      "-m",
+      "log(1+count(ell_j>ell_y))",
+      "s/max(sqrt(sigma2),0.01)",
+      "abs(s)"
+    ],
+    "interaction_dim": 256,
+    "feature_dim": 363,
+    "interaction": "For valid positions in original order only, sum outer products [32,8], divide by full L, flatten C order, append to common. Shared full computation and mask including R.",
+    "blocks": {
+      "R": "V_y outer g",
+      "P": "e outer g",
+      "C": "r outer g",
+      "S": "e_j outer g_((j+floor(n_valid/2)) mod n_valid) over valid indices only. e stays at true prefix.",
+      "Z": "32x8 zeros"
+    },
+    "degeneracy": "Zero valid positions gives zero blocks. One gives S=P. Report valid and degenerate fractions by length.",
+    "storage": "One shared label-free pass across 8100 rows, at most 3110400 targets. Stream vocabulary chunks. Release per-token tensors after each passage. Only approved passage vectors and alignment digests may persist."
+  },
+  "M": {
+    "algorithm": "deterministic full-batch FISTA",
+    "precision": "FP64",
+    "input_dim": 363,
+    "classes": 18,
+    "params": 6552,
+    "fits": 25,
+    "arms": [
+      "R",
+      "P",
+      "C",
+      "S",
+      "Z"
+    ],
+    "standardization": "Per training fold and arm only, subtract weighted mean, divide by max(weighted population SD,1e-6). Set zero training variance columns to zero on train and evaluation. Never refit at inference.",
+    "objective": "sum_i w_i CE(softmax(Xstd_i W+b),y_i) + (0.01/2)||W||_F^2",
+    "l2": 0.01,
+    "intercept": "unpenalized, centered across classes each step",
+    "step": "U=[Xstd,1]. Lmax=0.5*lambda_max(U.T diag(w) U)+0.01. Fixed step 1/Lmax.",
+    "iteration": "B0=Y0=0, t0=1. Bnext=Y-grad(Y)/Lmax, then center its bias. tnext=(1+sqrt(1+4*t*t))/2. Ynext=Bnext+((t-1)/tnext)*(Bnext-B). B stacks W and b.",
+    "iters": 1000,
+    "grad_limit": 0.0001,
+    "convergence": "Use final B1000. Record full gradient Euclidean norm. Above limit means nonconverged and primary inconclusive for required fits. No selective extra iterations or best iterate."
+  },
+  "source_check": {
+    "role": "Separate stability diagnostic for P-R only. Never replace main OOF or select parameters.",
+    "folds": 5,
+    "arms": [
+      "R",
+      "P"
+    ],
+    "D_fits": 10,
+    "M_fits": 10,
+    "grouping": "Before fitting, keep each external prompt with all 18 versions and its entire approved duplicate/template component. Sort components by descending prompt count, tie by sorted tuple of exact prompt SHA-256s. Assign to least-loaded fold by prompt count, tie by smallest R06 fold ID. Freeze mapping before scoring.",
+    "pairing": "Pair equal fold IDs. Remove 10 official prompts plus one external block, refit D for each seed and both M heads with fresh training-only transformations. Recompute 1:2 masses. Predict both excluded domains with the same refit. Each prompt excluded once.",
+    "official_train_prompts": 40,
+    "official_eval_prompts": 10,
+    "external_eval_prompts_target": 80,
+    "external_train_prompts_target": 320,
+    "balanced_train_rows": 6480,
+    "balanced_updates_per_fit": 810,
+    "unequal": "Never split clusters to balance folds. Record actual counts. With N training rows use 2*ceil(N/16) updates, flush final partial batch per epoch with fixed denominator 16. No dropped rows. Use ceil(0.10*total_updates) warmup steps for fractional boundaries.",
+    "report": "Report paired net hits, BA18, LL and bootstrap by domain separately, then route, length and task where permitted. List class denominators and comparable subsets. Missing classes preclude BA18. Shared routes do not establish unseen-route generalization. Confounded effects are unidentified.",
+    "reversal": "If either domain P-R BA interval upper bound <0, stop expansion and audit routes. Opposite sign with interval covering zero is unstable. Missing evidence is null, no stability claim. Never report in-training A400 as OOF."
+  },
+  "evaluation": {
+    "seal": "Record training ancestry and exclusions. Keep validation labels from fitters. Seal row alignment, all six outputs for both seeds, and source predictions and digests before evaluator joins labels once. No fold peeking.",
+    "probabilities": "Finite nonnegative unit-sum 18-vectors. Rank unclipped probabilities descending, ties by smallest canonical index. LL alone floors at 1e-15, renormalizes and takes mean negative natural log of true class.",
+    "BA18": "Mean of 18 class recalls. On balanced Dev50 only, hits/900. Score 900 mean-probability rows, never stack seeds.",
+    "report": [
+      "hits, BA18, LL, macro-F1, all recalls and fold deltas, individual seeds and aggregate",
+      "P vs R final winners. switches=rescues+harms+wrong_to_wrong, net=rescues-harms, unchanged=900-switches",
+      "R rank>3 truth rescued, R winner lost beyond P top 3, top-3 change, changed and unchanged LL contributions each divided by 900",
+      "Positive prompt count and net after removing one most favorable prompt",
+      "Same vendor, same group different vendor, cross-group errors sum to all errors. Report overlapping panels separately with denominators, bidirectional confusions, outside costs, out-of-top-3 rescues and prompt intervals."
+    ],
+    "family_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ]
+    ],
+    "group_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    "neighbor_panels": [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        12,
+        13,
+        14
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        10,
+        0
+      ],
+      [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    "history": "p0 411/900, 420 and 423 are historical only. p0 outside-top-3 cross-tab for 207 rows remains null unless separately authorized, frozen aligned aggregate-only evaluator exists. Never impute from R or fit to p0."
+  },
+  "bootstrap": {
+    "rng": "numpy.random.Generator(PCG64(20261207))",
+    "seed": 20261207,
+    "draws": 2000,
+    "prompts_per_draw": 50,
+    "replacement": true,
+    "unit": "whole prompt, paired across arms",
+    "order": "Frozen sorted unique string prompt IDs as in R10, all 18 rows together. Draw integers(0,T,size=(2000,T),dtype=int64) once per domain with fresh generator. Share indices across metrics and arms.",
+    "dev50_draws_sha256_le_i8_C": "e55537e131209dcbb9afaa5983f1a8613c5b63abe3ce0e3320b493e0e87c28ec",
+    "statistic": "Sum integer per-prompt hits(P)-hits(R) across sampled prompts before dividing by 18*T. T=50 for official and actual complete external prompt count for separate external OOF. Report negative, zero and positive counts.",
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "method": "linear",
+    "other": "Pair LL by prompt, recompute macro-F1 from sampled confusion matrices and per-class recall deltas. Conditional on fixed OOF, excludes refit variance and repeated Dev selection bias."
+  },
+  "gates": {
+    "rule": "All six required simultaneously on valid main OOF, no rounding. No exploratory or source result can rescue a failure.",
+    "min_net": 9,
+    "both_seeds_positive": true,
+    "min_nonnegative_folds": 4,
+    "max_delta_ll": 0.02,
+    "min_ci_low_exclusive": 0,
+    "P_hits_gte_D_hits": true,
+    "comparisons": [
+      "hits(P)-hits(R)>=9",
+      "each seed hits(P)-hits(R)>0",
+      "at least 4/5 folds have seed-averaged probability winner net>=0",
+      "LL(P)-LL(R)<=0.02",
+      "paired BA18(P)-BA18(R) 95% lower bound>0",
+      "P_hits >= D_hits"
+    ],
+    "decision": "Nonpositive net or any missed gate means no upgrade. Positive estimate with CI spanning zero is inconclusive. Invalid, incomplete or nonconverged evidence blocks sign-off on results. Apply source reversal stop separately even if all six pass. No automatic promotion.",
+    "mechanism": "P-R tests the joint change. Require P>C for a temperature benefit claim, P>S for outer-product alignment and P>Z for interaction benefit, by hits. C-R describes centering. These are diagnostic only."
+  },
+  "controls": {
+    "pre_score_tests": [
+      "Synthetic FP64 algebra and full vs chunked moments max absolute error <=1e-8",
+      "Single-row FP32 reference versus repeat, shuffled batch and unrelated-row substitution. Stop on winner change or absolute error >1e-4. Score fixed single-passage path.",
+      "Verify prefix causality, length masks with BOS=EOS, tied ranks, zero and one valid token, train-only scaling, projection and draw hashes, weight totals, exclusions and probability contracts."
+    ],
+    "resources": "Design only, USD 0.00, no local training or bulk extraction, paid compute, API calls, downloads, submissions or remote deletion. Any later execution requires separate approval and current safety review. Isolate under ~/文档/WLLM/ with tmux, <=16 total CPU threads. Only currently whitelisted idle cards after live nvidia-smi and compute-app checks (<2000 MiB and no competition). Prefer 0/1/2, exclude 3/6/7, never DeBERTa backward on 4. On contention save and exit own job only.",
+    "safety": "Never access train.csv, Holdout, Lockbox or 925 quarantine. No target model calls, competitor weights, executable deserialization, pickle or joblib. SHA-256 verified safetensors only for models. No raw texts, per-row labels or predictions, credentials, host paths or weights in reports.",
+    "deliverables": "Input locks, coverage, ancestry and exclusion evidence, test results, aggregate metrics including failures, intervals, shared and standalone resource ledgers. Stop on integrity, isolation or resource failure."
+  },
+  "exploration_policy": {
+    "status": "DESIGN_ONLY",
+    "secondary_only": true,
+    "feeds_primary": false,
+    "isolation": "Independent run IDs, directories, RNG streams, caches, transforms, fits, evaluation and reports per extension. Recompute from authorized Dev50 only. No D, A400, p0 or primary artifact reads. No result-dependent changes to primary timing, selection, observer, features, solver, seeds, weights, data, gates or reporting. Never merge scores, use as replication, or select a winning arm. Before any separately authorized pilot, lock its own code, environment, safe model hashes and Dev50 exclusions. No A400 runtime fill is required or permitted for a pilot.",
+    "decision": "All screens use the fixed five folds, matched OOF rows and independent copies of prompt bootstrap for descriptive intervals. Report all results including failures. GO means propose separate future replication only. NO-GO otherwise. Missing assets or failed checks give INCONCLUSIVE, never a fallback. No multiplicity-adjusted or confirmatory claims."
+  },
+  "exploratory_extensions": [
+    {
+      "id": "E1",
+      "tag": "EXPLORATORY_DEV50_ONLY_PRE_A400",
+      "status": "DESIGN_ONLY",
+      "namespace": "exploratory/E1",
+      "hypothesis": "Temperature-orthogonalized directional information beats raw interactions in both observers and survives controls for centering alone and prefix misalignment.",
+      "design": "Pre-A400 Dev50 only, 900 rows, 720 uniform training rows and 180 excluded per R06 fold. Independently extract R,P,C,S,Z for each frozen observer. Fit identical 363-D M heads without blends, 5 arms x 5 folds x 2 readers = 50 fits, no seed duplication.",
+      "observers": [
+        "HuggingFaceTB/SmolLM2-360M",
+        "HuggingFaceTB/SmolLM2-1.7B"
+      ],
+      "match": "Require verified safe cached base weights, configuration and tokenizer for each, no downloads. Same passage bytes and 384-token cap per tokenizer. Reset projection generator per observer, replace 960 by its verified hidden width in both shapes and B scaling, use native BOS and full vocabulary. Keep 32/64/8 outputs. Record truncation and valid rates. Difference includes representation and tokenization effects.",
+      "algebra": "On synthetic valid distributions verify E_q[e]=0 and E_q[e*s]=0 coordinatewise to 1e-8. Check binary nonuniform collapse and guard on uniform logits. Orthogonality is local to q, not invariance to all sampling changes.",
+      "contrast": "Per reader report hits, BA18, LL, fold signs, paired intervals for M_P minus M_R, M_C, M_S and M_Z. Also report paired difference in P-R BA gains (1.7B minus 360M).",
+      "go": "For each reader M_P has strictly more hits than each of M_R,M_C,M_S,M_Z, M_P-M_R positive on >=3 folds and LL(P)<=LL(R).",
+      "no_go": "Any failed comparison rejects cross-reader support. Preserve individual failures, never swap the primary reader."
+    },
+    {
+      "id": "E2",
+      "tag": "EXPLORATORY_DEV50_ONLY_SECOND_MOMENT",
+      "status": "DESIGN_ONLY",
+      "namespace": "exploratory/E2",
+      "hypothesis": "Conditional dispersion adds correct winners beyond the first-order P head, especially where the correct version lies outside its top three.",
+      "design": "Independent Dev50-only 360M run, five R06 folds, uniform 720-row training. Recompute M_P (363 inputs), augmented Q and matched shifted Q_shift (619 inputs, 11160 parameters each). Same weighted scaling and FISTA rules throughout. 15 fits, no blending.",
+      "feature": "On valid positions form e_j for every candidate j under the true prefix and s_j=ell_j-m. Let d_j=e_j elementwise squared. Define k_y=d_y-E_q[d]-E_q[d*s]*s_y/sigma2. Stream FP64 over full vocabulary. Append vec(sum_valid k_y outer g / L) to P features. Leave P intact. Q_shift rotates only this additional g by the S rule.",
+      "checks": "Require E_q[k]=0 and E_q[k*s]=0 on synthetic cases within 1e-8. This removes local temperature direction, not all linear dependence on P. Compare to both controls.",
+      "contrast": "Report Q minus M_P and Q minus Q_shift in paired hits, BA18, LL and intervals. Count rescues from outside M_P top three, reverse losses beyond Q top three, top-five coverage, wrong-to-wrong and cross-vendor costs. Break out Gemini Flash and GPT-5.6 panels without subgroup selection.",
+      "go": "Q strictly beats both controls in total hits, beats M_P in >=3 folds, LL(Q)<=LL(M_P), and outside-top-three rescues exceed reverse losses.",
+      "no_go": "Otherwise stop the dispersion claim. A tie with the shifted block leaves alignment unsupported even if dimension expansion helps."
+    }
+  ]
+}

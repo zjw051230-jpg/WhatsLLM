@@ -1,4 +1,4 @@
-"""Run N05's embedded NTL660 readout and residual on synthetic text only.
+"""Run N06's embedded NTL660 readout and residual on synthetic text only.
 
 The notebook is read for two embedded module sources, but is never executed.
 The versioned NTL666 prefit archive is assembled and inspected in memory, then

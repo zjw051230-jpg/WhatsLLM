@@ -1,0 +1,65 @@
+{
+  "experiment": "NTL-R11",
+  "run_status": "PARTIAL_EARLY_STOP_BY_USER",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "cloud_spend_usd": 0.0,
+  "gpu_used": {
+    "physical_index": 5,
+    "model": "NVIDIA L40 (46 GiB)",
+    "excluded_gpus_untouched": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "gpu_wall_hours_completed_runs": 1.7757,
+  "arm_completion_summary": {
+    "C296": {
+      "completed": 10,
+      "total_seconds": 23.37
+    },
+    "F": {
+      "completed": 10,
+      "total_seconds": 23.23
+    },
+    "FM": {
+      "completed": 10,
+      "total_seconds": 62.82
+    },
+    "L": {
+      "completed": 5,
+      "total_seconds": 2223.17
+    },
+    "M": {
+      "completed": 5,
+      "total_seconds": 2242.42
+    },
+    "X": {
+      "completed": 4,
+      "total_seconds": 1791.81
+    },
+    "ntl_r11_frozen_cache_v1": {
+      "completed": 1,
+      "total_seconds": 25.65
+    }
+  },
+  "failed_or_discarded_attempts": [
+    "v1 smoke (tokenizer.json pin)",
+    "v2 frozen (object-dtype npz)",
+    "v3 orchestrate (GPU 0/1/2 comfytv guard)",
+    "X-fold-4-seed-20261207 (user early stop)"
+  ],
+  "remote_safety_attestation": {
+    "remote_deletions": 0,
+    "foreign_processes_interfered": 0,
+    "active_r11_tmux_at_close": 0,
+    "gpu5_idle_at_close": "14 MiB / 0%",
+    "holdout_touched": false
+  },
+  "gpu_wall_hours_session_wall": 1.9
+}

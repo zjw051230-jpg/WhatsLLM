@@ -1,0 +1,198 @@
+{
+  "style_var_decomp_top20": {
+    "em_dash_rate": {
+      "prompt_frac": 0.14973,
+      "model_frac": 0.26148,
+      "resid_frac": 0.58879,
+      "model_to_prompt_ratio": 1.74639
+    },
+    "quote_straight_rate": {
+      "prompt_frac": 0.16106,
+      "model_frac": 0.25377,
+      "resid_frac": 0.58517,
+      "model_to_prompt_ratio": 1.57565
+    },
+    "quote_curly_rate": {
+      "prompt_frac": 0.15378,
+      "model_frac": 0.23701,
+      "resid_frac": 0.60921,
+      "model_to_prompt_ratio": 1.54122
+    },
+    "words_per_sent": {
+      "prompt_frac": 0.16242,
+      "model_frac": 0.20334,
+      "resid_frac": 0.63424,
+      "model_to_prompt_ratio": 1.25194
+    },
+    "mean_word_len": {
+      "prompt_frac": 0.50575,
+      "model_frac": 0.1425,
+      "resid_frac": 0.35175,
+      "model_to_prompt_ratio": 0.28176
+    },
+    "fw_and": {
+      "prompt_frac": 0.34306,
+      "model_frac": 0.11928,
+      "resid_frac": 0.53766,
+      "model_to_prompt_ratio": 0.3477
+    },
+    "fw_of": {
+      "prompt_frac": 0.31006,
+      "model_frac": 0.10706,
+      "resid_frac": 0.58287,
+      "model_to_prompt_ratio": 0.3453
+    },
+    "fw_this": {
+      "prompt_frac": 0.24256,
+      "model_frac": 0.10431,
+      "resid_frac": 0.65313,
+      "model_to_prompt_ratio": 0.43005
+    },
+    "colon_rate": {
+      "prompt_frac": 0.26918,
+      "model_frac": 0.09645,
+      "resid_frac": 0.63437,
+      "model_to_prompt_ratio": 0.35831
+    },
+    "fw_an": {
+      "prompt_frac": 0.20836,
+      "model_frac": 0.09065,
+      "resid_frac": 0.70099,
+      "model_to_prompt_ratio": 0.43504
+    },
+    "comma_rate": {
+      "prompt_frac": 0.35744,
+      "model_frac": 0.07454,
+      "resid_frac": 0.56802,
+      "model_to_prompt_ratio": 0.20852
+    },
+    "non_ascii_rate": {
+      "prompt_frac": 0.23392,
+      "model_frac": 0.07171,
+      "resid_frac": 0.69437,
+      "model_to_prompt_ratio": 0.30658
+    },
+    "semicolon_rate": {
+      "prompt_frac": 0.19154,
+      "model_frac": 0.06609,
+      "resid_frac": 0.74238,
+      "model_to_prompt_ratio": 0.34502
+    },
+    "upper_rate": {
+      "prompt_frac": 0.57755,
+      "model_frac": 0.05633,
+      "resid_frac": 0.36611,
+      "model_to_prompt_ratio": 0.09754
+    },
+    "fw_can": {
+      "prompt_frac": 0.36156,
+      "model_frac": 0.04961,
+      "resid_frac": 0.58884,
+      "model_to_prompt_ratio": 0.1372
+    },
+    "contraction_rate": {
+      "prompt_frac": 0.25387,
+      "model_frac": 0.0426,
+      "resid_frac": 0.70352,
+      "model_to_prompt_ratio": 0.16781
+    },
+    "n_sents": {
+      "prompt_frac": 0.12177,
+      "model_frac": 0.04246,
+      "resid_frac": 0.83578,
+      "model_to_prompt_ratio": 0.34866
+    },
+    "fw_that": {
+      "prompt_frac": 0.32158,
+      "model_frac": 0.03872,
+      "resid_frac": 0.63969,
+      "model_to_prompt_ratio": 0.12042
+    },
+    "fw_not": {
+      "prompt_frac": 0.39364,
+      "model_frac": 0.03732,
+      "resid_frac": 0.56904,
+      "model_to_prompt_ratio": 0.0948
+    },
+    "fw_each": {
+      "prompt_frac": 0.39285,
+      "model_frac": 0.03425,
+      "resid_frac": 0.5729,
+      "model_to_prompt_ratio": 0.08718
+    }
+  },
+  "matched_prompt_cohens_d": {
+    "glm_vs_claude": {
+      "upper_rate": 0.5486,
+      "words_per_sent": -0.5349,
+      "semicolon_rate": 0.4473,
+      "colon_rate": 0.4216,
+      "fw_that": -0.311,
+      "non_ascii_rate": 0.2765,
+      "em_dash_rate": 0.2696,
+      "digit_rate": 0.2593,
+      "quote_straight_rate": 0.2524,
+      "contraction_rate": 0.2511
+    },
+    "kimi_vs_gpt55": {
+      "quote_straight_rate": 0.811,
+      "em_dash_rate": 0.7738,
+      "quote_curly_rate": -0.7453,
+      "mean_word_len": 0.3748,
+      "comma_rate": -0.3464,
+      "fw_can": -0.299,
+      "fw_is": -0.2657,
+      "fw_simply": 0.2446,
+      "fw_not": -0.2308,
+      "fw_but": -0.2234
+    },
+    "gem38_vs_gem37": {
+      "fw_but": 0.1951,
+      "fw_are": 0.1937,
+      "fw_can": -0.1654,
+      "digit_rate": -0.1646,
+      "fw_that": -0.1602,
+      "fw_this": 0.1593,
+      "colon_rate": 0.1586,
+      "fw_thus": -0.1532,
+      "n_sents": 0.141,
+      "upper_rate": 0.1227
+    },
+    "gpt56_sol_vs_luna": {
+      "em_dash_rate": -0.2972,
+      "fw_a": -0.268,
+      "non_ascii_rate": -0.2529,
+      "fw_which": 0.2188,
+      "fw_though": -0.2129,
+      "fw_by": 0.1791,
+      "fw_not": -0.157,
+      "fw_an": 0.1467,
+      "fw_is": -0.1439,
+      "italic_md_rate": -0.1327
+    },
+    "gpt56_terra_vs_luna": {
+      "words_per_sent": 0.3244,
+      "fw_even": -0.2566,
+      "mean_word_len": -0.2545,
+      "fw_in": 0.2297,
+      "fw_it": 0.2202,
+      "fw_though": -0.2115,
+      "n_sents": -0.2027,
+      "em_dash_rate": -0.1991,
+      "semicolon_rate": -0.1867,
+      "fw_or": -0.1845
+    },
+    "claude48_vs_46": {
+      "mean_word_len": -0.5451,
+      "comma_rate": 0.3539,
+      "fw_and": 0.2626,
+      "fw_only": 0.2562,
+      "em_dash_rate": -0.2546,
+      "non_ascii_rate": -0.2463,
+      "hyphen_rate": -0.2455,
+      "semicolon_rate": 0.2231,
+      "fw_thus": 0.1678,
+      "fw_essentially": -0.1585
+    }
+  }
+}

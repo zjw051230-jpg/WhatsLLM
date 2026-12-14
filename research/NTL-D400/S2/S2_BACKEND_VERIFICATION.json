@@ -1,0 +1,67 @@
+{
+  "callback_counts": {
+    "cross_directory_rejected_before_join": 1,
+    "initial_repeat_concurrent_renamed_restart": 1,
+    "stale_reservation": 0
+  },
+  "crash_resume_max_abs_diff": 0.0,
+  "frozen_base_max_abs_delta": 0.0,
+  "full_epoch_positions": 7920,
+  "gpu_used": false,
+  "head_max_abs_delta": 0.0010022744536399841,
+  "inference_repeat_shuffle_unrelated_max_abs_diff": 0.0,
+  "lora_max_abs_delta": 0.00019949297711718827,
+  "p137": {
+    "arm_namespace_isolated": true,
+    "independent_scientific_digest_verified": true,
+    "missing_authorization_fails_closed": true
+  },
+  "prompt_identifier_strings_written": false,
+  "protected_original_files_and_zips_verified": 255,
+  "protected_originals_unchanged": true,
+  "real_components_exercised": [
+    "transformers.DebertaV2Model forward and backward",
+    "S1 top-half query/value LoRA injection and frozen base parameters",
+    "attended non-special FP32 mean/population-standard-deviation pooling",
+    "non-affine LayerNorm, deterministic head dropout, and 18-class linear head",
+    "weighted 2:1 fixed/replacement loss with uneven microbatch accumulation",
+    "AdamW groups, warmup/cosine learning rate, and global norm clipping",
+    "safetensors model/AdamW/RNG checkpoint save, SHA verification, and restore",
+    "strict single-passage inference, OOF safetensors sealing, and independent scoring",
+    "runtime authorization bindings, concurrent one-join ledger, and receipt audit",
+    "canonical scoring-ledger authorization and pre-label cross-directory rejection",
+    "physical GPU UUID binding through CUDA-visible logical device remapping",
+    "independent P137 registry, arm namespace, and fail-closed authorization gates"
+  ],
+  "real_data_used": false,
+  "receipt_audit": {
+    "automatic_model_relabeling": false,
+    "exact_served_model_linking_passed": true,
+    "rerouted_gemini_3_8_under_3_7_request_quarantined": true,
+    "truncated_openrouter_and_qwen_receipts_quarantined": true
+  },
+  "remaining_production_env_requirements": [
+    "Controller-signed runtime registry with all eight verified bindings and separate train/score authorization scopes",
+    "execution-locked local DeBERTa-v2 and tokenizer safetensors trees with pinned SHA-256 values",
+    "authorized frozen Dev50 and admitted-tier JSONL projections plus the execution lock",
+    "authorized remote CUDA device passing live nvidia-smi occupancy and competing-process checks",
+    "separately authorized validation-label projection bound by scoring authorization"
+  ],
+  "schema": "NTL-D400-S2-backend-verification-v1",
+  "scope": "synthetic_only_local_research",
+  "source_safety_static_ast_passed": true,
+  "status": "PASS",
+  "synthetic_substitutes_used": [
+    "small random DebertaV2Config with vocab 256, hidden 64, four layers, four heads, intermediate 128, and positions 64",
+    "synthetic character tokenizer and synthetic prompt passages/labels",
+    "temporary synthetic runtime registry and training/scoring authorizations",
+    "CPU FP32 execution; no production model, Dev50 labels, or A400 receipts"
+  ],
+  "test_counts": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 44,
+    "run": 44,
+    "skipped": 0
+  }
+}

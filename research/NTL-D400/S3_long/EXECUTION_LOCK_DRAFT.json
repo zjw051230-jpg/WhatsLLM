@@ -1,0 +1,43 @@
+{
+  "schema": "NTL-D400-Route2-GBUL-execution-lock-draft-v1",
+  "status": "DRAFT_PENDING_CONTROLLER_SIGNATURE",
+  "note": "Pre-verified asset SHA-256 bindings prepared for Controller sign-off. This draft grants ZERO training, scoring, GPU, or data permission.",
+  "experiment_id": "NTL-D400-Route2-GBUL",
+  "route2_scientific_config_sha256": "a4945f12d53d1e81a2fe66f2eb97c1e75df0ae56a93d3d0b3c3add301ee2ab30",
+  "verified_remote_assets": {
+    "model_dir_relative_to_wllm": "models/deberta-v3-large-safetensors",
+    "model_tree_sha256": "f2ad441ecb51a4781a9fe2a32f4d6cf09f48b4bba63abbd8c993ff964a69fb5b",
+    "tokenizer_tree_sha256": "f2ad441ecb51a4781a9fe2a32f4d6cf09f48b4bba63abbd8c993ff964a69fb5b",
+    "safetensors_verified_load": true,
+    "hidden_size": 1024,
+    "representation_dim": 2048,
+    "vocab_size": 128000,
+    "staged_zero_deletion_cpu_only": true
+  },
+  "verified_frozen_r06_assets": {
+    "dev50_projection_relative": "data/curated/NTL-R06/r06_dev50_projection.parquet",
+    "dev50_projection_sha256": "9f2444495407d019be8881f3b6fd33e87a1d88b9e9f48f518e8c43dee9e3ad2f",
+    "split_assignments_relative": "research/NTL-R06/artifacts/r06_split_assignments.csv",
+    "split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+    "dev50_partition_filter": "partition == 'dev_50' and r03_partition == 'dev' (900 rows, 50 prompts, 5 folds x 180)"
+  },
+  "proposed_compute_bounds": {
+    "allowed_device_mode": "cuda",
+    "recommended_gpu_index_at_probe": 5,
+    "recommended_gpu_observed_mem_mib": 14,
+    "recommended_gpu_observed_compute_apps": 0,
+    "authorized_gpu_uuid": "<CONTROLLER_PIN_LIVE_IDLE_L40_UUID>",
+    "max_gpu_hours": 0.25,
+    "release_gpu_before_cpu_head_fit": true,
+    "resumable_safetensors_checkpointing": true,
+    "canonical_budget_ledger_dir": "<CONTROLLER_ABSOLUTE_BUDGET_LEDGER_PATH>"
+  },
+  "controller_required_separate_grants": [
+    "ROUTE2_TRAINING_AUTHORIZATION.json (scope.action='route2_gbul_train', scoring_permitted=false, training-stage trust anchor)",
+    "ROUTE2_SCORING_AUTHORIZATION.json (issued ONLY AFTER training seals predictions; binds sealed_predictions_manifest_sha256, label_projection_sha256, absolute canonical_ledger_dir, scoring-stage trust anchor)"
+  ],
+  "status_labels": [
+    "LOCAL_RESEARCH_ONLY",
+    "NOT_SUBMISSION_CLEARED"
+  ]
+}

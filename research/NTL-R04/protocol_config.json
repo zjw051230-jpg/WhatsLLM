@@ -1,0 +1,170 @@
+{
+  "protocol_version": "NTL-R04-PRE-REGISTERED-V1",
+  "locked_at_utc": "2026-12-07T13:37:00Z",
+  "data_contract": {
+    "train_csv": "reproduction/data/official/train.csv",
+    "official_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "split_assignments_csv": "research/NTL-R03/artifacts/split_assignments.csv",
+    "split_manifest_json": "research/NTL-R03/artifacts/split_manifest.json",
+    "canonical_split_sha256": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+    "manifest_canonical_sha256": "35671200f6cbd71a466343a9312a8aef30b1506cc1db43404729f79a6e98c2d8",
+    "dev_prompts": 120,
+    "dev_rows": 2159,
+    "dev_folds": 5,
+    "external_data_rows": 0,
+    "lockbox_access": "FORBIDDEN_SEALED_UNTIL_R06",
+    "legacy_prefit_cache_access": "FORBIDDEN"
+  },
+  "global_seed": 20261207,
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 20261207
+  },
+  "m2_sparse_experiments": {
+    "B00_uniform": {
+      "description": "Uninformative uniform 1/18 probability baseline",
+      "device": "cpu"
+    },
+    "B01_char_tfidf_lr": {
+      "description": "Character n-gram (2,5) TF-IDF (case-preserving, sublinear_tf) + balanced multinomial LogisticRegression",
+      "char_ngram_range": [2, 5],
+      "char_max_features": 80000,
+      "char_min_df": 2,
+      "lowercase": false,
+      "sublinear_tf": true,
+      "classifier": "LogisticRegression",
+      "C": 2.0,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "seed": 20261207
+    },
+    "B02_word_style_lr": {
+      "description": "Word/punctuation n-gram (1,2) TF-IDF + length-normalized stylometry + raw length features + balanced multinomial LR",
+      "word_ngram_range": [1, 2],
+      "word_max_features": 40000,
+      "word_min_df": 2,
+      "lowercase": false,
+      "sublinear_tf": true,
+      "include_raw_length": true,
+      "include_normalized_style": true,
+      "classifier": "LogisticRegression",
+      "C": 1.0,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "seed": 20261207
+    },
+    "B02_ablation_no_raw_length": {
+      "description": "Controlled ablation of B02 removing raw length features (retaining length-normalized stylometry + word TF-IDF)",
+      "word_ngram_range": [1, 2],
+      "word_max_features": 40000,
+      "word_min_df": 2,
+      "lowercase": false,
+      "sublinear_tf": true,
+      "include_raw_length": false,
+      "include_normalized_style": true,
+      "classifier": "LogisticRegression",
+      "C": 1.0,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "seed": 20261207
+    },
+    "B03_combined_sparse_xrtok_lr": {
+      "description": "Combined B01 char TF-IDF + B02 word TF-IDF & stylometry + cross-tokenizer stats (ModernBERT-base & Qwen3-8B-Base Apache-2.0 tokenizers) + balanced multinomial LR",
+      "char_ngram_range": [2, 5],
+      "char_max_features": 80000,
+      "word_ngram_range": [1, 2],
+      "word_max_features": 40000,
+      "include_raw_length": true,
+      "include_normalized_style": true,
+      "include_cross_tokenizer": true,
+      "tokenizers": [
+        {
+          "name": "modernbert_base",
+          "path": "runs/NTL-R04/base_models/modernbert-base/tokenizer.json",
+          "repo_id": "answerdotai/ModernBERT-base",
+          "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+          "license": "apache-2.0"
+        },
+        {
+          "name": "qwen3_8b_base",
+          "path": "reproduction/data/model-cache/qwen3-8b-base-trunk/tokenizer.json",
+          "repo_id": "Qwen/Qwen3-8B-Base",
+          "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+          "license": "apache-2.0"
+        }
+      ],
+      "classifier": "LogisticRegression",
+      "C": 1.5,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "seed": 20261207
+    },
+    "B03_ablation_no_xrtok": {
+      "description": "Controlled ablation of B03 without cross-tokenizer features (isolates cross-tokenizer contribution)",
+      "char_ngram_range": [2, 5],
+      "char_max_features": 80000,
+      "word_ngram_range": [1, 2],
+      "word_max_features": 40000,
+      "include_raw_length": true,
+      "include_normalized_style": true,
+      "include_cross_tokenizer": false,
+      "classifier": "LogisticRegression",
+      "C": 1.5,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "seed": 20261207
+    }
+  },
+  "m5b_generative_ngram_lm": {
+    "M5b_byte_ngram5_interp": {
+      "description": "From-scratch source-conditioned UTF-8 byte 5-gram LM with explicit interpolated smoothing across orders 1..5 + fold-internal grouped-CV temperature calibration",
+      "unit": "utf8_byte",
+      "order": 5,
+      "alpha": 0.05,
+      "interp_weights": [0.05, 0.10, 0.15, 0.25, 0.45],
+      "inner_cv_folds": 4,
+      "seed": 20261207
+    },
+    "M5b_char_ngram4_add_alpha": {
+      "description": "Control source-conditioned character 4-gram LM with explicit add-alpha smoothing + fold-internal grouped-CV temperature calibration",
+      "unit": "char",
+      "order": 4,
+      "alpha": 0.10,
+      "interp_weights": [0.10, 0.20, 0.30, 0.40],
+      "inner_cv_folds": 4,
+      "seed": 20261207
+    }
+  },
+  "m3_lightweight_encoder": {
+    "M3_modernbert_base": {
+      "description": "Independent from-scratch 5-fold fine-tuning of answerdotai/ModernBERT-base on Apple M3 Max MPS (standard balanced CE, fresh random head per fold)",
+      "base_model_dir": "runs/NTL-R04/base_models/modernbert-base",
+      "repo_id": "answerdotai/ModernBERT-base",
+      "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "license": "apache-2.0",
+      "local_files_only": true,
+      "max_length": 384,
+      "batch_size": 16,
+      "grad_accum_steps": 2,
+      "epochs": 6,
+      "learning_rate": 3e-5,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.10,
+      "max_grad_norm": 1.0,
+      "precision": "float32",
+      "loss": "balanced_cross_entropy",
+      "seed_base": 20261207,
+      "checkpoint_selection": "fixed_final_epoch_no_outer_peeking"
+    }
+  },
+  "m5a_optional_reference_lm": {
+    "status": "DEFERRED",
+    "reason": "No complete 3B-4B causal LM with lm_head is cached locally; local Qwen3-8B cache is a 24/36 truncated trunk without lm_head; downloading new large weights for optional M5a is prohibited."
+  },
+  "exploratory_equal_blend": {
+    "name": "EXP_equal_blend_B03_M5b_M3",
+    "members": ["B03_combined_sparse_xrtok_lr", "M5b_byte_ngram5_interp", "M3_modernbert_base"],
+    "weights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+    "note": "Pre-declared fixed equal-weight probability average for complementarity exploration only; NOT formal M6 and NO weight tuning on OOF."
+  }
+}

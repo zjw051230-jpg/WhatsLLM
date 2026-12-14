@@ -1,0 +1,85 @@
+{
+  "a400_complete_prompts_admitted": 0,
+  "a400_complete_prompts_comp_eligible": 0,
+  "a400_complete_prompts_tech_ready": 0,
+  "a400_total_prompts": 400,
+  "conditional_ceilings_if_G1_G4_cleared": {
+    "keep_lt70_words_original_O_only": 346,
+    "keep_lt70_words_with_OR7": 352,
+    "strict_exclude_lt70_words_original_O_only": 320,
+    "strict_exclude_lt70_words_with_OR7": 326
+  },
+  "error_logs_summary": {
+    "anthropic": {
+      "a400_error_lines": 21,
+      "total_error_lines": 23
+    },
+    "gemini": {
+      "a400_error_lines": 50,
+      "total_error_lines": 99
+    },
+    "kimi": {
+      "a400_error_lines": 40,
+      "total_error_lines": 88
+    },
+    "openai": {
+      "a400_error_lines": 2,
+      "total_error_lines": 3
+    }
+  },
+  "nonempty_by_model": {
+    "claude-fable-5": 0,
+    "claude-opus-4-6": 0,
+    "claude-opus-4-8": 0,
+    "claude-opus-5": 7,
+    "claude-sonnet-5": 0,
+    "gemini-3.1-pro-preview": 379,
+    "gemini-3.6-flash": 378,
+    "gemini-3.7-flash": 397,
+    "gemini-3.8-flash": 398,
+    "glm-5.3": 400,
+    "glm-5.3-flash": 400,
+    "gpt-5.5": 400,
+    "gpt-5.6-luna": 400,
+    "gpt-5.6-sol": 399,
+    "gpt-5.6-terra": 399,
+    "gpt-6-astra": 400,
+    "kimi-k3": 400,
+    "qwen3.8-max": 400
+  },
+  "qwen_40_batch_preservation": {
+    "batches_count": 40,
+    "completed_utc_max": "2026-12-12T21:38:54+00:00",
+    "completed_utc_min": "2026-12-12T21:33:12+00:00",
+    "total_lines": 400
+  },
+  "schema": "NTL-D400-S3-Long-A400-Ledger-v1",
+  "table_counts_in_a400": {
+    "glm_all_results.csv": {
+      "glm-5.3": 400,
+      "glm-5.3-flash": 400
+    },
+    "kimi_k3_results.csv": {
+      "kimi-k3": 400
+    },
+    "openrouter_anthropic_results.csv": {
+      "claude-opus-5": 7
+    },
+    "openrouter_google_results.csv": {
+      "gemini-3.1-pro-preview": 379,
+      "gemini-3.6-flash": 378,
+      "gemini-3.7-flash": 397,
+      "gemini-3.8-flash": 398
+    },
+    "openrouter_openai_results.csv": {
+      "gpt-5.5": 400,
+      "gpt-5.6-luna": 400,
+      "gpt-5.6-sol": 399,
+      "gpt-5.6-terra": 399,
+      "gpt-6-astra": 400
+    },
+    "qwen3_8_max_results.csv": {
+      "qwen3.8-max": 400
+    }
+  }
+}

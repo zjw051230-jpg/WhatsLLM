@@ -1,0 +1,120 @@
+{
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "status": "PARTIAL_4FOLD_DIAGNOSTIC_ONLY_NEVER_EXTRAPOLATED_TO_900",
+  "completed_folds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "missing_fold": 4,
+  "rows": 720,
+  "seed": 20261207,
+  "results": [
+    {
+      "system": "p0 (folds 0-3)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 324,
+      "ba_720": 0.45,
+      "ll_720": 1.655232
+    },
+    {
+      "system": "C296_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 197,
+      "ba_720": 0.273611,
+      "ll_720": 2.299117
+    },
+    {
+      "system": "C296_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 321,
+      "ba_720": 0.445833,
+      "ll_720": 1.68297
+    },
+    {
+      "system": "F_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 196,
+      "ba_720": 0.272222,
+      "ll_720": 2.30137
+    },
+    {
+      "system": "F_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 320,
+      "ba_720": 0.444444,
+      "ll_720": 1.683001
+    },
+    {
+      "system": "FM_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 194,
+      "ba_720": 0.269444,
+      "ll_720": 2.320431
+    },
+    {
+      "system": "FM_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 322,
+      "ba_720": 0.447222,
+      "ll_720": 1.683488
+    },
+    {
+      "system": "L_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 215,
+      "ba_720": 0.298611,
+      "ll_720": 2.033961
+    },
+    {
+      "system": "L_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 316,
+      "ba_720": 0.438889,
+      "ll_720": 1.662427
+    },
+    {
+      "system": "M_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 212,
+      "ba_720": 0.294444,
+      "ll_720": 2.045452
+    },
+    {
+      "system": "M_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 316,
+      "ba_720": 0.438889,
+      "ll_720": 1.663442
+    },
+    {
+      "system": "X_s1 (standalone)",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 217,
+      "ba_720": 0.301389,
+      "ll_720": 2.038272
+    },
+    {
+      "system": "X_s1+p0",
+      "folds": "0,1,2,3",
+      "rows": 720,
+      "hits_720": 316,
+      "ba_720": 0.438889,
+      "ll_720": 1.663168
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": "ntl_r09_quota_ledger_v1",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "policy_notes": [
+    "OpenAI (oai_acct_1..3) and Google Pro (google_acct_1) pools are tracked independently and never summed.",
+    "OAI reset credits and paid top-ups were never used.",
+    "One exhaustion-gated OAI switch occurred at 2026-12-12T08:43:54+08:00 (oai_acct_2 5h==0% -> oai_acct_1 100% 5h / 67% weekly) after verifying zero active Codex tasks.",
+    "Per temporary R09 user directive, the first Codex task dispatched on oai_acct_1 after switching was ntl-r09-oai-switch-continue-01 (GPT-6 Luna Max); it returned BLOCKED because workspace-write sandbox blocks ChatGPT/Antigravity/Safari GUI access.",
+    "No cross-account thread resume was ever performed.",
+    "Binding note on pre-audit snapshot: Cockpit's cached read-only snapshot reflected oai_acct_2 as active_bound after oai_acct_2's 5h window reset around 10:10 CST (separate from our explicit 08:43:54 CST switch to oai_acct_1); every post-switch Codex task used fresh thread IDs with zero cross-account resumes."
+  ],
+  "account_switches": [
+    {
+      "timestamp_cst": "2026-12-12T08:43:54+08:00",
+      "from_account": "oai_acct_2",
+      "from_5h_pct": 0,
+      "from_weekly_pct": 25,
+      "to_account": "oai_acct_1",
+      "to_5h_pct": 100,
+      "to_weekly_pct": 67,
+      "post_switch_mandatory_task_id": "ntl-r09-oai-switch-continue-01",
+      "post_switch_mandatory_task_status": "BLOCKED_SANDBOX_NO_UI_ACCESS"
+    }
+  ],
+  "initial_snapshot": {
+    "schema_version": "ntl_r09_quota_ledger_v1",
+    "experiment": "NTL-R09",
+    "scope_tag": "LOCAL_RESEARCH_ONLY",
+    "submission_clearance": "NOT_SUBMISSION_CLEARED",
+    "created_at_cst": "2026-12-12T03:33:00+08:00",
+    "updated_at_cst": "2026-12-12T03:49:00+08:00",
+    "incremental_paid_cloud_budget_usd": 0.0,
+    "incremental_paid_cloud_spent_usd": 0.0,
+    "modal_state": "CLEANED_ZERO_RESOURCES_DO_NOT_RECREATE",
+    "astra_calls_total": 1,
+    "oai_switches_performed": 0,
+    "r09_temporary_switch_rule_active": true,
+    "windows": [
+      {
+        "window_id": "R09_W1_DESIGN_AND_BUILD",
+        "started_at_cst": "2026-12-12T03:31:13+08:00",
+        "oai_account": "oai_acct_2",
+        "oai_start": {
+          "five_hour_pct": 76,
+          "weekly_pct": 48,
+          "reset_in_min": 99.6
+        },
+        "oai_latest": {
+          "checked_at_cst": "2026-12-12T03:48:56+08:00",
+          "five_hour_pct": 51,
+          "weekly_pct": 44,
+          "reset_in_min": 81.9
+        },
+        "google_start": {
+          "gemini_5h_pct": 100,
+          "gemini_weekly_pct": 43,
+          "reset_in_min": 299.6
+        },
+        "tasks": [
+          {
+            "task_id": "ntl-r09-sol-design-v1",
+            "role": "GPT-6.2 Sol high",
+            "oai_account": "oai_acct_2",
+            "elapsed_sec": 450,
+            "status": "OK"
+          },
+          {
+            "task_id": "ntl-r09-astra-innovation-v1",
+            "role": "GPT-6.2 Astra high",
+            "oai_account": "oai_acct_2",
+            "elapsed_sec": 289,
+            "status": "OK"
+          }
+        ]
+      }
+    ]
+  },
+  "latest_snapshot_pre_final_audit": {
+    "timestamp_iso": "2026-12-12T12:59:56+0800",
+    "active_oai_account": {
+      "label": "oai_acct_2",
+      "plan": "team",
+      "active_bound": true,
+      "status": "available",
+      "raw_status": "available",
+      "tier": "ABUNDANT",
+      "exhausted": false,
+      "updated_at": 1797051593,
+      "updated_age_sec": 3,
+      "hourly": {
+        "remaining_pct": 96,
+        "window_min": 300,
+        "reset_at": 1797068243,
+        "reset_in_min": 277.4,
+        "tier": "ABUNDANT"
+      },
+      "weekly": {
+        "remaining_pct": 99,
+        "window_min": 10080,
+        "reset_at": 1797655043,
+        "reset_in_hr": 167.6,
+        "tier": "ABUNDANT"
+      },
+      "reset_credits_policy": "FORBIDDEN_NEVER_USE"
+    },
+    "other_oai_accounts": [
+      {
+        "label": "oai_acct_1",
+        "plan": "plus",
+        "active_bound": false,
+        "status": "available",
+        "raw_status": "available",
+        "tier": "ABUNDANT",
+        "exhausted": false,
+        "updated_at": 1797051325,
+        "updated_age_sec": 271,
+        "hourly": {
+          "remaining_pct": 100,
+          "window_min": 300,
+          "reset_at": 1797068312,
+          "reset_in_min": 278.6,
+          "tier": "ABUNDANT"
+        },
+        "weekly": {
+          "remaining_pct": 100,
+          "window_min": 10080,
+          "reset_at": 1797655112,
+          "reset_in_hr": 167.6,
+          "tier": "ABUNDANT"
+        },
+        "reset_credits_policy": "FORBIDDEN_NEVER_USE"
+      },
+      {
+        "label": "oai_acct_3",
+        "plan": "team",
+        "active_bound": false,
+        "status": "available",
+        "raw_status": "available",
+        "tier": "ABUNDANT",
+        "exhausted": false,
+        "updated_at": 1797051318,
+        "updated_age_sec": 278,
+        "hourly": {
+          "remaining_pct": 100,
+          "window_min": 300,
+          "reset_at": 1797068304,
+          "reset_in_min": 278.5,
+          "tier": "ABUNDANT"
+        },
+        "weekly": {
+          "remaining_pct": 100,
+          "window_min": 10080,
+          "reset_at": 1797655104,
+          "reset_in_hr": 167.6,
+          "tier": "ABUNDANT"
+        },
+        "reset_credits_policy": "FORBIDDEN_NEVER_USE"
+      }
+    ],
+    "google_antigravity": {
+      "status": "PASS",
+      "acceptance_status": "PASS",
+      "accounts": [
+        {
+          "label": "google_acct_1",
+          "plan": "g1-pro-tier",
+          "status": "available",
+          "raw_status": "available",
+          "tier": "NORMAL",
+          "updated_at": 1797051577,
+          "updated_age_sec": 19,
+          "gemini_5h": {
+            "remaining_pct": 56,
+            "reset_time_utc": "2026-12-12T05:30:49Z",
+            "reset_in_min": 30.9,
+            "tier": "NORMAL"
+          },
+          "gemini_weekly": {
+            "remaining_pct": 27,
+            "reset_time_utc": "2026-12-14T15:40:20Z",
+            "reset_in_hr": 58.7,
+            "tier": "NORMAL"
+          },
+          "third_party_pct": {
+            "5h": 100,
+            "weekly": 100
+          }
+        },
+        {
+          "label": "google_acct_2",
+          "plan": "free-tier",
+          "status": "available",
+          "raw_status": "available",
+          "tier": "UNKNOWN_CONSERVATIVE",
+          "updated_at": 1797051314,
+          "updated_age_sec": 282,
+          "gemini_5h": {
+            "remaining_pct": null,
+            "reset_time_utc": null,
+            "reset_in_min": null,
+            "tier": "UNKNOWN"
+          },
+          "gemini_weekly": {
+            "remaining_pct": 100,
+            "reset_time_utc": "2026-12-19T04:55:07Z",
+            "reset_in_hr": 167.9,
+            "tier": "ABUNDANT"
+          },
+          "third_party_pct": {
+            "5h": null,
+            "weekly": null
+          }
+        }
+      ]
+    }
+  }
+}

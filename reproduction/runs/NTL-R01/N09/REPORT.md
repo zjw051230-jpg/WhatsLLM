@@ -68,13 +68,13 @@ Notebook metadata 声明：
 
 ## 阻塞与限制
 
-- Kaggle 原始 Notebook 与 `original/` 均未改动；N09 没有单独推送或启动 Kaggle 运行，按私有 slug 查询返回 404，因此没有 Kaggle run ID。另建 `local/` 下的 MPS 执行副本，在 M3 Max 上跑通了 8B、14B 两支与 SVC 的完整融合路径，并对公开 3 行样本重复运行得出同一输出；详情见 `local/FULL_LOCAL_INFERENCE.md`。该公开样本不是完整隐藏测试集。当前处于 GPU 队列的是 N02/N03。
+- Kaggle 原始 Notebook 与 `original/` 均未改动；2026-12-06 私有 EOS 审计 v1 已完成，Kaggle 回拉的 11 个 cell source 与部署候选一致，完整三行输出契约通过并与本机硬标签一致。另建 `local/` 下的 MPS 执行副本，在 M3 Max 上跑通了 8B、14B 两支与 SVC 的完整融合路径，并对公开 3 行样本重复运行得出同一输出；详情见 `local/FULL_LOCAL_INFERENCE.md`。该公开样本不是完整隐藏测试集。本轮 EOS 审计运行总时长约 285 秒，报告与验收记录见 `kaggle-v1/KAGGLE_VALIDATION_V1.md`。
 - LoRA dataset 的具体版本未锁定；Notebook 没有依赖版本清单。Kaggle 当前数据清单可读且 11 个本地文件名/大小匹配，但 Kaggle 运行时的历史附件快照和挂载路径仍未验证。模型 metadata 指定 base model `/1`，其所需 10 个 shard 名称/大小已匹配。
 - 本机基础权重来自 Qwen 官方 Hugging Face repo 的固定 commit，并保留 N09 使用的层。只读比对 Kaggle `model_sources` `/1` 清单后，8B 和 14B 实际使用的 10 个 shard 文件名及字节数全部匹配；Kaggle 清单未提供内容 hash，因此不能证明 shard 字节完全相同。比对明细与本地文件 hash 见 `local/outputs/kaggle_base_manifest_comparison.json` 和 `local/FULL_LOCAL_INFERENCE.md`。
 - Kaggle 当前 `nishantdahal/ntl-two-stage-lora` 清单中的 pool、adapter、heads 和 metadata 共 11 个文件的名称及字节数与本机副本全部匹配；逐项记录见 `local/outputs/kaggle_lora_dataset_manifest_comparison.json`。Notebook metadata 未固定 dataset version，清单未提供内容 hash，不能证明它们与 Kaggle 运行时历史附件字节一致。
 - 作者在 Markdown 中说公开 pool 来自 14 个公开数据集，并列出大部分来源；不同数据集许可有例外，当前报告不替代逐源许可证核查。
 - 公开 test 样例小于 50 行时会跳过 class balancing；这类小样例结果不能代表隐藏测试集路径。
-- 标题中的 0.592 public LB 与 5-fold 0.593 完整集成 CV 是作者记录；本次未复现。单独复现了 SVC 成员的按 prompt 五折 OOF accuracy `0.4364579474`，与作者报告的约 `0.435` 接近；完整 LoRA 集成还没有无泄漏 OOF 分数。
+- 标题中的 0.592 public LB 与 5-fold 0.593 完整集成 CV 是作者记录；本次未复现。单独复现了 SVC 成员的按 prompt 五折 OOF accuracy `0.4364579474`，与作者报告的约 `0.435` 接近；完整 LoRA 集成还没有无泄漏 OOF 分数。另发现本机 tokenizer 默认 EOS 为 `<|endoftext|>`/151643，Kaggle 为 `<|im_end|>`/151645；本机 EOS 对齐重跑在三条公开样本上硬标签不变，详见 Kaggle v1 报告。
 
 ## 本机 MPS 进展（2026-12-06）
 

@@ -1,0 +1,75 @@
+{
+  "experiment": "NTL-R11",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "generated_utc": "2026-12-12T21:59:32Z",
+  "source_modules": [
+    {
+      "path": "src/whatsllm/experiments/r11/__init__.py",
+      "bytes": 305,
+      "lines": 7,
+      "sha256": "8326a23f783b4a36dbc0471c40b30236c0f022988cdb542bb7aa9c1a4889f050"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/branches_pn.py",
+      "bytes": 15706,
+      "lines": 326,
+      "sha256": "a1f1154d17a3bf7ecaedf26c4d76b36d8a230075c878cc74e829f358f41104e2"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/contracts.py",
+      "bytes": 26318,
+      "lines": 553,
+      "sha256": "10634e7211364322ec84bdfafdc1b0c227c944dd6f5024dbb7607c62defd4ef0"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/evaluate.py",
+      "bytes": 33852,
+      "lines": 556,
+      "sha256": "a07f3a26551ef73695fe2d93dea3b315dff495775f6ae408d489d0448db01b98"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/losses_and_batches.py",
+      "bytes": 22071,
+      "lines": 488,
+      "sha256": "b8ba48659dccd7628b00d6528ac2a49820801574c179a33befdddf9b60de705b"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/model.py",
+      "bytes": 15923,
+      "lines": 364,
+      "sha256": "9ffed5a18b109c775e1090811d89a0e670365b3c0f790ca5508a5e8978bb80dc"
+    },
+    {
+      "path": "src/whatsllm/experiments/r11/train_runner.py",
+      "bytes": 42315,
+      "lines": 809,
+      "sha256": "6f1ae5a79974ac584a9678bffb037f2f683665b9f7277fedf5b2967c86d5487c"
+    }
+  ],
+  "test_modules": [
+    {
+      "path": "tests/test_r11_contracts.py",
+      "bytes": 9070,
+      "lines": 179,
+      "sha256": "f893c20ef57a782c91c134d6f2589c7c0a85e738889073cae6000009345b5c98"
+    },
+    {
+      "path": "tests/test_r11_evaluate.py",
+      "bytes": 7458,
+      "lines": 149,
+      "sha256": "99f0f8bc789ce49bba8d1eb27506d57cf2b55cfe46ab76fff93bdb0bdb16fa0f"
+    },
+    {
+      "path": "tests/test_r11_losses_model.py",
+      "bytes": 20177,
+      "lines": 371,
+      "sha256": "7c414cc8155991556cda5736e163245071ebdc66584ed16dc93e94a1a6369afb"
+    }
+  ],
+  "verification": {
+    "local_unittest": "26/26 OK",
+    "remote_unittest": "26/26 OK",
+    "serialization_contract": "NO_PICKLE_NO_JOBLIB"
+  }
+}

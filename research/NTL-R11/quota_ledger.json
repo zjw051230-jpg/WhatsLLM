@@ -1,0 +1,15 @@
+{
+  "experiment": "NTL-R11",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "snapshot_timestamp_iso": "2026-12-13T05:59:32+0800",
+  "active_oai_account": "oai_acct_3",
+  "oai_active_hourly_pct": 78,
+  "oai_active_weekly_pct": 64,
+  "astra_turns": 2,
+  "luna_tasks_prior_to_audit": 2,
+  "token_counts": "unknown",
+  "paid_topups_or_reset_credits_used": false,
+  "luna_tasks_total": 4,
+  "independent_audit_thread_id": "01a26c44-b86a-7c62-abe5-203dc7c0bab8"
+}

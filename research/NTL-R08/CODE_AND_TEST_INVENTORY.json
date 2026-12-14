@@ -1,0 +1,93 @@
+{
+  "experiment": "NTL-R08",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "unittest_suite_command": "PYTHONPATH=src reproduction/.venvs/ntl-r01-n09-mps/bin/python -m unittest -v tests/test_r08_contracts.py tests/test_r08_factorial.py tests/test_r08_mixer.py tests/test_r08_bounded.py tests/test_r08_nested.py tests/test_r08_evaluate.py",
+  "unittest_total_passed": 79,
+  "files": [
+    {
+      "path": "src/whatsllm/experiments/r08/__init__.py",
+      "bytes": 2109,
+      "lines": 85,
+      "sha256": "25a172778542fcb7ede87afd911f28693b7fc529e54647caa71188592feee5b8"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/bounded.py",
+      "bytes": 56162,
+      "lines": 1309,
+      "sha256": "738681d2bd75965b93adff580a742589058b1c918072051e18779f0b1b8e9737"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/contracts.py",
+      "bytes": 76874,
+      "lines": 1846,
+      "sha256": "49321237fa4debc4d6f7e91a9af48d2640494230351c6168a82701a0c1ef8edc"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/evaluate.py",
+      "bytes": 70613,
+      "lines": 1380,
+      "sha256": "979a45742292fa62d48e2e355936eb022ecc45ad34b988fbba45699c028c2737"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/factorial.py",
+      "bytes": 63032,
+      "lines": 1437,
+      "sha256": "8f08a280047cd5c16660c1829284b05bbbe75cc4ec807430893d18fb91046413"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/mixer.py",
+      "bytes": 59293,
+      "lines": 1288,
+      "sha256": "fe10906031403e60732394575b668c702008fd4f8a48e01bc24a1a945d7937d1"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/nested.py",
+      "bytes": 82930,
+      "lines": 1536,
+      "sha256": "9e37f1e5ef3ade54e10686cb4ec1a79f635aa784d4ca8a1e99aa821987d51aaa"
+    },
+    {
+      "path": "src/whatsllm/experiments/r08/run.py",
+      "bytes": 102001,
+      "lines": 1952,
+      "sha256": "75f58f7c765e7f7641259f236f44d0106d1b31f23e21ea5a81bd68b8706ac0d1"
+    },
+    {
+      "path": "tests/test_r08_bounded.py",
+      "bytes": 23569,
+      "lines": 504,
+      "sha256": "4eee3aa8f9aa1fa4503899346b06d6c36832d71e0935c516481d5c8e4cd488a3"
+    },
+    {
+      "path": "tests/test_r08_contracts.py",
+      "bytes": 27248,
+      "lines": 639,
+      "sha256": "e8b22d39fae67ddf8a59b1a407016accacb24fa9ce99722162d9de70da996c38"
+    },
+    {
+      "path": "tests/test_r08_evaluate.py",
+      "bytes": 47890,
+      "lines": 858,
+      "sha256": "d44811aa33dbbafd693c70d9342bd0b0d5770b9f63fba57d9b32c201f1e58e8e"
+    },
+    {
+      "path": "tests/test_r08_factorial.py",
+      "bytes": 20301,
+      "lines": 434,
+      "sha256": "5fe74a230ff3a64c7e8ddcfb758b97e6e659b61db6d0774227a3babeb6718a1b"
+    },
+    {
+      "path": "tests/test_r08_mixer.py",
+      "bytes": 17759,
+      "lines": 380,
+      "sha256": "6f7fb6f7d8ae7f6844e72a7ffdb7621353fc907d4a05e7340f054b471c944d97"
+    },
+    {
+      "path": "tests/test_r08_nested.py",
+      "bytes": 34361,
+      "lines": 652,
+      "sha256": "0774101b44d13e5f8805b7134b08e2da55b4f7a05aca5720a20a7b367533c27c"
+    }
+  ]
+}

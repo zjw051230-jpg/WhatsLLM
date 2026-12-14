@@ -1,0 +1,93 @@
+{
+  "schema": "NTL-D400-Route2-A1-verification-summary-v1",
+  "run_id": "NTL-D400-Route2-A1",
+  "status": "WAITING_RUNTIME_BINDING",
+  "real_fit_executed": false,
+  "predictions_sealed": false,
+  "sealed_predictions_manifest_sha256": null,
+  "scoring_permitted": false,
+  "real_scoring_executed": false,
+  "resources_spent": {
+    "paid_spend_usd": 0.0,
+    "gpu_hours_used": 0.0,
+    "synthetic_gpu_check_executed": false,
+    "real_training_runs": 0,
+    "real_scoring_runs": 0
+  },
+  "scientific_and_asset_pins": {
+    "route2_scientific_config_sha256": "a4945f12d53d1e81a2fe66f2eb97c1e75df0ae56a93d3d0b3c3add301ee2ab30",
+    "reference_registry_sha256": "1c46da3bf71ef7cb46e0f570cd5bced751703111aa434b9b5b27474c085756a2",
+    "dev50_projection_sha256": "9f2444495407d019be8881f3b6fd33e87a1d88b9e9f48f518e8c43dee9e3ad2f",
+    "split_assignments_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+    "model_and_tokenizer_tree_sha256": "f2ad441ecb51a4781a9fe2a32f4d6cf09f48b4bba63abbd8c993ff964a69fb5b",
+    "all_remote_assets_verified_match": true,
+    "zero_data_uploaded_from_local": true
+  },
+  "release_and_uuid_verification": {
+    "s3_baseline_runner_sha256": "751cc3abc57a31dd54371dc579789100afc2df4084c01625b23970faf67cc185",
+    "probe_before_live_parameters": 1,
+    "probe_before_release_rejected": true,
+    "post_release_patch_runner_sha256": "e8d96194b257a9be0ffe3d91d6561b963c625720a2e616b4619c08f56277a814",
+    "probe_after_live_parameters": 0,
+    "probe_after_release_rejected": false,
+    "live_host_pytorch_uuid_finding": "PyTorch 2.11.0+cu130 returns torch._C._CUuuid (36-char bare UUID without GPU- prefix), while nvidia-smi and execution lock use 40-char GPU-prefixed UUID.",
+    "final_a1_runner_sha256": "84a21982c911fd62b117894c0fe2511fdbe75e4f844c807e85df72f048859ba3",
+    "final_a1_test_sha256": "f2acaba3e820012ef730b32474c3b885d12dbaad0a7b049314e290cdcb02acc8",
+    "minimal_changes_patch_sha256": "a107cffae2d36830313de73ed9e36a4d870d1d206345896ab302d25aa2c273c2",
+    "patch_dry_run_against_s3_copy": "PASS",
+    "static_ast_forbidden_calls": 0
+  },
+  "review_and_test_matrix": {
+    "sol_high_review_verdict": "CHANGES_REQUESTED_0_HIGH_CRITICAL_ALL_4_FIXED",
+    "sol_high_re_review_required": false,
+    "sol_findings_fixed_by_luna_max": [
+      "F1 (MEDIUM): Pass raw PyTorch UUID value directly to lossless normalizer in both CUDA ordinal enumeration and final verification branches.",
+      "F2 (MEDIUM): Canonicalize and validate both cached and lock GPU-prefixed UUIDs before tensor decode during signed CUDA feature-cache resume.",
+      "F3 (LOW): Added dedicated frozen-extraction release test verifying zero live parameters via weakref/memory probe for an initially trainable encoder.",
+      "F4 (LOW): Resolved AST safety test SOURCE_ROOT dynamically from the A1 test tree and asserted explicit inclusion of A1 s2_gbul_runner.py."
+    ],
+    "local_targeted_unittest_pass": "5/5",
+    "remote_target_env_versions": {
+      "python": "3.12.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.4.0",
+      "safetensors": "0.7.0",
+      "numpy": "2.4.3",
+      "scipy": "1.17.1"
+    },
+    "remote_route2_cpu_unittest": {
+      "run": 43,
+      "passed": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "device_mode": "CPU_ONLY_CUDA_VISIBLE_DEVICES_EMPTY"
+    },
+    "remote_s1_cli_help_check": "PASS"
+  },
+  "remote_resource_and_binding_request": {
+    "selected_idle_gpu_index": 5,
+    "selected_gpu_model": "NVIDIA L40 (46 GB VRAM)",
+    "gpu_memory_used_mib": 14,
+    "gpu_utilization_pct": 0,
+    "gpu_compute_apps": 0,
+    "canonical_budget_ledger_entries": 0,
+    "preexisting_a1_grants_found": false,
+    "controller_only_issue_a1_invoked_by_executor": false,
+    "local_request_status": "REQUEST_ONLY_NOT_A_GRANT",
+    "proposed_lock_sha256": "d48f1b283623b9d5f4eec6ece4259dd6bf4e1994bd39259f56d39e11e079d7d1",
+    "local_request_sha256": "c17ccebc410b61e68db08a432246791b167ce3b3e59493863081426359a5c198",
+    "max_gpu_hours_cap": 0.25,
+    "allowed_device_mode": "cuda",
+    "scope_action": "route2_gbul_train",
+    "scope_scoring_permitted": false
+  },
+  "historical_integrity": {
+    "s1_bundle_sha256_match": true,
+    "s2_bundle_sha256_match": true,
+    "s3_bundle_sha256_match": true,
+    "s3_long_bundle_sha256_match": true,
+    "shared_repo_untouched": true,
+    "a400_p137_holdout_lockbox_untouched": true
+  }
+}

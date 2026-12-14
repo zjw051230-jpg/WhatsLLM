@@ -29,3 +29,12 @@
 ## 流水线审计与本机组件验证
 
 完整阶段顺序、时间/显存预算、FAST_COMMIT 与竞赛重跑差异、格式门槛和附件等价性风险见 [PIPELINE-AUDIT.md](PIPELINE-AUDIT.md)。另已调用 Notebook 原始 54 特征 `member_logp`，对本地 2,699 条真实训练特征生成 18 类 in-sample log-probability，数值归一化通过；这不是测试预测，也未运行主 115 特征 LR/LGB 头或输出分数。详细哈希见 [minimal-cpu-check.json](minimal-cpu-check.json)，当前完整模型复现仍为 INCONCLUSIVE。
+
+## PB115 115 维读出头的 prompt-group OOF
+
+新增五组独立的五折 prompt-group OOF，并由单独验收器复核：2,699 行完整 OOF、150 个 prompt 组无跨折重叠、概率归一化有效、指标从保存的概率重新计算一致。18 类 balanced accuracy 为 0.2441 ± 0.0037，macro-F1 为 0.2302 ± 0.0038，log loss 为 2.2890 ± 0.0097；GLM-vs-other AUC 为 0.9159 ± 0.0026。完整方法、逐折设置、复跑命令和限制见 [PB115 OOF 报告](local-assessment/PB115_HEAD_PROMPT_GROUP_OOF.md)。这是固定预计算特征条件下的读出头结果，非 N04 完整分数。
+
+
+## PB115 配对特征消融：54 维对 115 维
+
+相同五组 prompt-group 切分、同一读出头和正则参数下，115 维相对 54 维在五组切分的 18 类 balanced accuracy 平均提高 2.95 个百分点，macro-F1 提高 3.04 个百分点，log loss 降低 0.130；GLM 二分类 AUC 提高 0.0245。150 个 prompt 的配对 bootstrap 区间对上述差值均未跨零。两份 OOF 和 CI 均由独立验收器重算通过。详细结果、逐折差值、复跑脚本和风险说明见 [54/115 维消融报告](local-assessment/pb115-head-prompt-group-oof-54-vs-115/REPORT.md) 与 [独立验证 JSON](local-assessment/pb115-head-prompt-group-oof-54-vs-115/validation.json)。结论只针对固定缓存下的 PB115 分类头；特征缓存未按折重算，维数变化也改变 L2 正则几何，不代表完整 N04 或竞赛分数。

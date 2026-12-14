@@ -1,0 +1,52 @@
+NTL-R12-R1 old failure reproduction against untouched engineering copy
+Expected: TypeError from passing tensor members as keyword arguments to safe_safetensors_write.
+
+COMMAND (equivalent python -c invocation shown below):
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=runs/NTL-R12/R1_engineering_copy/src:src reproduction/.venvs/ntl-r01-n09-mps/bin/python - <<'PY'
+from pathlib import Path
+import tempfile
+import numpy as np
+from whatsllm.experiments.r12.run_r12 import RunState, _fit_m_step
+
+root = Path.cwd()
+features = np.zeros((20, 363), dtype=np.float64)
+features[:18, 0] = np.arange(18, dtype=np.float64)
+labels = np.zeros(20, dtype=np.int64)
+labels[:18] = np.arange(18, dtype=np.int64)
+weights = np.full(18, 1.0 / 18.0, dtype=np.float64)
+with tempfile.TemporaryDirectory(prefix="ntl-r12-old-failure-") as temp:
+    run_dir = Path(temp)
+    state = RunState(root, run_dir, contract={"repro": "unmodified-copy"})
+    _fit_m_step(
+        run_dir=run_dir, state=state, fold=0, arm="R",
+        train_indices=np.arange(18, dtype=np.int64),
+        validation_indices=np.asarray([18, 19], dtype=np.int64),
+        features=features, labels=labels, weights=weights,
+    )
+PY
+
+STDOUT:
+STDERR / TRACEBACK:
+Traceback (most recent call last):
+  File "<string>", line 15, in <module>
+    _fit_m_step(
+    ~~~~~~~~~~~^
+        run_dir=run_dir, state=state, fold=0, arm="R",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        features=features, labels=labels, weights=weights,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<PROJECT_ROOT>/runs/NTL-R12/R1_engineering_copy/src/whatsllm/experiments/r12/run_r12.py", line 531, in _fit_m_step
+    safe_safetensors_write(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        tensor_path,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        zero_variance=fit.standardizer.zero_variance.astype(np.uint8),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: safe_safetensors_write() got an unexpected keyword argument 'B'
+EXIT_CODE: 1

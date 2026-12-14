@@ -98,6 +98,7 @@ def main() -> None:
     all_oof: dict[str, list[np.ndarray]] = {
         f"c{c:g}_{name}": [] for c in C_VALUES for name in feature_sets
     }
+    fold_ids_by_seed: dict[int, np.ndarray] = {}
 
     for c_value in C_VALUES:
         for seed in SPLIT_SEEDS:
@@ -124,6 +125,9 @@ def main() -> None:
 
             if np.any(fold_ids < 0):
                 raise AssertionError("some train rows did not receive an OOF prediction")
+            if seed in fold_ids_by_seed and not np.array_equal(fold_ids_by_seed[seed], fold_ids):
+                raise AssertionError(f"fold assignments differ across C values for seed={seed}")
+            fold_ids_by_seed[seed] = fold_ids.copy()
             for name, proba in oof.items():
                 if not np.isfinite(proba).all() or not np.allclose(proba.sum(axis=1), 1.0):
                     raise AssertionError(f"invalid probability output for C={c_value}, {name}")
@@ -151,6 +155,7 @@ def main() -> None:
         labels=np.asarray(labels, dtype="U64"),
         y=y,
         groups=np.asarray([str(group) for group in groups], dtype="U"),
+        fold_ids=np.stack([fold_ids_by_seed[seed] for seed in SPLIT_SEEDS]),
         **{name: np.stack(values) for name, values in all_oof.items()},
     )
 

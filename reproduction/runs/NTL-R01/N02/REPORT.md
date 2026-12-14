@@ -39,8 +39,12 @@ cell 33 核对 25 个 3-bit IQ3_XXS GGUF 分段：19 个 GLM-5.3 + 6 个 Flash�
 
 ## Full-path rehearsal v1（2026-12-06）
 
-已将私有 N02 full-path 候选 v1 推送至 `zhangjiaweii/ntl-r01-n02-fullpath-rehearsal-200`（Notebook SHA-256 `a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b`）。候选只在原 FAST_COMMIT 门控前插入固定的 200 行官方训练文本，不改模型权重、参数或预测逻辑；`NO_SCORE`。Kaggle 在 17:54 首次返回 `QUEUED`，18:02 转为 `RUNNING`。18:02 普通日志和 output 快照均为空，当前还没有阶段或完整输出证据。详细推送包、队列与验收门见 `local-assessment/fullpath-push-record.json` 和 `../FULLPATH_REHEARSAL_QUEUE.csv`。
+已将私有 N02 full-path 候选 v1 推送至 `zhangjiaweii/ntl-r01-n02-fullpath-rehearsal-200`（Notebook SHA-256 `a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b`）。候选只在原 FAST_COMMIT 门控前插入固定的 200 行官方训练文本，不改模型权重、参数或预测逻辑；`NO_SCORE`。Kaggle 在 17:54 首次返回 `QUEUED`、18:02 转为 `RUNNING`；运行中的空日志快照是历史状态。完整运行和本机验收结果更新如下。详细推送包与队列见 `local-assessment/fullpath-push-record.json` 和 `../FULLPATH_REHEARSAL_QUEUE.csv`。
 
-## 待取得的证据
+## Full-path rehearsal 结果（2026-12-06 19:09 CST）
 
-本次远端 v1 预览 artifact gate 为 PASS，组件 smoke 为 PASS_WITH_KNOWN_RISK，完整 N02 复现为 INCONCLUSIVE。Kaggle 输出核验脚本及 JSON 在 `local-assessment/validate_kaggle_output.py` 与 `kaggle-v1/output-validation.json`；原始日志、smoke 文件和提交表均在 `kaggle-v1/output/`。作者分数、公开历史分数与本地复现分数仍分别记录；正式竞赛提交仍未进行。
+Kaggle kernel 状态为 `COMPLETE`。已拉回执行日志、最终 Parquet、V1 timing/report/score bundles 与 Notebook 源码；回拉 Notebook 的全部 cell source 与本机候选逐单元一致。专用验收器 36 项全 PASS：最终输出为 200 行 `id,model`，ID 顺序严格等于 `train.sample(200, random_state=0)`，无空值、ID 唯一、标签属于官方类别；Stage1 日志报告无成员失败；V1 `applied` 并选中/融合 80 行，Flash 6 段和 GLM-5.3 19 段均处理完全部 80 行且无 shrink；Stage3 完成，最终文件契约通过。候选 SHA-256 与远端回拉源码一致，为 `a02a33aa51c8aa55ee8f881f1d3764f67435650c5125e2d9604d6ce53ac0925b`。
+
+Kaggle 日志墙钟 `3,899.7 s`（约 65 分钟），Stage1 S10 `2,399.2 s`，PB115/V1 `1,475.3 s`，其中 Flash `344.3 s`、GLM-5.3 `1,063.0 s`。这些数字可用于 200 行路径的设备/时间估算，但不能直接线性外推为隐藏集运行时或分数。输入是官方 train 文本，预拟合资产和 Stage3 也用到 train，所以本次为 `PASS / NO_SCORE`，没有计算任何训练标签分数。原三行 FAST_COMMIT 结果仍只证明预览分支，另存其验收报告。
+
+完整输出目录为 `kaggle-v1/rehearsal-fullpath-200/`，验收器和机器可读结果为 `local-assessment/validate_fullpath_rehearsal.py`、`local-assessment/fullpath-rehearsal-validation.json`。FAST_COMMIT 预览验收仍见 `local-assessment/validate_kaggle_output.py` 与 `kaggle-v1/output-validation.json`；正式竞赛提交仍未进行。

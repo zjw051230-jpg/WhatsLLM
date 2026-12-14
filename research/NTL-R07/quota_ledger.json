@@ -1,0 +1,158 @@
+{
+  "experiment": "NTL-R07",
+  "created_at_cst": "2026-12-10T17:01:00+08:00",
+  "incremental_paid_cloud_budget_usd": 0.0,
+  "incremental_paid_cloud_spent_usd": 0.0,
+  "historical_modal_state": {
+    "settled_2026_12_09_usd": 13.8605,
+    "estimated_total_real_spend_usd": 18.8244,
+    "active_containers": 0,
+    "active_apps": 0,
+    "active_volumes": 0,
+    "deleted_volume": "whatsllm-r06-cache",
+    "volume_status": "CLEANED_ZERO_VOLUMES_ZERO_CONTAINERS",
+    "cleanup_verified_at_cst": "2026-12-10T22:27:11+08:00"
+  },
+  "remote_l40_state_at_w1_start": {
+    "checked_at_cst": "2026-12-10T16:59:07+08:00",
+    "reachable": true,
+    "idle_gpus": [0, 1, 2, 3, 4, 6],
+    "occupied_gpus_do_not_touch": [5, 7],
+    "cached_models": [
+      "modernbert-base",
+      "modernbert-large",
+      "deberta-v3-large",
+      "qwen3-1.7b-base",
+      "qwen3-8b-base",
+      "qwen3-14b-base",
+      "smollm2-1.7b"
+    ]
+  },
+  "windows": [
+    {
+      "window_id": "W1",
+      "started_at_cst": "2026-12-10T17:01:00+08:00",
+      "oai_account": "oai_acct_2",
+      "oai_start_note": "5h window reset at 17:00:20 CST; pre-reset 55% 5h / 55% weekly; Codex upstream routing outage blocked tasks 16:30-17:25 CST",
+      "google_start": {"gemini_5h_pct": 92, "gemini_weekly_pct": 75},
+      "tasks": []
+    },
+    {
+      "window_id": "W2_L40_ACTIVE",
+      "started_at_cst": "2026-12-10T22:00:00+08:00",
+      "oai_account": "oai_acct_3",
+      "oai_start": {"five_hour_pct": 100, "weekly_pct": 50},
+      "oai_after_astra1": {"five_hour_pct": 64, "weekly_pct": 44, "checked_at_cst": "2026-12-10T22:19:16+08:00"},
+      "google_snapshot": {"gemini_5h_pct": 91, "gemini_weekly_pct": 68},
+      "policy_note": "User hard constraint 2026-12-10 22:16 CST: Astra reserved strictly for highest-level strategic judgment only (single Astra-1 call consumed ~36% 5h / ~6% weekly).",
+      "tasks": [
+        {
+          "task_id": "ntl-r07-astra1-l40",
+          "model": "gpt-6.2-astra",
+          "effort": "high",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26043-96ec-73a1-8125-289b45c2ac3d",
+          "elapsed_sec": 784,
+          "status": "OK",
+          "input_tokens": 1706353,
+          "cached_input_tokens": 1613184,
+          "output_tokens": 18364,
+          "reasoning_output_tokens": 1601,
+          "deliverable": "research/NTL-R07/ASTRA1_DESIGN_MEMO.md"
+        },
+        {
+          "task_id": "ntl-r07-luna-order0-replay",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26056-b5df-7ba1-bab5-3f6f60d581e7",
+          "elapsed_sec": 1217,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_replay.py + research/NTL-R07/astra0_c2_replay.json"
+        },
+        {
+          "task_id": "ntl-r07-luna-order1a-patch-cache",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26056-b7cb-75d1-9e88-41578cbdf301",
+          "elapsed_sec": 1319,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_patch_cache.py"
+        },
+        {
+          "task_id": "ntl-r07-luna-order1b-event-cache+fix1",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26057-7911-72b0-bda7-1710f7d2f24f",
+          "elapsed_sec": 2413,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_event_cache.py"
+        },
+        {
+          "task_id": "ntl-r07-luna-order2a-patch-metric",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a2606b-7a49-7610-b846-346726cb682a",
+          "elapsed_sec": 1718,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_patch_metric.py"
+        },
+        {
+          "task_id": "ntl-r07-luna-order2b-event-edges",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a2607a-196a-7cc1-b99a-0f71c235bf7c",
+          "elapsed_sec": 1498,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_event_edges.py"
+        },
+        {
+          "task_id": "ntl-r07-luna-order3-sibling-adapter+fix1",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26069-c8eb-7e72-8ece-00b46b286a6d",
+          "elapsed_sec": 2461,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_sibling_adapter.py"
+        },
+        {
+          "task_id": "ntl-r07-luna-order4-panel-eval",
+          "model": "gpt-6-luna",
+          "effort": "max",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a2608f-07c1-7e72-9aa1-0d6481ebdc4a",
+          "elapsed_sec": 1352,
+          "status": "OK",
+          "deliverable": "src/whatsllm/experiments/r07/astra_panel_eval.py"
+        },
+        {
+          "task_id": "ntl-r07-sol-prefit-v1+v2",
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "oai_account": "oai_acct_3",
+          "thread_id": "01a26086-bd0c-7de3-980e-f96281d22d07",
+          "elapsed_sec": 645,
+          "status": "PASS",
+          "deliverable": "Pre-fit audit catching SR HIGH 2 + LOW 5, then verifying fix PASS (16,200/16,200 bit-exact init, 2.33e-10 grad parity)"
+        }
+      ],
+      "oai_end_pre_final_sol": {
+        "checked_at_cst": "2026-12-11T00:29:52+08:00",
+        "oai_acct_3_five_hour_pct": 37,
+        "oai_acct_3_weekly_pct": 40,
+        "oai_acct_1_five_hour_pct": 100,
+        "oai_acct_1_weekly_pct": 68,
+        "oai_acct_2_five_hour_pct": 94,
+        "oai_acct_2_weekly_pct": 54,
+        "google_five_hour_pct": 62,
+        "google_weekly_pct": 61,
+        "extra_astra_calls_after_astra1": 0
+      }
+    }
+  ]
+}

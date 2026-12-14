@@ -1,0 +1,36 @@
+{
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "a400_path": "data/anyrouter/reslut/first400_all_models_merged.csv",
+  "a400_sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+  "total_prompts_in_csv": 400,
+  "unique_canonical_prompt_ids": 400,
+  "unique_exact_prompt_sha256": 400,
+  "complete_18_model_prompts": 0,
+  "total_complete_cells": 0,
+  "empty_cells_by_model": {
+    "claude-fable-5": 400,
+    "claude-opus-4-6": 400,
+    "claude-opus-4-8": 400,
+    "claude-opus-5": 393,
+    "claude-sonnet-5": 400,
+    "gemini-3.1-pro-preview": 21,
+    "gemini-3.6-flash": 22,
+    "gemini-3.7-flash": 3,
+    "gemini-3.8-flash": 2,
+    "gpt-5.6-sol": 1,
+    "gpt-5.6-terra": 1
+  },
+  "missing_models_needed_nonempty_rows": 400,
+  "exact_response_text_overlap_with_dev50": 0,
+  "exact_prompt_text_overlap_with_dev50": 0,
+  "duplicate_response_texts_within_a400": 0,
+  "blocks": {
+    "claude_5models": 400
+  },
+  "domains_count": 40,
+  "topics_count": 78,
+  "dev50_projection_matched_path": "data/curated/NTL-R06/r06_dev50_projection.parquet",
+  "dev50_rows": 900,
+  "dev50_prompts": 50
+}

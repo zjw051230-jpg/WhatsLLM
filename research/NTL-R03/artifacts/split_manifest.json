@@ -1,0 +1,50 @@
+{
+  "algorithm_version": "NTL-R03-SHA256-PROMPT-LOCKBOX-V1",
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "canonical_split_sha256": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+  "dev_fold_prompt_counts": {
+    "0": 24,
+    "1": 24,
+    "2": 24,
+    "3": 24,
+    "4": 24
+  },
+  "dev_fold_row_counts": {
+    "0": 432,
+    "1": 432,
+    "2": 432,
+    "3": 432,
+    "4": 431
+  },
+  "dev_prompts": 120,
+  "dev_rows": 2159,
+  "historical_exposure_disclosure": "All 150 prompts were observed in R01/R02. The 30-prompt partition is a prospective lockbox for R03 and later preregistered work, not an unseen independent test set.",
+  "input_path": "reproduction/data/official/train.csv",
+  "input_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "lockbox_all_18_classes_covered": true,
+  "lockbox_prompts": 30,
+  "lockbox_rows": 540,
+  "manifest_canonical_sha256": "35671200f6cbd71a466343a9312a8aef30b1506cc1db43404729f79a6e98c2d8",
+  "seed": "NTL-R03-PROSPECTIVE-LOCKBOX-V1",
+  "total_prompts": 150,
+  "total_rows": 2699
+}

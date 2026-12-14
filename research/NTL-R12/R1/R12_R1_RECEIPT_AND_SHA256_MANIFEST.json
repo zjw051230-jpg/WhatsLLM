@@ -1,0 +1,70 @@
+{
+  "experiment": "NTL-R12-R1",
+  "status": "WAITING_A400_ENGINEERING_AND_RECONCILIATION_COMPLETE",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "generated_utc": "2026-12-13T09:41:22Z",
+  "cloud_spend_usd": 0.0,
+  "gpu_hours_used": 0.0,
+  "real_training_executed": false,
+  "models_and_task_ids": {
+    "astra_split_diff": {
+      "task_id": "ntl-r12-r1-astra-split-diff",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "thread_id": "01a26e99-47c6-7990-b814-7871b66a14e3",
+      "status": "OK"
+    },
+    "luna_engineering": {
+      "task_id": "ntl-r12-r1-luna-engineering",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "thread_id": "01a26e99-5b5f-7d22-8505-6a2ac044c582",
+      "status": "OK"
+    }
+  },
+  "preserved_originals_verified": {
+    "WhatsLLM_NTL_R12_WAITING_A400_Stage_Bundle.zip": "b5c926d2a9dfdbf97ab1ad68a1a1544c481809eee18fe5a40169a8fed914dd44",
+    "scientific_config_sha256": "e697cb316efb4c540383a90deaf2c8a536266619abcb82d71c8c87aa049dc6e2",
+    "first400_all_models_merged.csv": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83"
+  },
+  "missing_or_unrun_items": [
+    "NTL-R12_Stage_Review_and_Fix.zip: UNKNOWN (absent on local disk/workspace; fixes implemented directly per Goal §2)",
+    "Real A400 main (10 D + 25 M) and source-check (10 D + 10 M): NOT_RUN (WAITING_A400; 0/400 complete prompts)",
+    "Real production source_folds seal and run-main / run-source-check approvals: NOT_ISSUED"
+  ],
+  "r1_deliverables_sha256": {
+    "research/NTL-R12/R1/ASTRA_R1_SPLIT_DIFF_REVIEW.md": {
+      "bytes": 3356,
+      "sha256": "39ffc577a5dde6a08221f6b3b6c11665a5bd6ae72b2251078d31026374831f18"
+    },
+    "research/NTL-R12/R1/D400_RECONCILIATION_REPORT.json": {
+      "bytes": 12556,
+      "sha256": "ad1ac278c3a7b194402889084c741a111a8b2bc3290550e754bf783278afb34d"
+    },
+    "research/NTL-R12/R1/D400_RECONCILIATION_SUMMARY.md": {
+      "bytes": 4129,
+      "sha256": "c9be5a07c45526c9bc64f250dc67cfd6bed6769e876aa115bfb5bcca7d6391e1"
+    },
+    "research/NTL-R12/R1/E1_ERRATA_AND_APPROVAL_AUDIT.md": {
+      "bytes": 3182,
+      "sha256": "398b0135c829f5a4f4557eaafc66d241c9215a0627dd4acb58a9ee193c62c1ef"
+    },
+    "research/NTL-R12/R1/OLD_FAILURE_REPRO.log": {
+      "bytes": 2051,
+      "sha256": "c7aecef6793469cc788ed85f712f6a53276be5ddb5379d277e603fc2bbc32936"
+    },
+    "research/NTL-R12/R1/SYNTHETIC_E2E_VERIFICATION.json": {
+      "bytes": 18251,
+      "sha256": "5e17f2b6320d2bfd3be92d62ed771226c93568f4f9b428379d4bd03dc144b81c"
+    },
+    "research/NTL-R12/R1/SYNTHETIC_E2E_VERIFICATION.log": {
+      "bytes": 10465,
+      "sha256": "752bfd73e27cccb77ef98cfaeb207a468d28336e5ed6d490383b5c633655f315"
+    },
+    "research/NTL-R12/R1/r12_r1_engineering.patch": {
+      "bytes": 124048,
+      "sha256": "38e06f9aabbdf41ee5b45613b7d9d4ce013ba972066c18b856a8847a4396b2c4"
+    }
+  }
+}

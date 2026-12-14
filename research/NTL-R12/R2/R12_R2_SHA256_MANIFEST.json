@@ -1,0 +1,207 @@
+{
+  "experiment": "NTL-R12-R2",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "separated_status": {
+    "engineering_verdict": "PASS",
+    "engineering_open_findings": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "engineering_findings_resolved_across_rounds": 12,
+    "data_readiness": "WAITING_A400",
+    "complete_18model_admitted_prompts": 0,
+    "production_permission": "NOT_AUTHORIZED",
+    "e1_status": "NO_GO",
+    "e2_status": "UNOPENED",
+    "historical_anchors_preserved": {
+      "p0": "r08_Row10_B8 (411 / LL 1.630415)",
+      "C9": "ref_C9 (406 / LL 1.698715)"
+    }
+  },
+  "attachment_zip_status": "UNKNOWN (absent on execution host; never applied; all R2 specs implemented independently)",
+  "r12_scientific_config_sha256": "e697cb316efb4c540383a90deaf2c8a536266619abcb82d71c8c87aa049dc6e2",
+  "resources_and_cost": {
+    "spend_usd": 0.0,
+    "gpu_hours": 0.0,
+    "remote_operations": 0,
+    "real_training_runs": 0,
+    "production_scoring_runs": 0,
+    "api_calls": 0,
+    "protected_datasets_opened": [],
+    "pickle_or_joblib_used": false
+  },
+  "test_count_progression": {
+    "r1_derived_baseline_raw_tests": 41,
+    "r2_round1_luna_raw_tests": 50,
+    "r2_round2_post_astra_raw_tests": 63,
+    "r2_round3_post_astra_raw_tests": 71,
+    "r2_final_pass_raw_tests": 73,
+    "r2_final_pass_passed": 73,
+    "receipt_immutable_across_unittest": true,
+    "portable_patch_dry_run_p1_passed": true
+  },
+  "astra_independent_verification_summary": {
+    "verdict": "PASS",
+    "reviewer_model": "gpt-6.3-astra",
+    "reviewer_effort": "high",
+    "fields_compared": 2018,
+    "max_abs_diff": 2.4424906541753444e-15,
+    "canonical_boundary": "1927 wins / 28 ties / 45 losses; 95% BA CI [0.0, 1.891667] pp; INCONCLUSIVE (synthetic regression only)",
+    "legacy_boundary_repro": "1952 wins / 17 ties / 31 losses; 95% BA CI [0.111111, 2.0] pp; false DEV_GAIN (reproduced & fixed)"
+  },
+  "codex_task_registry": [
+    {
+      "task_id": "ntl-r12-r2-luna-engineering",
+      "thread_id": "01a26f60-0429-7e52-9f2c-052ca7f31786",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "COMPLETED",
+      "elapsed_sec": 3559,
+      "outcome": "50/50 initial R2 implementation"
+    },
+    {
+      "task_id": "ntl-r12-r2-astra-independent",
+      "thread_id": "01a26f97-7540-76c0-910d-605894947418",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "status": "COMPLETED",
+      "elapsed_sec": 512,
+      "outcome": "Round 1 BLOCKED (2 HIGH / 6 MEDIUM / 3 LOW)"
+    },
+    {
+      "task_id": "ntl-r12-r2-luna-fix-astra",
+      "thread_id": "01a26f60-0429-7e52-9f2c-052ca7f31786",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "COMPLETED",
+      "elapsed_sec": 2857,
+      "outcome": "63/63 (fixed H1-H2/M1-M6/L1-L2; L3 fixed in D400)"
+    },
+    {
+      "task_id": "ntl-r12-r2-astra-reverify",
+      "thread_id": "01a26fcd-429b-7570-ab91-638def5ee885",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "status": "COMPLETED",
+      "elapsed_sec": 636,
+      "outcome": "Round 2 BLOCKED (1 HIGH / 3 MEDIUM / 0 LOW: H2/M2/M6/M7)"
+    },
+    {
+      "task_id": "ntl-r12-r2-luna-fix-4",
+      "thread_id": "01a26f60-0429-7e52-9f2c-052ca7f31786",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "COMPLETED",
+      "elapsed_sec": 1636,
+      "outcome": "71/71 (closed H2/M2/M6/M7)"
+    },
+    {
+      "task_id": "ntl-r12-r2-astra-final",
+      "thread_id": "01a26ff0-dab0-7372-8d9c-4ac24f415619",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "status": "COMPLETED",
+      "elapsed_sec": 578,
+      "outcome": "Round 3 BLOCKED (0 HIGH / 1 MEDIUM / 0 LOW: M2 symlink+..)"
+    },
+    {
+      "task_id": "ntl-r12-r2-luna-fix-m2-symlink",
+      "thread_id": "01a26f60-0429-7e52-9f2c-052ca7f31786",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "COMPLETED",
+      "elapsed_sec": 607,
+      "outcome": "73/73 (closed M2 symlink+.. canonicalization)"
+    },
+    {
+      "task_id": "ntl-r12-r2-astra-r4-signoff",
+      "thread_id": "01a27003-aa99-7821-8576-004291094ea9",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "status": "FAILED",
+      "elapsed_sec": 157,
+      "outcome": "False-positive platform content filter on prompt wording; re-dispatched cleanly"
+    },
+    {
+      "task_id": "ntl-r12-r2-astra-r4-verify",
+      "thread_id": "01a27006-93a6-7613-be3a-a930ff214203",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "status": "COMPLETED",
+      "elapsed_sec": 436,
+      "outcome": "Round 4 PASS (0 HIGH / 0 MEDIUM / 0 LOW, 73/73, 2,018 fields)"
+    }
+  ],
+  "known_uncovered_items": [
+    "No real A400 data, real DeBERTa training/inference, real-label performance, or empirical gain was tested (all 20 D dispatches stubbed; 33 of 35 M dispatches stubbed; 2 real CPU FP64 FISTA 1,000-step fits at 7,920x363 and 6,480x363 ran on synthetic matrices only, which cannot establish real-data convergence).",
+    "No multi-host shared-storage lock verification was executed (production requires a single scoring authority process or verified shared storage with equivalent atomic/exclusive lock semantics).",
+    "A400 remains 0/400 complete admitted prompts: per-cell route_provider, upstream model version, finish_reason/truncation, formal R12 channel/ToS sign-off, and controlled prompt-vs-prompt exclusion against train.csv/Holdout/Lockbox/P1-P2 remain UNKNOWN.",
+    "R2 attachment ZIP was absent on execution host (UNKNOWN) and never applied."
+  ],
+  "preserved_baselines": {
+    "r1_audit_zip": {
+      "path": "research/deliverables/WhatsLLM_NTL_R12_R1_Audit_and_Fix_Bundle.zip",
+      "expected_sha256": "11633ee1df47cb6bb0579facaa830506bad506b6eda8895aadff0ed82bc7c0db",
+      "sha256": "11633ee1df47cb6bb0579facaa830506bad506b6eda8895aadff0ed82bc7c0db",
+      "bytes": 44531,
+      "matches_expected": true
+    },
+    "r1_patch": {
+      "path": "research/NTL-R12/R1/r12_r1_engineering.patch",
+      "expected_sha256": "38e06f9aabbdf41ee5b45613b7d9d4ce013ba972066c18b856a8847a4396b2c4",
+      "sha256": "38e06f9aabbdf41ee5b45613b7d9d4ce013ba972066c18b856a8847a4396b2c4",
+      "bytes": 124048,
+      "matches_expected": true
+    },
+    "r12_registry": {
+      "path": "research/NTL-R12/EXPERIMENT_REGISTRY.json",
+      "expected_sha256": "8887aa4fe68a110f15cf6eb7c112a611532c4fe7009ae450929f41ccf734bbae",
+      "sha256": "8887aa4fe68a110f15cf6eb7c112a611532c4fe7009ae450929f41ccf734bbae",
+      "bytes": 28659,
+      "matches_expected": true
+    },
+    "a400_wide_csv": {
+      "path": "data/anyrouter/reslut/first400_all_models_merged.csv",
+      "expected_sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+      "sha256": "3d15b4f28667e7ad693cc2c6e63b5dfd42de9ba2755f065f49cb52a38fdf9c83",
+      "bytes": 3911701,
+      "matches_expected": true
+    }
+  },
+  "r2_deliverables": {
+    "research/NTL-R12/R2/D400_R2_INTERSECTIONS.json": {
+      "bytes": 19987,
+      "sha256": "fbec7048231d193c654ab40b6c0f94280087a748f9798f7c5eb30d55f54443c2"
+    },
+    "research/NTL-R12/R2/D400_R2_PROVENANCE.md": {
+      "bytes": 16351,
+      "sha256": "f34bfed3432a72a41fd8da14879a8cc203965a89b6166e8f5c72656efec15be0"
+    },
+    "research/NTL-R12/R2/D400_R2_GAPS_BY_MODEL.csv": {
+      "bytes": 1807,
+      "sha256": "351b3a766fcae641d8673f078273b3d59c32c64b927c7e0f61cdcd95b2115b17"
+    },
+    "research/NTL-R12/R2/R2_ENGINEERING_REVIEW.md": {
+      "bytes": 12691,
+      "sha256": "af9889fc9cdd57b2947d1067afc6b2d1ebfaab96fcb743ff367bc491f0b49785"
+    },
+    "research/NTL-R12/R2/R2_SYNTHETIC_TESTS.json": {
+      "bytes": 26562,
+      "sha256": "70b72c5e51560e29d0e39b78b96ca8c0f8a8d6b9bdd48721c53f31c66f6554e5"
+    },
+    "research/NTL-R12/R2/r12_r2_minimal_portable.patch": {
+      "bytes": 311374,
+      "sha256": "365b68a4f24e0dc07a6b6c6e1d9dce07a66e0465805ed3566d3630b688907eb3"
+    },
+    "research/NTL-R12/R2/ASTRA_R2_INDEPENDENT_REVIEW.md": {
+      "bytes": 9552,
+      "sha256": "892537a51624bd21493cb01add0daf73878665a6c90ced224db6fac66de4f8c8"
+    },
+    "research/NTL-R12/R2/ASTRA_R2_INDEPENDENT_DIFF.json": {
+      "bytes": 516341,
+      "sha256": "397f1273949bbf5bbe9c7cd23fcd6bf057fde77e018a3beecd7e5b69c5ec0379"
+    }
+  }
+}

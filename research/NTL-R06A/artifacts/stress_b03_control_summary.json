@@ -1,0 +1,188 @@
+{
+  "aggregate_by_flagged_row_weight": {
+    "0.5": {
+      "mean_delta_balanced_accuracy_noisy_minus_clean": 0.006296296296296282,
+      "mean_delta_log_loss_noisy_minus_clean": -0.0032950492916394105,
+      "n_seeds": 3,
+      "sd_seed_delta_balanced_accuracy": 0.004625924443258049,
+      "sd_seed_delta_log_loss": 0.003050962292771842
+    },
+    "1.0": {
+      "mean_delta_balanced_accuracy_noisy_minus_clean": 0.005925925925925946,
+      "mean_delta_log_loss_noisy_minus_clean": -0.004933552948042467,
+      "n_seeds": 3,
+      "sd_seed_delta_balanced_accuracy": 0.003902093982538103,
+      "sd_seed_delta_log_loss": 0.006180486073439362
+    }
+  },
+  "classifier": {
+    "C": 1.5,
+    "class_weight": "balanced",
+    "loss_weights": "R06 2:1 official:P1+P2 class mass; flagged-row multiplier applied within P1+P2 class",
+    "max_iter": 1000
+  },
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "control": "B03_combined_sparse_xrtok_lr",
+  "eligible_external_rows": 2821,
+  "excluded_singletons": {
+    "kimi-k3": 206,
+    "qwen3.8-max": 206
+  },
+  "feature_transform": "one fold-local fit_transform reused for paired 0%-vs-20% sibling arms",
+  "flagged_row_weights": [
+    1.0,
+    0.5
+  ],
+  "flip_rates": [
+    0.0,
+    0.2
+  ],
+  "format": "r06a_stress_b03_control_v1",
+  "mechanism": "sibling",
+  "per_seed_weight_results": [
+    {
+      "clean_balanced_accuracy_18": 0.29888888888888887,
+      "clean_macro_f1_18": 0.2886040362817063,
+      "clean_multi_class_log_loss": 2.158217672790702,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.010000000000000064,
+      "delta_log_loss_noisy_minus_clean": 0.0003850210487663652,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 1.0,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.30888888888888894,
+      "noisy_macro_f1_18": 0.2983928723242959,
+      "noisy_multi_class_log_loss": 2.1586026938394682,
+      "seed": 601
+    },
+    {
+      "clean_balanced_accuracy_18": 0.30111111111111116,
+      "clean_macro_f1_18": 0.29023747599959127,
+      "clean_multi_class_log_loss": 2.1619945925406805,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.009999999999999953,
+      "delta_log_loss_noisy_minus_clean": -0.0006874949291386656,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 0.5,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.3111111111111111,
+      "noisy_macro_f1_18": 0.30041949814379393,
+      "noisy_multi_class_log_loss": 2.161307097611542,
+      "seed": 601
+    },
+    {
+      "clean_balanced_accuracy_18": 0.29888888888888887,
+      "clean_macro_f1_18": 0.2886040362817063,
+      "clean_multi_class_log_loss": 2.158217672790702,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.002222222222222181,
+      "delta_log_loss_noisy_minus_clean": -0.011713881815238025,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 1.0,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.30111111111111105,
+      "noisy_macro_f1_18": 0.29003729627799807,
+      "noisy_multi_class_log_loss": 2.146503790975464,
+      "seed": 602
+    },
+    {
+      "clean_balanced_accuracy_18": 0.3022222222222222,
+      "clean_macro_f1_18": 0.29157390960681895,
+      "clean_multi_class_log_loss": 2.1577273864411897,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.0011111111111111183,
+      "delta_log_loss_noisy_minus_clean": -0.006650378591864126,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 0.5,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.30333333333333334,
+      "noisy_macro_f1_18": 0.2904536332747252,
+      "noisy_multi_class_log_loss": 2.1510770078493255,
+      "seed": 602
+    },
+    {
+      "clean_balanced_accuracy_18": 0.29888888888888887,
+      "clean_macro_f1_18": 0.2886040362817063,
+      "clean_multi_class_log_loss": 2.158217672790702,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.005555555555555591,
+      "delta_log_loss_noisy_minus_clean": -0.003471798077655741,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 1.0,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.30444444444444446,
+      "noisy_macro_f1_18": 0.2950956225831949,
+      "noisy_multi_class_log_loss": 2.154745874713046,
+      "seed": 603
+    },
+    {
+      "clean_balanced_accuracy_18": 0.30111111111111116,
+      "clean_macro_f1_18": 0.29066045849261346,
+      "clean_multi_class_log_loss": 2.1621851696999586,
+      "delta_balanced_accuracy_noisy_minus_clean": 0.007777777777777772,
+      "delta_log_loss_noisy_minus_clean": -0.0025472743539154408,
+      "eligible_external_rows": 2821,
+      "excluded_singletons": {
+        "kimi-k3": 206,
+        "qwen3.8-max": 206
+      },
+      "flagged_row_weight": 0.5,
+      "flagged_rows": 1136,
+      "flip_rate_0": 0.0,
+      "flip_rate_20": 0.2,
+      "flipped_rows": 551,
+      "mechanism": "sibling",
+      "noisy_balanced_accuracy_18": 0.30888888888888894,
+      "noisy_macro_f1_18": 0.29939028537553236,
+      "noisy_multi_class_log_loss": 2.159637895346043,
+      "seed": 603
+    }
+  ],
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "seeds": [
+    601,
+    602,
+    603
+  ],
+  "singleton_labels_excluded": [
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "training_scope": "LOCAL_RESEARCH_ONLY"
+}

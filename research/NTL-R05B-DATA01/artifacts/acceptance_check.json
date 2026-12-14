@@ -1,0 +1,77 @@
+{
+  "anyrouter_requests_executed": 0,
+  "api_calls_executed": 0,
+  "goal": "NTL-R05B-DATA01",
+  "kaggle_submissions": 0,
+  "lockbox_openings": 0,
+  "lockbox_status": "SEALED",
+  "ntl_18model_responses_admitted_to_training": 0,
+  "open_blockers": 0,
+  "protected_hashes": {
+    "canonical_split_sha256": {
+      "actual": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+      "expected": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+      "match": true
+    },
+    "downloads/name-that-llm-recommended-resources/github/rohanexploit-kaggle-name-that-llm-top20/data/ref_dataset/passages_clean.csv": {
+      "actual": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+      "expected": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+      "match": true
+    },
+    "reproduction/data/n02-fast-smoke/ntl-18-model-corpus/ntl_18model_passages.parquet": {
+      "actual": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286",
+      "expected": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286",
+      "match": true
+    },
+    "reproduction/data/official/train.csv": {
+      "actual": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+      "expected": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+      "match": true
+    },
+    "research/NTL-R02/NTL-R02_reports_2026-12-07.zip": {
+      "actual": "54ea70de8840cebf149b5a6a73a2b66871f6f27c487838b2da937ca2c6e6552b",
+      "expected": "54ea70de8840cebf149b5a6a73a2b66871f6f27c487838b2da937ca2c6e6552b",
+      "match": true
+    },
+    "research/NTL-R03/NTL-R03_reports_2026-12-07.zip": {
+      "actual": "f1250a1bca99cf207c28fcb3ed801f3c6d040cda427ddabbae41981d0f9f8301",
+      "expected": "f1250a1bca99cf207c28fcb3ed801f3c6d040cda427ddabbae41981d0f9f8301",
+      "match": true
+    },
+    "research/NTL-R03/artifacts/public_data_admission_manifest.json": {
+      "actual": "8e8b23d61d028c934cadc633cad96bca7e59e3bce9e8eceed4e823eca5d64617",
+      "expected": "8e8b23d61d028c934cadc633cad96bca7e59e3bce9e8eceed4e823eca5d64617",
+      "match": true
+    },
+    "research/NTL-R04/NTL-R04_reports_2026-12-08.zip": {
+      "actual": "583209de46044fd816679c0a0777f438197084433c18abde9dc67b12691741d4",
+      "expected": "583209de46044fd816679c0a0777f438197084433c18abde9dc67b12691741d4",
+      "match": true
+    },
+    "research/NTL-R04/protocol_config.json": {
+      "actual": "1f0dd38238a34f75fbaed582d95e5a3ec3408665971eaecd05e29bfdf4cea63d",
+      "expected": "1f0dd38238a34f75fbaed582d95e5a3ec3408665971eaecd05e29bfdf4cea63d",
+      "match": true
+    },
+    "research/NTL-R05A/NTL-R05A_reports_2026-12-08.zip": {
+      "actual": "772d2586da6648c5cf3f6ff75ed94fd7f430d5580cb606a710aa1831f862795a",
+      "expected": "772d2586da6648c5cf3f6ff75ed94fd7f430d5580cb606a710aa1831f862795a",
+      "match": true
+    },
+    "research/NTL-R05A/protocol_config.json": {
+      "actual": "4215ef2fcdaffdf8c695fb71515967d1f3ede9568065c7d8b61a044dd39a4f7c",
+      "expected": "4215ef2fcdaffdf8c695fb71515967d1f3ede9568065c7d8b61a044dd39a4f7c",
+      "match": true
+    }
+  },
+  "r03_admitted_source_units": 0,
+  "real_external_d1_rows_fitted": 0,
+  "remote_gpu_runs_executed": 0,
+  "shared_anti_codex_clean": true,
+  "sol_final_verdict": "PASS",
+  "spend_usd": 0.0,
+  "top_level_status": "R05B_DATA01_PARTIAL_READY_FOR_CONTROLLER_REVIEW",
+  "track_a_status": "ADMISSION_PENDING",
+  "track_b_status": "PROMPT_INVENTORY_READY",
+  "unit_tests_passed": 96
+}

@@ -1,0 +1,12 @@
+{
+  "volume": "whatsllm-r06-cache",
+  "total_remote_files_under_runs": 494,
+  "newly_pulled_small_files": 93,
+  "skipped_large_or_checkpoint_files_count": 25,
+  "skipped_large_or_checkpoint_total_gb": 29.368,
+  "local_manifests_checked": 245,
+  "sha256_verified_ok": 389,
+  "missing_non_skipped": [],
+  "mismatch_non_skipped": [],
+  "audit_status": "PASS"
+}

@@ -1,0 +1,14 @@
+{
+  "clearance": "NOT_SUBMISSION_CLEARED",
+  "files": {
+    "research/NTL-R11A/EXPERIMENT_REGISTRY.json": "e1a47f82a101afb3f3c7fb8c3c0159a7e74092690ad497ecc17a7fc0bfbba81e",
+    "research/NTL-R11A/FREEZE.json": "4fa83cac223ec43541e0a050a0fb534c307c599e5ec46471a1bfa7d2634ca1ce",
+    "research/NTL-R11A/depth/DESIGN.md": "9d4653b5c8cdd7caf13aca38c02850fceef469a98b156f4932ccf700d42a0893",
+    "src/whatsllm/experiments/r11a/depth.py": "992726da880ba7d937512d430fbabff147f2467202c250768598a9bfaa90600f",
+    "src/whatsllm/experiments/r11a/moments.py": "1074c8152810995d59a486aefd6f02650efad018e5b50f8468e93ba1562dba9b",
+    "tests/test_r11a_deep_oracle.py": "47bd17f6230653093410f5eb3658ee84cacd076e3f4184c5f861488fe34bffd2",
+    "tests/test_r11a_depth.py": "403983df6b942012d74e4e156f92e6aadaf95fbf6bc01326d2ca150b160b06bd"
+  },
+  "scope": "LOCAL_RESEARCH_ONLY",
+  "stage": "supplementary mathematical checks after original research, before numerical run"
+}

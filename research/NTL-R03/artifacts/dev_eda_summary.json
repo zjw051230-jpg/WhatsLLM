@@ -1,0 +1,336 @@
+{
+  "canonical_class_count": 18,
+  "dev_prompts": 120,
+  "dev_rows": 2159,
+  "per_class_row_counts": {
+    "claude-fable-5": 119,
+    "claude-opus-4-6": 120,
+    "claude-opus-4-8": 120,
+    "claude-opus-5": 120,
+    "claude-sonnet-5": 120,
+    "gemini-3.1-pro-preview": 120,
+    "gemini-3.6-flash": 120,
+    "gemini-3.7-flash": 120,
+    "gemini-3.8-flash": 120,
+    "glm-5.3": 120,
+    "glm-5.3-flash": 120,
+    "gpt-5.5": 120,
+    "gpt-5.6-luna": 120,
+    "gpt-5.6-sol": 120,
+    "gpt-5.6-terra": 120,
+    "gpt-6-astra": 120,
+    "kimi-k3": 120,
+    "qwen3.8-max": 120
+  },
+  "per_family_row_counts": {
+    "anthropic": 599,
+    "google": 480,
+    "moonshot": 120,
+    "openai": 600,
+    "qwen": 120,
+    "zai": 240
+  },
+  "scope": "Dev partition only; Lockbox rows and labels are not summarized.",
+  "stylometric_rates": {
+    "closing_punctuation_categories": {
+      "alphanumeric": 2,
+      "other_symbol": 4,
+      "punctuation": 2153
+    },
+    "lexical_diversity": {
+      "definition": "Per-row unique-token/token and singleton-type/unique-type ratios, averaged over rows.",
+      "hapax_ratio": 0.8853871215144647,
+      "type_token_ratio": 0.8222378904329539
+    },
+    "opening_punctuation_categories": {
+      "alphanumeric": 2159
+    },
+    "punctuation_rates": {
+      "colons": {
+        "occurrences_per_1000_chars": 0.8867788100792644,
+        "row_share_with_any": 0.5113478462251042
+      },
+      "curly_quotes": {
+        "occurrences_per_1000_chars": 0.5488106621819224,
+        "row_share_with_any": 0.2301991662806855
+      },
+      "em_dash": {
+        "occurrences_per_1000_chars": 0.9171649371379245,
+        "row_share_with_any": 0.39509031959240387
+      },
+      "en_dash": {
+        "occurrences_per_1000_chars": 0.0055811253781212445,
+        "row_share_with_any": 0.002779064381658175
+      },
+      "exclamation_marks": {
+        "occurrences_per_1000_chars": 0.003100625210067358,
+        "row_share_with_any": 0.0013895321908290875
+      },
+      "newlines": {
+        "occurrences_per_1000_chars": 0.0,
+        "row_share_with_any": 0.0
+      },
+      "question_marks": {
+        "occurrences_per_1000_chars": 0.044649003024969956,
+        "row_share_with_any": 0.030106530801296896
+      },
+      "semicolons": {
+        "occurrences_per_1000_chars": 0.6554721694082394,
+        "row_share_with_any": 0.38073182028717
+      },
+      "spaced_em_dash": {
+        "occurrences_per_1000_chars": 0.07565525512564353,
+        "row_share_with_any": 0.030569708198239925
+      },
+      "straight_quotes": {
+        "occurrences_per_1000_chars": 0.8737561841969815,
+        "row_share_with_any": 0.3251505326540065
+      }
+    },
+    "top_first_words": [
+      {
+        "count": 244,
+        "word": "the"
+      },
+      {
+        "count": 127,
+        "word": "in"
+      },
+      {
+        "count": 92,
+        "word": "when"
+      },
+      {
+        "count": 82,
+        "word": "at"
+      },
+      {
+        "count": 79,
+        "word": "imagine"
+      },
+      {
+        "count": 68,
+        "word": "deep"
+      },
+      {
+        "count": 64,
+        "word": "beneath"
+      },
+      {
+        "count": 47,
+        "word": "on"
+      },
+      {
+        "count": 47,
+        "word": "for"
+      },
+      {
+        "count": 45,
+        "word": "a"
+      },
+      {
+        "count": 36,
+        "word": "across"
+      },
+      {
+        "count": 32,
+        "word": "before"
+      },
+      {
+        "count": 30,
+        "word": "to"
+      },
+      {
+        "count": 29,
+        "word": "as"
+      },
+      {
+        "count": 29,
+        "word": "dark"
+      },
+      {
+        "count": 25,
+        "word": "we"
+      },
+      {
+        "count": 21,
+        "word": "if"
+      },
+      {
+        "count": 20,
+        "word": "far"
+      },
+      {
+        "count": 20,
+        "word": "under"
+      },
+      {
+        "count": 18,
+        "word": "terraforming"
+      }
+    ],
+    "top_function_word_rates": [
+      {
+        "token_count": 12785,
+        "tokens_per_1000_tokens": 51.868650806530134,
+        "word": "the"
+      },
+      {
+        "token_count": 7493,
+        "tokens_per_1000_tokens": 30.39904579533284,
+        "word": "a"
+      },
+      {
+        "token_count": 6303,
+        "tokens_per_1000_tokens": 25.57122456265619,
+        "word": "and"
+      },
+      {
+        "token_count": 6007,
+        "tokens_per_1000_tokens": 24.370354743435787,
+        "word": "of"
+      },
+      {
+        "token_count": 3488,
+        "tokens_per_1000_tokens": 14.150790302164811,
+        "word": "to"
+      },
+      {
+        "token_count": 2961,
+        "tokens_per_1000_tokens": 12.012755184836584,
+        "word": "in"
+      },
+      {
+        "token_count": 2869,
+        "tokens_per_1000_tokens": 11.639511862646458,
+        "word": "that"
+      },
+      {
+        "token_count": 2338,
+        "tokens_per_1000_tokens": 9.485248774788225,
+        "word": "is"
+      },
+      {
+        "token_count": 1969,
+        "tokens_per_1000_tokens": 7.988218493395215,
+        "word": "it"
+      },
+      {
+        "token_count": 1969,
+        "tokens_per_1000_tokens": 7.988218493395215,
+        "word": "into"
+      },
+      {
+        "token_count": 1438,
+        "tokens_per_1000_tokens": 5.833955405536983,
+        "word": "its"
+      },
+      {
+        "token_count": 1433,
+        "tokens_per_1000_tokens": 5.813670442374477,
+        "word": "as"
+      },
+      {
+        "token_count": 1416,
+        "tokens_per_1000_tokens": 5.744701567621953,
+        "word": "not"
+      },
+      {
+        "token_count": 1342,
+        "tokens_per_1000_tokens": 5.444484112816851,
+        "word": "an"
+      },
+      {
+        "token_count": 1270,
+        "tokens_per_1000_tokens": 5.152380643276752,
+        "word": "from"
+      },
+      {
+        "token_count": 1235,
+        "tokens_per_1000_tokens": 5.010385901139204,
+        "word": "by"
+      },
+      {
+        "token_count": 1210,
+        "tokens_per_1000_tokens": 4.908961085326669,
+        "word": "with"
+      },
+      {
+        "token_count": 1146,
+        "tokens_per_1000_tokens": 4.649313556846581,
+        "word": "this"
+      },
+      {
+        "token_count": 1131,
+        "tokens_per_1000_tokens": 4.588458667359061,
+        "word": "but"
+      },
+      {
+        "token_count": 973,
+        "tokens_per_1000_tokens": 3.947453831423842,
+        "word": "for"
+      }
+    ]
+  },
+  "text_distributions": {
+    "chars": {
+      "max": 1900.0,
+      "mean": 746.909680407596,
+      "median": 661.0,
+      "min": 230.0,
+      "p10": 330.0,
+      "p90": 1316.0
+    },
+    "sentences": {
+      "max": 14.0,
+      "mean": 4.833256137100509,
+      "median": 5.0,
+      "min": 1.0,
+      "p10": 2.0,
+      "p90": 8.0
+    },
+    "words": {
+      "max": 274.0,
+      "mean": 113.53728578045391,
+      "median": 99.0,
+      "min": 37.0,
+      "p10": 48.0,
+      "p90": 203.0
+    }
+  },
+  "variance_decomposition": {
+    "punctuation_density": {
+      "n_model_groups": 18,
+      "n_prompt_groups": 120,
+      "within_model_across_prompts_std_mean": 0.0026489766500415717,
+      "within_model_across_prompts_std_median": 0.002829267163339256,
+      "within_prompt_across_models_std_mean": 0.0027999897913147174,
+      "within_prompt_across_models_std_median": 0.002614825985513943
+    },
+    "sentence_length": {
+      "n_model_groups": 18,
+      "n_prompt_groups": 120,
+      "within_model_across_prompts_std_mean": 10.258413003805728,
+      "within_model_across_prompts_std_median": 10.04591665754139,
+      "within_prompt_across_models_std_mean": 5.563875888475049,
+      "within_prompt_across_models_std_median": 4.89981069798765
+    },
+    "ttr": {
+      "n_model_groups": 18,
+      "n_prompt_groups": 120,
+      "within_model_across_prompts_std_mean": 0.08142098004409021,
+      "within_model_across_prompts_std_median": 0.08281927722570291,
+      "within_prompt_across_models_std_mean": 0.0754398035971942,
+      "within_prompt_across_models_std_median": 0.07500733447749727
+    },
+    "words": {
+      "n_model_groups": 18,
+      "n_prompt_groups": 120,
+      "within_model_across_prompts_std_mean": 57.81376814401983,
+      "within_model_across_prompts_std_median": 57.734473113197595,
+      "within_prompt_across_models_std_mean": 57.60097367327657,
+      "within_prompt_across_models_std_median": 58.70003317245651
+    }
+  },
+  "variance_note": "These are descriptive within-sample spreads. They do not identify causes; correlation is not causation."
+}

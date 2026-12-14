@@ -1,0 +1,91 @@
+{
+  "ast_safety": {
+    "files_checked": 10,
+    "prohibited_calls": 0
+  },
+  "bailian_real_40_batch_audit": {
+    "expected_rows": 400,
+    "format_conversion_is_not_full_admission": true,
+    "provenance_linked_rows": 400,
+    "provenance_tier": "native_bailian_exact_batch",
+    "quarantined_rows": 0,
+    "receipt_evidence_sha256": "1d025a4aa8df7ee2b70a1ebce305430233e5e9e3b01efa0e37a7dd4fe7e5e276",
+    "status": "PASS"
+  },
+  "bootstrap_zero_boundary_verified": {
+    "counterexample_prompt_net_hits": {
+      "15": 2,
+      "17": 1,
+      "24": 2,
+      "26": -1,
+      "28": 2,
+      "30": 1,
+      "48": 3,
+      "49": -1
+    },
+    "delta_ba_ci95_lower": 0.0,
+    "delta_hits_ci95_lower": 0.0,
+    "draw_losses": 137,
+    "draw_matrix_sha256_le_i8_C": "6c6e6736e16b5568c896665fbb4fcb8e690e6172462069c66ed44745339dfb15",
+    "draw_ties": 115,
+    "draw_wins": 9748,
+    "h1_zero_boundary_status": "STOP",
+    "h2_zero_boundary_status": "STOP",
+    "seed": 20261207
+  },
+  "independent_final_review": {
+    "open_findings": {
+      "HIGH": 0,
+      "LOW": 0,
+      "MEDIUM": 0
+    },
+    "re_review_required": false,
+    "reviewer": "GPT-6.2 Sol (fresh ephemeral read-only)",
+    "task_id": "ntl-d400-s3-sol-r4-approve-v2",
+    "verdict": "PASS"
+  },
+  "patch_dry_run": {
+    "changed_files": 12,
+    "patch_sha256": "ed7ba1d12f24d6a739dcac231a1e7ab2ad8e510aa160f897fcd4957d6749ce8a",
+    "status": "PASS"
+  },
+  "route2_production_hardening_verified": {
+    "atomic_no_replace_seal_publication": true,
+    "canonical_absolute_budget_and_scoring_ledgers": true,
+    "cuda_preflight_rejects_missing_or_unverified_runtime_uuid": true,
+    "cuda_uuid_process_visible_ordinal_mapping_and_compute_app_check": true,
+    "five_fold_outer_label_perturbation_invariance_max_abs_diff": 0.0,
+    "independent_pure_numpy_replay_and_fault_injection_verified": true,
+    "preflight_before_dataset_read": true,
+    "production_scoring_rejects_legacy_projection_without_opaque_ids": true,
+    "r06_parquet_and_2699_split_csv_schema_supported": true,
+    "section_4_3_cohort_rates_and_unavailable_zero_denominators": true,
+    "two_stage_controller_trust_anchor": true,
+    "use_safetensors_required": true
+  },
+  "route2_scientific_config_sha256": "a4945f12d53d1e81a2fe66f2eb97c1e75df0ae56a93d3d0b3c3add301ee2ab30",
+  "safety": {
+    "gpu_hours_used": 0.0,
+    "new_paid_spend_usd": 0.0,
+    "real_dev50_used": false,
+    "real_scoring_executed": false,
+    "real_training_executed": false,
+    "status_labels": [
+      "LOCAL_RESEARCH_ONLY",
+      "NOT_SUBMISSION_CLEARED"
+    ],
+    "train_csv_or_holdout_or_lockbox_accessed": false
+  },
+  "schema": "NTL-D400-S3-backend-verification-v1",
+  "status": "PASS_SYNTHETIC_AND_READONLY_RECEIPT_ONLY",
+  "unittest_summary": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 97,
+    "tail": [
+      "Ran 97 tests in 35.086s",
+      "",
+      "OK"
+    ]
+  }
+}

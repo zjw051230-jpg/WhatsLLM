@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "CHECK_PLAN.md": "77383b6213819456a18147fe375e75967c9d772feece0dc853d398b8b41b6f11",
+    "checks.py": "4a436c27552947849d195252365e5cf201cd14bbc7967e9f6092f3ac7600f55e"
+  },
+  "scope": "local numerical subprocess only",
+  "start": "2026-12-13T06:26:15.331615+08:00",
+  "end": "2026-12-13T06:26:15.409963+08:00",
+  "elapsed_seconds": 0.07816320799975074,
+  "python": "3.13.12",
+  "threads_requested": 1,
+  "training_jobs": 0,
+  "real_rows_read": 0,
+  "gpu_seconds": 0,
+  "added_cost": 0,
+  "remote_execution": 0,
+  "model_downloads": 0
+}

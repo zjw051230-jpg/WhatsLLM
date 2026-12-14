@@ -1,0 +1,2438 @@
+diff -ruN original/src/whatsllm/__init__.py engineering_copy/src/whatsllm/__init__.py
+--- original/src/whatsllm/__init__.py	2026-12-07 04:16:37
++++ engineering_copy/src/whatsllm/__init__.py	2026-12-13 16:57:15
+@@ -1,5 +1,5 @@
+-"""Leakage-aware validation tools for the WhatsLLM R03 workstream."""
+-
++"""Isolated R12 package shim; resolve shared schema from the workspace."""
++from pathlib import Path
++__path__.append(str(Path(__file__).resolve().parents[5] / "src" / "whatsllm"))
+ from .schema import CANONICAL_LABELS, LABEL_TO_FAMILY
+-
+ __all__ = ["CANONICAL_LABELS", "LABEL_TO_FAMILY"]
+diff -ruN original/src/whatsllm/experiments/__init__.py engineering_copy/src/whatsllm/experiments/__init__.py
+--- original/src/whatsllm/experiments/__init__.py	2026-12-08 04:42:00
++++ engineering_copy/src/whatsllm/experiments/__init__.py	2026-12-13 16:57:15
+@@ -1 +1 @@
+-"""Research experiment implementations."""
++"""Isolated R12 experiment package shim."""
+diff -ruN original/src/whatsllm/experiments/r12/contracts.py engineering_copy/src/whatsllm/experiments/r12/contracts.py
+--- original/src/whatsllm/experiments/r12/contracts.py	2026-12-13 07:31:30
++++ engineering_copy/src/whatsllm/experiments/r12/contracts.py	2026-12-13 17:27:39
+@@ -205,6 +205,33 @@
+     return frame
+ 
+ 
++def verify_dev50_metadata(frame: pd.DataFrame) -> pd.DataFrame:
++    """Validate frozen Dev50 row metadata without accessing its label column."""
++    required = ("id", "prompt_id", "text", "r06_dev_fold")
++    if tuple(frame.columns) != required:
++        raise R12ContractError(f"Dev50 prediction metadata columns must be exactly {required}")
++    if len(frame) != 900 or frame[list(required)].isna().any().any():
++        raise R12ContractError("Dev50 prediction metadata has an invalid row count or null values")
++    if frame["id"].astype(str).duplicated().any():
++        raise R12ContractError("Dev50 metadata row IDs are not unique")
++    for field in ("id", "prompt_id"):
++        if frame[field].astype(str).str.strip().eq("").any():
++            raise R12ContractError(f"Dev50 metadata has an empty {field}")
++    if frame["text"].map(lambda value: not isinstance(value, str) or not value.strip()).any():
++        raise R12ContractError("Dev50 metadata passage text must be non-empty strings")
++    folds = pd.to_numeric(frame["r06_dev_fold"], errors="raise").astype(int)
++    if set(folds.unique()) != set(FOLDS):
++        raise R12ContractError("Dev50 metadata must contain the five frozen R06 folds")
++    if frame.assign(_fold=folds).groupby("prompt_id", dropna=False)["_fold"].nunique().ne(1).any():
++        raise R12ContractError("a Dev50 metadata prompt crosses frozen folds")
++    if frame["prompt_id"].nunique(dropna=False) != 50:
++        raise R12ContractError("Dev50 metadata must contain exactly 50 prompts")
++    counts = frame.groupby("prompt_id", dropna=False).size()
++    if len(counts) != 50 or not counts.eq(18).all():
++        raise R12ContractError("Dev50 metadata must contain 18 rows per prompt")
++    return frame
++
++
+ def load_dev50_projection(project_root: str | os.PathLike[str] = ".") -> pd.DataFrame:
+     root = Path(project_root).resolve()
+     path = _contained_file(root, DEV50_REL)
+@@ -217,6 +244,19 @@
+     return verify_dev50_dataframe(frame)
+ 
+ 
++def load_dev50_metadata(project_root: str | os.PathLike[str] = ".") -> pd.DataFrame:
++    """Read only identifiers, text, and frozen folds for prediction generation."""
++    root = Path(project_root).resolve()
++    path = _contained_file(root, DEV50_REL)
++    if sha256_file(path) != DEV50_SHA256:
++        raise R12ContractError("Dev50 projection SHA-256 mismatch")
++    try:
++        frame = pd.read_parquet(path, columns=["id", "prompt_id", "text", "r06_dev_fold"])
++    except Exception as exc:
++        raise R12ContractError("cannot read Dev50 prediction metadata without labels") from exc
++    return verify_dev50_metadata(frame)
++
++
+ def load_dev50_train_fold(
+     fold_id: int, project_root: str | os.PathLike[str] = "."
+ ) -> pd.DataFrame:
+@@ -231,8 +271,17 @@
+         frame = pd.read_parquet(path, filters=[("r06_dev_fold", "!=", fold_id)])
+     except Exception as exc:
+         raise R12ContractError("cannot read the filtered Dev50 training partition") from exc
++    if tuple(frame.columns) != ("id", "prompt_id", "text", "model", "r06_dev_fold"):
++        raise R12ContractError("filtered Dev50 training partition has an unexpected schema")
+     if "r06_dev_fold" not in frame or frame["r06_dev_fold"].astype(int).eq(fold_id).any():
+         raise R12ContractError("held-out fold reached the smoke-training input")
++    if len(frame) != 720 or frame["prompt_id"].nunique(dropna=False) != 40:
++        raise R12ContractError("filtered Dev50 training partition must contain 40 prompts / 720 rows")
++    if set(frame["model"].astype(str)) != set(CANONICAL_LABELS):
++        raise R12ContractError("filtered Dev50 training partition has incomplete labels")
++    counts = frame.groupby(["prompt_id", "model"], dropna=False).size()
++    if len(counts) != 40 * 18 or not counts.eq(1).all():
++        raise R12ContractError("filtered Dev50 training partition has incomplete prompt/class groups")
+     return frame
+ 
+ 
+@@ -275,35 +324,40 @@
+     clusters: Sequence[Sequence[str]],
+     *,
+     fold_ids: Sequence[int] = FOLDS,
+-    seed: int = 20261213,
+-    cluster_hashes: Sequence[Sequence[str]] | None = None,
++    cluster_hashes: Sequence[Sequence[str]],
+ ) -> tuple[dict[str, int], dict[int, int]]:
+-    """Largest-first, whole-cluster assignment with seeded digest ties."""
+-    if not fold_ids or tuple(sorted(set(fold_ids))) != tuple(fold_ids):
+-        raise R12ContractError("fold IDs must be unique and ascending")
+-    normalized: list[tuple[tuple[str, ...], str]] = []
+-    seen: set[str] = set()
+-    if cluster_hashes is not None and len(cluster_hashes) != len(clusters):
++    """Apply the signed largest-component-first exact-hash grouping rule."""
++    if tuple(map(int, fold_ids)) != FOLDS:
++        raise R12ContractError("source-check folds must be the signed R06 fold IDs 0..4")
++    if len(cluster_hashes) != len(clusters):
+         raise R12ContractError("cluster hash groups do not align to prompt components")
++    normalized: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
++    seen: set[str] = set()
++    seen_hashes: set[str] = set()
+     for index, cluster in enumerate(clusters):
+-        members = tuple(sorted(str(item) for item in cluster))
+-        if not members or len(set(members)) != len(members):
++        members = tuple(str(item) for item in cluster)
++        if not members or any(not item.strip() for item in members) or len(set(members)) != len(members):
+             raise R12ContractError("empty or duplicate member in external cluster")
+         overlap = seen.intersection(members)
+         if overlap:
+             raise R12ContractError("an external prompt appears in multiple clusters")
+         seen.update(members)
+-        digest_members = tuple(sorted(map(str, cluster_hashes[index]))) if cluster_hashes is not None else members
+-        if cluster_hashes is not None and (not digest_members or len(digest_members) != len(members)):
++        digest_members = tuple(map(str, cluster_hashes[index]))
++        if not digest_members or len(digest_members) != len(members):
+             raise R12ContractError("each prompt component needs one exact prompt hash per member")
+-        if cluster_hashes is not None and any(not _HEX64.fullmatch(value) for value in digest_members):
+-            raise R12ContractError("cluster tie-break inputs must be exact SHA-256 values")
+-        payload = str(int(seed)).encode("ascii") + b"\0" + "\0".join(digest_members).encode("utf-8")
+-        normalized.append((members, sha256_bytes(payload)))
++        if any(not _HEX64.fullmatch(value) for value in digest_members):
++            raise R12ContractError("cluster tie-break inputs must be exact 64-character lowercase SHA-256 values")
++        if seen_hashes.intersection(digest_members):
++            raise R12ContractError("exact prompt hashes must identify unique source prompts")
++        seen_hashes.update(digest_members)
++        normalized.append((members, tuple(sorted(digest_members))))
++    hash_tuples = [item[1] for item in normalized]
++    if len(set(hash_tuples)) != len(hash_tuples):
++        raise R12ContractError("source components have an ambiguous identical exact-hash tie-break tuple")
+     normalized.sort(key=lambda item: (-len(item[0]), item[1]))
+     loads = {int(fold): 0 for fold in fold_ids}
+     assignment: dict[str, int] = {}
+-    for members, _digest in normalized:
++    for members, _hash_tuple in normalized:
+         fold = min(fold_ids, key=lambda item: (loads[int(item)], int(item)))
+         loads[int(fold)] += len(members)
+         for prompt_id in members:
+@@ -311,6 +365,43 @@
+     return assignment, loads
+ 
+ 
++def source_fold_mapping_sha256(mapping: Mapping[str, int]) -> str:
++    """Hash a normalized prompt-to-fold map using the R12 canonical JSON form."""
++    normalized = {str(prompt): int(fold) for prompt, fold in mapping.items()}
++    return sha256_bytes(_canonical_json_bytes(normalized))
++
++
++def verify_source_fold_mapping(
++    clusters: Sequence[Sequence[str]],
++    cluster_hashes: Sequence[Sequence[str]],
++    sealed_mapping: Mapping[str, Any],
++    *,
++    expected_prompt_ids: Iterable[str] | None = None,
++) -> tuple[dict[str, int], dict[int, int], dict[str, str]]:
++    """Fail closed if a sealed fold map differs, reporting both map digests."""
++    computed, loads = split_external_prompt_clusters(clusters, cluster_hashes=cluster_hashes)
++    try:
++        sealed = {str(prompt): int(fold) for prompt, fold in sealed_mapping.items()}
++    except (AttributeError, TypeError, ValueError) as exc:
++        raise R12ContractError("sealed source-fold mapping is malformed") from exc
++    computed_digest = source_fold_mapping_sha256(computed)
++    sealed_digest = source_fold_mapping_sha256(sealed)
++    digests = {"computed_sha256": computed_digest, "sealed_sha256": sealed_digest}
++    issues: list[str] = []
++    if expected_prompt_ids is not None and set(sealed) != set(map(str, expected_prompt_ids)):
++        issues.append("sealed source-fold mapping does not cover the approved prompts")
++    if any(fold not in FOLDS for fold in sealed.values()):
++        issues.append("sealed source-fold mapping contains a fold outside 0..4")
++    if computed != sealed:
++        issues.append("sealed source-fold mapping disagrees with the computed signed assignment")
++    if issues:
++        raise R12ContractError(
++            "; ".join(issues) + "; both mapping digests: "
++            f"(computed_sha256={computed_digest}, sealed_sha256={sealed_digest})"
++        )
++    return computed, loads, digests
++
++
+ def _normalize_a400(frame: pd.DataFrame) -> tuple[str, list[dict[str, Any]], int]:
+     if not isinstance(frame, pd.DataFrame):
+         raise R12ContractError("A400 snapshot must be a pandas DataFrame")
+@@ -318,7 +409,7 @@
+         raise R12ContractError("A400 snapshot has duplicate column names")
+     columns = set(map(str, frame.columns))
+     prompt_col = next((name for name in ("canonical_prompt_id", "prompt_id") if name in columns), None)
+-    hash_col = next((name for name in ("exact_prompt_sha256", "prompt_sha256") if name in columns), None)
++    hash_col = "exact_prompt_sha256" if "exact_prompt_sha256" in columns else None
+     prompt_text_col = next((name for name in ("user_prompt", "prompt_text", "prompt") if name in columns), None)
+     if prompt_col is None or hash_col is None:
+         raise R12ContractError("A400 needs canonical prompt IDs and exact prompt hashes")
+@@ -402,7 +493,10 @@
+     snapshot_sha256: str | None = None,
+ ) -> A400Validation:
+     """Validate coverage and non-overlap without admitting or fitting rows."""
+-    verify_dev50_dataframe(dev50)
++    if "model" in dev50.columns:
++        verify_dev50_dataframe(dev50)
++    else:
++        verify_dev50_metadata(dev50)
+     layout, cells, observed_rows = _normalize_a400(frame)
+     prompt_records: dict[str, dict[str, Any]] = {}
+     cell_keys: set[tuple[str, str]] = set()
+diff -ruN original/src/whatsllm/experiments/r12/evaluate.py engineering_copy/src/whatsllm/experiments/r12/evaluate.py
+--- original/src/whatsllm/experiments/r12/evaluate.py	2026-12-13 07:21:52
++++ engineering_copy/src/whatsllm/experiments/r12/evaluate.py	2026-12-13 17:08:50
+@@ -347,13 +347,14 @@
+         "delta_ll_le_0_02": delta_ll <= 0.02,
+         "paired_ba_ci_low_positive": ba_ci_low > 0.0,
+         "p_hits_ge_d_hits": hits_p >= hits_d,
++        "source_reversal_clear": source_ci_high is None or source_ci_high >= 0.0,
+     }
+     if not gates["valid_oof"]:
+         return "INCOMPLETE_OR_INVALID", gates
++    if source_ci_high is not None and source_ci_high < 0.0:
++        return "SOURCE_REVERSAL_STOP", gates
+     if hits_p <= hits_r or hits_p < hits_d:
+         return "NO_GAIN", gates
+-    if source_ci_high is not None and source_ci_high < 0.0:
+-        return "NO_GAIN", gates
+     if all(gates[name] for name in tuple(gates) if name != "valid_oof"):
+         return ("RECOMMEND_FOLLOWUP" if source_ci_high is not None else "DEV_GAIN"), gates
+     if hits_p > hits_r and ba_ci_low <= 0.0:
+@@ -371,6 +372,7 @@
+     observer_probabilities: Mapping[str, np.ndarray],
+     nonconverged_fits: int = 0,
+     source_bootstrap_ci_high: float | None = None,
++    source_bootstrap_ci_highs: Mapping[str, float] | None = None,
+ ) -> dict[str, Any]:
+     y = np.asarray(labels, dtype=np.int64)
+     prompts = np.asarray(list(map(str, prompt_ids)), dtype=str)
+@@ -409,6 +411,10 @@
+     leave_best_prompt_net = int(net_by_prompt.sum() - best_prompt_net)
+     taxonomy = {arm: error_taxonomy(y, predictions_by_arm[arm]) for arm in metrics}
+     hard_flows = {arm: bidirectional_hard_flows(y, predictions_by_arm[arm]) for arm in metrics}
++    if source_bootstrap_ci_highs is not None:
++        if not source_bootstrap_ci_highs:
++            raise R12ContractError("source-check confidence intervals are missing")
++        source_bootstrap_ci_high = min(float(value) for value in source_bootstrap_ci_highs.values())
+     decision, gates = decide_r12(
+         valid=True,
+         nonconverged_fits=nonconverged_fits,
+@@ -450,6 +456,120 @@
+         "nonconverged_fits": int(nonconverged_fits),
+         "mechanism_claim_gates": mechanisms,
+     }
++
++
++def _source_domain_score(
++    *,
++    labels: Sequence[int],
++    prompt_codes: Sequence[int | str],
++    predictions_by_seed: Mapping[int, Mapping[str, np.ndarray]],
++) -> dict[str, Any]:
++    y = np.asarray(labels, dtype=np.int64)
++    prompts = np.asarray(list(map(str, prompt_codes)), dtype=str)
++    if y.ndim != 1 or prompts.shape != y.shape or set(map(int, predictions_by_seed)) != {20261207, 20261208}:
++        raise R12ContractError("source-check labels, prompts, or seeds are misaligned")
++    r_seed: list[np.ndarray] = []
++    p_seed: list[np.ndarray] = []
++    for seed in (20261207, 20261208):
++        arms = predictions_by_seed[seed]
++        if set(arms) != {"R", "P"}:
++            raise R12ContractError("source-check predictions must contain R and P for both seeds")
++        r_seed.append(_validate_probabilities(arms["R"], name=f"source R/{seed}"))
++        p_seed.append(_validate_probabilities(arms["P"], name=f"source P/{seed}"))
++    if any(value.shape != (len(y), 18) for value in (*r_seed, *p_seed)):
++        raise R12ContractError("source-check probability rows are misaligned")
++    r_mean = arithmetic_seed_mean(r_seed)
++    p_mean = arithmetic_seed_mean(p_seed)
++    r_metrics, p_metrics = row_metrics(r_mean, y), row_metrics(p_mean, y)
++    prompt_order, prompt_delta = per_prompt_hit_deltas(
++        y, prompts, r_metrics["predicted"], p_metrics["predicted"]
++    )
++    if len(prompt_order) < 2:
++        raise R12ContractError("source-check paired interval requires multiple prompts")
++    draws, draw_hash = bootstrap_draws(prompts_per_draw=len(prompt_order))
++    paired = paired_prompt_bootstrap(prompt_delta, draws=draws)
++    paired["draw_sha256"] = draw_hash
++    return {
++        "prompts": len(prompt_order),
++        "rows": int(len(y)),
++        "R": {key: value for key, value in r_metrics.items() if key not in {"confusion", "predicted", "ranks"}},
++        "P": {key: value for key, value in p_metrics.items() if key not in {"confusion", "predicted", "ranks"}},
++        "P_minus_R": paired,
++        "switches": switch_taxonomy(y, r_mean, p_mean),
++        "three_tier_error_taxonomy": {
++            "R": error_taxonomy(y, r_metrics["predicted"]),
++            "P": error_taxonomy(y, p_metrics["predicted"]),
++        },
++        "hard_class_flows": {
++            "R": bidirectional_hard_flows(y, r_metrics["predicted"]),
++            "P": bidirectional_hard_flows(y, p_metrics["predicted"]),
++        },
++    }
++
++
++def evaluate_sealed_r12(
++    *,
++    row_ids: Sequence[int],
++    prompt_codes: Sequence[int],
++    fold_ids: Sequence[int],
++    labels: Sequence[int],
++    d_probabilities_by_seed: Mapping[int, np.ndarray],
++    observer_probabilities: Mapping[str, np.ndarray],
++    main_outputs_by_seed: Mapping[int, Mapping[str, np.ndarray]],
++    source_domains: Mapping[str, Mapping[str, Any]],
++    nonconverged_fits: int = 0,
++) -> dict[str, Any]:
++    """Score the unified sealed main/source predictions against one label join."""
++    if set(source_domains) != {"official", "external"}:
++        raise R12ContractError("unified scoring requires official and external source-check domains")
++    fused = fuse_seeded_arms(d_probabilities_by_seed, observer_probabilities)
++    if set(map(int, main_outputs_by_seed)) != {20261207, 20261208}:
++        raise R12ContractError("main predictions are missing a registered seed")
++    for seed in (20261207, 20261208):
++        outputs = main_outputs_by_seed[seed]
++        if set(outputs) != {"D", "R", "P", "C", "S", "Z"}:
++            raise R12ContractError("main predictions must contain exactly D/R/P/C/S/Z per seed")
++        for arm in ("D", "R", "P", "C", "S", "Z"):
++            expected = fused[arm]["by_seed"][seed]
++            observed = _validate_probabilities(outputs[arm], name=f"main {arm}/{seed}")
++            if observed.shape != expected.shape or not np.allclose(observed, expected, rtol=0.0, atol=1e-12):
++                raise R12ContractError("sealed main outputs do not match D/M probability recomputation")
++
++    source_reports: dict[str, Any] = {}
++    source_highs: dict[str, float] = {}
++    for domain in ("official", "external"):
++        record = source_domains[domain]
++        scored = _source_domain_score(
++            labels=record["labels"],
++            prompt_codes=record["prompt_codes"],
++            predictions_by_seed=record["predictions_by_seed"],
++        )
++        source_reports[domain] = scored
++        source_highs[domain] = float(scored["P_minus_R"]["ci_95"][1])
++
++    main_report = evaluate_r12(
++        row_ids=row_ids,
++        prompt_ids=list(map(str, prompt_codes)),
++        fold_ids=fold_ids,
++        labels=labels,
++        d_probabilities_by_seed=d_probabilities_by_seed,
++        observer_probabilities=observer_probabilities,
++        nonconverged_fits=nonconverged_fits,
++        source_bootstrap_ci_highs=source_highs,
++    )
++    source_reversal = any(value < 0.0 for value in source_highs.values())
++    main_report["source_check"] = {
++        "domains": source_reports,
++        "P_minus_R_ci_95_upper_by_domain": source_highs,
++        "source_reversal": source_reversal,
++        "source_reversal_clear": not source_reversal,
++        "primary_oof_replaced": False,
++    }
++    main_report["source_reversal"] = source_reversal
++    main_report["gates"]["source_reversal_clear"] = not source_reversal
++    if source_reversal:
++        main_report["decision"] = "SOURCE_REVERSAL_STOP"
++    return main_report
+ 
+ 
+ def write_evaluation_report(path: str | Path, report: Mapping[str, Any]) -> str:
+diff -ruN original/src/whatsllm/experiments/r12/fista_head.py engineering_copy/src/whatsllm/experiments/r12/fista_head.py
+--- original/src/whatsllm/experiments/r12/fista_head.py	2026-12-13 07:31:25
++++ engineering_copy/src/whatsllm/experiments/r12/fista_head.py	2026-12-13 16:59:23
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
++from pathlib import Path
+ from typing import Any
+ 
+ import numpy as np
+@@ -50,6 +51,72 @@
+ 
+     def probabilities(self, features: np.ndarray) -> np.ndarray:
+         return softmax(self.logits(features))
++
++
++def save_fista_checkpoint(path: str | Path, result: FistaResult) -> str:
++    """Persist the entire inference contract in one non-executable tensor file."""
++    from .contracts import safe_safetensors_write
++
++    return safe_safetensors_write(
++        path,
++        {
++            "B": np.asarray(result.B, dtype=np.float64),
++            "mean": np.asarray(result.standardizer.mean, dtype=np.float64),
++            "scale": np.asarray(result.standardizer.scale, dtype=np.float64),
++            "zero_variance": np.asarray(result.standardizer.zero_variance, dtype=np.uint8),
++        },
++    )
++
++
++def load_fista_checkpoint(
++    path: str | Path,
++    *,
++    expected_sha256: str,
++) -> tuple[np.ndarray, WeightedStandardizer]:
++    """Load and validate an inference checkpoint after checking its file digest."""
++    from .contracts import R12ContractError, safe_safetensors_read, sha256_file
++
++    checkpoint = Path(path)
++    if checkpoint.is_symlink() or not checkpoint.is_file():
++        raise R12ContractError("FISTA checkpoint is absent or symlinked")
++    actual_sha256 = sha256_file(checkpoint)
++    if actual_sha256 != expected_sha256:
++        raise R12ContractError(
++            f"FISTA checkpoint hash mismatch (expected={expected_sha256}, actual={actual_sha256})"
++        )
++    tensors = safe_safetensors_read(checkpoint)
++    if set(tensors) != {"B", "mean", "scale", "zero_variance"}:
++        raise R12ContractError("FISTA checkpoint tensor dictionary has unexpected members")
++    coefficients = np.asarray(tensors["B"], dtype=np.float64)
++    mean = np.asarray(tensors["mean"], dtype=np.float64)
++    scale = np.asarray(tensors["scale"], dtype=np.float64)
++    zero_raw = np.asarray(tensors["zero_variance"])
++    if mean.ndim != 1 or scale.shape != mean.shape or zero_raw.shape != mean.shape:
++        raise R12ContractError("FISTA checkpoint standardizer shapes are inconsistent")
++    if coefficients.shape != (mean.size + 1, N_CLASSES):
++        raise R12ContractError("FISTA checkpoint coefficient shape is inconsistent")
++    if (
++        not np.isfinite(coefficients).all()
++        or not np.isfinite(mean).all()
++        or not np.isfinite(scale).all()
++        or (scale <= 0).any()
++        or not np.isin(zero_raw, (0, 1)).all()
++    ):
++        raise R12ContractError("FISTA checkpoint contains invalid numeric values")
++    standardizer = WeightedStandardizer(mean, scale, zero_raw.astype(bool))
++    return coefficients, standardizer
++
++
++def predict_fista_checkpoint(
++    features: np.ndarray,
++    path: str | Path,
++    *,
++    expected_sha256: str,
++) -> np.ndarray:
++    """Recompute predictions using a digest-verified persisted checkpoint."""
++    coefficients, standardizer = load_fista_checkpoint(path, expected_sha256=expected_sha256)
++    values = standardizer.transform(features)
++    return softmax(values @ coefficients[:-1] + coefficients[-1])
+ 
+ 
+ def _validate_fit_arrays(
+diff -ruN original/src/whatsllm/experiments/r12/run_r12.py engineering_copy/src/whatsllm/experiments/r12/run_r12.py
+--- original/src/whatsllm/experiments/r12/run_r12.py	2026-12-13 07:31:39
++++ engineering_copy/src/whatsllm/experiments/r12/run_r12.py	2026-12-13 17:25:41
+@@ -13,7 +13,7 @@
+ import time
+ from datetime import datetime, timezone
+ from pathlib import Path
+-from typing import Any, Iterator, Mapping, Sequence
++from typing import Any, Callable, Iterator, Mapping, Sequence
+ 
+ import numpy as np
+ import pandas as pd
+@@ -21,15 +21,19 @@
+ from whatsllm.schema import CANONICAL_LABELS
+ 
+ from .contracts import (
++    A400_REL,
+     FOLDS,
+     MODEL_TO_INDEX,
+     R12ContractError,
++    SEEDS,
+     a400_response_rows,
+     build_source_row_weights,
+     cuda_device_for_physical_gpu,
+     gpu_zero_foreign_preflight,
+     load_a400_snapshot,
++    load_dev50_metadata,
+     load_dev50_projection,
++    load_dev50_train_fold,
+     official_external_row_weights,
+     read_json,
+     require_isolated_remote_worker,
+@@ -47,6 +51,7 @@
+     verify_execution_approval,
+     verify_model_file_digests,
+     verify_scientific_registry,
++    verify_source_fold_mapping,
+ )
+ from .evaluate import (
+     arithmetic_blend,
+@@ -54,6 +59,8 @@
+     bidirectional_hard_flows,
+     bootstrap_draws,
+     error_taxonomy,
++    evaluate_sealed_r12 as _evaluate_sealed_predictions,
++    fuse_seeded_arms,
+     log_loss,
+     paired_prompt_bootstrap,
+     per_prompt_hit_deltas,
+@@ -193,7 +200,7 @@
+ 
+ def check_a400(root: Path, *, snapshot_path: str | None = None) -> dict[str, Any]:
+     verify_scientific_registry(root)
+-    dev50 = load_dev50_projection(root)
++    dev50 = load_dev50_metadata(root)
+     frame, digest, _source = load_a400_snapshot(root, path=snapshot_path)
+     validation = validate_a400_snapshot(frame, dev50=dev50, snapshot_sha256=digest)
+     return {
+@@ -334,6 +341,46 @@
+     return result
+ 
+ 
++def _official_prediction_rows(dev50_metadata: pd.DataFrame) -> pd.DataFrame:
++    result = pd.DataFrame({
++        "prompt_id": dev50_metadata["prompt_id"].astype(str).to_numpy(),
++        "text": dev50_metadata["text"].astype(str).to_numpy(),
++        "source": np.full(len(dev50_metadata), "official", dtype=object),
++        "fold": dev50_metadata["r06_dev_fold"].to_numpy(dtype=np.int64),
++    })
++    if len(result) != 900:
++        raise R12ContractError("Dev50 prediction metadata must contain 900 rows")
++    return result
++
++
++def _official_training_rows(
++    *, root: Path, dev50_metadata: pd.DataFrame, official_rows: pd.DataFrame, excluded_fold: int
++) -> pd.DataFrame:
++    if excluded_fold not in FOLDS:
++        raise R12ContractError("official training fold exclusion is outside R06")
++    training = load_dev50_train_fold(excluded_fold, root)
++    expected = dev50_metadata.loc[dev50_metadata["r06_dev_fold"].astype(int).ne(excluded_fold)].copy()
++    observed_fold = training["r06_dev_fold"].astype(int).to_numpy(dtype=np.int64)
++    if (
++        len(training) != len(expected)
++        or not np.array_equal(training["id"].astype(str).to_numpy(), expected["id"].astype(str).to_numpy())
++        or not np.array_equal(training["prompt_id"].astype(str).to_numpy(), expected["prompt_id"].astype(str).to_numpy())
++        or not np.array_equal(training["text"].astype(str).to_numpy(), expected["text"].astype(str).to_numpy())
++        or not np.array_equal(observed_fold, expected["r06_dev_fold"].astype(int).to_numpy(dtype=np.int64))
++    ):
++        raise R12ContractError("filtered training rows do not match frozen Dev50 prediction metadata")
++    labels = training["model"].map(MODEL_TO_INDEX)
++    if labels.isna().any():
++        raise R12ContractError("official training fold contains a non-canonical label")
++    result = official_rows.loc[official_rows["fold"].ne(excluded_fold)].copy()
++    if len(result) != len(training) or not np.array_equal(
++        result["prompt_id"].astype(str).to_numpy(), training["prompt_id"].astype(str).to_numpy()
++    ):
++        raise R12ContractError("official training metadata and filtered label rows are misaligned")
++    result["label"] = labels.to_numpy(dtype=np.int64)
++    return result
++
++
+ def _write_prediction(path: Path, row_indices: np.ndarray, probabilities: np.ndarray) -> str:
+     return safe_numeric_npz_write(
+         path,
+@@ -497,50 +544,82 @@
+     features: np.ndarray,
+     labels: np.ndarray,
+     weights: np.ndarray,
++    strict_dimensions: bool = True,
+ ) -> np.ndarray:
+-    from .fista_head import fit_fista_head
++    from .fista_head import fit_fista_head, predict_fista_checkpoint, save_fista_checkpoint
+ 
+     stem = f"M_{arm}_fold_{fold}"
+     tensor_path = run_dir / f"{stem}.safetensors"
+     metadata_path = run_dir / f"{stem}.json"
+     prediction_path = run_dir / f"{stem}_validation.npz"
+     key = f"M/{arm}/fold-{fold}"
+-    if state.is_done(key):
+-        indices, probability = _read_prediction(prediction_path, expected_rows=len(validation_indices))
+-        if not np.array_equal(indices, validation_indices):
+-            raise R12ContractError("resumed observer predictions have a different validation order")
++    train_indices = np.asarray(train_indices, dtype=np.int64)
++    validation_indices = np.asarray(validation_indices, dtype=np.int64)
++
++    def index_digest(indices: np.ndarray) -> str:
++        return sha256_bytes(np.ascontiguousarray(indices, dtype="<i8").tobytes(order="C"))
++
++    def recover(meta: Any) -> np.ndarray:
++        if not isinstance(meta, dict) or meta.get("arm") != arm or meta.get("fold") != fold:
++            raise R12ContractError("uncheckpointed observer metadata is invalid")
++        if meta.get("train_row_order_sha256") != index_digest(train_indices):
++            raise R12ContractError("observer checkpoint training row order differs")
++        if meta.get("validation_row_order_sha256") != index_digest(validation_indices):
++            raise R12ContractError("observer checkpoint validation row order differs")
++        expected_sha = meta.get("checkpoint_sha256")
++        if not isinstance(expected_sha, str) or len(expected_sha) != 64:
++            raise R12ContractError("observer checkpoint metadata has no valid checkpoint digest")
++        probability = predict_fista_checkpoint(
++            features[validation_indices], tensor_path, expected_sha256=expected_sha
++        )
++        recovered_indices, saved_probability = _read_prediction(
++            prediction_path, expected_rows=len(validation_indices)
++        )
++        if not np.array_equal(recovered_indices, validation_indices):
++            raise R12ContractError("observer prediction row order differs from the checkpoint")
++        if not np.allclose(probability, saved_probability, rtol=0.0, atol=1e-12):
++            raise R12ContractError("recomputed observer predictions do not match the sealed output")
+         return probability
++
++    if state.is_done(key):
++        return recover(read_json(metadata_path))
+     existing = [path.exists() for path in (tensor_path, metadata_path, prediction_path)]
+     if any(existing):
+         if not all(existing):
+             raise R12ContractError("partial uncheckpointed observer fit artifacts exist")
+         meta = read_json(metadata_path)
+-        if not isinstance(meta, dict) or meta.get("arm") != arm or meta.get("fold") != fold:
+-            raise R12ContractError("uncheckpointed observer metadata is invalid")
+-        safe_safetensors_read(tensor_path)
+-        recovered_indices, recovered_probability = _read_prediction(prediction_path, expected_rows=len(validation_indices))
+-        if not np.array_equal(recovered_indices, validation_indices):
+-            raise R12ContractError("uncheckpointed observer recovery row order differs")
++        recovered_probability = recover(meta)
+         state.mark_done(
+             key,
+             [tensor_path, metadata_path, prediction_path],
+-            metrics={"gradient_norm": meta.get("gradient_norm"), "nonconverged": meta.get("nonconverged"), "recovered": True},
++            metrics={
++                "L": meta.get("lipschitz"),
++                "gradient_norm": meta.get("gradient_norm"),
++                "nonconverged": meta.get("nonconverged"),
++                "iterations": meta.get("iterations"),
++                "recovered": True,
++            },
+         )
+         return recovered_probability
+-    fit = fit_fista_head(features[train_indices], labels[train_indices], weights)
+-    safe_safetensors_write(
+-        tensor_path,
+-        B=fit.B,
+-        mean=fit.standardizer.mean,
+-        scale=fit.standardizer.scale,
+-        zero_variance=fit.standardizer.zero_variance.astype(np.uint8),
++    fit = fit_fista_head(
++        features[train_indices], np.asarray(labels, dtype=np.int64), weights, strict_dimensions=strict_dimensions
+     )
++    checkpoint_sha256 = save_fista_checkpoint(tensor_path, fit)
++    probability = predict_fista_checkpoint(
++        features[validation_indices], tensor_path, expected_sha256=checkpoint_sha256
++    )
++    in_memory_probability = fit.probabilities(features[validation_indices])
++    if not np.allclose(probability, in_memory_probability, rtol=0.0, atol=1e-12):
++        raise R12ContractError("written FISTA checkpoint failed prediction parity verification")
+     safe_json_write(
+         metadata_path,
+         {
+             "experiment_id": "NTL-R12",
+             "arm": arm,
+             "fold": fold,
++            "train_row_order_sha256": index_digest(train_indices),
++            "validation_row_order_sha256": index_digest(validation_indices),
++            "checkpoint_sha256": checkpoint_sha256,
+             "objective": fit.objective,
+             "gradient_norm": fit.gradient_norm,
+             "nonconverged": fit.nonconverged,
+@@ -550,12 +629,16 @@
+             "submission_clearance": "NOT_SUBMISSION_CLEARED",
+         },
+     )
+-    probability = fit.probabilities(features[validation_indices])
+     _write_prediction(prediction_path, validation_indices, probability)
+     state.mark_done(
+         key,
+         [tensor_path, metadata_path, prediction_path],
+-        metrics={"gradient_norm": fit.gradient_norm, "nonconverged": fit.nonconverged},
++        metrics={
++            "L": fit.lipschitz,
++            "gradient_norm": fit.gradient_norm,
++            "nonconverged": fit.nonconverged,
++            "iterations": fit.iterations,
++        },
+     )
+     return probability
+ 
+@@ -624,6 +707,605 @@
+     return d_oof, m_oof
+ 
+ 
++def _canonical_digest(value: Mapping[str, Any], *, digest_field: str) -> str:
++    projection = dict(value)
++    projection.pop(digest_field, None)
++    try:
++        payload = json.dumps(
++            projection, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
++        ).encode("utf-8")
++    except (TypeError, ValueError) as exc:
++        raise R12ContractError("sealed JSON object is not canonicalizable") from exc
++    return sha256_bytes(payload)
++
++
++def _r12_code_sha256() -> str:
++    package = Path(__file__).resolve().parent
++    digest = hashlib.sha256()
++    for path in sorted(package.glob("*.py")):
++        digest.update(path.name.encode("utf-8"))
++        digest.update(b"\0")
++        digest.update(path.read_bytes())
++        digest.update(b"\0")
++    return digest.hexdigest()
++
++
++def _row_order_sha256(row_ids: np.ndarray, prompt_codes: np.ndarray, folds: np.ndarray) -> str:
++    digest = hashlib.sha256()
++    for name, values in ((b"row_ids", row_ids), (b"prompt_codes", prompt_codes), (b"fold_ids", folds)):
++        array = np.ascontiguousarray(values, dtype="<i8")
++        digest.update(name + b"\0")
++        digest.update(np.asarray(array.shape, dtype="<i8").tobytes(order="C"))
++        digest.update(array.tobytes(order="C"))
++    return digest.hexdigest()
++
++
++def _validated_row_order(
++    *, row_ids: Any, prompt_codes: Any, fold_ids: Any, expected_rows: int, name: str
++) -> tuple[np.ndarray, np.ndarray, np.ndarray, str]:
++    rows = np.asarray(row_ids, dtype=np.int64)
++    prompts = np.asarray(prompt_codes, dtype=np.int64)
++    folds = np.asarray(fold_ids, dtype=np.int64)
++    if rows.shape != (expected_rows,) or prompts.shape != rows.shape or folds.shape != rows.shape:
++        raise R12ContractError(f"{name} row order has the wrong shape")
++    if len(np.unique(rows)) != expected_rows or (prompts < 0).any() or not set(folds.tolist()).issubset(FOLDS):
++        raise R12ContractError(f"{name} row order contains duplicate IDs or invalid prompt/fold codes")
++    prompt_fold_counts: dict[int, set[int]] = {}
++    prompt_row_counts: dict[int, int] = {}
++    for prompt, fold in zip(prompts.tolist(), folds.tolist()):
++        prompt_fold_counts.setdefault(int(prompt), set()).add(int(fold))
++        prompt_row_counts[int(prompt)] = prompt_row_counts.get(int(prompt), 0) + 1
++    if any(len(value) != 1 for value in prompt_fold_counts.values()):
++        raise R12ContractError(f"{name} prompt rows cross fold boundaries")
++    if any(count != 18 for count in prompt_row_counts.values()):
++        raise R12ContractError(f"{name} must contain exactly 18 rows per prompt")
++    if set(folds.tolist()) != set(FOLDS):
++        raise R12ContractError(f"{name} does not contain all five R06 folds")
++    return rows, prompts, folds, _row_order_sha256(rows, prompts, folds)
++
++
++def _validate_fit_table_structure(
++    *, d_fits: Sequence[Mapping[str, Any]], m_fits: Sequence[Mapping[str, Any]], arms: Sequence[str]
++) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
++    d_rows = [dict(item) for item in d_fits]
++    m_rows = [dict(item) for item in m_fits]
++    expected_d = {(seed, fold) for seed in SEEDS for fold in FOLDS}
++    observed_d = {(int(item.get("seed", -1)), int(item.get("fold", -1))) for item in d_rows}
++    if len(d_rows) != 10 or observed_d != expected_d:
++        raise R12ContractError("prediction bundle requires both D seeds in all five folds")
++    expected_m = {(str(arm), int(fold)) for arm in arms for fold in FOLDS}
++    observed_m = {(str(item.get("arm", "")), int(item.get("fold", -1))) for item in m_rows}
++    if len(m_rows) != len(expected_m) or observed_m != expected_m:
++        raise R12ContractError("prediction bundle M-fit table does not cover every required arm and fold")
++    return (
++        sorted(d_rows, key=lambda item: (int(item["seed"]), int(item["fold"]))),
++        sorted(m_rows, key=lambda item: (str(item["arm"]), int(item["fold"]))),
++    )
++
++
++def _validate_exclusion_proofs(proofs: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
++    rows = [dict(item) for item in proofs]
++    if {int(item.get("fold_id", -1)) for item in rows} != set(FOLDS) or len(rows) != 5:
++        raise R12ContractError("sealed prediction bundle needs one exclusion proof per fold")
++    for item in rows:
++        for name in ("training_row_order_sha256", "validation_row_order_sha256", "excluded_prompt_ids_sha256"):
++            if not isinstance(item.get(name), str) or len(item[name]) != 64:
++                raise R12ContractError("exclusion proof is missing a row-order or prompt digest")
++        if item.get("train_excludes_validation") is not True or item.get("validation_labels_read") is not False:
++            raise R12ContractError("exclusion proof does not establish a label-blind held-out prediction")
++    return sorted(rows, key=lambda item: int(item["fold_id"]))
++
++
++def _write_or_verify_prediction_bundle(
++    manifest_path: Path, manifest: dict[str, Any], arrays: Mapping[str, Any]
++) -> Path:
++    prediction_path = manifest_path.with_name(manifest_path.stem + ".predictions.npz")
++    if manifest_path.exists() or prediction_path.exists():
++        if not manifest_path.is_file() or not prediction_path.is_file():
++            raise R12ContractError("partial sealed prediction bundle exists")
++        previous, previous_arrays = verify_prediction_bundle(manifest_path)
++        previous_base = dict(previous)
++        previous_base.pop("bundle_sha256", None)
++        previous_base.pop("prediction_sha256", None)
++        previous_base.pop("prediction_file", None)
++        expected_base = dict(manifest)
++        if previous_base != expected_base:
++            raise R12ContractError("existing sealed prediction bundle has different run bindings")
++        expected_arrays = {str(name): np.asarray(value) for name, value in arrays.items()}
++        if set(previous_arrays) != set(expected_arrays) or any(
++            not np.array_equal(previous_arrays[name], expected_arrays[name]) for name in expected_arrays
++        ):
++            raise R12ContractError("existing sealed prediction bundle differs from recomputed predictions")
++        return manifest_path
++    prediction_sha = safe_numeric_npz_write(prediction_path, **dict(arrays))
++    sealed = {
++        **manifest,
++        "prediction_file": prediction_path.name,
++        "prediction_sha256": prediction_sha,
++    }
++    sealed["bundle_sha256"] = _canonical_digest(sealed, digest_field="bundle_sha256")
++    safe_json_write(manifest_path, sealed)
++    return manifest_path
++
++
++def verify_prediction_bundle(manifest_path: str | Path) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
++    path = Path(manifest_path)
++    if path.is_symlink() or not path.is_file():
++        raise R12ContractError("sealed prediction manifest is absent or symlinked")
++    manifest = read_json(path)
++    if not isinstance(manifest, dict) or manifest.get("bundle_sha256") != _canonical_digest(
++        manifest, digest_field="bundle_sha256"
++    ):
++        raise R12ContractError("sealed prediction manifest hash mismatch")
++    filename = manifest.get("prediction_file")
++    if not isinstance(filename, str) or Path(filename).name != filename:
++        raise R12ContractError("sealed prediction archive path is invalid")
++    prediction_path = path.parent / filename
++    if prediction_path.is_symlink() or not prediction_path.is_file() or sha256_file(prediction_path) != manifest.get("prediction_sha256"):
++        raise R12ContractError("sealed prediction archive is missing or hash-mismatched")
++    arrays = safe_numeric_npz_read(prediction_path)
++    if "labels" in arrays:
++        raise R12ContractError("prediction bundle must not contain validation labels")
++    return manifest, arrays
++
++
++def _bundle_common_metadata(
++    *,
++    bundle_type: str,
++    run_id: str,
++    approval_scope: str,
++    digests: Mapping[str, str],
++) -> dict[str, Any]:
++    required = (
++        "snapshot_sha256", "lock_sha256", "registry_sha256", "code_sha256", "model_sha256", "source_folds_sha256"
++    )
++    if not run_id or any(
++        not isinstance(digests.get(name), str)
++        or len(str(digests.get(name))) != 64
++        or any(char not in "0123456789abcdef" for char in str(digests[name]))
++        for name in required
++    ):
++        raise R12ContractError("sealed bundle is missing a required SHA-256 run binding")
++    return {
++        "schema_version": 1,
++        "experiment_id": "NTL-R12",
++        "bundle_type": bundle_type,
++        "run_id": str(run_id),
++        "execution_approval_scope": approval_scope,
++        "digests": {name: str(digests[name]) for name in required},
++        "scope_tag": "LOCAL_RESEARCH_ONLY",
++        "submission_clearance": "NOT_SUBMISSION_CLEARED",
++    }
++
++
++def _records_from_state(state: RunState) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
++    d_fits: list[dict[str, Any]] = []
++    m_fits: list[dict[str, Any]] = []
++    for key, record in state.value.get("completed_steps", {}).items():
++        metrics = record.get("metrics", {}) if isinstance(record, dict) else {}
++        if key.startswith("D/fold-"):
++            fields = key.split("/")
++            d_fits.append({
++                "fold": int(fields[1].removeprefix("fold-")),
++                "seed": int(fields[2].removeprefix("seed-")),
++                "status": "COMPLETED",
++            })
++        elif key.startswith("M/"):
++            _m, arm, fold_text = key.split("/")
++            gradient = metrics.get("gradient_norm")
++            lipschitz = metrics.get("L")
++            m_fits.append({
++                "arm": arm,
++                "fold": int(fold_text.removeprefix("fold-")),
++                "L": lipschitz,
++                "grad_norm": gradient,
++                "iterations": metrics.get("iterations"),
++                "converged": (gradient is not None and np.isfinite(float(gradient)) and float(gradient) <= 1.0e-4),
++            })
++    return d_fits, m_fits
++
++
++def _exclusion_proofs(
++    *,
++    all_rows: pd.DataFrame,
++    validation_by_fold: Mapping[int, pd.DataFrame],
++) -> list[dict[str, Any]]:
++    proofs: list[dict[str, Any]] = []
++    for fold in FOLDS:
++        validation = validation_by_fold[fold]
++        train = all_rows.loc[~all_rows["row_index"].isin(validation["row_index"])].copy()
++        train_prompts = set(train["prompt_id"].astype(str))
++        validation_prompts = set(validation["prompt_id"].astype(str))
++        overlap = train_prompts.intersection(validation_prompts)
++        if overlap:
++            raise R12ContractError("fit partition includes a held-out prompt")
++
++        def hash_order(values: Sequence[Any]) -> str:
++            payload = "\0".join(map(str, values)).encode("utf-8")
++            return sha256_bytes(payload)
++
++        proofs.append({
++            "fold_id": int(fold),
++            "training_row_order_sha256": hash_order(train["row_index"].to_numpy(dtype=np.int64)),
++            "validation_row_order_sha256": hash_order(validation["row_index"].to_numpy(dtype=np.int64)),
++            "excluded_prompt_ids_sha256": hash_order(sorted(validation_prompts)),
++            "train_excludes_validation": True,
++            "validation_labels_read": False,
++        })
++    return proofs
++
++
++def seal_main_prediction_bundle(
++    manifest_path: str | Path,
++    *,
++    run_id: str,
++    digests: Mapping[str, str],
++    row_ids: Any,
++    prompt_codes: Any,
++    fold_ids: Any,
++    d_probabilities_by_seed: Mapping[int, np.ndarray],
++    observer_probabilities: Mapping[str, np.ndarray],
++    d_fits: Sequence[Mapping[str, Any]],
++    m_fits: Sequence[Mapping[str, Any]],
++    exclusion_proofs: Sequence[Mapping[str, Any]],
++) -> Path:
++    """Seal only main OOF predictions; labels are never accepted by this API."""
++    row_ids, prompt_codes, fold_ids, row_digest = _validated_row_order(
++        row_ids=row_ids, prompt_codes=prompt_codes, fold_ids=fold_ids, expected_rows=900, name="main"
++    )
++    if len(np.unique(prompt_codes)) != 50 or set(map(int, d_probabilities_by_seed)) != set(SEEDS):
++        raise R12ContractError("main bundle requires 50 prompts and both registered D seeds")
++    d_rows, m_rows = _validate_fit_table_structure(d_fits=d_fits, m_fits=m_fits, arms=("R", "P", "C", "S", "Z"))
++    proofs = _validate_exclusion_proofs(exclusion_proofs)
++    fused = fuse_seeded_arms(d_probabilities_by_seed, observer_probabilities)
++    arrays: dict[str, np.ndarray] = {
++        "row_ids": row_ids,
++        "prompt_codes": prompt_codes,
++        "fold_ids": fold_ids,
++    }
++    for seed in SEEDS:
++        for arm in ("D", "R", "P", "C", "S", "Z"):
++            arrays[f"seed{seed}__{arm}"] = np.asarray(fused[arm]["by_seed"][seed], dtype=np.float64)
++    for arm in ("R", "P", "C", "S", "Z"):
++        arrays[f"m__{arm}"] = np.asarray(observer_probabilities[arm], dtype=np.float64)
++    manifest = {
++        **_bundle_common_metadata(
++            bundle_type="R12_MAIN_PREDICTIONS", run_id=run_id,
++            approval_scope="run-main", digests=digests,
++        ),
++        "row_orders": {"official": {"rows": 900, "row_order_sha256": row_digest, "fold_coverage": list(FOLDS)}},
++        "d_fit_count": 10,
++        "m_fit_count": 25,
++        "d_fits": d_rows,
++        "m_fits": m_rows,
++        "exclusion_proofs": proofs,
++        "prediction_keys": sorted(key for key in arrays if key.startswith("seed")),
++    }
++    return _write_or_verify_prediction_bundle(Path(manifest_path), manifest, arrays)
++
++
++def seal_source_prediction_bundle(
++    manifest_path: str | Path,
++    *,
++    run_id: str,
++    digests: Mapping[str, str],
++    domain_rows: Mapping[str, Mapping[str, Any]],
++    predictions_by_domain_seed: Mapping[str, Mapping[int, Mapping[str, np.ndarray]]],
++    d_fits: Sequence[Mapping[str, Any]],
++    m_fits: Sequence[Mapping[str, Any]],
++    exclusion_proofs: Sequence[Mapping[str, Any]],
++) -> Path:
++    """Seal source-check R/P predictions for official and external domains only."""
++    if set(domain_rows) != {"official", "external"} or set(predictions_by_domain_seed) != {"official", "external"}:
++        raise R12ContractError("source-check bundle requires official and external domains")
++    arrays: dict[str, np.ndarray] = {}
++    row_orders: dict[str, dict[str, Any]] = {}
++    for domain, expected_rows in (("official", 900), ("external", 7200)):
++        rows = domain_rows[domain]
++        ids, prompts, folds, digest = _validated_row_order(
++            row_ids=rows.get("row_ids"), prompt_codes=rows.get("prompt_codes"), fold_ids=rows.get("fold_ids"),
++            expected_rows=expected_rows, name=f"source-check {domain}",
++        )
++        expected_prompts = 50 if domain == "official" else 400
++        if len(np.unique(prompts)) != expected_prompts:
++            raise R12ContractError(f"source-check {domain} prompt count differs from the signed design")
++        arrays[f"{domain}__row_ids"] = ids
++        arrays[f"{domain}__prompt_codes"] = prompts
++        arrays[f"{domain}__fold_ids"] = folds
++        row_orders[domain] = {
++            "rows": expected_rows,
++            "prompts": expected_prompts,
++            "row_order_sha256": digest,
++            "fold_coverage": list(FOLDS),
++        }
++        if set(map(int, predictions_by_domain_seed[domain])) != set(SEEDS):
++            raise R12ContractError(f"source-check {domain} predictions are missing a seed")
++        for seed in SEEDS:
++            arms = predictions_by_domain_seed[domain][seed]
++            if set(arms) != {"R", "P"}:
++                raise R12ContractError(f"source-check {domain} must contain only R and P predictions")
++            for arm in ("R", "P"):
++                probability = np.asarray(arms[arm], dtype=np.float64)
++                if probability.shape != (expected_rows, 18) or not np.isfinite(probability).all() or (probability < 0).any():
++                    raise R12ContractError(f"source-check {domain} {arm} probability shape or values are invalid")
++                if not np.allclose(probability.sum(axis=1), 1.0, rtol=0.0, atol=1e-10):
++                    raise R12ContractError(f"source-check {domain} {arm} rows do not sum to one")
++                arrays[f"{domain}__seed{seed}__{arm}"] = probability
++    d_rows, m_rows = _validate_fit_table_structure(d_fits=d_fits, m_fits=m_fits, arms=("R", "P"))
++    proofs = _validate_exclusion_proofs(exclusion_proofs)
++    manifest = {
++        **_bundle_common_metadata(
++            bundle_type="R12_SOURCE_CHECK_PREDICTIONS", run_id=run_id,
++            approval_scope="run-source-check", digests=digests,
++        ),
++        "row_orders": row_orders,
++        "d_fit_count": 10,
++        "m_fit_count": 10,
++        "d_fits": d_rows,
++        "m_fits": m_rows,
++        "exclusion_proofs": proofs,
++        "source_fold_loads": {
++            str(fold): int(np.unique(arrays["external__prompt_codes"][arrays["external__fold_ids"] == fold]).size)
++            for fold in FOLDS
++        },
++        "prediction_keys": sorted(key for key in arrays if "__seed" in key),
++    }
++    return _write_or_verify_prediction_bundle(Path(manifest_path), manifest, arrays)
++
++
++def _validate_required_m_convergence(
++    *, manifest: Mapping[str, Any], expected_count: int, bundle_name: str
++) -> None:
++    fits = manifest.get("m_fits")
++    if not isinstance(fits, list) or len(fits) != expected_count:
++        raise R12ContractError(f"{bundle_name} requires exactly {expected_count} M convergence records")
++    for item in fits:
++        try:
++            lipschitz = float(item["L"])
++            gradient = float(item["grad_norm"])
++            iterations = int(item["iterations"])
++        except (KeyError, TypeError, ValueError) as exc:
++            raise R12ContractError(f"{bundle_name} M convergence record is incomplete") from exc
++        if (
++            not np.isfinite(lipschitz)
++            or lipschitz <= 0.0
++            or not np.isfinite(gradient)
++            or gradient > 1.0e-4
++            or iterations != 1000
++            or item.get("converged") is not True
++        ):
++            raise R12ContractError(
++                f"NONCONVERGED required M fit in {bundle_name}: arm={item.get('arm')} "
++                f"fold={item.get('fold')} grad_norm={item.get('grad_norm')}"
++            )
++
++
++def _validate_probability_matrix(values: np.ndarray, *, name: str, rows: int) -> np.ndarray:
++    probability = np.asarray(values, dtype=np.float64)
++    if (
++        probability.shape != (rows, 18)
++        or not np.isfinite(probability).all()
++        or (probability < 0.0).any()
++        or not np.allclose(probability.sum(axis=1), 1.0, rtol=0.0, atol=1.0e-10)
++    ):
++        raise R12ContractError(f"{name} is malformed or misaligned")
++    return probability
++
++
++def _label_join_rows(
++    value: Mapping[str, Any], *, expected_rows: int, name: str
++) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
++    try:
++        row_ids = np.asarray(value["row_ids"], dtype=np.int64)
++        prompt_codes = np.asarray(value["prompt_codes"], dtype=np.int64)
++        fold_ids = np.asarray(value["fold_ids"], dtype=np.int64)
++        labels = np.asarray(value["labels"], dtype=np.int64)
++    except (KeyError, TypeError, ValueError) as exc:
++        raise R12ContractError(f"the single validation-label join returned malformed {name} rows") from exc
++    if any(array.shape != (expected_rows,) for array in (row_ids, prompt_codes, fold_ids, labels)):
++        raise R12ContractError(f"the single validation-label join returned misaligned {name} rows")
++    if len(np.unique(row_ids)) != expected_rows or (labels < 0).any() or (labels >= 18).any():
++        raise R12ContractError(f"the single validation-label join returned invalid {name} rows")
++    return row_ids, prompt_codes, fold_ids, labels
++
++
++def evaluate_sealed_r12(
++    *,
++    main_bundle_path: str | Path,
++    source_bundle_path: str | Path,
++    report_path: str | Path,
++    label_joiner: Callable[[], Mapping[str, Any]],
++    approval_scope: str,
++    expected_digests: Mapping[str, str] | None = None,
++) -> dict[str, Any]:
++    """Verify both prediction seals, join validation labels once, and score once."""
++    if approval_scope != "score-sealed":
++        raise R12ContractError("unified scorer execution approval scope must be score-sealed")
++    main_manifest, main_arrays = verify_prediction_bundle(main_bundle_path)
++    source_manifest, source_arrays = verify_prediction_bundle(source_bundle_path)
++    if main_manifest.get("bundle_type") != "R12_MAIN_PREDICTIONS":
++        raise R12ContractError("main prediction bundle has the wrong bundle type")
++    if source_manifest.get("bundle_type") != "R12_SOURCE_CHECK_PREDICTIONS":
++        raise R12ContractError("source-check prediction bundle has the wrong bundle type")
++    if (
++        main_manifest.get("execution_approval_scope") != "run-main"
++        or source_manifest.get("execution_approval_scope") != "run-source-check"
++    ):
++        raise R12ContractError("prediction bundle execution approval scope is invalid")
++    if main_manifest.get("run_id") != source_manifest.get("run_id"):
++        raise R12ContractError("main and source-check bundles belong to different execution runs")
++    main_digests = main_manifest.get("digests")
++    source_digests = source_manifest.get("digests")
++    if not isinstance(main_digests, dict) or main_digests != source_digests:
++        raise R12ContractError("main and source-check snapshot/lock/registry/code/model digests differ")
++    if expected_digests is not None:
++        for name, expected in expected_digests.items():
++            if main_digests.get(name) != expected:
++                raise R12ContractError(f"sealed bundle does not match the current {name}")
++
++    main_d_fits, main_m_fits = _validate_fit_table_structure(
++        d_fits=main_manifest.get("d_fits", []),
++        m_fits=main_manifest.get("m_fits", []),
++        arms=("R", "P", "C", "S", "Z"),
++    )
++    source_d_fits, source_m_fits = _validate_fit_table_structure(
++        d_fits=source_manifest.get("d_fits", []),
++        m_fits=source_manifest.get("m_fits", []),
++        arms=("R", "P"),
++    )
++    if main_manifest.get("d_fit_count") != 10 or len(main_d_fits) != 10 or main_manifest.get("m_fit_count") != 25:
++        raise R12ContractError("main bundle fit counts differ from the signed 10 D + 25 M contract")
++    if source_manifest.get("d_fit_count") != 10 or len(source_d_fits) != 10 or source_manifest.get("m_fit_count") != 10:
++        raise R12ContractError("source-check fit counts differ from the signed 10 D + 10 M contract")
++    _validate_required_m_convergence(manifest=main_manifest, expected_count=25, bundle_name="main")
++    _validate_required_m_convergence(manifest=source_manifest, expected_count=10, bundle_name="source-check")
++    _validate_exclusion_proofs(main_manifest.get("exclusion_proofs", []))
++    _validate_exclusion_proofs(source_manifest.get("exclusion_proofs", []))
++
++    expected_main_keys = {"row_ids", "prompt_codes", "fold_ids"}
++    for seed in SEEDS:
++        expected_main_keys.update(f"seed{seed}__{arm}" for arm in ("D", "R", "P", "C", "S", "Z"))
++    expected_main_keys.update(f"m__{arm}" for arm in ("R", "P", "C", "S", "Z"))
++    if set(main_arrays) != expected_main_keys:
++        raise R12ContractError("main prediction archive is incomplete or contains unexpected fields")
++    main_order = _validated_row_order(
++        row_ids=main_arrays["row_ids"], prompt_codes=main_arrays["prompt_codes"], fold_ids=main_arrays["fold_ids"],
++        expected_rows=900, name="sealed main",
++    )
++    if len(np.unique(main_order[1])) != 50:
++        raise R12ContractError("sealed main row order does not contain 50 prompts")
++    main_order_digest = main_order[3]
++    if main_manifest.get("row_orders", {}).get("official", {}).get("row_order_sha256") != main_order_digest:
++        raise R12ContractError("sealed main row-order digest mismatch")
++
++    expected_source_keys: set[str] = set()
++    for domain in ("official", "external"):
++        expected_source_keys.update(f"{domain}__{field}" for field in ("row_ids", "prompt_codes", "fold_ids"))
++        for seed in SEEDS:
++            expected_source_keys.update(f"{domain}__seed{seed}__{arm}" for arm in ("R", "P"))
++    if set(source_arrays) != expected_source_keys:
++        raise R12ContractError("source-check archive is missing an official or external prediction domain")
++    source_rows: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, str]] = {}
++    for domain, n_rows, n_prompts in (("official", 900, 50), ("external", 7200, 400)):
++        source_rows[domain] = _validated_row_order(
++            row_ids=source_arrays[f"{domain}__row_ids"],
++            prompt_codes=source_arrays[f"{domain}__prompt_codes"],
++            fold_ids=source_arrays[f"{domain}__fold_ids"],
++            expected_rows=n_rows,
++            name=f"sealed source-check {domain}",
++        )
++        if len(np.unique(source_rows[domain][1])) != n_prompts:
++            raise R12ContractError(f"sealed source-check {domain} prompt count is invalid")
++        recorded = source_manifest.get("row_orders", {}).get(domain, {})
++        if recorded.get("rows") != n_rows or recorded.get("row_order_sha256") != source_rows[domain][3]:
++            raise R12ContractError(f"sealed source-check {domain} row-order digest mismatch")
++        for seed in SEEDS:
++            for arm in ("R", "P"):
++                _validate_probability_matrix(
++                    source_arrays[f"{domain}__seed{seed}__{arm}"],
++                    name=f"source-check {domain} {arm}/{seed}",
++                    rows=n_rows,
++                )
++    if any(not np.array_equal(main_order[index], source_rows["official"][index]) for index in range(3)):
++        raise R12ContractError("main and source-check official row order is misaligned")
++    source_loads = source_manifest.get("source_fold_loads")
++    if not isinstance(source_loads, dict) or set(source_loads) != {str(fold) for fold in FOLDS}:
++        raise R12ContractError("source-check sealed fold loads are incomplete")
++    if sum(int(value) for value in source_loads.values()) != 400:
++        raise R12ContractError("source-check sealed fold loads do not cover all 400 prompts")
++
++    report_file = Path(report_path)
++    if report_file.exists():
++        if report_file.is_symlink() or not report_file.is_file():
++            raise R12ContractError("sealed final report is unsafe")
++        report = read_json(report_file)
++        if (
++            not isinstance(report, dict)
++            or report.get("report_sha256") != _canonical_digest(report, digest_field="report_sha256")
++            or report.get("label_join_count") != 1
++            or report.get("input_bundles") != {
++                "main_bundle_sha256": main_manifest["bundle_sha256"],
++                "source_bundle_sha256": source_manifest["bundle_sha256"],
++            }
++            or report.get("verified_digests") != main_digests
++            or report.get("execution_approval_scope") != "score-sealed"
++            or report.get("report_status") != "SEALED_VERIFIED"
++        ):
++            raise R12ContractError("existing sealed final report failed verification")
++        return report
++
++    if not callable(label_joiner):
++        raise R12ContractError("unified scorer requires one validation-label joiner")
++    joined = label_joiner()
++    if not isinstance(joined, Mapping) or set(joined) != {"official", "external"}:
++        raise R12ContractError("single validation-label join must return official and external rows")
++    official_ids, official_prompts, official_folds, official_labels = _label_join_rows(
++        joined["official"], expected_rows=900, name="official"
++    )
++    external_ids, external_prompts, external_folds, external_labels = _label_join_rows(
++        joined["external"], expected_rows=7200, name="external"
++    )
++    if (
++        not np.array_equal(official_ids, main_order[0])
++        or not np.array_equal(official_prompts, main_order[1])
++        or not np.array_equal(official_folds, main_order[2])
++        or not np.array_equal(official_ids, source_rows["official"][0])
++        or not np.array_equal(official_prompts, source_rows["official"][1])
++        or not np.array_equal(official_folds, source_rows["official"][2])
++    ):
++        raise R12ContractError("official validation labels do not match both sealed row orders")
++    if (
++        not np.array_equal(external_ids, source_rows["external"][0])
++        or not np.array_equal(external_prompts, source_rows["external"][1])
++        or not np.array_equal(external_folds, source_rows["external"][2])
++    ):
++        raise R12ContractError("external validation labels do not match the sealed source-check row order")
++
++    d_by_seed = {seed: main_arrays[f"seed{seed}__D"] for seed in SEEDS}
++    m_by_arm = {arm: main_arrays[f"m__{arm}"] for arm in ("R", "P", "C", "S", "Z")}
++    outputs_by_seed = {
++        seed: {arm: main_arrays[f"seed{seed}__{arm}"] for arm in ("D", "R", "P", "C", "S", "Z")}
++        for seed in SEEDS
++    }
++    source_domains: dict[str, dict[str, Any]] = {}
++    for domain, labels in (("official", official_labels), ("external", external_labels)):
++        source_domains[domain] = {
++            "labels": labels,
++            "prompt_codes": source_rows[domain][1],
++            "predictions_by_seed": {
++                seed: {
++                    arm: source_arrays[f"{domain}__seed{seed}__{arm}"]
++                    for arm in ("R", "P")
++                }
++                for seed in SEEDS
++            },
++        }
++    report = _evaluate_sealed_predictions(
++        row_ids=official_ids,
++        prompt_codes=official_prompts,
++        fold_ids=official_folds,
++        labels=official_labels,
++        d_probabilities_by_seed=d_by_seed,
++        observer_probabilities=m_by_arm,
++        main_outputs_by_seed=outputs_by_seed,
++        source_domains=source_domains,
++        nonconverged_fits=0,
++    )
++    report.update({
++        "report_status": "SEALED_VERIFIED",
++        "execution_approval_scope": "score-sealed",
++        "label_join_count": 1,
++        "input_bundles": {
++            "main_bundle_sha256": main_manifest["bundle_sha256"],
++            "source_bundle_sha256": source_manifest["bundle_sha256"],
++        },
++        "verified_digests": main_digests,
++    })
++    report["report_sha256"] = _canonical_digest(report, digest_field="report_sha256")
++    safe_json_write(report_file, report)
++    return report
++
++
+ def run_main(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+     registry = verify_scientific_registry(root)
+     status = check_a400(root, snapshot_path=args.snapshot)
+@@ -635,7 +1317,7 @@
+     approval_file = _evidence_file(root, args.execution_approval, name="execution approval")
+     verify_execution_approval(approval_file, scope="run-main")
+     frame, snapshot_sha, snapshot_file = load_a400_snapshot(root, path=args.snapshot)
+-    dev50 = load_dev50_projection(root)
++    dev50 = load_dev50_metadata(root)
+     coverage = validate_a400_snapshot(frame, dev50=dev50, snapshot_sha256=snapshot_sha)
+     if coverage.status != "READY_A400":
+         raise R12ContractError("A400 coverage changed after its initial check")
+@@ -674,14 +1356,19 @@
+     )
+     with _run_lock(run_dir / ".RUNNING.lock"):
+         state = RunState(root, run_dir, contract=contract)
+-        official = _official_rows(dev50)
++        official = _official_prediction_rows(dev50)
+         official["row_index"] = np.arange(len(official), dtype=np.int64)
+         external = a400_response_rows(frame)
+         external["fold"] = -1
+         external["row_index"] = np.arange(len(official), len(official) + len(external), dtype=np.int64)
+-        all_rows = pd.concat((official, external), ignore_index=True)
++        external_prediction_rows = external.drop(columns=["label", "prompt_sha256"])
++        all_rows = pd.concat((official, external_prediction_rows), ignore_index=True)
+         if len(all_rows) != 8100:
+             raise R12ContractError("main run must align exactly 900 Dev50 and 7,200 A400 rows")
++        validation_by_fold = {
++            fold: official.loc[official["fold"].eq(fold)].copy() for fold in FOLDS
++        }
++        exclusion_proofs = _exclusion_proofs(all_rows=all_rows, validation_by_fold=validation_by_fold)
+         passages = all_rows["text"].astype(str).tolist()
+         feature_matrices, body_lengths, valid_positions = _load_or_make_main_features(
+             root=root,
+@@ -691,15 +1378,14 @@
+             device=gpu_device,
+             observer_dir=args.observer_dir,
+         )
+-        labels = all_rows["label"].to_numpy(dtype=np.int64)
+-        sources = all_rows["source"].astype(str).to_numpy()
+-        all_rows["source"] = sources
+         d_by_seed: dict[int, dict[int, np.ndarray]] = {seed: {} for seed in (20261207, 20261208)}
+         m_by_arm: dict[str, dict[int, np.ndarray]] = {arm: {} for arm in ("R", "P", "C", "S", "Z")}
+         for fold in FOLDS:
+-            validation = official.loc[official["fold"].eq(fold)].copy()
+-            train_mask = (all_rows["source"].eq("external")) | (all_rows["source"].eq("official") & all_rows["fold"].ne(fold))
+-            train = all_rows.loc[train_mask].copy()
++            validation = validation_by_fold[fold]
++            official_train = _official_training_rows(
++                root=root, dev50_metadata=dev50, official_rows=official, excluded_fold=fold
++            )
++            train = pd.concat((official_train, external), ignore_index=True)
+             official_count = int(train["source"].eq("official").sum())
+             external_count = int(train["source"].eq("external").sum())
+             if (official_count, external_count) != (720, 7200):
+@@ -731,7 +1417,7 @@
+                     train_indices=train_indices,
+                     validation_indices=validation_indices,
+                     features=feature_matrices[arm],
+-                    labels=labels,
++                    labels=train["label"].to_numpy(dtype=np.int64),
+                     weights=weights,
+                 )
+         d_oof, m_oof = _assemble_oof(
+@@ -743,22 +1429,40 @@
+         )
+         prompt_names = sorted(official["prompt_id"].astype(str).unique().tolist())
+         prompt_code = {prompt: index for index, prompt in enumerate(prompt_names)}
+-        report = _evaluate_main(official, d_oof, m_oof, prompt_code, state)
+-        report_path = run_dir / "REPORT.json"
+-        if state.is_done("aggregate_evaluation"):
+-            previous = read_json(report_path)
+-            state.value["status"] = "COMPLETE"
+-            state.value["finished_utc"] = state.value.get("finished_utc", datetime.now(timezone.utc).isoformat())
+-            state.commit()
+-            return previous
+-        if report_path.exists():
+-            previous = read_json(report_path)
+-            if previous != report:
+-                raise R12ContractError("uncheckpointed aggregate report differs from recomputed evaluation")
+-        else:
+-            safe_json_write(report_path, report)
+-        state.mark_done("aggregate_evaluation", [report_path], metrics={"decision": report["decision"]})
+-        state.value["status"] = "COMPLETE"
++        d_fits, m_fits = _records_from_state(state)
++        lock_sha = runtime_digests["execution_lock_sha256"]
++        code_sha = _r12_code_sha256()
++        registry_sha = sha256_file(root / "research" / "NTL-R12" / "EXPERIMENT_REGISTRY.json")
++        model_sha = sha256_bytes(_canonical_digest(
++            {"D": _bundle_digest(deberta_files), "reader": _bundle_digest(observer_files)},
++            digest_field="unused",
++        ).encode("ascii"))
++        bundle_path = seal_main_prediction_bundle(
++            run_dir / "MAIN_PREDICTIONS.json",
++            run_id=f"r12-{snapshot_sha[:12]}-{lock_sha[:12]}",
++            digests={
++                "snapshot_sha256": snapshot_sha,
++                "lock_sha256": lock_sha,
++                "registry_sha256": registry_sha,
++                "code_sha256": code_sha,
++                "model_sha256": model_sha,
++                "source_folds_sha256": runtime_digests["a400_source_folds_sha256"],
++            },
++            row_ids=official["row_index"].to_numpy(dtype=np.int64),
++            prompt_codes=official["prompt_id"].astype(str).map(prompt_code).to_numpy(dtype=np.int64),
++            fold_ids=official["fold"].to_numpy(dtype=np.int64),
++            d_probabilities_by_seed=d_oof,
++            observer_probabilities=m_oof,
++            d_fits=d_fits,
++            m_fits=m_fits,
++            exclusion_proofs=exclusion_proofs,
++        )
++        archive_path = bundle_path.with_name(bundle_path.stem + ".predictions.npz")
++        state.mark_done(
++            "main_prediction_bundle", [bundle_path, archive_path],
++            metrics={"D_fits": 10, "M_fits": 25, "scored": False},
++        )
++        state.value["status"] = "PREDICTIONS_SEALED"
+         state.value["finished_utc"] = datetime.now(timezone.utc).isoformat()
+         state.value["feature_diagnostics"] = {
+             "rows": int(len(body_lengths)),
+@@ -766,39 +1470,10 @@
+             "valid_position_fraction": float(valid_positions.sum() / max(1, body_lengths.sum())),
+         }
+         state.commit()
+-        return report
++        manifest, _arrays = verify_prediction_bundle(bundle_path)
++        return manifest
+ 
+ 
+-def _evaluate_main(
+-    official: pd.DataFrame,
+-    d_oof: Mapping[int, np.ndarray],
+-    m_oof: Mapping[str, np.ndarray],
+-    _prompt_codes: Mapping[str, int],
+-    state: RunState,
+-) -> dict[str, Any]:
+-    from .evaluate import evaluate_r12
+-
+-    prompts = official["prompt_id"].astype(str).tolist()
+-    folds = official["fold"].to_numpy(dtype=np.int64)
+-    labels = official["label"].to_numpy(dtype=np.int64)
+-    indices = official["row_index"].to_numpy(dtype=np.int64)
+-    nonconverged = 0
+-    for record in state.value["completed_steps"].values():
+-        if isinstance(record.get("metrics"), dict) and record["metrics"].get("nonconverged"):
+-            nonconverged += 1
+-    report = evaluate_r12(
+-        row_ids=indices,
+-        prompt_ids=prompts,
+-        fold_ids=folds,
+-        labels=labels,
+-        d_probabilities_by_seed=d_oof,
+-        observer_probabilities=m_oof,
+-        nonconverged_fits=nonconverged,
+-    )
+-    report["evaluation_status"] = "NONCONVERGED" if nonconverged else "VALID"
+-    return report
+-
+-
+ def run_smoke(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+     if not args.execution_approval:
+         raise R12ContractError("smoke mode requires separate one-step execution approval")
+@@ -992,7 +1667,7 @@
+     approval_file = _evidence_file(root, args.execution_approval, name="source-check execution approval")
+     verify_execution_approval(approval_file, scope="run-source-check")
+     frame, snapshot_sha, snapshot_file = load_a400_snapshot(root, path=args.snapshot)
+-    dev50 = load_dev50_projection(root)
++    dev50 = load_dev50_metadata(root)
+     coverage = validate_a400_snapshot(frame, dev50=dev50, snapshot_sha256=snapshot_sha)
+     if coverage.status != "READY_A400":
+         raise R12ContractError("A400 coverage changed after its initial source-check gate")
+@@ -1018,7 +1693,6 @@
+     prompt_hashes = external.groupby("prompt_id", sort=False)["prompt_sha256"].first().to_dict()
+     components_payload = source_folds.get("components")
+     prompt_to_fold = source_folds.get("prompt_to_fold")
+-    seed = int(source_folds.get("seed", 20261213))
+     if not isinstance(components_payload, list) or not isinstance(prompt_to_fold, dict):
+         raise R12ContractError("source-fold evidence needs components and prompt_to_fold")
+     components: list[list[str]] = []
+@@ -1032,14 +1706,12 @@
+             raise R12ContractError("source fold component hashes do not match A400 prompt identities")
+         components.append(prompt_ids)
+         component_hashes.append(hashes)
+-    calculated_map, loads = split_external_prompt_clusters(
+-        components, seed=seed, cluster_hashes=component_hashes
++    normalized_map, loads, source_fold_digests = verify_source_fold_mapping(
++        components,
++        component_hashes,
++        prompt_to_fold,
++        expected_prompt_ids=prompt_hashes,
+     )
+-    normalized_map = {str(key): int(value) for key, value in prompt_to_fold.items()}
+-    if calculated_map != normalized_map or set(normalized_map) != set(prompt_hashes):
+-        raise R12ContractError("source fold map is not the deterministic whole-cluster assignment")
+-    if any(value not in FOLDS for value in normalized_map.values()):
+-        raise R12ContractError("source fold map contains a fold outside 0..4")
+     deberta_files = verify_model_file_digests(args.deberta_dir, registry["D"]["safe_file_sha256"])
+     observer_files = verify_model_file_digests(args.observer_dir, registry["reader"]["safe_file_sha256"])
+     _verify_execution_lock_models(root, str(lock_file), registry, deberta_files, observer_files)
+@@ -1058,11 +1730,23 @@
+     )
+     with _run_lock(run_dir / ".RUNNING.lock"):
+         state = RunState(root, run_dir, contract=contract)
+-        official = _official_rows(dev50)
++        official = _official_prediction_rows(dev50)
+         official["row_index"] = np.arange(len(official), dtype=np.int64)
+         external["fold"] = external["prompt_id"].map(normalized_map).to_numpy(dtype=np.int64)
+         external["row_index"] = np.arange(len(official), len(official) + len(external), dtype=np.int64)
+-        all_rows = pd.concat((official, external), ignore_index=True)
++        external_prediction_rows = external.drop(columns=["label", "prompt_sha256"])
++        all_rows = pd.concat((official, external_prediction_rows), ignore_index=True)
++        validation_by_fold = {
++            fold: pd.concat(
++                (
++                    official.loc[official["fold"].eq(fold)],
++                    external_prediction_rows.loc[external_prediction_rows["fold"].eq(fold)],
++                ),
++                ignore_index=True,
++            )
++            for fold in FOLDS
++        }
++        exclusion_proofs = _exclusion_proofs(all_rows=all_rows, validation_by_fold=validation_by_fold)
+         passages = all_rows["text"].astype(str).tolist()
+         matrices, _lengths, _valid = _load_or_make_main_features(
+             root=root,
+@@ -1072,17 +1756,15 @@
+             device=gpu_device,
+             observer_dir=args.observer_dir,
+         )
+-        labels = all_rows["label"].to_numpy(dtype=np.int64)
+         d_oof = {seed_id: np.full((len(all_rows), 18), np.nan, dtype=np.float64) for seed_id in (20261207, 20261208)}
+         m_oof = {arm: np.full((len(all_rows), 18), np.nan, dtype=np.float64) for arm in ("R", "P")}
+         for fold in FOLDS:
+-            ext_validation = external.loc[external["fold"].eq(fold)]
+-            official_validation = official.loc[official["fold"].eq(fold)]
+-            validation = pd.concat((official_validation, ext_validation), ignore_index=True)
+-            train_mask = (all_rows["source"].eq("official") & all_rows["fold"].ne(fold)) | (
+-                all_rows["source"].eq("external") & all_rows["fold"].ne(fold)
++            validation = validation_by_fold[fold]
++            official_train = _official_training_rows(
++                root=root, dev50_metadata=dev50, official_rows=official, excluded_fold=fold
+             )
+-            train = all_rows.loc[train_mask].copy()
++            external_train = external.loc[external["fold"].ne(fold)].copy()
++            train = pd.concat((official_train, external_train), ignore_index=True)
+             n_official = int(train["source"].eq("official").sum())
+             n_external = int(train["source"].eq("external").sum())
+             if n_official != 720 or n_external <= 0:
+@@ -1120,83 +1802,171 @@
+                     train_indices=train_indices,
+                     validation_indices=validation_indices,
+                     features=matrices[arm],
+-                    labels=labels,
++                    labels=train["label"].to_numpy(dtype=np.int64),
+                     weights=weights,
+                 )
+         if any(not np.isfinite(array).all() for array in [*d_oof.values(), *m_oof.values()]):
+-            raise R12ContractError("source-check OOF predictions are incomplete")
+-        reports: dict[str, Any] = {}
++            raise R12ContractError("source-check predictions are incomplete")
++        official_prompt_names = sorted(official["prompt_id"].astype(str).unique().tolist())
++        official_prompt_code = {prompt: index for index, prompt in enumerate(official_prompt_names)}
++        external_prompt_names = sorted(external["prompt_id"].astype(str).unique().tolist())
++        external_prompt_code = {prompt: index for index, prompt in enumerate(external_prompt_names)}
++        domain_rows = {
++            "official": {
++                "row_ids": official["row_index"].to_numpy(dtype=np.int64),
++                "prompt_codes": official["prompt_id"].astype(str).map(official_prompt_code).to_numpy(dtype=np.int64),
++                "fold_ids": official["fold"].to_numpy(dtype=np.int64),
++            },
++            "external": {
++                "row_ids": external["row_index"].to_numpy(dtype=np.int64),
++                "prompt_codes": external["prompt_id"].astype(str).map(external_prompt_code).to_numpy(dtype=np.int64),
++                "fold_ids": external["fold"].to_numpy(dtype=np.int64),
++            },
++        }
++        source_predictions: dict[str, dict[int, dict[str, np.ndarray]]] = {"official": {}, "external": {}}
+         for domain, subset in (("official", official), ("external", external)):
+             indices = subset["row_index"].to_numpy(dtype=np.int64)
+-            y = subset["label"].to_numpy(dtype=np.int64)
+-            prompts = subset["prompt_id"].astype(str).tolist()
+-            d_prob = {seed_id: d_oof[seed_id][indices] for seed_id in (20261207, 20261208)}
+-            p_seeds = [arithmetic_blend(d_prob[seed_id], m_oof["P"][indices]) for seed_id in (20261207, 20261208)]
+-            r_seeds = [arithmetic_blend(d_prob[seed_id], m_oof["R"][indices]) for seed_id in (20261207, 20261208)]
+-            p_mean = arithmetic_seed_mean(p_seeds)
+-            r_mean = arithmetic_seed_mean(r_seeds)
+-            p_metrics, r_metrics = row_metrics(p_mean, y), row_metrics(r_mean, y)
+-            prompt_order, prompt_delta = per_prompt_hit_deltas(y, prompts, r_metrics["predicted"], p_metrics["predicted"])
+-            draws, digest = bootstrap_draws(prompts_per_draw=len(prompt_order))
+-            paired = paired_prompt_bootstrap(prompt_delta, draws=draws)
+-            paired["draw_sha256"] = digest
+-            reports[domain] = {
+-                "prompts": len(prompt_order),
+-                "rows": int(len(y)),
+-                "R": {key: value for key, value in r_metrics.items() if key not in {"confusion", "predicted", "ranks"}},
+-                "P": {key: value for key, value in p_metrics.items() if key not in {"confusion", "predicted", "ranks"}},
+-                "P_minus_R": paired,
+-                "switches": switch_taxonomy(y, r_mean, p_mean),
+-                "three_tier_error_taxonomy": {
+-                    "R": error_taxonomy(y, r_metrics["predicted"]),
+-                    "P": error_taxonomy(y, p_metrics["predicted"]),
+-                },
+-                "hard_class_flows": {
+-                    "R": bidirectional_hard_flows(y, r_metrics["predicted"]),
+-                    "P": bidirectional_hard_flows(y, p_metrics["predicted"]),
+-                },
+-            }
+-        source_reversal = any(reports[domain]["P_minus_R"]["ci_95"][1] < 0 for domain in reports)
+-        nonconverged = sum(
+-            int(bool(record.get("metrics", {}).get("nonconverged")))
+-            for record in state.value["completed_steps"].values()
++            for seed_id in SEEDS:
++                source_predictions[domain][seed_id] = {
++                    arm: arithmetic_blend(d_oof[seed_id][indices], m_oof[arm][indices])
++                    for arm in ("R", "P")
++                }
++        d_fits, m_fits = _records_from_state(state)
++        lock_sha = runtime_digests["execution_lock_sha256"]
++        registry_sha = sha256_file(root / "research" / "NTL-R12" / "EXPERIMENT_REGISTRY.json")
++        model_sha = sha256_bytes(_canonical_digest(
++            {"D": _bundle_digest(deberta_files), "reader": _bundle_digest(observer_files)},
++            digest_field="unused",
++        ).encode("ascii"))
++        bundle_path = seal_source_prediction_bundle(
++            run_dir / "SOURCE_CHECK_PREDICTIONS.json",
++            run_id=f"r12-{snapshot_sha[:12]}-{lock_sha[:12]}",
++            digests={
++                "snapshot_sha256": snapshot_sha,
++                "lock_sha256": lock_sha,
++                "registry_sha256": registry_sha,
++                "code_sha256": _r12_code_sha256(),
++                "model_sha256": model_sha,
++                "source_folds_sha256": runtime_digests["a400_source_folds_sha256"],
++            },
++            domain_rows=domain_rows,
++            predictions_by_domain_seed=source_predictions,
++            d_fits=d_fits,
++            m_fits=m_fits,
++            exclusion_proofs=exclusion_proofs,
+         )
+-        report = {
+-            "experiment_id": "NTL-R12",
+-            "mode": "run-source-check",
+-            "status": "SOURCE_REVERSAL_STOP" if source_reversal else ("SOURCE_CHECK_COMPLETE" if not nonconverged else "INCOMPLETE_OR_INVALID"),
+-            "scope_tag": "LOCAL_RESEARCH_ONLY",
+-            "submission_clearance": "NOT_SUBMISSION_CLEARED",
+-            "source_fold_prompt_loads": {str(key): value for key, value in loads.items()},
+-            "domains": reports,
+-            "source_reversal": source_reversal,
+-            "nonconverged_fits": nonconverged,
+-            "primary_oof_replaced": False,
+-            "gpu_id": preflight.gpu_id,
+-        }
+-        report_path = run_dir / "SOURCE_CHECK_REPORT.json"
+-        if state.is_done("source_check_report"):
+-            previous = read_json(report_path)
+-            state.value["status"] = previous["status"]
+-            state.value["finished_utc"] = state.value.get("finished_utc", datetime.now(timezone.utc).isoformat())
+-            state.commit()
+-            return previous
+-        if report_path.exists():
+-            previous = read_json(report_path)
+-            if previous != report:
+-                raise R12ContractError("uncheckpointed source-check report differs from recomputed metrics")
+-        else:
+-            safe_json_write(report_path, report)
+-        state.mark_done("source_check_report", [report_path], metrics={"source_reversal": source_reversal})
+-        state.value["status"] = report["status"]
++        archive_path = bundle_path.with_name(bundle_path.stem + ".predictions.npz")
++        state.mark_done(
++            "source_prediction_bundle", [bundle_path, archive_path],
++            metrics={"D_fits": 10, "M_fits": 10, "scored": False},
++        )
++        state.value["status"] = "PREDICTIONS_SEALED"
+         state.value["finished_utc"] = datetime.now(timezone.utc).isoformat()
+         state.commit()
+-        return report
++        manifest, _arrays = verify_prediction_bundle(bundle_path)
++        return manifest
+ 
+ 
++def _score_sealed_from_cli(args: argparse.Namespace, root: Path) -> dict[str, Any]:
++    if not all((args.snapshot, args.source_folds, args.execution_lock, args.execution_approval,
++                args.main_bundle, args.source_bundle, args.report)):
++        raise R12ContractError("score-sealed requires both bundles and all digest-bound evidence paths")
++    approval_path = _evidence_file(root, args.execution_approval, name="score-sealed execution approval")
++    verify_execution_approval(approval_path, scope="score-sealed")
++    snapshot_path = Path(args.snapshot)
++    if not snapshot_path.is_absolute():
++        snapshot_path = root / snapshot_path
++    try:
++        snapshot_relative = snapshot_path.resolve(strict=True).relative_to(root.resolve(strict=True))
++    except (ValueError, FileNotFoundError) as exc:
++        raise R12ContractError("score-sealed snapshot must be the registered local A400 file") from exc
++    if snapshot_relative != A400_REL:
++        raise R12ContractError("score-sealed may read only the registered A400 snapshot")
++    source_folds_path = _evidence_file(root, args.source_folds, name="source folds")
++    execution_lock_path = _evidence_file(root, args.execution_lock, name="execution lock")
++    registry = verify_scientific_registry(root)
++    lock = read_json(execution_lock_path)
++    snapshot_sha = sha256_file(snapshot_path)
++    source_folds_sha = sha256_file(source_folds_path)
++    if (
++        not isinstance(lock, dict)
++        or lock.get("a400_snapshot_sha256") != snapshot_sha
++        or lock.get("source_folds_sha256") != source_folds_sha
++        or lock.get("scientific_config_sha256") != registry.get("scientific_config_sha256")
++    ):
++        raise R12ContractError("score-sealed current snapshot/lock/source-fold bindings differ")
++    expected = {
++        "snapshot_sha256": snapshot_sha,
++        "lock_sha256": sha256_file(execution_lock_path),
++        "registry_sha256": sha256_file(root / "research" / "NTL-R12" / "EXPERIMENT_REGISTRY.json"),
++        "code_sha256": _r12_code_sha256(),
++        "source_folds_sha256": source_folds_sha,
++    }
++
++    def join_validation_labels_once() -> Mapping[str, Any]:
++        frame, loaded_snapshot_sha, _snapshot_file = load_a400_snapshot(root, path=snapshot_path)
++        if loaded_snapshot_sha != snapshot_sha:
++            raise R12ContractError("A400 snapshot changed while joining validation labels")
++        dev50 = load_dev50_projection(root)
++        coverage = validate_a400_snapshot(frame, dev50=dev50, snapshot_sha256=loaded_snapshot_sha)
++        if coverage.status != "READY_A400":
++            raise R12ContractError("score-sealed cannot join labels from an incomplete A400 snapshot")
++        source_folds = read_json(source_folds_path)
++        external = a400_response_rows(frame)
++        prompt_hashes = external.groupby("prompt_id", sort=False)["prompt_sha256"].first().to_dict()
++        components: list[list[str]] = []
++        component_hashes: list[list[str]] = []
++        for component in source_folds.get("components", []):
++            if not isinstance(component, dict):
++                raise R12ContractError("source fold component must be an object")
++            prompt_ids = list(map(str, component.get("prompt_ids", [])))
++            hashes = list(map(str, component.get("exact_prompt_sha256", [])))
++            if len(prompt_ids) != len(hashes) or any(prompt_hashes.get(prompt) != digest for prompt, digest in zip(prompt_ids, hashes)):
++                raise R12ContractError("source fold exact prompt hashes differ during scoring")
++            components.append(prompt_ids)
++            component_hashes.append(hashes)
++        verify_source_fold_mapping(
++            components,
++            component_hashes,
++            source_folds.get("prompt_to_fold", {}),
++            expected_prompt_ids=prompt_hashes,
++        )
++        external["fold"] = external["prompt_id"].map(source_folds["prompt_to_fold"]).astype(np.int64)
++        official = _official_rows(dev50)
++        official["row_index"] = np.arange(len(official), dtype=np.int64)
++        external["row_index"] = np.arange(len(official), len(official) + len(external), dtype=np.int64)
++        official_names = sorted(official["prompt_id"].astype(str).unique().tolist())
++        external_names = sorted(external["prompt_id"].astype(str).unique().tolist())
++        official_codes = official["prompt_id"].astype(str).map({name: i for i, name in enumerate(official_names)}).to_numpy(dtype=np.int64)
++        external_codes = external["prompt_id"].astype(str).map({name: i for i, name in enumerate(external_names)}).to_numpy(dtype=np.int64)
++        return {
++            "official": {
++                "row_ids": official["row_index"].to_numpy(dtype=np.int64),
++                "prompt_codes": official_codes,
++                "fold_ids": official["fold"].to_numpy(dtype=np.int64),
++                "labels": official["label"].to_numpy(dtype=np.int64),
++            },
++            "external": {
++                "row_ids": external["row_index"].to_numpy(dtype=np.int64),
++                "prompt_codes": external_codes,
++                "fold_ids": external["fold"].to_numpy(dtype=np.int64),
++                "labels": external["label"].to_numpy(dtype=np.int64),
++            },
++        }
++
++    return evaluate_sealed_r12(
++        main_bundle_path=args.main_bundle,
++        source_bundle_path=args.source_bundle,
++        report_path=args.report,
++        label_joiner=join_validation_labels_once,
++        approval_scope="score-sealed",
++        expected_digests=expected,
++    )
++
++
+ def build_parser() -> argparse.ArgumentParser:
+     parser = argparse.ArgumentParser(prog="run_r12", description="NTL-R12 fail-closed runner")
+-    parser.add_argument("--mode", required=True, choices=("check-a400", "dev50-pilot", "smoke", "run-main", "run-source-check"))
++    parser.add_argument("--mode", required=True, choices=("check-a400", "dev50-pilot", "smoke", "run-main", "run-source-check", "score-sealed"))
+     parser.add_argument("--project-root")
+     parser.add_argument("--snapshot")
+     parser.add_argument("--gpu-id", type=int, default=DEFAULT_GPU)
+@@ -1209,6 +1979,9 @@
+     parser.add_argument("--source-folds")
+     parser.add_argument("--execution-lock")
+     parser.add_argument("--execution-approval")
++    parser.add_argument("--main-bundle")
++    parser.add_argument("--source-bundle")
++    parser.add_argument("--report")
+     return parser
+ 
+ 
+@@ -1224,8 +1997,10 @@
+             result = run_dev50_pilot(args, root)
+         elif args.mode == "run-main":
+             result = run_main(args, root)
+-        else:
++        elif args.mode == "run-source-check":
+             result = run_source_check(args, root)
++        else:
++            result = _score_sealed_from_cli(args, root)
+         _json_line(result)
+         return 0
+     except (R12ContractError, FileExistsError, OSError, ValueError) as exc:
+diff -ruN original/tests/test_r12_contracts.py engineering_copy/tests/test_r12_contracts.py
+--- original/tests/test_r12_contracts.py	2026-12-13 07:24:48
++++ engineering_copy/tests/test_r12_contracts.py	2026-12-13 17:28:37
+@@ -23,6 +23,7 @@
+     split_external_prompt_clusters,
+     validate_a400_snapshot,
+     verify_dev50_dataframe,
++    load_dev50_metadata,
+     verify_scientific_registry,
+ )
+ from whatsllm.schema import CANONICAL_LABELS
+@@ -63,7 +64,7 @@
+ 
+ class R12ContractTests(unittest.TestCase):
+     def test_signed_registry_and_dev50_schema_are_pinned(self):
+-        root = Path(__file__).resolve().parents[1]
++        root = Path(__file__).resolve().parents[4]
+         registry = verify_scientific_registry(root)
+         self.assertEqual(registry["experiment_id"], "NTL-R12")
+         self.assertEqual(tuple(registry["canonical_labels"]), tuple(CANONICAL_LABELS))
+@@ -71,6 +72,9 @@
+         verify_dev50_dataframe(dev50)
+         self.assertEqual(dev50.shape, (900, 5))
+         self.assertEqual(dev50["prompt_id"].nunique(), 50)
++        metadata = load_dev50_metadata(root)
++        self.assertEqual(tuple(metadata.columns), ("id", "prompt_id", "text", "r06_dev_fold"))
++        self.assertNotIn("model", metadata.columns)
+ 
+     def test_official_external_weights_and_training_multipliers_are_exact(self):
+         w_official, w_external, m_official, m_external = official_external_row_weights()
+@@ -130,20 +134,44 @@
+         data.loc[0, "user_prompt"] = "changed source prompt"
+         with self.assertRaises(R12ContractError):
+             validate_a400_snapshot(data, dev50=dev)
++
++        missing_hash = _a400_wide_fixture().drop(columns=["exact_prompt_sha256"])
++        with self.assertRaisesRegex(R12ContractError, "exact prompt hashes"):
++            validate_a400_snapshot(missing_hash, dev50=dev)
++        blank_hash = _a400_wide_fixture()
++        blank_hash.loc[0, "exact_prompt_sha256"] = " "
++        with self.assertRaisesRegex(R12ContractError, "invalid exact prompt SHA-256"):
++            validate_a400_snapshot(blank_hash, dev50=dev)
+         data = _a400_wide_fixture()
+         data.loc[0, "canonical_prompt_id"] = dev.loc[0, "prompt_id"]
+         with self.assertRaises(R12ContractError):
+             validate_a400_snapshot(data, dev50=dev)
+ 
+-    def test_cluster_assignment_is_seeded_largest_first_and_never_splits(self):
++    def test_cluster_assignment_is_signed_largest_first_and_never_splits(self):
+         clusters = [[f"a{i}" for i in range(8)], [f"b{i}" for i in range(4)], [f"c{i}" for i in range(3)], ["d0"]]
+-        a, loads = split_external_prompt_clusters(clusters, seed=9)
+-        b, _ = split_external_prompt_clusters(clusters, seed=9)
++        hashes = [[hashlib.sha256(item.encode("utf-8")).hexdigest() for item in cluster] for cluster in clusters]
++        a, loads = split_external_prompt_clusters(clusters, cluster_hashes=hashes)
++        b, _ = split_external_prompt_clusters(clusters, cluster_hashes=hashes)
+         self.assertEqual(a, b)
+         self.assertEqual(sum(loads.values()), 16)
+         for cluster in clusters:
+             self.assertEqual(len({a[item] for item in cluster}), 1)
+         self.assertEqual(tuple(sorted(loads)), (0, 1, 2, 3, 4))
++
++    def test_cluster_ties_use_full_sorted_hash_tuple_then_smallest_load_and_fold(self):
++        clusters = [["large-0", "large-1", "large-2"], ["tie-b"], ["tie-a"]]
++        hashes = [
++            ["f" * 64, "e" * 64, "d" * 64],
++            ["a" * 64],
++            ["1" * 64],
++        ]
++        assignment, loads = split_external_prompt_clusters(clusters, cluster_hashes=hashes)
++        self.assertEqual(assignment["large-0"], 0)
++        self.assertEqual(assignment["tie-a"], 1)
++        self.assertEqual(assignment["tie-b"], 2)
++        self.assertEqual(loads, {0: 3, 1: 1, 2: 1, 3: 0, 4: 0})
++        with self.assertRaisesRegex(R12ContractError, "64-character lowercase SHA-256"):
++            split_external_prompt_clusters([["missing-hash"]], cluster_hashes=[[""]])
+ 
+     def test_safe_json_and_numeric_npz_reject_unsafe_shapes(self):
+         with self.subTest("numeric NPZ create-only"):
+diff -ruN original/tests/test_r12_r1_e2e.py engineering_copy/tests/test_r12_r1_e2e.py
+--- original/tests/test_r12_r1_e2e.py	1970-01-01 08:00:00
++++ engineering_copy/tests/test_r12_r1_e2e.py	2026-12-13 17:27:03
+@@ -0,0 +1,559 @@
++from __future__ import annotations
++
++import hashlib
++import tempfile
++import unittest
++from pathlib import Path
++from unittest import mock
++
++import numpy as np
++
++from whatsllm.experiments.r12.contracts import (
++    R12ContractError,
++    safe_safetensors_read,
++    split_external_prompt_clusters,
++    source_fold_mapping_sha256,
++    verify_source_fold_mapping,
++)
++from whatsllm.experiments.r12.run_r12 import (
++    RunState,
++    _fit_m_step,
++    _records_from_state,
++    evaluate_sealed_r12,
++    seal_main_prediction_bundle,
++    seal_source_prediction_bundle,
++    verify_prediction_bundle,
++)
++
++
++SEEDS = (20261207, 20261208)
++FOLDS = (0, 1, 2, 3, 4)
++ARMS = ("R", "P", "C", "S", "Z")
++
++
++def _rows(prompt_count: int, *, row_start: int, fold_assignment) -> dict[str, np.ndarray]:
++    prompt_codes = np.repeat(np.arange(prompt_count, dtype=np.int64), 18)
++    labels = np.tile(np.arange(18, dtype=np.int64), prompt_count)
++    folds = np.repeat(np.asarray([fold_assignment(prompt) for prompt in range(prompt_count)], dtype=np.int64), 18)
++    return {
++        "row_ids": np.arange(row_start, row_start + prompt_count * 18, dtype=np.int64),
++        "prompt_codes": prompt_codes,
++        "fold_ids": folds,
++        "labels": labels,
++    }
++
++
++def _probabilities(labels: np.ndarray, predicted: np.ndarray, confidence: float = 0.96) -> np.ndarray:
++    result = np.full((len(labels), 18), (1.0 - confidence) / 17.0, dtype=np.float64)
++    result[np.arange(len(labels)), predicted] = confidence
++    return result
++
++
++def _positive_digests() -> dict[str, str]:
++    names = ("snapshot", "lock", "registry", "code", "model", "source-folds")
++    return {f"{name.replace('-', '_')}_sha256": hashlib.sha256(name.encode()).hexdigest() for name in names}
++
++
++def _d_fit_table() -> list[dict[str, object]]:
++    return [{"seed": seed, "fold": fold, "status": "STUBBED_SYNTHETIC"} for seed in SEEDS for fold in FOLDS]
++
++
++def _m_fit_table(arms: tuple[str, ...] = ARMS, *, bad: tuple[str, int] | None = None) -> list[dict[str, object]]:
++    records = []
++    for arm in arms:
++        for fold in FOLDS:
++            nonconverged = bad == (arm, fold)
++            records.append({
++                "arm": arm,
++                "fold": fold,
++                "L": 1.0,
++                "grad_norm": 1.0001e-4 if nonconverged else 1.0e-7,
++                "iterations": 1000,
++                "converged": not nonconverged,
++            })
++    return records
++
++
++def _exclusion_proofs() -> list[dict[str, object]]:
++    def digest(text: str) -> str:
++        return hashlib.sha256(text.encode()).hexdigest()
++
++    return [{
++        "fold_id": fold,
++        "training_row_order_sha256": digest(f"train-{fold}"),
++        "validation_row_order_sha256": digest(f"validation-{fold}"),
++        "excluded_prompt_ids_sha256": digest(f"excluded-{fold}"),
++        "train_excludes_validation": True,
++        "validation_labels_read": False,
++    } for fold in FOLDS]
++
++
++class R12R1SealedBundleTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix="ntl-r12-r1-e2e-")
++        self.root = Path(self.temp.name)
++        self.official = _rows(50, row_start=0, fold_assignment=lambda prompt: prompt // 10)
++        self.external = _rows(400, row_start=900, fold_assignment=lambda prompt: prompt % 5)
++
++    def tearDown(self):
++        self.temp.cleanup()
++
++    def _write_bundle_pair(
++        self,
++        *,
++        source_reversal: bool = False,
++        source_reversal_domain: str | None = None,
++        row_drift: bool = False,
++        source_digest_delta: dict[str, str] | None = None,
++        bad_m_fit: tuple[str, int] | None = None,
++        source_domains: tuple[str, ...] = ("official", "external"),
++    ) -> tuple[Path, Path, dict[str, dict[str, np.ndarray]]]:
++        digests = _positive_digests()
++        official_labels = self.official["labels"]
++        d_by_seed = {seed: np.full((900, 18), 1.0 / 18.0, dtype=np.float64) for seed in SEEDS}
++        observer = {
++            "R": _probabilities(official_labels, (official_labels + 1) % 18),
++            "P": _probabilities(official_labels, official_labels),
++            "C": _probabilities(official_labels, official_labels),
++            "S": _probabilities(official_labels, official_labels),
++            "Z": _probabilities(official_labels, official_labels),
++        }
++        main_path = self.root / "main.json"
++        seal_main_prediction_bundle(
++            main_path,
++            run_id="synthetic-snapshot-lock-run",
++            digests=digests,
++            row_ids=self.official["row_ids"],
++            prompt_codes=self.official["prompt_codes"],
++            fold_ids=self.official["fold_ids"],
++            d_probabilities_by_seed=d_by_seed,
++            observer_probabilities=observer,
++            d_fits=_d_fit_table(),
++            m_fits=_m_fit_table(ARMS, bad=bad_m_fit),
++            exclusion_proofs=_exclusion_proofs(),
++        )
++
++        domain_rows = {"official": dict(self.official), "external": dict(self.external)}
++        if row_drift:
++            domain_rows["official"]["row_ids"] = np.roll(domain_rows["official"]["row_ids"], 1)
++        source_by_domain: dict[str, dict[int, dict[str, np.ndarray]]] = {"official": {}, "external": {}}
++        for domain, rows in (("official", self.official), ("external", self.external)):
++            truth = rows["labels"]
++            reverse_here = source_reversal or source_reversal_domain == domain
++            source_r = _probabilities(truth, truth) if reverse_here else np.full((len(truth), 18), 1 / 18)
++            source_p = np.full((len(truth), 18), 1 / 18) if reverse_here else _probabilities(truth, truth)
++            for seed in SEEDS:
++                source_by_domain[domain][seed] = {"R": source_r, "P": source_p}
++
++        source_path = self.root / "source.json"
++        if source_digest_delta:
++            digests.update(source_digest_delta)
++        if set(source_domains) != {"official", "external"}:
++            subset_rows = {name: domain_rows[name] for name in source_domains}
++            subset_predictions = {name: source_by_domain[name] for name in source_domains}
++        else:
++            subset_rows = domain_rows
++            subset_predictions = source_by_domain
++        seal_source_prediction_bundle(
++            source_path,
++            run_id="synthetic-snapshot-lock-run",
++            digests=digests,
++            domain_rows=subset_rows,
++            predictions_by_domain_seed=subset_predictions,
++            d_fits=_d_fit_table(),
++            m_fits=_m_fit_table(("R", "P"), bad=bad_m_fit),
++            exclusion_proofs=_exclusion_proofs(),
++        )
++        return main_path, source_path, source_by_domain
++
++    def _label_joiner(self, *, official_order=None, external_order=None, counter=None):
++        count = counter if counter is not None else {"calls": 0}
++
++        def join():
++            count["calls"] += 1
++            official = dict(self.official)
++            external = dict(self.external)
++            if official_order is not None:
++                for key in ("row_ids", "prompt_codes", "fold_ids", "labels"):
++                    official[key] = official[key][official_order]
++            if external_order is not None:
++                for key in ("row_ids", "prompt_codes", "fold_ids", "labels"):
++                    external[key] = external[key][external_order]
++            return {
++                "official": {key: official[key] for key in ("row_ids", "prompt_codes", "fold_ids", "labels")},
++                "external": {key: external[key] for key in ("row_ids", "prompt_codes", "fold_ids", "labels")},
++            }
++
++        return join, count
++
++    def _score(self, main, source, joiner, *, approval_scope="score-sealed"):
++        return evaluate_sealed_r12(
++            main_bundle_path=main,
++            source_bundle_path=source,
++            report_path=self.root / "FINAL_REPORT.json",
++            label_joiner=joiner,
++            approval_scope=approval_scope,
++        )
++
++    def test_positive_full_synthetic_e2e_real_fista_safetensors_and_restart(self):
++        all_rows = np.concatenate((self.official["row_ids"], self.external["row_ids"]))
++        labels_all = np.concatenate((self.official["labels"], self.external["labels"]))
++        feature_by_arm: dict[str, np.ndarray] = {}
++        rng = np.random.Generator(np.random.PCG64(7412))
++        for arm in ARMS:
++            values = np.zeros((len(labels_all), 363), dtype=np.float64)
++            if arm == "P":
++                values[np.arange(len(labels_all)), labels_all] = 3.0
++            else:
++                values[:, :18] = rng.normal(0.0, 0.2, size=(len(labels_all), 18))
++            feature_by_arm[arm] = values
++        main_state = RunState(self.root, self.root / "main-run", contract={"run": "synthetic-main"})
++        main_m = {arm: np.full((900, 18), np.nan, dtype=np.float64) for arm in ARMS}
++        restart_inputs = None
++        for fold in FOLDS:
++            validation_indices = np.flatnonzero(self.official["fold_ids"] == fold)
++            train_indices = np.flatnonzero(self.official["fold_ids"] != fold)[:36]
++            train_labels = self.official["labels"][train_indices]
++            weights = np.full(len(train_indices), 1.0 / len(train_indices), dtype=np.float64)
++            for arm in ARMS:
++                fitted = _fit_m_step(
++                    run_dir=main_state.run_dir,
++                    state=main_state,
++                    fold=fold,
++                    arm=arm,
++                    train_indices=train_indices,
++                    validation_indices=validation_indices,
++                    features=feature_by_arm[arm],
++                    labels=train_labels,
++                    weights=weights,
++                )
++                main_m[arm][validation_indices] = fitted
++                if arm == "P" and fold == 0:
++                    restart_inputs = (train_indices.copy(), validation_indices.copy(), train_labels.copy(), weights.copy())
++
++        source_state = RunState(self.root, self.root / "source-run", contract={"run": "synthetic-source"})
++        source_m = {arm: np.full((8100, 18), np.nan, dtype=np.float64) for arm in ("R", "P")}
++        for fold in FOLDS:
++            validation_indices = np.concatenate((
++                np.flatnonzero(self.official["fold_ids"] == fold),
++                900 + np.flatnonzero(self.external["fold_ids"] == fold),
++            ))
++            all_folds = np.concatenate((self.official["fold_ids"], self.external["fold_ids"]))
++            train_indices = np.flatnonzero(all_folds != fold)[:36]
++            train_labels = labels_all[train_indices]
++            weights = np.full(len(train_indices), 1.0 / len(train_indices), dtype=np.float64)
++            for arm in ("R", "P"):
++                fitted = _fit_m_step(
++                    run_dir=source_state.run_dir,
++                    state=source_state,
++                    fold=fold,
++                    arm=arm,
++                    train_indices=train_indices,
++                    validation_indices=validation_indices,
++                    features=feature_by_arm[arm],
++                    labels=train_labels,
++                    weights=weights,
++                )
++                source_m[arm][validation_indices] = fitted
++
++        self.assertEqual(len(list(self.root.rglob("*.safetensors"))), 35)
++        d_fits = _d_fit_table()
++        main_d = {seed: np.full((900, 18), 1 / 18, dtype=np.float64) for seed in SEEDS}
++        main_path = self.root / "main-bundle.json"
++        seal_main_prediction_bundle(
++            main_path,
++            run_id="synthetic-full-run",
++            digests=_positive_digests(),
++            row_ids=self.official["row_ids"],
++            prompt_codes=self.official["prompt_codes"],
++            fold_ids=self.official["fold_ids"],
++            d_probabilities_by_seed=main_d,
++            observer_probabilities=main_m,
++            d_fits=d_fits,
++            m_fits=_records_from_state(main_state)[1],
++            exclusion_proofs=_exclusion_proofs(),
++        )
++        source_d = {seed: np.full((8100, 18), 1 / 18, dtype=np.float64) for seed in SEEDS}
++        source_by_domain: dict[str, dict[int, dict[str, np.ndarray]]] = {"official": {}, "external": {}}
++        for domain, rows, offset in (("official", self.official, 0), ("external", self.external, 900)):
++            for seed in SEEDS:
++                source_by_domain[domain][seed] = {
++                    arm: (0.75 * source_d[seed][offset:offset + len(rows["labels"])] + 0.25 * source_m[arm][offset:offset + len(rows["labels"])])
++                    for arm in ("R", "P")
++                }
++        source_path = self.root / "source-bundle.json"
++        seal_source_prediction_bundle(
++            source_path,
++            run_id="synthetic-full-run",
++            digests=_positive_digests(),
++            domain_rows={
++                "official": {key: self.official[key] for key in ("row_ids", "prompt_codes", "fold_ids")},
++                "external": {key: self.external[key] for key in ("row_ids", "prompt_codes", "fold_ids")},
++            },
++            predictions_by_domain_seed=source_by_domain,
++            d_fits=d_fits,
++            m_fits=_records_from_state(source_state)[1],
++            exclusion_proofs=_exclusion_proofs(),
++        )
++
++        main_manifest, main_arrays = verify_prediction_bundle(main_path)
++        source_manifest, source_arrays = verify_prediction_bundle(source_path)
++        self.assertEqual(main_manifest["d_fit_count"], 10)
++        self.assertEqual(main_manifest["m_fit_count"], 25)
++        self.assertEqual(source_manifest["d_fit_count"], 10)
++        self.assertEqual(source_manifest["m_fit_count"], 10)
++        self.assertEqual(main_arrays["seed20261207__P"].shape, (900, 18))
++        self.assertEqual(source_arrays["official__seed20261207__R"].shape, (900, 18))
++        self.assertEqual(source_arrays["external__seed20261208__P"].shape, (7200, 18))
++        self.assertNotIn("labels", main_arrays)
++        checkpoint = main_state.run_dir / "M_P_fold_0.safetensors"
++        checkpoint_tensors = safe_safetensors_read(checkpoint)
++        self.assertEqual(set(checkpoint_tensors), {"B", "mean", "scale", "zero_variance"})
++        self.assertEqual(checkpoint_tensors["B"].shape, (364, 18))
++
++        train_indices, validation_indices, train_labels, weights = restart_inputs
++        with mock.patch(
++            "whatsllm.experiments.r12.fista_head.fit_fista_head",
++            side_effect=AssertionError("verified restart attempted a refit"),
++        ):
++            restarted = _fit_m_step(
++                run_dir=main_state.run_dir,
++                state=main_state,
++                fold=0,
++                arm="P",
++                train_indices=train_indices,
++                validation_indices=validation_indices,
++                features=feature_by_arm["P"],
++                labels=train_labels,
++                weights=weights,
++            )
++        np.testing.assert_allclose(restarted, main_m["P"][validation_indices], rtol=0, atol=1e-12)
++
++        joiner, count = self._label_joiner()
++        report = self._score(main_path, source_path, joiner)
++        self.assertEqual(count["calls"], 1)
++        self.assertEqual(report["label_join_count"], 1)
++        self.assertEqual(report["report_status"], "SEALED_VERIFIED")
++        self.assertFalse(report["source_reversal"])
++        self.assertEqual(report["decision"], "RECOMMEND_FOLLOWUP", report)
++        self.assertEqual(report["source_check"]["domains"]["official"]["rows"], 900)
++        self.assertEqual(report["source_check"]["domains"]["external"]["rows"], 7200)
++        second = self._score(main_path, source_path, joiner)
++        self.assertEqual(count["calls"], 1)
++        self.assertEqual(second, report)
++
++    def test_main_arrives_first_source_missing_fails_without_label_join(self):
++        main, _source, _predictions = self._write_bundle_pair()
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "manifest is absent"):
++            self._score(main, self.root / "not-yet-arrived-source.json", joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_source_arrives_first_main_missing_fails_without_label_join(self):
++        _main, source, _predictions = self._write_bundle_pair()
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "manifest is absent"):
++            self._score(self.root / "not-yet-arrived-main.json", source, joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_source_bundle_missing_one_domain_is_rejected(self):
++        main, _source, source_predictions = self._write_bundle_pair()
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "requires official and external"):
++            seal_source_prediction_bundle(
++                self.root / "incomplete-source.json",
++                run_id="synthetic-snapshot-lock-run",
++                digests=_positive_digests(),
++                domain_rows={"official": {key: self.official[key] for key in ("row_ids", "prompt_codes", "fold_ids")}},
++                predictions_by_domain_seed={"official": source_predictions["official"]},
++                d_fits=_d_fit_table(),
++                m_fits=_m_fit_table(("R", "P")),
++                exclusion_proofs=_exclusion_proofs(),
++            )
++        self.assertFalse((self.root / "incomplete-source.json").exists())
++        self.assertEqual(count["calls"], 0)
++
++    def test_seed_missing_a_fold_cannot_seal_main_bundle(self):
++        labels = self.official["labels"]
++        d = {seed: np.full((900, 18), 1 / 18) for seed in SEEDS}
++        m = {arm: _probabilities(labels, labels) for arm in ARMS}
++        fits = _d_fit_table()[:-1]
++        with self.assertRaisesRegex(R12ContractError, "both D seeds"):
++            seal_main_prediction_bundle(
++                self.root / "missing-fold-main.json",
++                run_id="x",
++                digests=_positive_digests(),
++                row_ids=self.official["row_ids"],
++                prompt_codes=self.official["prompt_codes"],
++                fold_ids=self.official["fold_ids"],
++                d_probabilities_by_seed=d,
++                observer_probabilities=m,
++                d_fits=fits,
++                m_fits=_m_fit_table(),
++                exclusion_proofs=_exclusion_proofs(),
++            )
++        self.assertFalse((self.root / "missing-fold-main.json").exists())
++
++    def test_row_order_drift_between_main_and_source_is_rejected(self):
++        main, source, _predictions = self._write_bundle_pair(row_drift=True)
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "official row order is misaligned"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_misaligned_label_join_row_order_is_rejected(self):
++        main, source, _predictions = self._write_bundle_pair()
++        order = np.arange(900, dtype=np.int64)[::-1]
++        joiner, count = self._label_joiner(official_order=order)
++        with self.assertRaisesRegex(R12ContractError, "official validation labels"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 1)
++        self.assertFalse((self.root / "FINAL_REPORT.json").exists())
++
++    def test_tampered_prediction_archive_hash_is_rejected(self):
++        main, source, _predictions = self._write_bundle_pair()
++        archive = main.with_name(main.stem + ".predictions.npz")
++        with archive.open("ab") as stream:
++            stream.write(b"tamper")
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "hash-mismatched"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_lock_digest_mismatch_between_bundles_is_rejected(self):
++        mismatch = {"lock_sha256": hashlib.sha256(b"different-lock").hexdigest()}
++        main, source, _predictions = self._write_bundle_pair(source_digest_delta=mismatch)
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "digests differ"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_snapshot_digest_mismatch_between_bundles_is_rejected(self):
++        mismatch = {"snapshot_sha256": hashlib.sha256(b"different-snapshot").hexdigest()}
++        main, source, _predictions = self._write_bundle_pair(source_digest_delta=mismatch)
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "digests differ"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 0)
++
++    def test_wrong_score_execution_approval_scope_is_rejected(self):
++        main, source, _predictions = self._write_bundle_pair()
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "scope must be score-sealed"):
++            self._score(main, source, joiner, approval_scope="run-main")
++        self.assertEqual(count["calls"], 0)
++
++    def test_any_required_m_gradient_over_limit_is_nonconverged(self):
++        main, source, _predictions = self._write_bundle_pair(bad_m_fit=("P", 3))
++        joiner, count = self._label_joiner()
++        with self.assertRaisesRegex(R12ContractError, "NONCONVERGED"):
++            self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 0)
++        self.assertFalse((self.root / "FINAL_REPORT.json").exists())
++
++    def test_official_source_reversal_blocks_recommendation(self):
++        main, source, _predictions = self._write_bundle_pair(source_reversal_domain="official")
++        joiner, count = self._label_joiner()
++        report = self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 1)
++        self.assertTrue(report["source_reversal"])
++        self.assertEqual(report["decision"], "SOURCE_REVERSAL_STOP")
++        self.assertFalse(report["gates"]["source_reversal_clear"])
++        self.assertLess(report["source_check"]["P_minus_R_ci_95_upper_by_domain"]["official"], 0.0)
++
++    def test_external_source_reversal_also_blocks_recommendation(self):
++        main, source, _predictions = self._write_bundle_pair(source_reversal_domain="external")
++        joiner, count = self._label_joiner()
++        report = self._score(main, source, joiner)
++        self.assertEqual(count["calls"], 1)
++        self.assertTrue(report["source_reversal"])
++        self.assertEqual(report["decision"], "SOURCE_REVERSAL_STOP")
++        self.assertLess(report["source_check"]["P_minus_R_ci_95_upper_by_domain"]["external"], 0.0)
++
++    def test_prediction_entry_points_do_not_score(self):
++        package = Path(__file__).resolve().parents[1] / "src/whatsllm/experiments/r12"
++        runner = (package / "run_r12.py").read_text(encoding="utf-8")
++        run_main = runner.split("def run_main(", 1)[1].split("def run_smoke(", 1)[0]
++        run_source = runner.split("def run_source_check(", 1)[1].split("def _score_sealed_from_cli(", 1)[0]
++        self.assertNotIn("_evaluate_main", runner)
++        self.assertNotIn("evaluate_r12", run_main)
++        self.assertNotIn("_official_rows", run_main)
++        self.assertNotIn("load_dev50_projection", run_main)
++        self.assertNotIn("load_dev50_projection", run_source)
++        self.assertNotIn("row_metrics", run_source)
++        self.assertNotIn("paired_prompt_bootstrap", run_source)
++
++    def test_sealed_source_fold_conflict_fails_even_when_fold_counts_match(self):
++        clusters = [[f"prompt-{index:03d}"] for index in range(400)]
++        hashes = [[hashlib.sha256(cluster[0].encode()).hexdigest()] for cluster in clusters]
++        computed, loads = split_external_prompt_clusters(clusters, cluster_hashes=hashes)
++        self.assertEqual([loads[fold] for fold in FOLDS], [80, 80, 80, 80, 80])
++        sealed = dict(computed)
++        first = next(prompt for prompt, fold in sealed.items() if fold == 0)
++        second = next(prompt for prompt, fold in sealed.items() if fold == 1)
++        sealed[first], sealed[second] = sealed[second], sealed[first]
++        self.assertEqual(
++            [sum(fold == value for value in sealed.values()) for fold in FOLDS],
++            [80, 80, 80, 80, 80],
++        )
++        with self.assertRaisesRegex(R12ContractError, "computed_sha256=.*sealed_sha256=") as error:
++            verify_source_fold_mapping(clusters, hashes, sealed, expected_prompt_ids=sealed)
++        self.assertNotEqual(source_fold_mapping_sha256(computed), source_fold_mapping_sha256(sealed))
++        self.assertIn(source_fold_mapping_sha256(computed), str(error.exception))
++        self.assertIn(source_fold_mapping_sha256(sealed), str(error.exception))
++
++    def test_tampered_checkpoint_and_row_order_drift_fail_on_restart(self):
++        fit_root = self.root / "checkpoint-run"
++        state = RunState(self.root, fit_root, contract={"run": "checkpoint-negative"})
++        labels = np.tile(np.arange(18, dtype=np.int64), 2)
++        features = np.eye(18, dtype=np.float64)[labels] * 3.0
++        train_indices = np.arange(36, dtype=np.int64)
++        validation_indices = np.asarray([36, 37], dtype=np.int64)
++        all_features = np.vstack((features, np.eye(18, dtype=np.float64)[:2]))
++        weights = np.full(36, 1 / 36, dtype=np.float64)
++        _fit_m_step(
++            run_dir=fit_root,
++            state=state,
++            fold=0,
++            arm="P",
++            train_indices=train_indices,
++            validation_indices=validation_indices,
++            features=all_features,
++            labels=labels,
++            weights=weights,
++            strict_dimensions=False,
++        )
++        reversed_validation = validation_indices[::-1]
++        with self.assertRaisesRegex(R12ContractError, "validation row order differs"):
++            _fit_m_step(
++                run_dir=fit_root,
++                state=state,
++                fold=0,
++                arm="P",
++                train_indices=train_indices,
++                validation_indices=reversed_validation,
++                features=all_features,
++                labels=labels,
++                weights=weights,
++                strict_dimensions=False,
++            )
++        checkpoint = fit_root / "M_P_fold_0.safetensors"
++        with checkpoint.open("ab") as stream:
++            stream.write(b"tamper")
++        with self.assertRaisesRegex(R12ContractError, "hash mismatch"):
++            _fit_m_step(
++                run_dir=fit_root,
++                state=state,
++                fold=0,
++                arm="P",
++                train_indices=train_indices,
++                validation_indices=validation_indices,
++                features=all_features,
++                labels=labels,
++                weights=weights,
++                strict_dimensions=False,
++            )
++
++
++if __name__ == "__main__":
++    unittest.main()

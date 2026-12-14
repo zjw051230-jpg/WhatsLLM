@@ -1,0 +1,108 @@
+{
+  "experiment": "NTL-R10",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "generated_utc": "2026-12-12T15:19:34Z",
+  "source_modules": [
+    {
+      "path": "src/whatsllm/experiments/r10/__init__.py",
+      "bytes": 1230,
+      "lines": 57,
+      "sha256": "ee9fb47f7dcc8a4e06f088d52c840ac031896d7d1d96e1d3c59756892ebce665"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/contracts.py",
+      "bytes": 85821,
+      "lines": 2023,
+      "sha256": "a49495ba31d29b48a1adea2c7d4d688c96f7a453861a66ff71a5df7cb7655a3b"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/evaluate.py",
+      "bytes": 99795,
+      "lines": 1736,
+      "sha256": "b81357eb04d11dacbc3070eeed12a4b9f5c1346a4476f257c7a10889bbcc48c7"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/run.py",
+      "bytes": 117978,
+      "lines": 2137,
+      "sha256": "aad87765782c09b0579a570cad6d0bfb44852b8303e9f4bf4028baffa93bbbe3"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/track_f_fusion.py",
+      "bytes": 89934,
+      "lines": 2003,
+      "sha256": "7d20c9414ad738e99313e030365f275138956e5049290067ef72ef2052b9d176"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/track_h_experts.py",
+      "bytes": 48266,
+      "lines": 1202,
+      "sha256": "5b865e9340e8bbff6f2b3fcef7500da4e320a3b6f921f56679d14d87db2e1799"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/track_p_coupling.py",
+      "bytes": 76841,
+      "lines": 1688,
+      "sha256": "d393848381619467d974b70af01eb48a7daf1a4ac376034f1d7f44f2fcaff126"
+    },
+    {
+      "path": "src/whatsllm/experiments/r10/track_s_domain.py",
+      "bytes": 36380,
+      "lines": 858,
+      "sha256": "d8ac4a2bdc0482452e32f288bb955fa79011da8e393a66c8c001595f7c0bdc4f"
+    }
+  ],
+  "test_modules": [
+    {
+      "path": "tests/test_r10_contracts.py",
+      "bytes": 29148,
+      "lines": 637,
+      "sha256": "0dff480674382f553dc7d39ccb8aefb2030c6c273ed5fd8cc1a582a34eddbde9"
+    },
+    {
+      "path": "tests/test_r10_evaluate.py",
+      "bytes": 97425,
+      "lines": 1645,
+      "sha256": "30d881bb30be014b1b30179dacd24023afb0ac3fd9012bebf0f6e68a27da54a8"
+    },
+    {
+      "path": "tests/test_r10_f_fusion.py",
+      "bytes": 20065,
+      "lines": 448,
+      "sha256": "cea3d2a4690bfde42fe3a1494f99b0fba6a1b0f23e566ec39b3338c08e954bbe"
+    },
+    {
+      "path": "tests/test_r10_h_experts.py",
+      "bytes": 15306,
+      "lines": 338,
+      "sha256": "54798b6def3f56c20a518c25a19df3080b0e07b247be098a6e7b6314301e5d90"
+    },
+    {
+      "path": "tests/test_r10_p_coupling.py",
+      "bytes": 26907,
+      "lines": 518,
+      "sha256": "36a703a015d0d5853ec37c39c1d7879b73abd0347d07f79a4a1901c07b4b88c6"
+    },
+    {
+      "path": "tests/test_r10_s_domain.py",
+      "bytes": 21426,
+      "lines": 459,
+      "sha256": "ee2d16cd7a6c8b9a71577bf11c6a3c8c3e2b935617addaa1324d34d6c4e83966"
+    }
+  ],
+  "local_unittest_verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m unittest -v tests/test_r10_*.py",
+    "exit_code": 0,
+    "summary_tail": [
+      "Ran 105 tests in 68.231s",
+      "",
+      "OK (skipped=1)"
+    ]
+  },
+  "remote_real_cache_verification": {
+    "test_r10_contracts": "17/17 OK in 14.6s (0 skips) on remote 1.6 GB frozen 4-backbone R07 cache",
+    "test_r10_evaluate_post_fix11": "28/28 OK on remote host immediately prior to run-003 launch"
+  },
+  "serialization_contract": "NO_PICKLE_NO_JOBLIB_VERIFIED_BY_AST_TESTS"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "NTL-R11",
+  "run_status": "PARTIAL_EARLY_STOP_BY_USER",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "primary_endpoint_registered": "M+p0 (2-seed)",
+  "primary_endpoint_status": "PARTIAL_SEED1_ONLY (M_s2 and X_fold4 not run due to user early stop)",
+  "practical_gate_420": {
+    "passed": false,
+    "observed_M_s1_p0_hits": 405,
+    "observed_M_s1_p0_ll": 1.6383093380130498,
+    "reason": "Early stop (single seed only) and gate evaluated strictly without lowering thresholds"
+  },
+  "strong_gate_423": {
+    "passed": false
+  },
+  "retain_incumbents": [
+    "r08_Row10_B8 (411 / 1.630415)",
+    "ref_C9 (406 / 1.698715)"
+  ],
+  "unrun_branches": {
+    "L_s2": "EARLY_STOP",
+    "M_s2": "EARLY_STOP",
+    "X_s1_fold4": "EARLY_STOP",
+    "X_s2": "EARLY_STOP",
+    "P": "EARLY_STOP",
+    "N": "EARLY_STOP",
+    "SC": "EARLY_STOP"
+  }
+}

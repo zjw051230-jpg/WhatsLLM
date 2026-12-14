@@ -1,0 +1,259 @@
+{
+  "available_complete_family_pool": {
+    "G5_uid90": [
+      {
+        "run_id": "M7B_tri_90_lr",
+        "sha256": "e33bd9b8bbe6288a4afac1adde711c599c8f492e51b33dc639887bca7aba636e"
+      },
+      {
+        "run_id": "M7B_tri_90_hgb",
+        "sha256": "6450ad6236d6efaee27c078f4586676521dc40224cee07e0de1c32f77f21bead"
+      }
+    ],
+    "G6_byte_ngram": [
+      {
+        "run_id": "M7C0_byte_C0",
+        "sha256": "e958e4546c0bce7bbbbb3097553884a305b08a500023ba523258dfabbc20b7a5"
+      }
+    ],
+    "G7_gen_shared_trunk": [
+      {
+        "run_id": "M7C1_qwen3_1p7b_C1n_l40s",
+        "sha256": "b7d320b2553d575b53cf63677ae8476cea5cf7964123edf43454d10c474720a5"
+      },
+      {
+        "run_id": "M7C2_qwen3_1p7b_discrim_l40s",
+        "sha256": "9ee2e5a43ff2f8530f3ecdb242811e4bb1ac7ffc97bc7498ee2ad9d0f24b33d2"
+      }
+    ]
+  },
+  "available_complete_family_pool_digest": "e12172ba5ef1df1780409489d2a7a47c8e7f6994c96b65122921b6fd444ee557",
+  "available_members": 13,
+  "complete_families": [
+    "G5_uid90",
+    "G6_byte_ngram",
+    "G7_gen_shared_trunk"
+  ],
+  "expected_members": 20,
+  "format": "r06a_wave2_e9_roster_v1",
+  "full_roster_status": "INCOMPLETE",
+  "groups": {
+    "G1_lexical": [
+      {
+        "family": "G1_lexical",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06/R06_D2_b03_p1p2_2to1/oof.parquet",
+        "rows": 900,
+        "run_id": "R06_D2_b03_p1p2_2to1",
+        "sha256": "10263a46379991eb8e1427fb8dcb26dc866d1f2b7c7c9f3bb2adba799814bd55",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G1_lexical",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E8a_B04_lexical_stylometry_fertility",
+        "status": "MISSING"
+      }
+    ],
+    "G2_modernbert": [
+      {
+        "family": "G2_modernbert",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06/R06_D2_modernbert_p1p2_2to1_l4/oof.parquet",
+        "rows": 900,
+        "run_id": "R06_D2_modernbert_p1p2_2to1_l4",
+        "sha256": "0354988409e8b8ce77cf2c4480a2bd952f05dc017a986c33e96640b12257cbd6",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G2_modernbert",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E1a_modernbert_large_d2_512/oof.parquet",
+        "rows": 900,
+        "run_id": "E1a_modernbert_large_d2_512",
+        "sha256": "74f6c9d285aa861c434f0a5f31aee7aa8854ec5a3d97973d2f3d1210c6369dac",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G2_modernbert",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E1b_modernbert_large_h4_conf_512/oof.parquet",
+        "rows": 900,
+        "run_id": "E1b_modernbert_large_h4_conf_512",
+        "sha256": "5dd2eac13d06461c259a5c87ab9a368f004b042992de4be3e9ca9991b6b9acbd",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G2_modernbert",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E4_hier_margin/oof.parquet",
+        "rows": 900,
+        "run_id": "E4_hier_margin",
+        "sha256": "3f932740f5c929938cff67a38297b14a9b3d1eaa21f4e2a6ff2493e27766fedd",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G2_modernbert",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E5_span_uid_fusion/oof.parquet",
+        "rows": 900,
+        "run_id": "E5_span_uid_fusion",
+        "sha256": "3cbc2f133c3f6c38acfc26794d4fef5e6e8d4742ff0a2bc62c499e7ffc3b8cad",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G2_modernbert",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E7a",
+        "status": "MISSING"
+      }
+    ],
+    "G3_deberta": [
+      {
+        "family": "G3_deberta",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E1c_deberta_v3_large_d2_512/oof.parquet",
+        "rows": 900,
+        "run_id": "E1c_deberta_v3_large_d2_512",
+        "sha256": "1efd5c9a99d501915e649da69aaa9327bbd02974a91b7f4904aaa899c000a1a6",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G3_deberta",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E7c",
+        "status": "MISSING"
+      }
+    ],
+    "G4_causal_lora": [
+      {
+        "family": "G4_causal_lora",
+        "historical": true,
+        "metadata": {
+          "experiment_id": "E2a_qwen3_4b_lora_d2_512",
+          "label_order": "claude-fable-5|claude-opus-4-6|claude-opus-4-8|claude-opus-5|claude-sonnet-5|gemini-3.1-pro-preview|gemini-3.6-flash|gemini-3.7-flash|gemini-3.8-flash|glm-5.3|glm-5.3-flash|gpt-5.5|gpt-5.6-luna|gpt-5.6-sol|gpt-5.6-terra|gpt-6-astra|kimi-k3|qwen3.8-max"
+        },
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/E2a_qwen3_4b_lora_d2_512/oof.parquet",
+        "rows": 900,
+        "run_id": "E2a_qwen3_4b_lora_d2_512",
+        "sha256": "4d4db34b1c3f30ef7d8557240198c7cd4c169c0b990a6fc66dddde6c183307cf",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G4_causal_lora",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E6a_qwen3_8b_causal_fusion",
+        "status": "MISSING"
+      },
+      {
+        "family": "G4_causal_lora",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E6b_olmo2_1124_7b_causal_fusion",
+        "status": "MISSING"
+      }
+    ],
+    "G5_uid90": [
+      {
+        "family": "G5_uid90",
+        "historical": true,
+        "metadata": {
+          "experiment_id": "M7B_tri_90_lr"
+        },
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/M7B_tri_90/oof_lr.parquet",
+        "rows": 900,
+        "run_id": "M7B_tri_90_lr",
+        "sha256": "e33bd9b8bbe6288a4afac1adde711c599c8f492e51b33dc639887bca7aba636e",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G5_uid90",
+        "historical": true,
+        "metadata": {
+          "experiment_id": "M7B_tri_90_hgb"
+        },
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/M7B_tri_90/oof_hgb.parquet",
+        "rows": 900,
+        "run_id": "M7B_tri_90_hgb",
+        "sha256": "6450ad6236d6efaee27c078f4586676521dc40224cee07e0de1c32f77f21bead",
+        "status": "AVAILABLE"
+      }
+    ],
+    "G6_byte_ngram": [
+      {
+        "family": "G6_byte_ngram",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/M7C0_byte_C0/oof.parquet",
+        "rows": 900,
+        "run_id": "M7C0_byte_C0",
+        "sha256": "e958e4546c0bce7bbbbb3097553884a305b08a500023ba523258dfabbc20b7a5",
+        "status": "AVAILABLE"
+      }
+    ],
+    "G7_gen_shared_trunk": [
+      {
+        "family": "G7_gen_shared_trunk",
+        "historical": true,
+        "metadata": {
+          "experiment_id": "M7C1_qwen3_1p7b_C1n_l40s",
+          "label_order": "claude-fable-5|claude-opus-4-6|claude-opus-4-8|claude-opus-5|claude-sonnet-5|gemini-3.1-pro-preview|gemini-3.6-flash|gemini-3.7-flash|gemini-3.8-flash|glm-5.3|glm-5.3-flash|gpt-5.5|gpt-5.6-luna|gpt-5.6-sol|gpt-5.6-terra|gpt-6-astra|kimi-k3|qwen3.8-max"
+        },
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/M7C1_qwen3_1p7b_C1n_l40s/oof.parquet",
+        "rows": 900,
+        "run_id": "M7C1_qwen3_1p7b_C1n_l40s",
+        "sha256": "b7d320b2553d575b53cf63677ae8476cea5cf7964123edf43454d10c474720a5",
+        "status": "AVAILABLE"
+      },
+      {
+        "family": "G7_gen_shared_trunk",
+        "historical": true,
+        "metadata": {},
+        "path": "/__modal/volumes/vo-qQ605Si1lhaNqN0dUZEBFB/runs/NTL-R06A/M7C2_qwen3_1p7b_discrim_l40s/oof.parquet",
+        "rows": 900,
+        "run_id": "M7C2_qwen3_1p7b_discrim_l40s",
+        "sha256": "9ee2e5a43ff2f8530f3ecdb242811e4bb1ac7ffc97bc7498ee2ad9d0f24b33d2",
+        "status": "AVAILABLE"
+      }
+    ],
+    "G8_multilingual_encoder": [
+      {
+        "family": "G8_multilingual_encoder",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E7b",
+        "status": "MISSING"
+      }
+    ],
+    "G9_cross_scale_fingerprint": [
+      {
+        "family": "G9_cross_scale_fingerprint",
+        "historical": false,
+        "reason": "W2 Volume directory missing",
+        "run_id": "E8b_qwen3_cross_scale_fingerprint",
+        "status": "MISSING"
+      }
+    ]
+  },
+  "missing_members": [
+    "E8a_B04_lexical_stylometry_fertility",
+    "E7a",
+    "E7c",
+    "E6a_qwen3_8b_causal_fusion",
+    "E6b_olmo2_1124_7b_causal_fusion",
+    "E7b",
+    "E8b_qwen3_cross_scale_fingerprint"
+  ],
+  "pool_policy": "only whole families with all declared members available"
+}

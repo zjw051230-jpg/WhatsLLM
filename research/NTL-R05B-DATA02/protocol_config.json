@@ -1,0 +1,61 @@
+{
+  "protocol_version": "NTL-R05B-DATA02-v1",
+  "created_at": "2026-12-09T02:11:00+08:00",
+  "controller_authorization": "APPROVE_FIRST_PUBLIC_BATCH_CONDITIONAL_ADMISSION_AND_TRAINING",
+  "training_scope": "LOCAL_RESEARCH_ONLY",
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "global_seed": 20261207,
+  "data_contract": {
+    "canonical_split_sha256": "03b280a645ba898968c3744d56eaa3e239c563cff3ca0cf5d976728cf135cd35",
+    "dev_rows": 2159,
+    "dev_prompts": 120,
+    "dev_fold_counts": [432, 432, 432, 432, 431],
+    "lockbox_status": "SEALED",
+    "no_full_official_train_csv_reads": true,
+    "r03_manifest_sha256": "8e8b23d61d028c934cadc633cad96bca7e59e3bce9e8eceed4e823eca5d64617",
+    "data01_manifest_sha256": "7546d6348191108c0f733d7e4e0d7ae033b56e51a0b8e54a961fec0eb2d1d5d9",
+    "data02_admission_manifest": "data/curated/NTL-R05B-DATA02/admission_manifest_data02_research.json",
+    "external_candidate_artifact": "data/curated/NTL-R05B-DATA01/passages_clean_new_candidate.parquet",
+    "external_candidate_sha256": "e03e9d9ecc90f96abdbaa61d2511bc4fcb7d5168886153db815d5b8258ccc12b",
+    "external_candidate_prompt_groups": 137,
+    "external_candidate_rows": 2466,
+    "excluded_incomplete_pool_rows": 767,
+    "excluded_quarantine_rows": 925,
+    "claude_corpus_responses_admitted": 0,
+    "user_self_collected_rows_admitted": 0
+  },
+  "b03_experiments": {
+    "backbone": "B03_combined_sparse_xrtok_lr",
+    "r04_reference_oof": "runs/NTL-R04/B03_combined_sparse_xrtok_lr/oof.parquet",
+    "D0_b03_official": {
+      "role": "PRIMARY_CONTROL",
+      "official_weight": 1.0,
+      "external_weight": 0.0,
+      "use_external": false
+    },
+    "D1_b03_pub_w05": {
+      "role": "PRIMARY_TREATMENT",
+      "official_weight": 1.0,
+      "external_weight": 0.5,
+      "use_external": true,
+      "weighting_rule": "class_balanced_effective_weights_preserving_2_to_1_official_vs_external_ratio_within_class"
+    },
+    "D1_b03_pub_w10": {
+      "role": "SECONDARY_SENSITIVITY_CONTROL_NOT_PRIMARY",
+      "official_weight": 1.0,
+      "external_weight": 1.0,
+      "use_external": true,
+      "weighting_rule": "class_balanced_effective_weights_preserving_1_to_1_official_vs_external_ratio_within_class"
+    }
+  },
+  "modernbert_track_policy": {
+    "remote_l40_status_2026_12_09": "ALL_8_GPUS_OCCUPIED_DO_NOT_DISTURB",
+    "fallback_policy": "Evaluate local Mac MPS runtime feasibility after B03 completes; run paired same-hardware D0/D1 CE (no SupCon) on MPS only if wall-time is reasonable, otherwise defer cleanly without blocking B03."
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 20261207,
+    "cluster_column": "prompt_id",
+    "log_loss_clipping": "float64_eps_matching_whatsllm_metrics"
+  }
+}

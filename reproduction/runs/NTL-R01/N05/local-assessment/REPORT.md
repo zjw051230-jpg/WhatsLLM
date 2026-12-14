@@ -69,7 +69,7 @@ N05 cell 40 与 N01 cell 34、N03 cell 31 的 SHA-256 相同，预测的三行 `
 
 ## 全路径 rehearsal 候选（2026-12-06）
 
-已在独立 `deploy-rehearsal/` 复制件 cell 8 加入 200 条固定随机训练文本作为无标签 query；其余单元源码不变，Stage1/PB115/Stage3 的模型和预测逻辑均保留。N05 V1 的实际命令 `max-cover=0.40`、最低 50 行，因此 200 行最多可选 80 行，够触发 Stage2。包审计在 `fullpath-rehearsal-package-audit.json`，构建脚本 `prepare_fullpath_rehearsal.py`。它还没有推送；即使完整跑通也只算 NO_SCORE 运行验收。
+早期 `deploy-rehearsal/` 草案只在 cell 8 建立 rehearsal 输入；静态追踪发现 cell 14 随后重置 `DATA`，最终阶段会拿 3 行公开 test IDs 对比 200 行输出，因此该草案从未推送，不能作为全路径候选。已另建 `deploy-rehearsal-guarded/`：以 `deploy-compat/` 为底，仅改 cell 8 和 14，启用源码内置的确定性 200 行 V1 hook，在 Stage1 前确认 `V1_REHEARSAL=True`、`FAST_COMMIT=False`、200 个唯一 ID；模型权重、参数与预测逻辑保留。`max-cover=0.40` 对 200 行的容量上限为 80，要求实际至少选中 50 行且两种 GLM 全部处理完成。生成器、验收器和静态风险见 [guarded pre-push audit](PREPUSH_AUDIT.md) 与 `fullpath-rehearsal-guarded-package-audit.json`。候选尚未推送；完整跑通也只算 `PASS / NO_SCORE`。
 
 ## LR54/LR115 分组切分敏感性
 

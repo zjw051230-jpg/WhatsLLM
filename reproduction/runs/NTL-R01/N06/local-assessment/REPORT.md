@@ -52,3 +52,10 @@
 ## 全路径 rehearsal 阈值修正（2026-12-06）
 
 首个 200 行草案已保存在 `deploy-rehearsal/`，但静态核对发现 N06 V1 的 `max-cover=0.15`：200 行容量只有 30，低于 `min-texts=50`，会完整跳过 GLM 阶段。为让 Stage2 真正有机会运行，另构建 `deploy-rehearsal-400/`，查询 400 条训练文本，理论容量 60，cell 7 只增加输入排演分支，其他模型/融合代码不变。正式待推送候选和哈希见 `fullpath-rehearsal-400-package-audit.json`；200 行版本仅能验 Stage1/fallback，不是完整链路。两份都不是可信评分。
+
+
+## 固定 400 行训练文本上的 NTL666 readout smoke（2026-12-06）
+
+在 synthetic smoke 之外，另抽取原 Notebook cell 13 的 `ntl660_readout.py`，用兼容的 scikit-learn 1.6.1 环境和本地 source-matched NTL666 v13 cache，对确定性 `random_state=0` 的 400 条 train text 运行三路原 readout。脚本只读取 `id,text`，没有加载标签，也没有执行原 Notebook。`svc4`、`tfidf`、`distort` 均生成有限的 `(400,18)` 输出，按源码权重归一化后的最大 logsumexp 误差分别为 `4.44e-16`、`3.75e-16`、`3.33e-16`；完整输出 hash 和环境见 [`prefit_core_train_400_manifest.json`](prefit_core_train_400_manifest.json)，矩阵保存在 `prefit_core_train_400_logits.npz`。
+
+这证明 N06 的本地缓存 readout 在实际比赛文本长度/格式上的组件接口可运行，不等于 N06 Stage1。该 NTL666 cache provenance 包含官方 train 2,699 行，400 条 query 也来自其中；没有计算 accuracy 或其他分数，仍是 `NO_SCORE`。运行入口为 [`run_prefit_core_train_rehearsal_smoke.py`](run_prefit_core_train_rehearsal_smoke.py)。

@@ -1,0 +1,9 @@
+batch_or_provider,models_covered,a400_cells,linkable_receipt_rows,tech_complete_rows,formally_admitted_rows,unique_new_complete_prompts,status_and_blocker
+original_O_corpus,all_non_supplemented_cells,6800,0,0,0,0,Needs G4 original source rights/provenance sign-off; not independently re-collected
+aliyun_bailian_batch_0001_0040,qwen3.8-max,400,400,400,0,0,"40/40 native JSONL batches preserved & exact double-SHA256 verified (HTTP 200, literal stop, single user msg); format_conversion_is_not_full_admission=true; awaits G1/G2/G3/G4 for complete prompts"
+openrouter_google_20261211_12,gemini-3.7-flash,397,0,0,0,0,G2 BLOCKER: 0/397 local generation_ids; old openrouter.json HTTP 401; Activity CSV lacks text under data_collection=deny
+openrouter_google_20261211_12,gemini-3.1-pro/3.6-flash/3.8-flash,1155,0,0,0,0,G3 BLOCKER: 0 local generation_ids; old openrouter.json HTTP 401
+openrouter_openai_20261211_12,gpt-5.5/5.6-luna/5.6-sol/5.6-terra/6-astra,1998,0,0,0,0,G3 BLOCKER: 0 local generation_ids; old openrouter.json HTTP 401
+openrouter_anthropic_20261211_12,claude-opus-5/fable-5,7,0,0,0,0,G3 BLOCKER: 0 local generation_ids; 6 prompts depend on OR-7 opus-5 for 18-model completion
+moonshot_native_rows_0001_0400,kimi-k3,400,0,0,0,0,G3 BLOCKER: all 400 A400 Kimi rows generated in initial native Moonshot phase (rows 1-1130) prior to logged Modal/OpenRouter phases; 0 per-row server request_ids locally
+zhipu_glm_direct_rows_0001_0400,glm-5.3/glm-5.3-flash,800,0,0,0,0,G3 BLOCKER: data/anyrouter/log/glm/ is empty; 0 per-row server receipt IDs locally

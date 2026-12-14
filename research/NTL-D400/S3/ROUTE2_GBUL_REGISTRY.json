@@ -1,0 +1,74 @@
+{
+  "backbone": "microsoft/deberta-v3-large",
+  "backbone_frozen_eval": true,
+  "batch_size_extract": 1,
+  "bootstrap": {
+    "draw_matrix_sha256_le_i8_C": "6c6e6736e16b5568c896665fbb4fcb8e690e6172462069c66ed44745339dfb15",
+    "draws": 10000,
+    "interval_boundary": "integer_sum_prompt_clustered_exact_zero",
+    "seed": 20261207
+  },
+  "cached_linear_heads": 50,
+  "calibration_groups": 75,
+  "calibration_recipe": {
+    "a_range": [
+      0.25,
+      4.0
+    ],
+    "bias_bound": 0.5,
+    "bias_l2": 0.01,
+    "dtype": "FP64",
+    "grad_tol": 1e-08,
+    "max_steps": 2000,
+    "sum_bias": 0.0
+  },
+  "default_max_gpu_hours": 0.25,
+  "dev50_projection_sha256": null,
+  "execution_lock_sha256": null,
+  "experiment_id": "NTL-D400-Route2-GBUL",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "head_recipe": {
+    "batch_size": 36,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "bias_weight_decay": 0.0,
+    "dropout": 0.1,
+    "epochs": 10,
+    "eps": 1e-08,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01
+  },
+  "lora_adapters": false,
+  "max_length": 512,
+  "max_passages": 900,
+  "model_tree_sha256": null,
+  "pooling": "attended_non_special_fp32_mean_pop_std_eps_1e-6_ln_no_affine_eps_1e-5",
+  "route2_scientific_config_sha256": "a4945f12d53d1e81a2fe66f2eb97c1e75df0ae56a93d3d0b3c3add301ee2ab30",
+  "scoring_authorization_sha256": null,
+  "seeds": [
+    20261207,
+    20261208
+  ],
+  "split_sha256": null,
+  "status_labels": [
+    "LOCAL_RESEARCH_ONLY",
+    "NOT_SUBMISSION_CLEARED"
+  ],
+  "stop_gates": "H1_then_H2_then_H3_per_Astra_section_4_4",
+  "tau_grid": [
+    0.0,
+    0.1,
+    0.25
+  ],
+  "tokenizer_tree_sha256": null,
+  "training_authorization_sha256": null
+}

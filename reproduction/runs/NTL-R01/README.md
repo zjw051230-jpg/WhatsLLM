@@ -5,17 +5,17 @@
 | 编号 | 方案 | 当前重点 |
 |---|---|---|
 | N01 | Lightningv08 Qwen + PB115 + GLM Vote | latest FAST_COMMIT 原 cell34 CPU SVC 预览及 prompt-group OOF 已通过；历史 V22 访问受限，latest 不能冒称 V22；完整 reader/CUDA/GLM 路径未运行，见 `N01/LOCAL_REPRO_ANALYSIS.md` |
-| N02 | Ozertuu Residual Sibling Gating | FAST_COMMIT v1 COMPLETE（3 行占位输出与本机一致，含单段 GPU smoke）；新 200 行 full-path v1 于 17:54 推送、18:02 转为 `RUNNING`，18:37 查询仍运行且日志/输出为空；公开 v79 的短 smoke 与 285.8 秒保存运行解释见 `N02/kaggle-v1/PUBLIC_RUN_TIMING_AUDIT.md` |
-| N03 | Areebbb The Model Lineup | Kaggle v1 COMPLETE；3 行 SVC 预览与本机一致；47 个来源、25 个分片挂载检查通过但未运行 GLM；200 行 full-path 候选 SHA 已核，等待 GPU slot；完整推理仍未验证 |
+| N02 | Ozertuu Residual Sibling Gating | FAST_COMMIT v1 的 3 行占位预览通过；另一个 200 行 full-path v1 已 `COMPLETE` 并通过验收：Stage1 2,399 秒，V1 80/200，Flash 6/6 与 GLM 19/19 段均完整，Stage3/输出契约通过，NO_SCORE；公开 v79 的短 smoke 与 285.8 秒保存运行解释见 `N02/kaggle-v1/PUBLIC_RUN_TIMING_AUDIT.md` |
+| N03 | Areebbb The Model Lineup | Kaggle v1 的 3 行 SVC 预览通过；旧 full-path 草案发现最终 ID 校验会错比 3 行 test，未推送；guarded 200 行候选 `a8f11e1f…cb63` 已同步 ID 路径、加早停断言并于 19:12 推送 v1，当前 `QUEUED`；完整推理仍未验证 |
 | N04 | Lightningv08 GLM PB115 | 原 54 特征 member_logp 组件通过训练集 in-sample 数值检查；历史 V52 与 GLM 镜像请求受限；公开替代分片名称/字节数符合但内容等价未证，见 `N04/LOCAL_REPRO_ANALYSIS.md` |
-| N05 | Alex Chilton What Moved the Board | 本机仅有简化 SVC、PB115 局部 OOF 与合成组件 smoke；V12 不可访问，latest fallback 的来源资料对目标分数有 0.727/0.729 冲突；200 行候选等待 GPU slot，见 `N05/LOCAL_REPRO_ANALYSIS.md` |
-| N06 | Alex Chilton All Public What Failed | 400 行 rehearsal 已核：V1 最多覆盖 60 行，跨过至少 50 行门槛；候选待 GPU slot；仅有组件 smoke，没有完整本机预测或评分，见 `N06/LOCAL_REPRO_ANALYSIS.md` |
+| N05 | Alex Chilton What Moved the Board | 本机有简化 SVC、PB115 局部 OOF 与合成组件 smoke；V12 不可访问，latest fallback 的来源资料对目标分数有 0.727/0.729 冲突；guarded 200 行候选 SHA `61f8f3f8…7828df` 已准备、未推送，旧候选因 DATA/ID 不一致被废弃，见 `N05/local-assessment/PREPUSH_AUDIT.md` |
+| N06 | Alex Chilton All Public What Failed | guarded 400 行候选 SHA `b1384bb3…caad4b` 已加早期行数/ID/模式断言，未推送；原 readout 现已在确定性 400 条 train 文本上本机输出三组有限 400×18 分数矩阵；因 prefit cache 见过 train 仍 NO_SCORE；无完整主模型推理，见 `N06/local-assessment/REPORT.md` |
 | N07 | Real GLM-5.3 likelihood | pathfix rehearsal v1 完成：S10 + 两个 GLM member 全路径、60/200 入选、双/单卡 parity 全零差异，输出契约通过；NO_SCORE，详见 `N07/kaggle-v1/FULLPATH_REHEARSAL_V1_VALIDATION.md` |
 | N08 | Sibling Odds | compfix v1 已通过完整成员链路和输出验收，`PASS / NO_SCORE`；远端源码与本地候选逐 cell 一致；修复前后 200 行硬标签完全一致；见 `N08/kaggle-v1/FULLPATH_REHEARSAL_COMPFIX_V1_VALIDATION.md` |
-| N09 | Two-stage LoRA | M3 Max MPS 完整融合可重复；clean 外部集 5 prompt / 90 行探索性 accuracy 0.533，new2 高风格风险集 8 prompt / 144 行 0.472；类别平衡降低 clean 集 log loss 但轻微降低 accuracy；SVC OOF 0.43646；可信评分需折内重训 LoRA，见两个外部评估报告与 `N09/local/REPRODUCTION_PATH_AUDIT.md` |
-| N10 | Dual-SVC Residual Refinement Apex | full-path rehearsal v1 于 13:36 首次观测为 `RUNNING`，18:37 仍运行且日志/输出为空；本机 PB115 五组 split OOF 显示 SVC 对 log-loss/GLM 排序有小幅稳定改善，硬分类增益不稳定；远端结果待验收 |
+| N09 | Two-stage LoRA | M3 Max MPS 完整推理 `PASS / NO_SCORE`；SVC prompt-group OOF accuracy 0.43646；完整 LoRA 集成 OOF 未完成。原始 34,940 行 pool 的 8B Stage A 已按用户要求停止：最后日志 update 30，唯一可恢复 checkpoint 为 update 1；无正式 Stage A 权重、无集成分数。当前没有本机训练进程；见 `N09/local/STATUS_REPORT_2026-12-07.md` |
+| N10 | Dual-SVC Residual Refinement Apex | full-path rehearsal v1 于 13:36 首次观测为 `RUNNING`，19:35 仍运行；实时日志确认 200 行 full path，Qwen semantic groups 可选步骤因子进程 GPU-count 检查失败而退回 TF-IDF，q14v5 已开始；主栈后续状态待验收；日志存于 `N10/kaggle-v1/live-snapshots/2026-12-06-1928/n10-live.log` |
 
-状态以各目录最新记录及 Kaggle 平台为准。公开作者分数、预览运行和本人正式提交得分分别记录。GPU 会话数上限由平台报告为 2。N10 为用户增加至原 NTL-R01 九项外的第十项。
+除 N09 新增的 2026-12-07 状态外，本表中的远端队列和 full-path rehearsal 状态是 2026-12-06 的历史记录；用户之后要求停止 Kaggle 验证、只使用 Apple 芯片。公开作者分数、预览运行和正式提交得分分别记录。N10 为用户增加至原 NTL-R01 九项外的第十项。
 
 交叉审计发现 N01 cell34、N03 cell31、N05 cell40 使用完全相同的 FAST_COMMIT SVC 源码，且对公开样例给出逐行相同的 `id/model` 预测；这类预览只能算一个共享回退基线，不能算三套完整方案复现。
 
@@ -43,6 +43,7 @@
 - [N02 GPU 排队监控](N02/QUEUED-RUN-INVESTIGATION.md)
 - [N02 本机组件与数据诊断](N02/local-assessment/REPORT.md)
 - [N03 本机预览与远端预检](N03/local-assessment/REPORT.md)
+- [N03 full-path 候选推送前审计与专用验收器](N03/local-assessment/PREPUSH_AUDIT.md)
 - [N03 Stage3 后处理审计](N03/POSTPROCESSING-AUDIT.md)
 - [N04 本机与远端可行性](N04/LOCAL-REMOTE-READINESS.md)
 - [N04 版本、替代附件与本机复现边界](N04/LOCAL_REPRO_ANALYSIS.md)

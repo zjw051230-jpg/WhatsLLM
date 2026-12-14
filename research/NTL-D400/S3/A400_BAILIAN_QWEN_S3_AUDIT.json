@@ -1,0 +1,20 @@
+{
+  "expected_rows": 400,
+  "format_conversion_is_not_full_admission": true,
+  "http_error_rows": 0,
+  "matched_receipts": 400,
+  "missing_receipts": 0,
+  "prompt_mismatch_rows": 0,
+  "prompt_verified": true,
+  "provenance_linked_rows": 400,
+  "provenance_tier": "native_bailian_exact_batch",
+  "quarantined_rows": 0,
+  "quarantined_truncated": 0,
+  "receipt_evidence_sha256": "1d025a4aa8df7ee2b70a1ebce305430233e5e9e3b01efa0e37a7dd4fe7e5e276",
+  "relabeling_performed": false,
+  "response_text_mismatch_rows": 0,
+  "row_identifiers_written": false,
+  "served_model_mismatch_rows": 0,
+  "source": "bailian_batch_output",
+  "status": "PASS"
+}

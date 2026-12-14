@@ -1,0 +1,57 @@
+"""Frozen NTL-R10 foundation contracts.
+
+The package exposes only contract code at this stage.  It performs no file
+access, device query, or numerical fitting at import time.
+"""
+
+from .contracts import (
+    CANONICAL_LABELS,
+    DERIVED_FAMILY_PRIORS,
+    FAMILY_GROUP_UNION,
+    FAMILY_INDICES,
+    FAMILY_MAP,
+    FAMILY_MAPPING,
+    FAMILY_PRIORS,
+    FAMILY_TO_GROUP,
+    GROUP_LABELS,
+    GROUP_FAMILY_UNION,
+    GROUP_INDICES,
+    GROUP_MAP,
+    GROUP_MAPPING,
+    GROUP_PRIORS,
+    H04_PARTITION,
+    H04_RANDOM_PARTITION,
+    NATURAL_GROUP_PRIORS,
+    PAIR_EDGES,
+    SCOPE_TAG,
+    SIX_FAMILY_INDICES,
+    SIX_FAMILY_PRIORS,
+    SUBMISSION_CLEARANCE,
+    WITHIN_GROUP_EDGES,
+)
+
+__all__ = [
+    "CANONICAL_LABELS",
+    "DERIVED_FAMILY_PRIORS",
+    "FAMILY_GROUP_UNION",
+    "FAMILY_INDICES",
+    "FAMILY_MAP",
+    "FAMILY_MAPPING",
+    "FAMILY_PRIORS",
+    "FAMILY_TO_GROUP",
+    "GROUP_LABELS",
+    "GROUP_FAMILY_UNION",
+    "GROUP_INDICES",
+    "GROUP_MAP",
+    "GROUP_MAPPING",
+    "GROUP_PRIORS",
+    "H04_PARTITION",
+    "H04_RANDOM_PARTITION",
+    "NATURAL_GROUP_PRIORS",
+    "PAIR_EDGES",
+    "SCOPE_TAG",
+    "SIX_FAMILY_INDICES",
+    "SIX_FAMILY_PRIORS",
+    "SUBMISSION_CLEARANCE",
+    "WITHIN_GROUP_EDGES",
+]

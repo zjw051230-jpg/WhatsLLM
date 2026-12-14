@@ -1,0 +1,163 @@
+{
+  "adapter_checkpoint": {
+    "format": "UNSPECIFIED",
+    "metadata": {
+      "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+      "fold": 0,
+      "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+      "training_scope": "LOCAL_RESEARCH_ONLY"
+    },
+    "path": "fold_0_final_adapter.npz",
+    "safe_load": "numpy.load(allow_pickle=False)",
+    "sha256": "a1092704cedd128a72f457bbbbb65ee07d2808aba87faaea9abd136e0a12a1f0",
+    "tensor_count": 13,
+    "tensor_shapes": {
+      "A": [
+        4,
+        2048
+      ],
+      "competition_submission_scope_status": [
+        1
+      ],
+      "conditions": [
+        18
+      ],
+      "contrast_coordinates_0": [
+        4,
+        1024,
+        4
+      ],
+      "contrast_coordinates_1": [
+        3,
+        1024,
+        4
+      ],
+      "contrast_coordinates_2": [
+        1,
+        1024,
+        4
+      ],
+      "contrast_coordinates_3": [
+        4,
+        1024,
+        4
+      ],
+      "families_by_condition": [
+        18
+      ],
+      "family_means": [
+        6,
+        1024,
+        4
+      ],
+      "family_names": [
+        6
+      ],
+      "fold": [
+        1
+      ],
+      "r06_split_sha256": [
+        1
+      ],
+      "training_scope": [
+        1
+      ]
+    },
+    "trainable_parameter_count_from_saved_tensors": 81920
+  },
+  "artifact_status": "FOLD0_EVIDENCE_FINALIZED_WITHOUT_GPU_RERUN",
+  "base_model": "Qwen/Qwen3-1.7B-Base",
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "completed_folds": [
+    0
+  ],
+  "fold0_metrics": {
+    "B03": {
+      "accuracy": 0.37777777777777777,
+      "balanced_accuracy_18": 0.37777777777777777,
+      "macro_f1_18": 0.3630701652078464,
+      "multi_class_log_loss": 1.929959788792335,
+      "within_triple_accuracy": {
+        "claude_opus": 0.7,
+        "gemini_flash": 0.5333333333333333,
+        "gpt56": 0.5666666666666667
+      }
+    },
+    "C0": {
+      "accuracy": 0.15555555555555556,
+      "balanced_accuracy_18": 0.15555555555555556,
+      "macro_f1_18": 0.06152138288865978,
+      "multi_class_log_loss": 2.4089007126993667,
+      "within_triple_accuracy": {
+        "claude_opus": 0.3333333333333333,
+        "gemini_flash": 0.3333333333333333,
+        "gpt56": 0.3333333333333333
+      }
+    },
+    "C1n": {
+      "accuracy": 0.2611111111111111,
+      "balanced_accuracy_18": 0.2611111111111111,
+      "macro_f1_18": 0.24808537431153754,
+      "multi_class_log_loss": 2.3174126515184432,
+      "within_triple_accuracy": {
+        "claude_opus": 0.4666666666666667,
+        "gemini_flash": 0.43333333333333335,
+        "gpt56": 0.43333333333333335
+      }
+    },
+    "fixed_0_8_B03_plus_0_2_C0": {
+      "accuracy": 0.3888888888888889,
+      "balanced_accuracy_18": 0.38888888888888895,
+      "macro_f1_18": 0.3732810267125983,
+      "multi_class_log_loss": 1.9187439973591496,
+      "within_triple_accuracy": {
+        "claude_opus": 0.7,
+        "gemini_flash": 0.5333333333333333,
+        "gpt56": 0.5666666666666667
+      }
+    }
+  },
+  "fold0_rows": 180,
+  "fold0_screening_gate": {
+    "decision": "STOP_AFTER_FOLD_0_TIME_CAP",
+    "delta_balanced_accuracy_vs_B03": 0.011111111111111183,
+    "delta_log_loss_vs_B03": -0.011215791433185407,
+    "fold": 0,
+    "fold_0_wall_seconds": 704.5,
+    "passed": false,
+    "performance_gate_passed": true,
+    "projected_remaining_gpu_seconds": 2818.0,
+    "remaining_time_cap_seconds": 720.0,
+    "reported_task_1508_delta_balanced_accuracy": 0.01111,
+    "reported_task_1508_delta_log_loss": -0.01122,
+    "time_gate_passed": false
+  },
+  "format": "r06a_m7c1_fold0_volume_finalization_v1",
+  "outputs": [
+    "runs/NTL-R06A/M7C1_qwen3_1p7b_pilot/m7c1_dev50_fold0.parquet",
+    "runs/NTL-R06A/M7C1_qwen3_1p7b_pilot/fold_0_final_adapter.pt",
+    "research/NTL-R06A/artifacts/m7c1_pilot_metrics.csv"
+  ],
+  "parquet_metadata_keys": [
+    "ARROW:schema",
+    "competition_submission_scope_status",
+    "pandas",
+    "r06_split_sha256",
+    "training_scope"
+  ],
+  "persisted_remote_fold0_evidence": null,
+  "persisted_remote_gate": null,
+  "preflight": {
+    "serial_vs_shared": {
+      "status": "NOT_PERSISTED_IN_AVAILABLE_FOLD0_ARTIFACTS"
+    },
+    "throughput_projection": {
+      "observed_seconds_per_128_rows_max": 19.11,
+      "observed_seconds_per_128_rows_min": 19.01,
+      "projected_4000_passage_seconds": 596.95,
+      "status": "TASK_1508_OBSERVED_TIMING"
+    }
+  },
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "training_scope": "LOCAL_RESEARCH_ONLY"
+}

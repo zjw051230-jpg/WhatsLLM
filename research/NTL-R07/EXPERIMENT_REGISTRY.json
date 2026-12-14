@@ -1,0 +1,164 @@
+{
+  "schema_version": "ntl_r07_experiment_registry_v1",
+  "registered_at_cst": "2026-12-10T17:12:00+08:00",
+  "training_scope": "LOCAL_RESEARCH_ONLY",
+  "competition_submission_scope_status": "NOT_SUBMISSION_CLEARED",
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "primary_metric": "balanced_accuracy_18",
+  "secondary_metrics": ["macro_f1", "multi_class_log_loss", "family_hits", "within_family_errors", "cross_family_errors", "per_class_recall"],
+  "bootstrap_protocol": {
+    "unit": "prompt_id",
+    "n_clusters": 50,
+    "n_draws": 2000,
+    "seed": 20261207
+  },
+  "baselines": {
+    "primary_ensemble": {"id": "logpool_7group_equal", "ba": 0.4122222222222222, "macro_f1": 0.3984037183691089, "ll": 1.7618096502505922, "within_family_errors": 302, "cross_family_errors": 227},
+    "primary_single": {"id": "R06_D2_b03_p1p2_2to1", "ba": 0.33111111111111113, "macro_f1": 0.323737503426012, "ll_eval": 2.177502499414166, "ll_clip1e12": 2.1672466091171674}
+  },
+  "promotion_thresholds": {
+    "promising_delta_ba_vs_7g": 0.01,
+    "strong_candidate_delta_ba_vs_7g": 0.02,
+    "single_model_vs_b03_d2": 0.01,
+    "require_error_structure_improvement": true
+  },
+  "experiments": [
+    {
+      "experiment_id": "R07_A1_matched_prompt_linear",
+      "track": "A1",
+      "compute_backend": "remote_l40_cpu",
+      "seed": 20261207,
+      "hypothesis": "Because TF-IDF variance is 33.6x-48.3x prompt-dominated on P1, fitting a within-prompt nuisance shrinkage whitening operator W_shrink=(Sigma_within + lambda_p*Sigma_prompt + lambda_0*I)^(-1/2) on balanced 18-model training prompts (Official40+P1) and/or a matched-prompt fixed-effect pairwise loss with inverse-pair-count P2 balancing will eliminate topic variance a_p and significantly outperform matched flat CE and shuffled-pair controls.",
+      "variants": [
+        "A1_ctrl_flat_ce",
+        "A1_ctrl_shuffled_pairs",
+        "A1_nuisance_shrinkage_lr",
+        "A1_matched_pairwise_fe",
+        "A1_nuisance_plus_pairwise_fe"
+      ],
+      "single_passage_inference": true,
+      "stop_rule": "If both nuisance projection and matched pairwise FE fail to beat A1_ctrl_flat_ce or A1_ctrl_shuffled_pairs by >= +0.5pp BA across 5 folds, record negative result and pivot to neural representations (A2)."
+    },
+    {
+      "experiment_id": "R07_A2_frozen_llm_deconfounded",
+      "track": "A2",
+      "compute_backend": "remote_l40_single_idle_gpu",
+      "seed": 20261207,
+      "hypothesis": "Extracting label-free, single-passage frozen multi-layer pooled representations from cached remote backbones (Qwen3-14B-Base, Qwen3-8B-Base, ModernBERT-large, DeBERTa-v3-large) and applying within-fold prompt-nuisance whitening + cross-prompt positive / same-prompt hard-negative SupCon+Pairwise-FE heads will break both cross-family (GLM-vs-Claude) and within-family (Gemini/GPT-5.6/Claude) walls without overfitting full 14B weights.",
+      "variants": [
+        "A2_ctrl_flat_ce_frozen",
+        "A2_ctrl_random_neg_supcon",
+        "A2_nuisance_shrinkage_frozen",
+        "A2_matched_pairwise_fe_frozen",
+        "A2_hardneg_supcon_plus_ce_frozen"
+      ],
+      "single_passage_inference": true,
+      "stop_rule": "Verify single-passage vs batched embedding parity (<1e-3); stop if A2 variants neither beat B03_D2 standalone nor improve 7-group fixed logpool by >= +0.8pp BA."
+    },
+    {
+      "experiment_id": "R07_B1_soft_family_sibling_experts",
+      "track": "B1",
+      "compute_backend": "remote_l40_cpu_using_a1_a2_features",
+      "seed": 20261207,
+      "hypothesis": "Training dedicated within-family conditional sibling experts for multi-class families (Google-4, OpenAI-5, Anthropic-5, ZAI-2) using prompt-deconfounded sparse+style+frozen-neural features and matched-prompt sibling pairwise loss, then combining via pre-declared fixed log-odds alpha (0.15/0.25/0.35) while holding baseline family mass P_f fixed, will reduce the 302 within-family errors without corrupting cross-family accuracy.",
+      "variants": [
+        "B1_ctrl_flat18_conditional",
+        "B1_sibling_sparse_style_a025",
+        "B1_sibling_fused_deconfounded_a015",
+        "B1_sibling_fused_deconfounded_a025",
+        "B1_sibling_fused_deconfounded_a035"
+      ],
+      "single_passage_inference": true,
+      "stop_rule": "Require within-family error reduction AND net 18-class BA gain over logpool_7group_equal (0.412222) across fixed alpha without sacrificing family hits."
+    },
+    {
+      "experiment_id": "R07_B2_glm_kimi_cross_family_experts",
+      "track": "B2",
+      "compute_backend": "remote_l40_cpu_using_a1_a2_features",
+      "seed": 20261207,
+      "hypothesis": "Because GLM->Claude accounts for ~60/227 cross-family errors and Kimi->GPT-5.5/Claude for ~25/227, targeted outer-fold-safe GLM-vs-Claude+Rest and Kimi-vs-OpenAI+Claude experts leveraging all 246 matched GLM-vs-Claude prompts (Dev40+P1+P2) and prompt-deconfounded typography/function-word/neural features will lift GLM and Kimi recall with bounded soft log-odds updates while preserving global 18-class BA.",
+      "variants": [
+        "B2_ctrl_flat_reweighted",
+        "B2_glm_vs_claude_expert_eta020",
+        "B2_glm_kimi_experts_eta015",
+        "B2_glm_kimi_experts_eta025"
+      ],
+      "single_passage_inference": true,
+      "stop_rule": "Reject any variant that improves GLM/Kimi recall by causing net drop in non-GLM/Kimi accuracy or net drop in 18-class BA."
+    },
+    {
+      "experiment_id": "R07_C_decontented_style_and_prototypes",
+      "track": "C",
+      "compute_backend": "remote_l40_cpu",
+      "seed": 20261207,
+      "hypothesis": "A deterministic content-masked stylometric view (retaining low-prompt-variance function words, typography, sentence rhythm, and word-shape tags while masking topic content words) plus multi-prototype shrinkage retrieval on sentence patches will remain robust under topic shift and outperform random-masking controls.",
+      "variants": [
+        "C1_raw_only_ctrl",
+        "C1_random_mask_ctrl",
+        "C1_decontented_style_only",
+        "C1_raw_plus_decontented_multiview",
+        "C2_patch_multiprototype_shrinkage"
+      ],
+      "single_passage_inference": true,
+      "stop_rule": "Compare C1_decontented_style_only against matched-rate C1_random_mask_ctrl and run deterministic format stress test (quote/dash/punctuation normalization) to diagnose surface-shortcut reliance."
+    },
+    {
+      "experiment_id": "R07_D_disciplined_fusion_and_stress",
+      "track": "D",
+      "compute_backend": "remote_l40_cpu",
+      "seed": 20261207,
+      "status": "COMPLETED_VIA_ASTRA_PANEL_EVAL",
+      "hypothesis": "Fixed group-equal logpool and certified strict-nested small-panel meta-blending (using ONLY inner-fold-safe R07 + B03/E8 panels, never slicing historical non-nested 900-row OOFs) plus structured-noise stress tests will produce a transparent, reproducible Dev-selected candidate roster.",
+      "variants": [
+        "D_fixed_7g_plus_best_R07",
+        "D_fixed_4core_plus_R07",
+        "D_certified_nested_r07_panel",
+        "D_format_stress_eval",
+        "D_structured_noise_ablation"
+      ],
+      "single_passage_inference": true,
+      "outcome_summary": "Unified 65-predictor fixed-fusion evaluation completed via astra_panel_eval.py (and format stress completed in Track C); D_certified_nested_r07_panel and D_structured_noise_ablation were deferred upon user stop-after-current directive. Champion B8_plus_A2_ctrl_random_neg_supcon achieved 0.451111 BA (406/900 hits, +3.89pp vs 7g, 95% CI [+1.44,+6.33]pp, p=0.9985, 5/5 folds; B8-relative CI [-0.11,+4.89]pp, p=0.968, promotion_rule_pass=False) and 1.698715 LL (-0.0631 vs 7g).",,
+      "stop_rule": "Report all metrics side-by-side with 2000-draw prompt-cluster bootstrap CIs (seed=20261207) and honest selection-bias caveats."
+    },
+    {
+      "experiment_id": "R07_A1b_sparse_pccfe",
+      "track": "A1b",
+      "compute_backend": "remote_l40_cpu",
+      "seed": 20261207,
+      "status": "COMPLETED",
+      "outcome_summary": "A1b_sparse_pccfe_b050 reached 0.334444 BA (+0.56pp vs sparse raw 0.328889, 2.0002 LL); multiview +7g reached 0.414444 BA (+0.22pp)."
+    },
+    {
+      "experiment_id": "R07_A2_GPU_modernbert_large_pccfe",
+      "track": "A2-GPU",
+      "compute_backend": "remote_l40_gpu1",
+      "seed": 20261207,
+      "status": "COMPLETED_PROMOTED",
+      "outcome_summary": "7g + matched_pccfe = 0.427778 BA (+1.56pp vs 7g, 1.7160 LL, within 302->282), beating 7g + flat_ce (0.415556, +11 hits / +1.22pp) and 7g + shuf_pccfe (0.412222, +14 hits / +1.56pp); B8 + matched_pccfe = 0.431111 BA / 1.7420 LL (p=0.9795)."
+    },
+    {
+      "experiment_id": "R07_ASTRA1_NP_neural_patch_prototypes",
+      "track": "Astra-1 P1",
+      "compute_backend": "remote_l40_gpu0_gpu1_gpu2",
+      "seed": 20261207,
+      "status": "COMPLETED_PATCH_MECHANISM_FALSIFIED_SOFTNAP_WHOLE_PROMOTED",
+      "outcome_summary": "Standalone NP_real_patches (0.3344) beat scrambled (0.3178, p=0.947) and whole_only (0.3267), and Soft-NAP fixed whitening LL collapse (1.897 vs 2.42-2.68). On top of B8, whole_only_softnap (0.4333 BA, 390 hits, p=0.996, 5/5 folds, within=280) beat real_patches (0.4256)."
+    },
+    {
+      "experiment_id": "R07_ASTRA1_CT_punctuation_curvature",
+      "track": "Astra-1 P2",
+      "compute_backend": "remote_l40_gpu0_gpu2_gpu4_and_cpu",
+      "seed": 20261207,
+      "status": "COMPLETED_FALSIFIED_AND_CLOSED",
+      "outcome_summary": "P1 20-prompt gate passed (99.28% byte cov, 98.14% perm move) and all 4 causal LM caches passed 0.0 parity, but CT_primary_on_B8 scored 0.381111 BA (343 hits, -41 vs B8, worse than permuted control 355 hits). Branch cleanly closed."
+    },
+    {
+      "experiment_id": "R07_ASTRA1_SR_mass_preserving_sibling_residual",
+      "track": "Astra-1 P3",
+      "compute_backend": "remote_l40_gpu0_gpu1_gpu2",
+      "seed": 20261207,
+      "status": "COMPLETED_RESIDUAL_FALSIFIED_SHUFFLED_LORA_PROMOTED",
+      "outcome_summary": "All 10 folds (5 matched + 5 shuffled, Sol-verified identical CE batch schedule) completed with max family-mass FP64 error 1.80e-7. Inference residual_off beat residual_on on both B8 blends (387->388 matched, 387->394 shuffled) and matched standalone (279->286), while shuffled standalone dropped (312->305); B8 + shuffled_res_off reached 0.437778 BA (394 hits, +2.56pp vs 7g, p=0.9975, 1.7635 LL)."
+    }
+  ]
+}

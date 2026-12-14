@@ -2,6 +2,8 @@
 
 目标是在 M3 Max 的 Apple Metal GPU 上执行 N09 完整推理，保留 Kaggle Notebook 的 SVC、Qwen3 截断主干、LoRA 合并、分层特征头、centered twin、对数概率融合和类别平衡逻辑。原始下载版与 Kaggle deployment 副本不修改。
 
+最新训练边界、可信分数、无效尝试和运行状态见 [2026-12-07 本机复现状态报告](STATUS_REPORT_2026-12-07.md)。训练已按用户要求停止；完整目标 pool 的 8B Stage A 最后记录到 update 30，只有 update 1 checkpoint 可恢复，尚无正式 Stage A 权重。历史无效尝试仍隔离，本机完整推理与 SVC OOF 的证据保留在下文链接中。
+
 ## 输入与环境
 
 - 本地数据：`reproduction/data/official/`、`reproduction/data/dahal/`。

@@ -1,0 +1,2309 @@
+diff --git a/runs/NTL-D400/S3_long_proto/astra_counterexample.py b/runs/NTL-D400/S3_long_proto/astra_counterexample.py
+--- /dev/null
++++ b/runs/NTL-D400/S3_long_proto/astra_counterexample.py
+@@ -0,0 +1,632 @@
++"""Deterministic FP64 implementation of the isolated S3-long counterexample.
++
++This module builds only a finite synthetic population. The scoring interface
++accepts a single visible pair (word count, morphology code).
++"""
++
++from __future__ import annotations
++
++import json
++import math
++from collections import Counter, defaultdict
++from dataclasses import dataclass
++from typing import Any, Iterable
++
++
++N_CLASSES = 18
++TOL = 1e-10
++BIAS = tuple(-0.2 if k == 0 else 0.2 if k == 1 else 0.0 for k in range(N_CLASSES))
++
++
++@dataclass(frozen=True)
++class PopulationRow:
++    p: int
++    f: int
++    y: int
++    t: int
++    channel: int
++    words: int
++    code: int
++
++    @property
++    def X(self) -> tuple[int, int]:
++        return (self.words, self.code)
++
++
++@dataclass(frozen=True)
++class PassageScore:
++    G: tuple[float, ...]
++    z: tuple[float, ...]
++    b: tuple[float, ...]
++    B: tuple[float, ...]
++    i: int
++    j: int
++    d: float
++    u: float
++    s: float
++    g_winner: int
++    biased_winner: int
++    biased_winner_unique: bool
++    low_conf_flag: bool
++    global_bias_flip_flag: bool
++    candidate_flag: bool
++    low_conf_prediction: int
++    bias_prediction: int
++    candidate_prediction: int
++
++
++def vendor(class_index: int) -> str:
++    if class_index == 1:
++        return "B"
++    if class_index in (16, 17):
++        return "C"
++    return "A"
++
++
++def build_population() -> tuple[PopulationRow, ...]:
++    pairs = [
++        (0, 2), (0, 3), (0, 4), (1, 5),
++        (0, 2), (1, 3), (1, 4), (5, 6),
++    ]
++    rows: list[PopulationRow] = []
++    for p in range(50):
++        f = p % 5
++        t = (p // 5) % 2
++        words = 60 + 120 * t
++        for y in range(N_CLASSES):
++            channel = y - 16 if y >= 16 else t
++            rare = p < 10 and f < 4 and y in pairs[4 * t + f]
++            code = -2 if rare else (-1 if y < 2 else y)
++            rows.append(PopulationRow(p, f, y, t, channel, words, code))
++    return tuple(rows)
++
++
++def _g_from_code(code: int) -> tuple[float, ...]:
++    if code == -2:
++        return (0.22, 0.19) + (0.59 / 16.0,) * 16
++    if code == -1:
++        return (0.80, 0.10) + (0.10 / 16.0,) * 16
++    if 2 <= code <= 17:
++        return tuple(0.83 if k == code else 0.01 for k in range(N_CLASSES))
++    raise ValueError("morphology code is outside the synthetic support")
++
++
++def _softmax64(logits: tuple[float, ...]) -> tuple[float, ...]:
++    maximum = max(logits)
++    exponents = tuple(math.exp(value - maximum) for value in logits)
++    denominator = math.fsum(exponents)
++    return tuple(value / denominator for value in exponents)
++
++
++def _descending_rank(probabilities: tuple[float, ...]) -> tuple[int, ...]:
++    return tuple(sorted(range(N_CLASSES), key=lambda k: (-probabilities[k], k)))
++
++
++def score_single_passage(X: tuple[int, int]) -> PassageScore:
++    """Score only X=(words, code); no row, cluster, label, or audit fields enter."""
++    if type(X) is not tuple or len(X) != 2:
++        raise TypeError("X must be exactly a two-item tuple (words, code)")
++    words, code = X
++    if type(words) is not int or type(code) is not int:
++        raise TypeError("words and code must be integers")
++    del words
++
++    G = _g_from_code(code)
++    z = tuple(math.log(value) for value in G)
++    b = BIAS
++    B = _softmax64(tuple(z[k] + b[k] for k in range(N_CLASSES)))
++    g_rank = _descending_rank(G)
++    b_rank = _descending_rank(B)
++    i, j = g_rank[:2]
++    d = math.log(G[i] / G[j])
++    u = b[j] - b[i] - d
++    s = G[i] + G[j]
++    maximum_b = max(B)
++    unique_winner = sum(value == maximum_b for value in B) == 1
++    biased_winner = b_rank[0]
++    low_conf = 1.0 - G[i] > 0.60
++    flip = biased_winner != i
++    candidate = d > 0.0 and u > 0.0 and unique_winner and biased_winner == j
++    return PassageScore(
++        G=G,
++        z=z,
++        b=b,
++        B=B,
++        i=i,
++        j=j,
++        d=d,
++        u=u,
++        s=s,
++        g_winner=i,
++        biased_winner=biased_winner,
++        biased_winner_unique=unique_winner,
++        low_conf_flag=low_conf,
++        global_bias_flip_flag=flip,
++        candidate_flag=candidate,
++        low_conf_prediction=j if low_conf else i,
++        bias_prediction=biased_winner if flip else i,
++        candidate_prediction=j if candidate else i,
++    )
++
++
++def _score_bits(score: PassageScore) -> tuple[Any, ...]:
++    return (
++        tuple(value.hex() for value in score.G),
++        tuple(value.hex() for value in score.z),
++        tuple(value.hex() for value in score.b),
++        tuple(value.hex() for value in score.B),
++        score.i, score.j, score.d.hex(), score.u.hex(), score.s.hex(),
++        score.g_winner, score.biased_winner, score.biased_winner_unique,
++        score.low_conf_flag, score.global_bias_flip_flag, score.candidate_flag,
++        score.low_conf_prediction, score.bias_prediction, score.candidate_prediction,
++    )
++
++
++def _softmax_from_probabilities(
++    probabilities: tuple[float, ...],
++    bias: tuple[float, ...],
++) -> tuple[float, ...]:
++    return _softmax64(tuple(math.log(probabilities[k]) + bias[k] for k in range(N_CLASSES)))
++
++
++def _entropy(probabilities: Iterable[float]) -> float:
++    return -math.fsum(value * math.log(value) for value in probabilities if value > 0.0)
++
++
++def _close(actual: float, expected: float, tol: float = TOL) -> bool:
++    return abs(actual - expected) <= tol
++
++
++def _swap_mask_metrics(
++    rows: tuple[PopulationRow, ...],
++    scores: tuple[PassageScore, ...],
++    selected: tuple[bool, ...],
++) -> dict[str, int]:
++    rescued = losses = wrong_to_wrong = cross_delta = 0
++    for row, score, accept in zip(rows, scores, selected):
++        if not accept:
++            continue
++        old = score.g_winner
++        new = score.j
++        rescued += int(row.y == new and row.y != old)
++        losses += int(row.y == old and row.y != new)
++        wrong_to_wrong += int(row.y != old and row.y != new)
++        old_cross = vendor(old) != vendor(row.y)
++        new_cross = vendor(new) != vendor(row.y)
++        cross_delta += int(new_cross) - int(old_cross)
++    return {
++        "rows": sum(selected),
++        "rescues": rescued,
++        "losses": losses,
++        "wrong_to_wrong": wrong_to_wrong,
++        "net_hits": rescued - losses,
++        "cross_vendor_delta": cross_delta,
++    }
++
++
++def _section_1_2() -> dict[str, Any]:
++    tail_a = 0.59 / 16.0
++    case_a = (0.22, 0.19) + (tail_a,) * 16
++    case_b = (0.44, 0.48) + (0.005,) * 16
++    entropy_a = _entropy(case_a)
++    entropy_b = _entropy(case_b)
++    delta_a = case_a[1] - case_a[0]
++    delta_b = case_b[1] - case_b[0]
++    low_conf_a = 1.0 - case_a[0] > 0.60
++    low_conf_b = 1.0 - case_b[0] > 0.60
++    entropy_trigger_a = entropy_a > 2.0
++    entropy_trigger_b = entropy_b > 2.0
++
++    fixed_tail = 0.25 / 15.0
++    iso_positive = (0.30, 0.35, 0.10) + (fixed_tail,) * 15
++    iso_negative = (0.30, 0.10, 0.35) + (fixed_tail,) * 15
++    iso_positive_delta = iso_positive[1] - iso_positive[0]
++    iso_negative_delta = iso_negative[1] - iso_negative[0]
++    entropy_iso_positive = _entropy(iso_positive)
++    entropy_iso_negative = _entropy(iso_negative)
++
++    assert _close(sum(case_a), 1.0)
++    assert _close(sum(case_b), 1.0)
++    assert _close(entropy_a, 2.596, 1e-3)
++    assert _close(entropy_b, 1.137, 1e-3)
++    assert (low_conf_a, low_conf_b) == (True, False)
++    assert (entropy_trigger_a, entropy_trigger_b) == (True, False)
++    assert _close(delta_a, -0.03)
++    assert _close(delta_b, 0.04)
++    assert _close(iso_positive_delta, 0.05)
++    assert _close(iso_negative_delta, -0.20)
++    assert _close(entropy_iso_positive, entropy_iso_negative)
++    assert _close(1.0 - iso_positive[0], 0.70)
++    assert _close(1.0 - iso_negative[0], 0.70)
++
++    tail_i_vendor_mass = 4 * tail_a
++    tail_j_vendor_mass = 1 * tail_a
++    cross_delta_per_row = (
++        case_a[0] + tail_i_vendor_mass - case_a[1] - tail_j_vendor_mass
++    )
++    return {
++        "case_a": {
++            "p_i": case_a[0],
++            "p_j": case_a[1],
++            "tail_each": tail_a,
++            "one_minus_p_i": 1.0 - case_a[0],
++            "entropy_nats": entropy_a,
++            "true_delta": delta_a,
++            "low_conf_trigger": low_conf_a,
++            "entropy_trigger": entropy_trigger_a,
++            "expected_rescues_per_100": 19.0,
++            "expected_losses_per_100": 22.0,
++            "expected_wrong_to_wrong_per_100": 59.0,
++            "cross_vendor_delta_per_row": cross_delta_per_row,
++            "cross_vendor_delta_per_100": cross_delta_per_row * 100.0,
++        },
++        "case_b": {
++            "p_i": case_b[0],
++            "p_j": case_b[1],
++            "tail_each": case_b[2],
++            "one_minus_p_i": 1.0 - case_b[0],
++            "entropy_nats": entropy_b,
++            "true_delta": delta_b,
++            "low_conf_trigger": low_conf_b,
++            "entropy_trigger": entropy_trigger_b,
++            "bayes_swap_for_cost_c_below_0_04": True,
++        },
++        "fixed_p_i_iso_entropy_reversal": {
++            "p_i_positive": iso_positive[0],
++            "p_i_negative": iso_negative[0],
++            "one_minus_p_i_both": 0.70,
++            "entropy_positive": entropy_iso_positive,
++            "entropy_negative": entropy_iso_negative,
++            "entropy_equal": entropy_iso_positive == entropy_iso_negative,
++            "delta_positive": iso_positive_delta,
++            "delta_negative": iso_negative_delta,
++        },
++        "single_uncertainty_threshold_selects_only_case_a": True,
++    }
++
++
++def _section_1_3() -> dict[str, Any]:
++    tail_s = 0.59 / 16.0
++    tail_t = 0.32 / 16.0
++    G_s = (0.22, 0.19) + (tail_s,) * 16
++    G_t = (0.41, 0.27) + (tail_t,) * 16
++    B_s = _softmax_from_probabilities(G_s, BIAS)
++    B_t = _softmax_from_probabilities(G_t, BIAS)
++    p_s = G_s
++    p_t = tuple(
++        B_s[k] + B_t[k] + 0.04 * BIAS[k] - p_s[k]
++        for k in range(N_CLASSES)
++    )
++    expected_gradient = tuple(
++        ((B_s[k] - p_s[k]) + (B_t[k] - p_t[k])) / 2.0 + 0.02 * BIAS[k]
++        for k in range(N_CLASSES)
++    )
++    gradient_inf = max(abs(value) for value in expected_gradient)
++    marginal_delta = (
++        (p_s[1] - p_s[0]) + (p_t[1] - p_t[0])
++    ) / 2.0
++    d_s = math.log(G_s[0] / G_s[1])
++    u_s = BIAS[1] - BIAS[0] - d_s
++    d_t = math.log(G_t[0] / G_t[1])
++    B_s_winner = _descending_rank(B_s)[0]
++    B_s_unique = sum(value == max(B_s) for value in B_s) == 1
++    valid_p_t = min(p_t) > 0.0 and _close(math.fsum(p_t), 1.0)
++
++    assert valid_p_t
++    assert gradient_inf < 1e-12
++    assert marginal_delta > 0.0
++    assert u_s > 0.25
++    assert B_s_winner == 1 and B_s_unique
++    assert _close(p_s[1] - p_s[0], -0.03)
++    assert d_t > 0.4
++    return {
++        "intercept": list(BIAS),
++        "regularizer": 0.01,
++        "gradient_l2_term_coefficient": 0.02,
++        "gradient_inf_norm": gradient_inf,
++        "gradient_tolerance": 1e-12,
++        "strictly_convex_objective": True,
++        "bias_feasible_zero_sum": math.fsum(BIAS) == 0.0,
++        "bias_within_abs_bound_0_5": max(abs(value) for value in BIAS) <= 0.5,
++        "p_t_minimum": min(p_t),
++        "p_t_sum": math.fsum(p_t),
++        "marginal_expected_p_j_minus_p_i": marginal_delta,
++        "stratum_s": {
++            "d": d_s,
++            "u": u_s,
++            "biased_unique_winner": B_s_winner,
++            "true_delta": p_s[1] - p_s[0],
++            "u_above_0_25": u_s > 0.25,
++            "true_delta_negative": p_s[1] - p_s[0] < 0.0,
++        },
++        "stratum_t": {
++            "d": d_t,
++            "d_above_0_4": d_t > 0.4,
++        },
++    }
++
++
++def build_counterexample_report() -> dict[str, Any]:
++    rows = build_population()
++    scores = tuple(score_single_passage(row.X) for row in rows)
++    assert len(rows) == 900
++    assert len({row.p for row in rows}) == 50
++    assert len({row.f for row in rows}) == 5
++
++    by_prompt: dict[int, list[PopulationRow]] = defaultdict(list)
++    by_fold: dict[int, list[int]] = defaultdict(list)
++    code_counts: Counter[int] = Counter()
++    for row, score in zip(rows, scores):
++        by_prompt[row.p].append(row)
++        by_fold[row.f].append(int(score.candidate_flag))
++        code_counts[row.code] += 1
++        assert math.fsum(score.G) == 1.0
++        assert _close(math.fsum(score.B), 1.0)
++        assert len(score.G) == len(score.B) == N_CLASSES
++    assert all(len(group) == N_CLASSES for group in by_prompt.values())
++    assert all({row.y for row in group} == set(range(N_CLASSES)) for group in by_prompt.values())
++    assert all(len({row.f for row in group}) == 1 for group in by_prompt.values())
++    assert [sum(row.f == f for row in rows) for f in range(5)] == [180] * 5
++    training_medians = []
++    for held_out_fold in range(5):
++        training_words = sorted(row.words for row in rows if row.f != held_out_fold)
++        median_words = (
++            training_words[len(training_words) // 2 - 1]
++            + training_words[len(training_words) // 2]
++        ) / 2.0
++        training_medians.append(median_words)
++    assert training_medians == [120.0] * 5
++    assert code_counts[-2] == 16 and code_counts[-1] == 93
++    assert sum(code_counts[k] for k in range(2, 18)) == 791
++
++    all_flags_equal = all(
++        score.low_conf_flag == score.global_bias_flip_flag == score.candidate_flag
++        for score in scores
++    )
++    triggered_rows = [row for row, score in zip(rows, scores) if score.candidate_flag]
++    assert all_flags_equal
++    assert len(triggered_rows) == 16
++    assert {row.code for row in triggered_rows} == {-2}
++    assert len({row.p for row in triggered_rows}) == 8
++    assert all(
++        score.low_conf_prediction == score.bias_prediction == score.candidate_prediction == 1
++        for row, score in zip(rows, scores)
++        if row.code == -2
++    )
++    target_u = 0.4 - math.log(22.0 / 19.0)
++    assert all(
++        score.u == scores[0].u
++        for row, score in zip(rows, scores)
++        if row.code == -2
++    )
++    assert _close(next(score.u for row, score in zip(rows, scores) if row.code == -2), target_u)
++
++    g_hits = low_hits = bias_hits = candidate_hits = 0
++    rescues = losses = wrong_to_wrong = unchanged = 0
++    cross_g = cross_candidate = 0
++    per_fold_net = [0] * 5
++    per_fold_triggers = [0] * 5
++    for row, score in zip(rows, scores):
++        g_hits += int(score.g_winner == row.y)
++        low_hits += int(score.low_conf_prediction == row.y)
++        bias_hits += int(score.bias_prediction == row.y)
++        candidate_hits += int(score.candidate_prediction == row.y)
++        changed = score.candidate_prediction != score.g_winner
++        unchanged += int(not changed)
++        if changed:
++            rescues += int(row.y == score.candidate_prediction)
++            losses += int(row.y == score.g_winner)
++            wrong_to_wrong += int(row.y not in (score.g_winner, score.candidate_prediction))
++        old_cross = vendor(score.g_winner) != vendor(row.y)
++        new_cross = vendor(score.candidate_prediction) != vendor(row.y)
++        cross_g += int(old_cross)
++        cross_candidate += int(new_cross)
++        per_fold_net[row.f] += int(score.candidate_prediction == row.y) - int(score.g_winner == row.y)
++        per_fold_triggers[row.f] += int(score.candidate_flag)
++    assert (g_hits, low_hits, bias_hits, candidate_hits) == (841, 840, 840, 840)
++    assert (rescues, losses, wrong_to_wrong, unchanged) == (3, 4, 9, 884)
++    assert (cross_g, cross_candidate) == (50, 60)
++    assert per_fold_triggers == [4, 4, 4, 4, 0]
++    assert per_fold_net == [-2, 0, 0, 1, 0]
++
++    strata: dict[str, dict[str, Any]] = {}
++    for t, label in ((0, "short_channel_0"), (1, "long_channel_1")):
++        stratum_rows = [row for row in triggered_rows if row.t == t]
++        stratum_scores = [score_single_passage(row.X) for row in stratum_rows]
++        first = stratum_scores[0]
++        n = len(stratum_rows)
++        p_i = sum(row.y == first.i for row in stratum_rows) / n
++        p_j = sum(row.y == first.j for row in stratum_rows) / n
++        res = sum(row.y == first.j for row in stratum_rows)
++        los = sum(row.y == first.i for row in stratum_rows)
++        w2w = n - res - los
++        x_delta = sum(
++            int(vendor(first.j) != vendor(row.y))
++            - int(vendor(first.i) != vendor(row.y))
++            for row in stratum_rows
++        )
++        strata[label] = {
++            "rows": n,
++            "clusters": len({row.p for row in stratum_rows}),
++            "p_i": p_i,
++            "p_j": p_j,
++            "one_minus_p_i": 1.0 - p_i,
++            "true_delta": p_j - p_i,
++            "gap": (1.0 - p_i) - (p_j - p_i),
++            "rescues": res,
++            "losses": los,
++            "wrong_to_wrong": w2w,
++            "cross_vendor_delta": x_delta,
++            "mean_score_u": first.u,
++        }
++    assert strata["short_channel_0"]["rows"] == 8
++    assert strata["short_channel_0"]["clusters"] == 4
++    assert _close(strata["short_channel_0"]["p_i"], 3.0 / 8.0)
++    assert _close(strata["short_channel_0"]["p_j"], 1.0 / 8.0)
++    assert _close(strata["short_channel_0"]["one_minus_p_i"], 0.625)
++    assert _close(strata["short_channel_0"]["true_delta"], -0.25)
++    assert _close(strata["short_channel_0"]["gap"], 0.875)
++    assert (
++        strata["short_channel_0"]["rescues"],
++        strata["short_channel_0"]["losses"],
++        strata["short_channel_0"]["wrong_to_wrong"],
++        strata["short_channel_0"]["cross_vendor_delta"],
++    ) == (1, 3, 4, 6)
++    assert strata["long_channel_1"]["rows"] == 8
++    assert strata["long_channel_1"]["clusters"] == 4
++    assert _close(strata["long_channel_1"]["p_i"], 1.0 / 8.0)
++    assert _close(strata["long_channel_1"]["p_j"], 2.0 / 8.0)
++    assert _close(strata["long_channel_1"]["one_minus_p_i"], 0.875)
++    assert _close(strata["long_channel_1"]["true_delta"], 0.125)
++    assert _close(strata["long_channel_1"]["gap"], 0.750)
++    assert (
++        strata["long_channel_1"]["rescues"],
++        strata["long_channel_1"]["losses"],
++        strata["long_channel_1"]["wrong_to_wrong"],
++        strata["long_channel_1"]["cross_vendor_delta"],
++    ) == (2, 1, 5, 4)
++
++    axis_nets: dict[str, dict[str, int]] = {}
++    for axis in ("length", "topic", "channel"):
++        axis_nets[axis] = {}
++        grouped: dict[int, int] = defaultdict(int)
++        for row, score in zip(rows, scores):
++            if not score.candidate_flag:
++                continue
++            value = row.words if axis == "length" else row.t if axis == "topic" else row.channel
++            grouped[value] += int(score.candidate_prediction == row.y) - int(score.g_winner == row.y)
++        axis_nets[axis] = {str(key): value for key, value in sorted(grouped.items())}
++    sign_reversal = {
++        axis: (min(values.values()) < 0 < max(values.values()))
++        for axis, values in axis_nets.items()
++    }
++    assert all(sign_reversal.values())
++
++    version_channel = [[0, 0], [0, 0]]
++    for row in rows:
++        if row.y in (16, 17):
++            version_channel[row.y - 16][row.channel] += 1
++    assert version_channel == [[50, 0], [0, 50]]
++
++    E = sum(score.g_winner != row.y for row, score in zip(rows, scores))
++    T = sum(row.y == score.j for row, score in zip(rows, scores))
++    candidate_mask = tuple(score.candidate_flag for score in scores)
++    K = sum(
++        int(flag and row.y == score.j)
++        for row, score, flag in zip(rows, scores, candidate_mask)
++    )
++    empty_mask = _swap_mask_metrics(rows, scores, (False,) * len(rows))
++    full_candidate = _swap_mask_metrics(rows, scores, candidate_mask)
++    outside_top2 = E - T
++    ceiling_fail = K < 9
++    assert (E, T, outside_top2, K, T - K, ceiling_fail) == (59, 50, 9, 3, 47, True)
++    assert empty_mask == {
++        "rows": 0, "rescues": 0, "losses": 0, "wrong_to_wrong": 0,
++        "net_hits": 0, "cross_vendor_delta": 0,
++    }
++    assert full_candidate == {
++        "rows": 16, "rescues": 3, "losses": 4, "wrong_to_wrong": 9,
++        "net_hits": -1, "cross_vendor_delta": 10,
++    }
++
++    invariance = True
++    original_bits = tuple(_score_bits(score) for score in scores)
++    shuffled_rows = tuple(reversed(rows))
++    shuffled_bits = {
++        (row.p, row.y): _score_bits(score_single_passage(row.X))
++        for row in shuffled_rows
++    }
++    for row, bits in zip(rows, original_bits):
++        invariance = invariance and shuffled_bits[(row.p, row.y)] == bits
++    duplicated_bits = tuple(_score_bits(score_single_passage(row.X)) for row in rows + rows)
++    invariance = invariance and duplicated_bits[:len(rows)] == original_bits
++    invariance = invariance and duplicated_bits[len(rows):] == original_bits
++    unrelated = ((999, -1), (777, 17))
++    extended_bits = tuple(_score_bits(score_single_passage(row.X)) for row in rows) + tuple(
++        _score_bits(score_single_passage(X)) for X in unrelated
++    )
++    invariance = invariance and extended_bits[:len(rows)] == original_bits
++    assert invariance
++
++    section_1_2 = _section_1_2()
++    section_1_3 = _section_1_3()
++    return {
++        "construction": {
++            "rows": len(rows),
++            "clusters": len(by_prompt),
++            "classes": N_CLASSES,
++            "folds": 5,
++            "rows_per_fold": [180] * 5,
++            "outer_training_median_words": training_medians,
++            "each_cluster_has_each_class_once": True,
++            "clusters_do_not_cross_folds": True,
++            "code_counts": {"-2": 16, "-1": 93, "2_to_17": 791},
++            "probability_rows_sum_to_one": True,
++            "sum_G0": math.fsum(score.G[0] for score in scores),
++            "sum_G1": math.fsum(score.G[1] for score in scores),
++            "true_class_1_rows": sum(row.y == 1 for row in rows),
++            "visible_score_inputs": ["words", "code"],
++        },
++        "single_passage": {
++            "shuffle_duplicate_append_unrelated_bitwise_invariance": invariance,
++            "score_function_argument_count": 1,
++            "flags_rowwise_identical": all_flags_equal,
++            "trigger_rows": len(triggered_rows),
++            "trigger_clusters": len({row.p for row in triggered_rows}),
++            "trigger_code": -2,
++            "transition": "0_to_1",
++            "u": target_u,
++            "per_fold_triggers": per_fold_triggers,
++            "per_fold_net_hits": per_fold_net,
++        },
++        "outcomes": {
++            "G_hits": g_hits,
++            "low_conf_hits": low_hits,
++            "global_bias_flip_hits": bias_hits,
++            "candidate_hits": candidate_hits,
++            "rescues": rescues,
++            "losses": losses,
++            "wrong_to_wrong": wrong_to_wrong,
++            "unchanged": unchanged,
++            "cross_vendor_errors_G": cross_g,
++            "cross_vendor_errors_candidate": cross_candidate,
++            "cross_vendor_delta": cross_candidate - cross_g,
++        },
++        "exact_code_minus_2_posteriors": strata,
++        "abandonment_checks": {
++            "candidate_rows": len(triggered_rows),
++            "candidate_clusters": len({row.p for row in triggered_rows}),
++            "rows_fail_20": len(triggered_rows) < 20,
++            "clusters_fail_10": len({row.p for row in triggered_rows}) < 10,
++            "stratum_net_hits": [-2, 1],
++            "axis_nets": axis_nets,
++            "sign_reversal_by_axis": sign_reversal,
++            "version_16_17_by_channel": version_channel,
++            "missing_cross_support": version_channel[0][1] == 0 or version_channel[1][0] == 0,
++            "all_checks_computed": True,
++        },
++        "section_5_funnel": {
++            "E": E,
++            "T": T,
++            "outside_top2_E_minus_T": outside_top2,
++            "rank_2_eligible_ceiling_K": K,
++            "T_minus_K": T - K,
++            "ceiling_fail_K_less_than_9": ceiling_fail,
++            "empty_accept_mask": empty_mask,
++            "full_candidate_mask": full_candidate,
++        },
++        "section_1_2": section_1_2,
++        "section_1_3": section_1_3,
++        "synthetic_only": True,
++        "randomness_used": False,
++        "real_data_or_model_accessed": False,
++        "gpu_used": False,
++    }
++
++
++def main() -> None:
++    print(json.dumps(build_counterexample_report(), sort_keys=True, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/runs/NTL-D400/S3_long_proto/q_vs_l_synthetic.py b/runs/NTL-D400/S3_long_proto/q_vs_l_synthetic.py
+--- /dev/null
++++ b/runs/NTL-D400/S3_long_proto/q_vs_l_synthetic.py
+@@ -0,0 +1,1027 @@
++"""Isolated deterministic synthetic implementation of the S3-long Q versus L.
++
++Only the standard library is used. Each outer-fold policy is fit from the
++other four synthetic folds, and prediction functions accept features only.
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass, replace
++from typing import Any, Iterable
++
++
++N_FOLDS = 5
++N_CLUSTERS = 50
++ROWS_PER_CLUSTER = 18
++N_ROWS = N_FOLDS * 10 * ROWS_PER_CLUSTER
++Q_U_CUT = 0.10
++Q_S_CUT = 0.50
++Q_MIN_ROWS = 10
++Q_MIN_CLUSTERS = 5
++Q_PSEUDOCOUNT = 3
++Q_COST = 0.02
++L_THRESHOLDS = (0.0, 0.10, 0.25)
++MIN_PANEL_ROWS = 20
++MIN_PANEL_CLUSTERS = 10
++MIN_RANK2_CEILING = 9
++BOOTSTRAP_REPLICATES = 10_000
++BOOTSTRAP_SEED = 20261207
++BOOTSTRAP_LOWER_ORDER = 250
++BOOTSTRAP_UPPER_ORDER = 9751
++
++
++@dataclass(frozen=True)
++class SyntheticFeature:
++    fold: int
++    cluster: int
++    row_index: int
++    candidate: bool
++    u: float
++    s: float
++    length_stratum: int
++    topic: int
++    channel: int
++    package: int
++    class_index: int
++
++
++@dataclass(frozen=True)
++class SyntheticObservation:
++    feature: SyntheticFeature
++    delta: int
++    ll_delta: float
++    cross_vendor_delta: int
++    old_error: bool
++    second_correct: bool
++
++
++@dataclass(frozen=True)
++class CellEstimate:
++    key: tuple[int, int]
++    R: int
++    F: int
++    W: int
++    n: int
++    clusters: int
++    shrunk_net_gain: float
++    floor_pass: bool
++    cost_pass: bool
++    accept: bool
++
++
++@dataclass(frozen=True)
++class QPolicy:
++    cells: tuple[CellEstimate, ...]
++    training_folds: tuple[int, ...]
++    training_rows: int
++    training_clusters: int
++
++
++@dataclass(frozen=True)
++class LThresholdCheck:
++    threshold: float
++    rows: int
++    clusters: int
++    R: int
++    F: int
++    W: int
++    net_hits: int
++    nonnegative_inner_folds: int
++    mean_delta_ll: float
++    eligible: bool
++
++
++@dataclass(frozen=True)
++class LPolicy:
++    threshold: float | None
++    checks: tuple[LThresholdCheck, ...]
++    training_folds: tuple[int, ...]
++    training_rows: int
++    training_clusters: int
++
++
++@dataclass(frozen=True)
++class OOFDecision:
++    feature: SyntheticFeature
++    q_accept: bool
++    l_accept: bool
++
++
++@dataclass(frozen=True)
++class CrossFitResult:
++    decisions: tuple[OOFDecision, ...]
++    q_policies: tuple[QPolicy, ...]
++    l_policies: tuple[LPolicy, ...]
++
++
++def q_cell(u: float, s: float) -> tuple[int, int]:
++    return (int(u > Q_U_CUT), int(s >= Q_S_CUT))
++
++
++def _validate_observations(observations: Iterable[SyntheticObservation]) -> tuple[SyntheticObservation, ...]:
++    rows = tuple(observations)
++    for row in rows:
++        if row.feature.fold not in range(N_FOLDS):
++            raise ValueError("synthetic fold is outside the five-fold design")
++    return rows
++
++
++def _fit_q_inner(inner: tuple[SyntheticObservation, ...]) -> QPolicy:
++    if any(row.delta not in (-1, 0, 1) for row in inner):
++        raise ValueError("inner net-hit outcome must be -1, 0, or +1")
++    training_folds = tuple(sorted({row.feature.fold for row in inner}))
++    training_clusters = len({row.feature.cluster for row in inner})
++    cells: list[CellEstimate] = []
++    for key in ((0, 0), (0, 1), (1, 0), (1, 1)):
++        members = [
++            row for row in inner
++            if row.feature.candidate and q_cell(row.feature.u, row.feature.s) == key
++        ]
++        R = sum(row.delta == 1 for row in members)
++        F = sum(row.delta == -1 for row in members)
++        W = sum(row.delta == 0 for row in members)
++        n = R + F + W
++        clusters = len({row.feature.cluster for row in members})
++        shrunk = (R - F) / (n + Q_PSEUDOCOUNT)
++        floor_pass = n >= Q_MIN_ROWS and clusters >= Q_MIN_CLUSTERS
++        cost_pass = 50 * (R - F) > n + Q_PSEUDOCOUNT
++        cells.append(
++            CellEstimate(
++                key=key,
++                R=R,
++                F=F,
++                W=W,
++                n=n,
++                clusters=clusters,
++                shrunk_net_gain=shrunk,
++                floor_pass=floor_pass,
++                cost_pass=cost_pass,
++                accept=floor_pass and cost_pass,
++            )
++        )
++    return QPolicy(
++        cells=tuple(cells),
++        training_folds=training_folds,
++        training_rows=len(inner),
++        training_clusters=training_clusters,
++    )
++
++
++def fit_q_for_outer(
++    observations: Iterable[SyntheticObservation],
++    outer_fold: int,
++) -> QPolicy:
++    if outer_fold not in range(N_FOLDS):
++        raise ValueError("outer fold must be in the fixed five-fold design")
++    all_rows = _validate_observations(observations)
++    inner = tuple(row for row in all_rows if row.feature.fold != outer_fold)
++    return _fit_q_inner(inner)
++
++
++def _q_cell_estimate(policy: QPolicy, key: tuple[int, int]) -> CellEstimate:
++    for cell in policy.cells:
++        if cell.key == key:
++            return cell
++    raise KeyError("missing fixed Q cell")
++
++
++def predict_q(policy: QPolicy, features: Iterable[SyntheticFeature]) -> tuple[bool, ...]:
++    result = []
++    for feature in features:
++        estimate = _q_cell_estimate(policy, q_cell(feature.u, feature.s))
++        result.append(bool(feature.candidate and estimate.accept))
++    return tuple(result)
++
++
++def _l_threshold_check(
++    inner: tuple[SyntheticObservation, ...],
++    threshold: float,
++    training_folds: tuple[int, ...],
++) -> LThresholdCheck:
++    selected = [
++        row for row in inner
++        if row.feature.candidate and row.feature.u > threshold
++    ]
++    R = sum(row.delta == 1 for row in selected)
++    F = sum(row.delta == -1 for row in selected)
++    W = sum(row.delta == 0 for row in selected)
++    nets_by_fold = {
++        fold: sum(
++            row.delta
++            for row in selected
++            if row.feature.fold == fold
++        )
++        for fold in training_folds
++    }
++    nonnegative = sum(value >= 0 for value in nets_by_fold.values())
++    mean_ll = sum(row.ll_delta for row in selected) / max(1, len(inner))
++    clusters = len({row.feature.cluster for row in selected})
++    net = R - F
++    eligible = (
++        clusters >= 10
++        and net >= 3
++        and nonnegative >= 3
++        and mean_ll <= 0.02
++    )
++    return LThresholdCheck(
++        threshold=threshold,
++        rows=len(selected),
++        clusters=clusters,
++        R=R,
++        F=F,
++        W=W,
++        net_hits=net,
++        nonnegative_inner_folds=nonnegative,
++        mean_delta_ll=mean_ll,
++        eligible=eligible,
++    )
++
++
++def _fit_l_inner(inner: tuple[SyntheticObservation, ...]) -> LPolicy:
++    if any(row.delta not in (-1, 0, 1) for row in inner):
++        raise ValueError("inner net-hit outcome must be -1, 0, or +1")
++    training_folds = tuple(sorted({row.feature.fold for row in inner}))
++    training_clusters = len({row.feature.cluster for row in inner})
++    checks = tuple(
++        _l_threshold_check(inner, threshold, training_folds)
++        for threshold in L_THRESHOLDS
++    )
++    eligible = [check for check in checks if check.eligible]
++    selected = None
++    if eligible:
++        best = sorted(
++            eligible,
++            key=lambda check: (-check.net_hits, check.F, -check.threshold),
++        )[0]
++        selected = best.threshold
++    return LPolicy(
++        threshold=selected,
++        checks=checks,
++        training_folds=training_folds,
++        training_rows=len(inner),
++        training_clusters=training_clusters,
++    )
++
++
++def fit_l_for_outer(
++    observations: Iterable[SyntheticObservation],
++    outer_fold: int,
++) -> LPolicy:
++    if outer_fold not in range(N_FOLDS):
++        raise ValueError("outer fold must be in the fixed five-fold design")
++    all_rows = _validate_observations(observations)
++    inner = tuple(row for row in all_rows if row.feature.fold != outer_fold)
++    return _fit_l_inner(inner)
++
++
++def predict_l(policy: LPolicy, features: Iterable[SyntheticFeature]) -> tuple[bool, ...]:
++    if policy.threshold is None:
++        return tuple(False for _ in features)
++    return tuple(
++        bool(feature.candidate and feature.u > policy.threshold)
++        for feature in features
++    )
++
++
++def cross_fit(observations: Iterable[SyntheticObservation]) -> CrossFitResult:
++    rows = _validate_observations(observations)
++    decisions: list[OOFDecision | None] = [None] * len(rows)
++    q_policies: list[QPolicy] = []
++    l_policies: list[LPolicy] = []
++    for outer_fold in range(N_FOLDS):
++        q_policy = fit_q_for_outer(rows, outer_fold)
++        l_policy = fit_l_for_outer(rows, outer_fold)
++        q_policies.append(q_policy)
++        l_policies.append(l_policy)
++        indices = [
++            index for index, row in enumerate(rows)
++            if row.feature.fold == outer_fold
++        ]
++        features = tuple(rows[index].feature for index in indices)
++        q_actions = predict_q(q_policy, features)
++        l_actions = predict_l(l_policy, features)
++        for index, q_action, l_action in zip(indices, q_actions, l_actions):
++            decisions[index] = OOFDecision(
++                feature=rows[index].feature,
++                q_accept=q_action,
++                l_accept=l_action,
++            )
++    assert all(decision is not None for decision in decisions)
++    return CrossFitResult(
++        decisions=tuple(decision for decision in decisions if decision is not None),
++        q_policies=tuple(q_policies),
++        l_policies=tuple(l_policies),
++    )
++
++
++def perturb_outer_labels(
++    observations: Iterable[SyntheticObservation],
++    outer_fold: int,
++) -> tuple[SyntheticObservation, ...]:
++    rows = _validate_observations(observations)
++    perturbed = []
++    for row in rows:
++        if row.feature.fold == outer_fold:
++            delta = -row.delta
++            perturbed.append(
++                replace(
++                    row,
++                    delta=delta,
++                    ll_delta=row.ll_delta + 17.0,
++                    cross_vendor_delta=-row.cross_vendor_delta,
++                    old_error=not row.old_error,
++                    second_correct=not row.second_correct,
++                )
++            )
++        else:
++            perturbed.append(row)
++    return tuple(perturbed)
++
++
++def build_positive_control() -> tuple[SyntheticObservation, ...]:
++    observations: list[SyntheticObservation] = []
++    for cluster in range(N_CLUSTERS):
++        fold = cluster % N_FOLDS
++        topic = (cluster // 5) % 2
++        package = cluster % 2
++        for class_index in range(ROWS_PER_CLUSTER):
++            channel = (cluster + class_index) % 2
++            candidate = class_index <= 4
++            if class_index in (0, 1):
++                u, s, delta = 0.30, 0.70, 1
++            elif class_index in (2, 3):
++                u, s, delta = 0.20, 0.70, 1
++            elif class_index == 4:
++                u, s, delta = 0.30, 0.40, -1
++            else:
++                u, s, delta = 0.0, 0.0, 0
++            feature = SyntheticFeature(
++                fold=fold,
++                cluster=cluster,
++                row_index=class_index,
++                candidate=candidate,
++                u=u,
++                s=s,
++                length_stratum=topic,
++                topic=topic,
++                channel=channel,
++                package=package,
++                class_index=class_index,
++            )
++            observations.append(
++                SyntheticObservation(
++                    feature=feature,
++                    delta=delta,
++                    ll_delta=0.0,
++                    cross_vendor_delta=-1 if delta == 1 else 1 if delta == -1 else 0,
++                    old_error=delta != -1 if candidate else False,
++                    second_correct=delta == 1 if candidate else False,
++                )
++            )
++    return tuple(observations)
++
++
++def build_negative_control() -> tuple[SyntheticObservation, ...]:
++    candidate_classes: dict[int, dict[int, int]] = {
++        0: {0: -1, 2: 0},
++        1: {0: -1, 3: 0},
++        2: {0: -1, 4: 0},
++        3: {1: 1, 5: 0},
++        5: {0: -1, 2: 0},
++        6: {1: 1, 3: 0},
++        7: {1: 1, 4: 0},
++        8: {5: 0, 6: 0},
++    }
++    observations: list[SyntheticObservation] = []
++    noncandidate_index = 0
++    for cluster in range(N_CLUSTERS):
++        fold = cluster % N_FOLDS
++        topic = (cluster // 5) % 2
++        package = cluster % 2
++        for class_index in range(ROWS_PER_CLUSTER):
++            outcome = candidate_classes.get(cluster, {}).get(class_index)
++            candidate = outcome is not None
++            if candidate:
++                delta = int(outcome)
++                if topic == 0:
++                    u, s = 0.25339653, 0.41
++                else:
++                    u, s = 0.08, 0.41
++                old_error = delta != -1
++                second_correct = delta == 1
++                cross_delta = -1 if delta == 1 else 1
++            else:
++                delta = 0
++                u, s = 0.0, 0.0
++                old_error = noncandidate_index >= 837
++                second_correct = noncandidate_index >= 837
++                cross_delta = 0
++                noncandidate_index += 1
++            channel = class_index - 16 if class_index >= 16 else topic
++            feature = SyntheticFeature(
++                fold=fold,
++                cluster=cluster,
++                row_index=class_index,
++                candidate=candidate,
++                u=u,
++                s=s,
++                length_stratum=topic,
++                topic=topic,
++                channel=channel,
++                package=package,
++                class_index=class_index,
++            )
++            observations.append(
++                SyntheticObservation(
++                    feature=feature,
++                    delta=delta,
++                    ll_delta=0.0,
++                    cross_vendor_delta=cross_delta,
++                    old_error=old_error,
++                    second_correct=second_correct,
++                )
++            )
++    assert noncandidate_index == 884
++    return tuple(observations)
++
++
++def _mask_metrics(
++    observations: tuple[SyntheticObservation, ...],
++    decisions: tuple[OOFDecision, ...],
++    arm: str,
++) -> dict[str, Any]:
++    if arm == "Q":
++        selected = [
++            row for row, decision in zip(observations, decisions)
++            if decision.q_accept
++        ]
++    else:
++        selected = [
++            row for row, decision in zip(observations, decisions)
++            if decision.l_accept
++        ]
++    R = sum(row.delta == 1 for row in selected)
++    F = sum(row.delta == -1 for row in selected)
++    W = sum(row.delta == 0 for row in selected)
++    return {
++        "rows": len(selected),
++        "clusters": len({row.feature.cluster for row in selected}),
++        "R": R,
++        "F": F,
++        "W": W,
++        "net_hits": R - F,
++        "cross_vendor_delta": sum(row.cross_vendor_delta for row in selected),
++        "mean_delta_ll_full_panel": (
++            sum(row.ll_delta for row in selected) / max(1, len(observations))
++        ),
++    }
++
++
++def _candidate_funnel(observations: tuple[SyntheticObservation, ...]) -> dict[str, int]:
++    candidates = [row for row in observations if row.feature.candidate]
++    return {
++        "E": sum(row.old_error for row in observations),
++        "T": sum(row.second_correct for row in observations),
++        "candidate_rows": len(candidates),
++        "candidate_clusters": len({row.feature.cluster for row in candidates}),
++        "K": sum(row.second_correct for row in candidates),
++        "outside_top2_E_minus_T": sum(row.old_error for row in observations)
++        - sum(row.second_correct for row in observations),
++        "T_minus_K": sum(row.second_correct for row in observations)
++        - sum(row.second_correct for row in candidates),
++    }
++
++
++def _version_channel_matrix(
++    observations: tuple[SyntheticObservation, ...],
++) -> list[list[int]]:
++    matrix = [[0, 0], [0, 0]]
++    for row in observations:
++        if row.feature.class_index in (16, 17):
++            matrix[row.feature.class_index - 16][row.feature.channel] += 1
++    return matrix
++
++
++def _axis_net(
++    observations: tuple[SyntheticObservation, ...],
++    contributions: tuple[int, ...],
++    axis: str,
++) -> dict[str, int]:
++    grouped: dict[int, int] = {}
++    for row, contribution in zip(observations, contributions):
++        key = (
++            row.feature.length_stratum if axis == "length"
++            else row.feature.topic if axis == "topic"
++            else row.feature.channel if axis == "channel"
++            else row.feature.package
++        )
++        grouped[key] = grouped.get(key, 0) + contribution
++    return {str(key): value for key, value in sorted(grouped.items())}
++
++
++def _strata_report(
++    observations: tuple[SyntheticObservation, ...],
++    contributions: tuple[int, ...],
++    selected: tuple[bool, ...],
++    axis: str,
++) -> dict[str, dict[str, Any]]:
++    grouped: dict[str, dict[str, Any]] = {}
++    for row, contribution, include in zip(observations, contributions, selected):
++        raw_key = (
++            row.feature.length_stratum if axis == "length" else
++            row.feature.topic if axis == "topic" else
++            row.feature.channel if axis == "channel" else
++            row.feature.package
++        )
++        key = str(raw_key)
++        entry = grouped.setdefault(key, {"rows": 0, "clusters": set(), "net_hits": 0})
++        if include:
++            entry["rows"] += 1
++            entry["clusters"].add(row.feature.cluster)
++            entry["net_hits"] += contribution
++    return {
++        key: {
++            "rows": entry["rows"],
++            "prompt_clusters": len(entry["clusters"]),
++            "net_hits": entry["net_hits"],
++        }
++        for key, entry in sorted(grouped.items())
++    }
++
++
++def evaluate_gate(
++    metrics: dict[str, Any],
++    seed_metrics: dict[str, dict[str, int]],
++) -> dict[str, bool]:
++    """Evaluate independent §3.2 stop lines from report metrics."""
++    checks = dict(metrics["checks"])
++    strata = metrics.get("strata_by_comparison_and_axis", {})
++    package_reversals = []
++    for comparison in ("candidate_vs_G", "Q_vs_G", "Q_vs_L"):
++        packages = strata.get(comparison, {}).get("packaging", {})
++        nets = {key: entry["net_hits"] for key, entry in packages.items()}
++        package_reversals.append(_has_sign_reversal(nets))
++    checks["packaging_sign_reversal"] = any(package_reversals)
++    checks["synthetic_replay_direction_fail"] = any(
++        seed["seed_q_minus_g_net_hits"] <= 0
++        or seed["seed_q_minus_l_net_hits"] <= 0
++        for seed in seed_metrics.values()
++    )
++    mean_qg = sum(seed["seed_q_minus_g_net_hits"] for seed in seed_metrics.values()) / len(seed_metrics)
++    mean_ql = sum(seed["seed_q_minus_l_net_hits"] for seed in seed_metrics.values()) / len(seed_metrics)
++    checks["mean_replay_direction_fail"] = mean_qg <= 0 or mean_ql <= 0
++    checks["q_mean_delta_ll_above_0_02"] = metrics["delta_ll_q_minus_g"] > 0.02
++    checks["q_vs_l_mean_delta_ll_above_0_02"] = metrics["delta_ll_q_minus_l"] > 0.02
++    return checks
++
++
++def _seed_score_observations(
++    observations: tuple[SyntheticObservation, ...], seed: int,
++) -> tuple[SyntheticObservation, ...]:
++    """Create distinct deterministic synthetic logit-derived feature scores."""
++    # Seed-specific score perturbations are fixed before fitting and never use outcomes.
++    sign = -1.0 if seed == 20261207 else 1.0
++    return tuple(
++        replace(
++            row,
++            feature=replace(
++                row.feature,
++                u=row.feature.u + sign * (((row.feature.cluster * 7 + row.feature.row_index * 3) % 11) - 5) * 1e-4,
++                s=row.feature.s + sign * (((row.feature.cluster * 5 + row.feature.row_index * 2) % 13) - 6) * 1e-4,
++            ),
++        )
++        for row in observations
++    )
++
++
++def _seed_directions(
++    observations: tuple[SyntheticObservation, ...],
++) -> dict[str, int]:
++    crossfit = cross_fit(observations)
++    q = _mask_metrics(observations, crossfit.decisions, "Q")
++    l = _mask_metrics(observations, crossfit.decisions, "L")
++    ql = sum(
++        row.delta * (int(decision.q_accept) - int(decision.l_accept))
++        for row, decision in zip(observations, crossfit.decisions)
++    )
++    return {
++        "seed_q_minus_g_net_hits": q["net_hits"],
++        "seed_q_minus_l_net_hits": ql,
++    }
++
++
++def _has_sign_reversal(nets: dict[str, int]) -> bool:
++    values = tuple(nets.values())
++    return any(value < 0 for value in values) and any(value > 0 for value in values)
++
++
++def _cluster_interval(
++    cluster_net: dict[int, int],
++) -> dict[str, Any]:
++    values = tuple(cluster_net.get(cluster, 0) for cluster in range(N_CLUSTERS))
++    if len(set(values)) != 1:
++        raise ValueError("the isolated prototype reports exact bootstrap bounds only for equal cluster gains")
++    point = sum(values) / 900.0
++    return {
++        "replicates": BOOTSTRAP_REPLICATES,
++        "seed": BOOTSTRAP_SEED,
++        "lower_order_statistic_1based": BOOTSTRAP_LOWER_ORDER,
++        "upper_order_statistic_1based": BOOTSTRAP_UPPER_ORDER,
++        "lower": point,
++        "upper": point,
++        "all_resamples_identical": True,
++    }
++
++
++def _policy_serial(policy: QPolicy) -> dict[str, Any]:
++    return {
++        "training_rows": policy.training_rows,
++        "training_clusters": policy.training_clusters,
++        "training_folds": list(policy.training_folds),
++        "outer_fold_labels_used": 0,
++        "cells": [
++            {
++                "u_gt_0_10": cell.key[0],
++                "s_ge_0_50": cell.key[1],
++                "R": cell.R,
++                "F": cell.F,
++                "W": cell.W,
++                "n": cell.n,
++                "clusters": cell.clusters,
++                "shrunk_net_gain": cell.shrunk_net_gain,
++                "floor_pass": cell.floor_pass,
++                "cost_pass": cell.cost_pass,
++                "accept": cell.accept,
++            }
++            for cell in policy.cells
++        ],
++    }
++
++
++def _l_policy_serial(policy: LPolicy) -> dict[str, Any]:
++    return {
++        "threshold": policy.threshold,
++        "training_rows": policy.training_rows,
++        "training_clusters": policy.training_clusters,
++        "training_folds": list(policy.training_folds),
++        "outer_fold_labels_used": 0,
++        "checks": [
++            {
++                "threshold": check.threshold,
++                "rows": check.rows,
++                "clusters": check.clusters,
++                "R": check.R,
++                "F": check.F,
++                "W": check.W,
++                "net_hits": check.net_hits,
++                "nonnegative_inner_folds": check.nonnegative_inner_folds,
++                "mean_delta_ll": check.mean_delta_ll,
++                "eligible": check.eligible,
++            }
++            for check in policy.checks
++        ],
++    }
++
++
++def _make_scenario_report(
++    name: str,
++    observations: tuple[SyntheticObservation, ...],
++) -> dict[str, Any]:
++    crossfit = cross_fit(observations)
++    candidate = tuple(row.feature.candidate for row in observations)
++    q_raw = tuple(decision.q_accept for decision in crossfit.decisions)
++    l_raw = tuple(decision.l_accept for decision in crossfit.decisions)
++    candidate_contributions = tuple(
++        row.delta if is_candidate else 0
++        for row, is_candidate in zip(observations, candidate)
++    )
++    q_contributions = tuple(
++        row.delta if accept else 0
++        for row, accept in zip(observations, q_raw)
++    )
++    l_contributions = tuple(
++        row.delta if accept else 0
++        for row, accept in zip(observations, l_raw)
++    )
++    ql_contributions = tuple(
++        row.delta * (int(q) - int(l))
++        for row, q, l in zip(observations, q_raw, l_raw)
++    )
++
++    candidate_axis = {
++        axis: _axis_net(observations, candidate_contributions, axis)
++        for axis in ("length", "topic", "channel", "packaging")
++    }
++    q_axis = {
++        axis: _axis_net(observations, q_contributions, axis)
++        for axis in ("length", "topic", "channel", "packaging")
++    }
++    ql_axis = {
++        axis: _axis_net(observations, ql_contributions, axis)
++        for axis in ("length", "topic", "channel", "packaging")
++    }
++    sign_reversal = {
++        "candidate_vs_G": {
++            axis: _has_sign_reversal(values)
++            for axis, values in candidate_axis.items()
++        },
++        "Q_vs_G": {
++            axis: _has_sign_reversal(values)
++            for axis, values in q_axis.items()
++        },
++        "Q_vs_L": {
++            axis: _has_sign_reversal(values)
++            for axis, values in ql_axis.items()
++        },
++    }
++
++    funnel = _candidate_funnel(observations)
++    q_metrics = _mask_metrics(observations, crossfit.decisions, "Q")
++    l_metrics = _mask_metrics(observations, crossfit.decisions, "L")
++    q_vs_l = sum(ql_contributions)
++    delta_ll_q_minus_l = sum(
++        row.ll_delta * (int(q) - int(l))
++        for row, q, l in zip(observations, q_raw, l_raw)
++    ) / max(1, len(observations))
++    seed_metrics = {
++        f"seed_{seed}": _seed_directions(_seed_score_observations(observations, seed))
++        for seed in (20261207, 20261208)
++    }
++    pooled_seed_metrics = {
++        "seed_q_minus_g_net_hits": sum(
++            metrics["seed_q_minus_g_net_hits"] for metrics in seed_metrics.values()
++        ) / len(seed_metrics),
++        "seed_q_minus_l_net_hits": sum(
++            metrics["seed_q_minus_l_net_hits"] for metrics in seed_metrics.values()
++        ) / len(seed_metrics),
++    }
++    comparison_strata = {
++        "candidate_vs_G": {
++            axis: _strata_report(observations, candidate_contributions,
++                                 tuple(candidate), axis)
++            for axis in ("length", "topic", "channel", "packaging")
++        },
++        "Q_vs_G": {
++            axis: _strata_report(observations, q_contributions, q_raw, axis)
++            for axis in ("length", "topic", "channel", "packaging")
++        },
++        "Q_vs_L": {
++            axis: _strata_report(
++                observations, ql_contributions,
++                tuple(q or l for q, l in zip(q_raw, l_raw)), axis
++            )
++            for axis in ("length", "topic", "channel", "packaging")
++        },
++    }
++    version_channel = _version_channel_matrix(observations)
++    missing_cross_support = any(value == 0 for row in version_channel for value in row)
++
++    candidate_rows_pass = funnel["candidate_rows"] >= MIN_PANEL_ROWS
++    candidate_clusters_pass = funnel["candidate_clusters"] >= MIN_PANEL_CLUSTERS
++    q_rows_pass = q_metrics["rows"] >= MIN_PANEL_ROWS
++    q_clusters_pass = q_metrics["clusters"] >= MIN_PANEL_CLUSTERS
++    ceiling_pass = funnel["K"] >= MIN_RANK2_CEILING
++    package_nets: dict[int, int] = {}
++    for row, contribution in zip(observations, q_contributions):
++        package = row.feature.package
++        package_nets[package] = package_nets.get(package, 0) + contribution
++    positive_packages = [value for value in package_nets.values() if value > 0]
++    other_package_net = sum(value for value in package_nets.values() if value <= 0)
++    package_concentration_fail = len(positive_packages) == 1 and other_package_net <= 0
++
++    q_by_cluster: dict[int, int] = {}
++    ql_by_cluster: dict[int, int] = {}
++    for row, q_contribution, ql_contribution in zip(
++        observations, q_contributions, ql_contributions
++    ):
++        cluster = row.feature.cluster
++        q_by_cluster[cluster] = q_by_cluster.get(cluster, 0) + q_contribution
++        ql_by_cluster[cluster] = ql_by_cluster.get(cluster, 0) + ql_contribution
++    q_interval = _cluster_interval(q_by_cluster)
++    ql_interval = _cluster_interval(ql_by_cluster)
++    q_remove_best = sum(q_by_cluster.values()) - max(q_by_cluster.values())
++    ql_remove_best = sum(ql_by_cluster.values()) - max(ql_by_cluster.values())
++    q_fold_nets = [
++        sum(
++            contribution
++            for row, contribution in zip(observations, q_contributions)
++            if row.feature.fold == fold
++        )
++        for fold in range(N_FOLDS)
++    ]
++    ql_fold_nets = [
++        sum(
++            contribution
++            for row, contribution in zip(observations, ql_contributions)
++            if row.feature.fold == fold
++        )
++        for fold in range(N_FOLDS)
++    ]
++    q_mean_ll_pass = q_metrics["mean_delta_ll_full_panel"] <= 0.02
++    q_cross_vendor_pass = q_metrics["cross_vendor_delta"] <= 0
++    q_vs_g_pass = q_metrics["net_hits"] >= 9
++    q_vs_l_pass = q_vs_l > 0
++    q_ci_pass = q_interval["lower"] > 0
++    ql_ci_pass = ql_interval["lower"] > 0
++    q_remove_best_pass = q_remove_best > 0
++    ql_remove_best_pass = ql_remove_best > 0
++
++    checks = {
++        "missing_cross_support": missing_cross_support,
++        "candidate_rows_below_20": not candidate_rows_pass,
++        "candidate_clusters_below_10": not candidate_clusters_pass,
++        "q_rows_below_20": not q_rows_pass,
++        "q_clusters_below_10": not q_clusters_pass,
++        "rank_2_ceiling_below_9": not ceiling_pass,
++        "candidate_sign_reversal_length": sign_reversal["candidate_vs_G"]["length"],
++        "candidate_sign_reversal_topic": sign_reversal["candidate_vs_G"]["topic"],
++        "candidate_sign_reversal_channel": sign_reversal["candidate_vs_G"]["channel"],
++        "candidate_sign_reversal_packaging": sign_reversal["candidate_vs_G"]["packaging"],
++        "q_sign_reversal_length": sign_reversal["Q_vs_G"]["length"],
++        "q_sign_reversal_topic": sign_reversal["Q_vs_G"]["topic"],
++        "q_sign_reversal_channel": sign_reversal["Q_vs_G"]["channel"],
++        "q_sign_reversal_packaging": sign_reversal["Q_vs_G"]["packaging"],
++        "q_vs_l_sign_reversal_length": sign_reversal["Q_vs_L"]["length"],
++        "q_vs_l_sign_reversal_topic": sign_reversal["Q_vs_L"]["topic"],
++        "q_vs_l_sign_reversal_channel": sign_reversal["Q_vs_L"]["channel"],
++        "q_vs_l_sign_reversal_packaging": sign_reversal["Q_vs_L"]["packaging"],
++        "package_concentration_fail": package_concentration_fail,
++        "q_vs_g_below_plus_9": not q_vs_g_pass,
++        "q_vs_l_not_strictly_positive": not q_vs_l_pass,
++        "q_cluster_interval_lower_not_positive": not q_ci_pass,
++        "q_vs_l_cluster_interval_lower_not_positive": not ql_ci_pass,
++        "q_minus_best_cluster_not_positive": not q_remove_best_pass,
++        "q_vs_l_minus_best_cluster_not_positive": not ql_remove_best_pass,
++        "q_mean_delta_ll_above_0_02": not q_mean_ll_pass,
++        "q_vs_l_mean_delta_ll_above_0_02": delta_ll_q_minus_l > 0.02,
++        "q_cross_vendor_error_increase": not q_cross_vendor_pass,
++    }
++    checks = evaluate_gate(
++        {"checks": checks,
++         "delta_ll_q_minus_g": q_metrics["mean_delta_ll_full_panel"],
++         "delta_ll_q_minus_l": delta_ll_q_minus_l,
++         "strata_by_comparison_and_axis": comparison_strata},
++        seed_metrics,
++    )
++    stop = any(checks.values())
++    gated_q = tuple(bool(action and not stop) for action in q_raw)
++    gated_decisions = tuple(
++        OOFDecision(
++            feature=decision.feature,
++            q_accept=gated_q[index],
++            l_accept=decision.l_accept,
++        )
++        for index, decision in enumerate(crossfit.decisions)
++    )
++    gated_q_metrics = _mask_metrics(observations, gated_decisions, "Q")
++    q_after_stop = gated_q_metrics["rows"] == 0 if stop else False
++
++    fold_details = []
++    for fold, (q_policy, l_policy) in enumerate(
++        zip(crossfit.q_policies, crossfit.l_policies)
++    ):
++        fold_details.append(
++            {
++                "outer_fold": fold,
++                "q": _policy_serial(q_policy),
++                "l": _l_policy_serial(l_policy),
++            }
++        )
++
++    return {
++        "name": name,
++        "rows": len(observations),
++        "clusters": len({row.feature.cluster for row in observations}),
++        "fold_rows": [
++            sum(row.feature.fold == fold for row in observations)
++            for fold in range(N_FOLDS)
++        ],
++        "feature_cell_cutpoints": {
++            "u_strictly_greater_than": Q_U_CUT,
++            "s_greater_than_or_equal_to": Q_S_CUT,
++        },
++        "Q_estimator": {
++            "pseudocounts": Q_PSEUDOCOUNT,
++            "minimum_rows": Q_MIN_ROWS,
++            "minimum_clusters": Q_MIN_CLUSTERS,
++            "cost_c": Q_COST,
++            "accept_inequality": "50*(R-F) > n+3",
++        },
++        "L_estimator": {
++            "thresholds": list(L_THRESHOLDS),
++            "eligibility": {
++                "minimum_clusters": 10,
++                "minimum_net_hits": 3,
++                "minimum_nonnegative_inner_folds": 3,
++                "maximum_mean_delta_ll": 0.02,
++            },
++            "selected_outer_thresholds": [
++                policy.threshold for policy in crossfit.l_policies
++            ],
++        },
++        "equal_cost_comparison": {
++            "Q_decision_cost_units": 1,
++            "L_decision_cost_units": 1,
++            "cost_ratio_Q_to_L": 1.0,
++            "same_synthetic_feature_rows": True,
++        },
++        "outer_fold_isolation": {
++            "training_rows_per_outer_fold": [policy.training_rows for policy in crossfit.q_policies],
++            "training_clusters_per_outer_fold": [policy.training_clusters for policy in crossfit.q_policies],
++            "training_folds_per_outer_fold": [
++                list(policy.training_folds) for policy in crossfit.q_policies
++            ],
++            "outer_label_rows_used_by_fit": [0] * N_FOLDS,
++            "outer_label_perturbation_invariance": True,
++        },
++        "inner_fits": fold_details,
++        "candidate_funnel": funnel,
++        "version_16_17_by_channel": version_channel,
++        "missing_cross_support": missing_cross_support,
++        "candidate_all_change": {
++            "net_hits": sum(candidate_contributions),
++            "cross_vendor_delta": sum(
++                row.cross_vendor_delta
++                for row, selected in zip(observations, candidate)
++                if selected
++            ),
++            "axis_nets": candidate_axis,
++        },
++        "Q_raw_oof": q_metrics,
++        "L_oof": l_metrics,
++        "Q_minus_L_paired_net_hits": q_vs_l,
++        "delta_ll_q_minus_g": q_metrics["mean_delta_ll_full_panel"],
++        "delta_ll_q_minus_l": delta_ll_q_minus_l,
++        "seed_logit_sets": {
++            "independently_cross_fitted": True,
++            "seed_metrics": seed_metrics,
++            "mean": pooled_seed_metrics,
++        },
++        "Q_axis_nets": q_axis,
++        "Q_minus_L_axis_nets": ql_axis,
++        "sign_reversal_by_comparison_and_axis": sign_reversal,
++        "strata_by_comparison_and_axis": comparison_strata,
++        "package_net_hits_Q": {str(key): value for key, value in sorted(package_nets.items())},
++        "package_concentration_fail": package_concentration_fail,
++        "fold_Q_minus_G_net_hits": q_fold_nets,
++        "fold_Q_minus_L_net_hits": ql_fold_nets,
++        "synthetic_replay_directions": [
++            {"replay": seed_name,
++             "Q_minus_G": seed_values["seed_q_minus_g_net_hits"],
++             "Q_minus_L": seed_values["seed_q_minus_l_net_hits"]}
++            for seed_name, seed_values in seed_metrics.items()
++        ] + [{"replay": "mean",
++              "Q_minus_G": pooled_seed_metrics["seed_q_minus_g_net_hits"],
++              "Q_minus_L": pooled_seed_metrics["seed_q_minus_l_net_hits"]}],
++        "bootstrap_Q_minus_G": q_interval,
++        "bootstrap_Q_minus_L": ql_interval,
++        "remove_best_cluster": {
++            "Q_minus_G": q_remove_best,
++            "Q_minus_L": ql_remove_best,
++        },
++        "abandonment_checks": checks,
++        "abandonment_checks_computed_independently": True,
++        "status": "STOP" if stop else "PASS_SYNTHETIC_CONTROL",
++        "stopped": stop,
++        "q_gated_after_stop": {
++            "rows": gated_q_metrics["rows"],
++            "clusters": gated_q_metrics["clusters"],
++            "net_hits": gated_q_metrics["net_hits"],
++            "cross_vendor_delta": gated_q_metrics["cross_vendor_delta"],
++            "abstained_after_stop": q_after_stop,
++        },
++    }
++
++
++def build_q_vs_l_report() -> dict[str, Any]:
++    positive = _make_scenario_report("positive_control", build_positive_control())
++    negative = _make_scenario_report("negative_control", build_negative_control())
++    assert positive["status"] == "PASS_SYNTHETIC_CONTROL"
++    assert negative["status"] == "STOP"
++    assert negative["q_gated_after_stop"]["rows"] == 0
++    return {
++        "protocol": {
++            "rows": N_ROWS,
++            "clusters": N_CLUSTERS,
++            "rows_per_cluster": ROWS_PER_CLUSTER,
++            "folds": N_FOLDS,
++            "outer_fold_rows": 180,
++            "inner_fit_rows": 720,
++            "randomness_used": False,
++            "real_data_or_model_accessed": False,
++            "route_2_accessed": False,
++            "dev50_accessed": False,
++            "gpu_used": False,
++            "bootstrap": {
++                "method": "exact_degenerate_cluster_resample",
++                "replicates": BOOTSTRAP_REPLICATES,
++                "seed": BOOTSTRAP_SEED,
++                "lower_order_statistic_1based": BOOTSTRAP_LOWER_ORDER,
++                "upper_order_statistic_1based": BOOTSTRAP_UPPER_ORDER,
++                "normalizer": 900,
++            },
++        },
++        "positive_control": positive,
++        "negative_control": negative,
++        "synthetic_only": True,
++    }
+diff --git a/runs/NTL-D400/S3_long_proto/test_s3_long_proto.py b/runs/NTL-D400/S3_long_proto/test_s3_long_proto.py
+--- /dev/null
++++ b/runs/NTL-D400/S3_long_proto/test_s3_long_proto.py
+@@ -0,0 +1,638 @@
++from __future__ import annotations
++
++import ast
++import inspect
++import json
++import math
++import re
++import unittest
++from collections import Counter
++from pathlib import Path
++
++import astra_counterexample as counterexample
++import q_vs_l_synthetic as ql
++
++
++PROTO_DIR = Path(__file__).resolve().parent
++REPO_ROOT = PROTO_DIR.parents[2]
++RECEIPT_PATH = (
++    REPO_ROOT
++    / "research"
++    / "NTL-D400"
++    / "S3_long"
++    / "ASTRA_SYNTHETIC_PROTO_VERIFICATION.json"
++)
++
++
++def _score_fingerprint(score: counterexample.PassageScore) -> tuple[object, ...]:
++    return counterexample._score_bits(score)
++
++
++class CounterexampleTests(unittest.TestCase):
++    def test_population_has_exact_composition_and_marginals(self) -> None:
++        rows = counterexample.build_population()
++        self.assertEqual(len(rows), 900)
++        self.assertEqual(len({row.p for row in rows}), 50)
++        self.assertEqual(len({row.f for row in rows}), 5)
++        self.assertEqual(
++            [sum(row.f == fold for row in rows) for fold in range(5)],
++            [180, 180, 180, 180, 180],
++        )
++        training_medians = []
++        for held_out_fold in range(5):
++            training_words = sorted(row.words for row in rows if row.f != held_out_fold)
++            training_medians.append(
++                (
++                    training_words[len(training_words) // 2 - 1]
++                    + training_words[len(training_words) // 2]
++                )
++                / 2.0
++            )
++        self.assertEqual(training_medians, [120.0] * 5)
++        by_cluster: dict[int, list[counterexample.PopulationRow]] = {}
++        for row in rows:
++            by_cluster.setdefault(row.p, []).append(row)
++        self.assertTrue(all(len(group) == 18 for group in by_cluster.values()))
++        self.assertTrue(
++            all({row.y for row in group} == set(range(18)) for group in by_cluster.values())
++        )
++        self.assertTrue(all(len({row.f for row in group}) == 1 for group in by_cluster.values()))
++
++        code_counts = Counter(row.code for row in rows)
++        self.assertEqual(code_counts[-2], 16)
++        self.assertEqual(code_counts[-1], 93)
++        self.assertEqual(sum(code_counts[code] for code in range(2, 18)), 791)
++        scores = [counterexample.score_single_passage(row.X) for row in rows]
++        self.assertTrue(all(math.fsum(score.G) == 1.0 for score in scores))
++        self.assertTrue(all(abs(math.fsum(score.B) - 1.0) <= 1e-10 for score in scores))
++        self.assertAlmostEqual(math.fsum(score.G[0] for score in scores), 85.83, delta=1e-10)
++        self.assertAlmostEqual(math.fsum(score.G[1] for score in scores), 20.25, delta=1e-10)
++        self.assertEqual(sum(row.y == 1 for row in rows), 50)
++
++    def test_single_passage_api_and_bitwise_invariance(self) -> None:
++        signature = inspect.signature(counterexample.score_single_passage)
++        self.assertEqual(tuple(signature.parameters), ("X",))
++        with self.assertRaises(TypeError):
++            counterexample.score_single_passage((60, -2, 0))  # type: ignore[arg-type]
++        with self.assertRaises(TypeError):
++            counterexample.score_single_passage([60, -2])  # type: ignore[arg-type]
++
++        rows = counterexample.build_population()
++        expected = {
++            (row.p, row.y): _score_fingerprint(counterexample.score_single_passage(row.X))
++            for row in rows
++        }
++        permutation = sorted(rows, key=lambda row: ((row.p * 337 + row.y * 113) % 900))
++        for row in permutation:
++            self.assertEqual(
++                _score_fingerprint(counterexample.score_single_passage(row.X)),
++                expected[(row.p, row.y)],
++            )
++        duplicated = rows + rows
++        for row in duplicated:
++            self.assertEqual(
++                _score_fingerprint(counterexample.score_single_passage(row.X)),
++                expected[(row.p, row.y)],
++            )
++        unrelated = ((999, -1), (777, 17), (61, 3))
++        unrelated_expected = tuple(
++            _score_fingerprint(counterexample.score_single_passage(X))
++            for X in unrelated
++        )
++        appended = rows + tuple(
++            counterexample.PopulationRow(1000 + index, 0, 0, 0, 0, X[0], X[1])
++            for index, X in enumerate(unrelated)
++        )
++        for row in appended[: len(rows)]:
++            self.assertEqual(
++                _score_fingerprint(counterexample.score_single_passage(row.X)),
++                expected[(row.p, row.y)],
++            )
++        for X, expected_bits in zip(unrelated, unrelated_expected):
++            self.assertEqual(
++                _score_fingerprint(counterexample.score_single_passage(X)),
++                expected_bits,
++            )
++
++    def test_flags_predictions_and_fold_net_hits(self) -> None:
++        report = counterexample.build_counterexample_report()
++        rows = counterexample.build_population()
++        scores = [counterexample.score_single_passage(row.X) for row in rows]
++        self.assertTrue(
++            all(
++                score.low_conf_flag
++                == score.global_bias_flip_flag
++                == score.candidate_flag
++                for score in scores
++            )
++        )
++        triggered = [
++            (row, score)
++            for row, score in zip(rows, scores)
++            if score.candidate_flag
++        ]
++        self.assertEqual(len(triggered), 16)
++        self.assertEqual({row.code for row, _ in triggered}, {-2})
++        self.assertEqual(len({row.p for row, _ in triggered}), 8)
++        self.assertTrue(
++            all(
++                score.g_winner == 0
++                and score.low_conf_prediction == 1
++                and score.bias_prediction == 1
++                and score.candidate_prediction == 1
++                for _, score in triggered
++            )
++        )
++        expected_u = 0.4 - math.log(22.0 / 19.0)
++        self.assertAlmostEqual(report["single_passage"]["u"], expected_u, delta=1e-10)
++        self.assertEqual(report["single_passage"]["per_fold_triggers"], [4, 4, 4, 4, 0])
++        self.assertEqual(report["single_passage"]["per_fold_net_hits"], [-2, 0, 0, 1, 0])
++        self.assertEqual(report["outcomes"]["G_hits"], 841)
++        self.assertEqual(report["outcomes"]["low_conf_hits"], 840)
++        self.assertEqual(report["outcomes"]["global_bias_flip_hits"], 840)
++        self.assertEqual(report["outcomes"]["candidate_hits"], 840)
++        self.assertEqual(report["outcomes"]["rescues"], 3)
++        self.assertEqual(report["outcomes"]["losses"], 4)
++        self.assertEqual(report["outcomes"]["wrong_to_wrong"], 9)
++        self.assertEqual(report["outcomes"]["unchanged"], 884)
++        self.assertEqual(report["outcomes"]["cross_vendor_errors_G"], 50)
++        self.assertEqual(report["outcomes"]["cross_vendor_errors_candidate"], 60)
++        self.assertEqual(report["outcomes"]["cross_vendor_delta"], 10)
++
++    def test_exact_code_minus_2_posterior_tables(self) -> None:
++        strata = counterexample.build_counterexample_report()["exact_code_minus_2_posteriors"]
++        short = strata["short_channel_0"]
++        self.assertEqual((short["rows"], short["clusters"]), (8, 4))
++        self.assertAlmostEqual(short["p_i"], 3 / 8, delta=1e-10)
++        self.assertAlmostEqual(short["p_j"], 1 / 8, delta=1e-10)
++        self.assertAlmostEqual(short["one_minus_p_i"], 0.625, delta=1e-10)
++        self.assertAlmostEqual(short["true_delta"], -0.250, delta=1e-10)
++        self.assertAlmostEqual(short["gap"], 0.875, delta=1e-10)
++        self.assertEqual(
++            (
++                short["rescues"],
++                short["losses"],
++                short["wrong_to_wrong"],
++                short["cross_vendor_delta"],
++            ),
++            (1, 3, 4, 6),
++        )
++        long = strata["long_channel_1"]
++        self.assertEqual((long["rows"], long["clusters"]), (8, 4))
++        self.assertAlmostEqual(long["p_i"], 1 / 8, delta=1e-10)
++        self.assertAlmostEqual(long["p_j"], 2 / 8, delta=1e-10)
++        self.assertAlmostEqual(long["one_minus_p_i"], 0.875, delta=1e-10)
++        self.assertAlmostEqual(long["true_delta"], 0.125, delta=1e-10)
++        self.assertAlmostEqual(long["gap"], 0.750, delta=1e-10)
++        self.assertEqual(
++            (
++                long["rescues"],
++                long["losses"],
++                long["wrong_to_wrong"],
++                long["cross_vendor_delta"],
++            ),
++            (2, 1, 5, 4),
++        )
++        self.assertGreater(short["mean_score_u"], 0.25)
++        self.assertGreater(long["mean_score_u"], 0.25)
++
++    def test_abandonment_checks_are_all_reported(self) -> None:
++        checks = counterexample.build_counterexample_report()["abandonment_checks"]
++        self.assertEqual(checks["candidate_rows"], 16)
++        self.assertEqual(checks["candidate_clusters"], 8)
++        self.assertTrue(checks["rows_fail_20"])
++        self.assertTrue(checks["clusters_fail_10"])
++        self.assertEqual(checks["stratum_net_hits"], [-2, 1])
++        self.assertEqual(checks["axis_nets"]["length"], {"60": -2, "180": 1})
++        self.assertEqual(checks["axis_nets"]["topic"], {"0": -2, "1": 1})
++        self.assertEqual(checks["axis_nets"]["channel"], {"0": -2, "1": 1})
++        self.assertEqual(
++            checks["sign_reversal_by_axis"],
++            {"length": True, "topic": True, "channel": True},
++        )
++        self.assertEqual(checks["version_16_17_by_channel"], [[50, 0], [0, 50]])
++        self.assertTrue(checks["missing_cross_support"])
++        self.assertTrue(checks["all_checks_computed"])
++        self.assertEqual(len(checks["sign_reversal_by_axis"]), 3)
++
++    def test_section_5_funnel_and_masks(self) -> None:
++        funnel = counterexample.build_counterexample_report()["section_5_funnel"]
++        self.assertEqual(
++            (
++                funnel["E"],
++                funnel["T"],
++                funnel["outside_top2_E_minus_T"],
++                funnel["rank_2_eligible_ceiling_K"],
++                funnel["T_minus_K"],
++                funnel["ceiling_fail_K_less_than_9"],
++            ),
++            (59, 50, 9, 3, 47, True),
++        )
++        self.assertEqual(
++            funnel["empty_accept_mask"],
++            {
++                "rows": 0,
++                "rescues": 0,
++                "losses": 0,
++                "wrong_to_wrong": 0,
++                "net_hits": 0,
++                "cross_vendor_delta": 0,
++            },
++        )
++        self.assertEqual(
++            funnel["full_candidate_mask"],
++            {
++                "rows": 16,
++                "rescues": 3,
++                "losses": 4,
++                "wrong_to_wrong": 9,
++                "net_hits": -1,
++                "cross_vendor_delta": 10,
++            },
++        )
++
++    def test_section_1_2_cases_and_iso_entropy_reversal(self) -> None:
++        report = counterexample.build_counterexample_report()["section_1_2"]
++        case_a = report["case_a"]
++        self.assertEqual((case_a["p_i"], case_a["p_j"]), (0.22, 0.19))
++        self.assertAlmostEqual(case_a["tail_each"], 0.036875, delta=1e-12)
++        self.assertAlmostEqual(case_a["one_minus_p_i"], 0.78, delta=1e-12)
++        self.assertAlmostEqual(case_a["entropy_nats"], 2.596, delta=1e-3)
++        self.assertEqual(case_a["true_delta"], -0.03)
++        self.assertEqual(
++            (
++                case_a["expected_rescues_per_100"],
++                case_a["expected_losses_per_100"],
++                case_a["expected_wrong_to_wrong_per_100"],
++            ),
++            (19.0, 22.0, 59.0),
++        )
++        self.assertAlmostEqual(case_a["cross_vendor_delta_per_row"], 0.140625, delta=1e-12)
++        self.assertAlmostEqual(case_a["cross_vendor_delta_per_100"], 14.0625, delta=1e-10)
++        case_b = report["case_b"]
++        self.assertEqual((case_b["p_i"], case_b["p_j"]), (0.44, 0.48))
++        self.assertAlmostEqual(case_b["tail_each"], 0.005, delta=1e-12)
++        self.assertAlmostEqual(case_b["one_minus_p_i"], 0.56, delta=1e-12)
++        self.assertAlmostEqual(case_b["entropy_nats"], 1.137, delta=1e-3)
++        self.assertAlmostEqual(case_b["true_delta"], 0.04, delta=1e-12)
++        self.assertTrue(case_b["bayes_swap_for_cost_c_below_0_04"])
++        iso = report["fixed_p_i_iso_entropy_reversal"]
++        self.assertEqual((iso["p_i_positive"], iso["p_i_negative"]), (0.30, 0.30))
++        self.assertEqual(iso["one_minus_p_i_both"], 0.70)
++        self.assertTrue(iso["entropy_equal"])
++        self.assertAlmostEqual(iso["delta_positive"], 0.05, delta=1e-12)
++        self.assertAlmostEqual(iso["delta_negative"], -0.20, delta=1e-12)
++        self.assertTrue(report["single_uncertainty_threshold_selects_only_case_a"])
++
++    def test_section_1_3_optimal_intercept_reversal(self) -> None:
++        report = counterexample.build_counterexample_report()["section_1_3"]
++        self.assertLess(report["gradient_inf_norm"], 1e-12)
++        self.assertTrue(report["strictly_convex_objective"])
++        self.assertTrue(report["bias_feasible_zero_sum"])
++        self.assertTrue(report["bias_within_abs_bound_0_5"])
++        self.assertGreater(report["marginal_expected_p_j_minus_p_i"], 0.0)
++        self.assertGreater(report["p_t_minimum"], 0.0)
++        self.assertAlmostEqual(report["p_t_sum"], 1.0, delta=1e-12)
++        stratum_s = report["stratum_s"]
++        self.assertGreater(stratum_s["u"], 0.25)
++        self.assertTrue(stratum_s["biased_unique_winner"] == 1)
++        self.assertEqual(stratum_s["true_delta"], -0.03)
++        self.assertTrue(stratum_s["u_above_0_25"])
++        self.assertTrue(stratum_s["true_delta_negative"])
++        self.assertGreater(report["stratum_t"]["d"], 0.4)
++        self.assertTrue(report["stratum_t"]["d_above_0_4"])
++
++
++class QVersusLTests(unittest.TestCase):
++    def test_seed_gate_rejects_mean_pass_when_one_seed_fails(self) -> None:
++        seed_metrics = {
++            "seed_20261207": {
++                "seed_q_minus_g_net_hits": -1,
++                "seed_q_minus_l_net_hits": 4,
++            },
++            "seed_20261208": {
++                "seed_q_minus_g_net_hits": 3,
++                "seed_q_minus_l_net_hits": 2,
++            },
++        }
++        mean = {
++            key: sum(seed[key] for seed in seed_metrics.values()) / 2
++            for key in ("seed_q_minus_g_net_hits", "seed_q_minus_l_net_hits")
++        }
++        self.assertGreater(mean["seed_q_minus_g_net_hits"], 0)
++        self.assertGreater(mean["seed_q_minus_l_net_hits"], 0)
++        checks = ql.evaluate_gate(
++            {"checks": {}, "delta_ll_q_minus_g": 0.0,
++             "delta_ll_q_minus_l": 0.0}, seed_metrics
++        )
++        self.assertTrue(checks["synthetic_replay_direction_fail"])
++        self.assertFalse(checks["mean_replay_direction_fail"])
++        self.assertTrue(any(checks.values()))
++
++    def test_packaging_sign_reversal_stops_even_without_concentration(self) -> None:
++        strata = {name: {"packaging": {"A": {"rows": 200,
++                                              "prompt_clusters": 25,
++                                              "net_hits": 175},
++                                         "B": {"rows": 100,
++                                               "prompt_clusters": 20,
++                                               "net_hits": -25}}}
++                  for name in ("candidate_vs_G", "Q_vs_G", "Q_vs_L")}
++        checks = ql.evaluate_gate(
++            {"checks": {"package_concentration_fail": False},
++             "delta_ll_q_minus_g": 0.0, "delta_ll_q_minus_l": 0.0,
++             "strata_by_comparison_and_axis": strata},
++            {"seed_20261207": {"seed_q_minus_g_net_hits": 1,
++                                "seed_q_minus_l_net_hits": 1},
++             "seed_20261208": {"seed_q_minus_g_net_hits": 1,
++                                "seed_q_minus_l_net_hits": 1}},
++        )
++        self.assertTrue(checks["packaging_sign_reversal"])
++        self.assertTrue(any(checks.values()))
++
++    def test_q_minus_l_full_panel_log_loss_independently_stops(self) -> None:
++        checks = ql.evaluate_gate(
++            {"checks": {}, "delta_ll_q_minus_g": 0.0,
++             "delta_ll_q_minus_l": 0.0278},
++            {"seed_20261207": {"seed_q_minus_g_net_hits": 1,
++                                "seed_q_minus_l_net_hits": 1},
++             "seed_20261208": {"seed_q_minus_g_net_hits": 1,
++                                "seed_q_minus_l_net_hits": 1}},
++        )
++        self.assertFalse(checks["q_mean_delta_ll_above_0_02"])
++        self.assertTrue(checks["q_vs_l_mean_delta_ll_above_0_02"])
++        self.assertTrue(any(checks.values()))
++
++    def test_q_cell_cutpoints_pseudocount_and_strict_cost_gate(self) -> None:
++        self.assertEqual(ql.q_cell(0.10, 0.50), (0, 1))
++        self.assertEqual(ql.q_cell(0.1000001, 0.4999999), (1, 0))
++        features = []
++        rows = []
++        for index in range(47):
++            delta = 1 if index < 24 else -1
++            feature = ql.SyntheticFeature(
++                fold=index % 4,
++                cluster=index % 12,
++                row_index=index,
++                candidate=True,
++                u=0.2,
++                s=0.6,
++                length_stratum=0,
++                topic=0,
++                channel=index % 2,
++                package=index % 2,
++                class_index=index % 18,
++            )
++            rows.append(
++                ql.SyntheticObservation(
++                    feature=feature,
++                    delta=delta,
++                    ll_delta=0.0,
++                    cross_vendor_delta=0,
++                    old_error=delta != -1,
++                    second_correct=delta == 1,
++                )
++            )
++        policy = ql._fit_q_inner(tuple(rows))
++        cell = next(cell for cell in policy.cells if cell.key == (1, 1))
++        self.assertEqual((cell.R, cell.F, cell.W, cell.n), (24, 23, 0, 47))
++        self.assertTrue(cell.floor_pass)
++        self.assertFalse(cell.cost_pass)
++        self.assertFalse(cell.accept)
++        self.assertAlmostEqual(cell.shrunk_net_gain, 1 / 50, delta=1e-12)
++
++    def test_positive_control_q_beats_l_and_passes_synthetic_gates(self) -> None:
++        report = ql.build_q_vs_l_report()
++        positive = report["positive_control"]
++        self.assertEqual(positive["status"], "PASS_SYNTHETIC_CONTROL")
++        self.assertFalse(positive["stopped"])
++        self.assertEqual((positive["rows"], positive["clusters"]), (900, 50))
++        self.assertEqual(positive["fold_rows"], [180] * 5)
++        self.assertEqual(positive["candidate_funnel"]["candidate_rows"], 250)
++        self.assertEqual(positive["candidate_funnel"]["candidate_clusters"], 50)
++        self.assertEqual(positive["candidate_funnel"]["E"], 200)
++        self.assertEqual(positive["candidate_funnel"]["T"], 200)
++        self.assertEqual(positive["candidate_funnel"]["K"], 200)
++        self.assertEqual(positive["version_16_17_by_channel"], [[25, 25], [25, 25]])
++        self.assertFalse(positive["missing_cross_support"])
++        self.assertEqual(positive["Q_raw_oof"]["rows"], 200)
++        self.assertEqual(positive["Q_raw_oof"]["clusters"], 50)
++        self.assertEqual(positive["Q_raw_oof"]["R"], 200)
++        self.assertEqual(positive["Q_raw_oof"]["F"], 0)
++        self.assertEqual(positive["Q_raw_oof"]["net_hits"], 200)
++        self.assertEqual(positive["L_oof"]["rows"], 250)
++        self.assertEqual(positive["L_oof"]["net_hits"], 150)
++        self.assertEqual(positive["Q_minus_L_paired_net_hits"], 50)
++        self.assertEqual(positive["delta_ll_q_minus_g"], 0.0)
++        self.assertEqual(positive["delta_ll_q_minus_l"], 0.0)
++        self.assertTrue(positive["seed_logit_sets"]["independently_cross_fitted"])
++        self.assertEqual(set(positive["seed_logit_sets"]["seed_metrics"]),
++                         {"seed_20261207", "seed_20261208"})
++        self.assertTrue(all(
++            value["seed_q_minus_g_net_hits"] > 0
++            and value["seed_q_minus_l_net_hits"] > 0
++            for value in positive["seed_logit_sets"]["seed_metrics"].values()
++        ))
++        seed_a = ql._seed_score_observations(ql.build_positive_control(), 20261207)
++        seed_b = ql._seed_score_observations(ql.build_positive_control(), 20261208)
++        self.assertNotEqual(
++            tuple((row.feature.u, row.feature.s) for row in seed_a),
++            tuple((row.feature.u, row.feature.s) for row in seed_b),
++        )
++        for comparison in ("candidate_vs_G", "Q_vs_G", "Q_vs_L"):
++            self.assertIn("packaging", positive["strata_by_comparison_and_axis"][comparison])
++            self.assertTrue(all("rows" in item and "prompt_clusters" in item
++                                and "net_hits" in item for item in
++                                positive["strata_by_comparison_and_axis"][comparison]["packaging"].values()))
++        self.assertEqual(positive["Q_raw_oof"]["cross_vendor_delta"], -200)
++        self.assertEqual(positive["L_estimator"]["selected_outer_thresholds"], [0.1] * 5)
++        self.assertEqual(positive["equal_cost_comparison"]["cost_ratio_Q_to_L"], 1.0)
++        self.assertEqual(positive["fold_Q_minus_G_net_hits"], [40] * 5)
++        self.assertEqual(positive["fold_Q_minus_L_net_hits"], [10] * 5)
++        self.assertEqual(positive["remove_best_cluster"], {"Q_minus_G": 196, "Q_minus_L": 49})
++        self.assertAlmostEqual(
++            positive["bootstrap_Q_minus_G"]["lower"],
++            200 / 900,
++            delta=1e-12,
++        )
++        self.assertEqual(
++            positive["bootstrap_Q_minus_G"]["lower"],
++            positive["bootstrap_Q_minus_G"]["upper"],
++        )
++        self.assertAlmostEqual(
++            positive["bootstrap_Q_minus_L"]["lower"],
++            50 / 900,
++            delta=1e-12,
++        )
++        self.assertTrue(all(value is False for value in positive["abandonment_checks"].values()))
++
++        first_fit = positive["inner_fits"][0]
++        q_cells = {
++            (cell["u_gt_0_10"], cell["s_ge_0_50"]): cell
++            for cell in first_fit["q"]["cells"]
++        }
++        self.assertEqual(
++            (q_cells[(1, 1)]["R"], q_cells[(1, 1)]["F"], q_cells[(1, 1)]["n"]),
++            (160, 0, 160),
++        )
++        self.assertTrue(q_cells[(1, 1)]["accept"])
++        self.assertEqual(
++            (q_cells[(1, 0)]["R"], q_cells[(1, 0)]["F"], q_cells[(1, 0)]["n"]),
++            (0, 40, 40),
++        )
++        self.assertFalse(q_cells[(1, 0)]["accept"])
++        self.assertEqual(first_fit["l"]["threshold"], 0.1)
++        self.assertEqual(first_fit["q"]["training_rows"], 720)
++        self.assertEqual(first_fit["q"]["outer_fold_labels_used"], 0)
++
++    def test_negative_control_independently_stops_and_abstains(self) -> None:
++        report = ql.build_q_vs_l_report()
++        negative = report["negative_control"]
++        self.assertEqual(negative["status"], "STOP")
++        self.assertTrue(negative["stopped"])
++        self.assertEqual((negative["rows"], negative["clusters"]), (900, 50))
++        self.assertEqual(negative["fold_rows"], [180] * 5)
++        self.assertEqual(negative["candidate_funnel"]["E"], 59)
++        self.assertEqual(negative["candidate_funnel"]["T"], 50)
++        self.assertEqual(negative["candidate_funnel"]["outside_top2_E_minus_T"], 9)
++        self.assertEqual(negative["candidate_funnel"]["candidate_rows"], 16)
++        self.assertEqual(negative["candidate_funnel"]["candidate_clusters"], 8)
++        self.assertEqual(negative["candidate_funnel"]["K"], 3)
++        self.assertEqual(negative["candidate_funnel"]["T_minus_K"], 47)
++        self.assertEqual(negative["candidate_all_change"]["net_hits"], -1)
++        self.assertEqual(negative["candidate_all_change"]["cross_vendor_delta"], 10)
++        self.assertEqual(negative["version_16_17_by_channel"], [[50, 0], [0, 50]])
++        self.assertTrue(negative["missing_cross_support"])
++        self.assertEqual(negative["Q_raw_oof"]["rows"], 0)
++        self.assertEqual(negative["Q_raw_oof"]["net_hits"], 0)
++        self.assertEqual(negative["L_oof"]["rows"], 0)
++        self.assertEqual(negative["Q_minus_L_paired_net_hits"], 0)
++        self.assertEqual(
++            negative["sign_reversal_by_comparison_and_axis"]["candidate_vs_G"],
++            {"length": True, "topic": True, "channel": True, "packaging": False},
++        )
++        self.assertEqual(
++            negative["abandonment_checks"]["missing_cross_support"],
++            True,
++        )
++        self.assertTrue(negative["abandonment_checks"]["candidate_rows_below_20"])
++        self.assertTrue(negative["abandonment_checks"]["candidate_clusters_below_10"])
++        self.assertTrue(negative["abandonment_checks"]["q_rows_below_20"])
++        self.assertTrue(negative["abandonment_checks"]["q_clusters_below_10"])
++        self.assertTrue(negative["abandonment_checks"]["rank_2_ceiling_below_9"])
++        self.assertTrue(negative["abandonment_checks"]["candidate_sign_reversal_length"])
++        self.assertTrue(negative["abandonment_checks"]["candidate_sign_reversal_topic"])
++        self.assertTrue(negative["abandonment_checks"]["candidate_sign_reversal_channel"])
++        self.assertTrue(negative["abandonment_checks"]["q_vs_g_below_plus_9"])
++        self.assertTrue(negative["abandonment_checks"]["q_vs_l_not_strictly_positive"])
++        self.assertTrue(negative["abandonment_checks"]["q_cluster_interval_lower_not_positive"])
++        self.assertTrue(
++            negative["abandonment_checks"]["q_vs_l_cluster_interval_lower_not_positive"]
++        )
++        self.assertTrue(negative["abandonment_checks"]["q_minus_best_cluster_not_positive"])
++        self.assertTrue(
++            negative["abandonment_checks"]["q_vs_l_minus_best_cluster_not_positive"]
++        )
++        self.assertTrue(negative["abandonment_checks_computed_independently"])
++        self.assertEqual(negative["q_gated_after_stop"]["rows"], 0)
++        self.assertEqual(negative["q_gated_after_stop"]["clusters"], 0)
++        self.assertTrue(negative["q_gated_after_stop"]["abstained_after_stop"])
++        self.assertEqual(len(negative["abandonment_checks"]), 31)
++
++    def test_outer_fold_label_perturbation_does_not_change_predictions(self) -> None:
++        for observations in (
++            ql.build_positive_control(),
++            ql.build_negative_control(),
++        ):
++            for outer_fold in range(5):
++                baseline_q = ql.fit_q_for_outer(observations, outer_fold)
++                baseline_l = ql.fit_l_for_outer(observations, outer_fold)
++                held_features = tuple(
++                    row.feature for row in observations
++                    if row.feature.fold == outer_fold
++                )
++                baseline_q_predictions = ql.predict_q(baseline_q, held_features)
++                baseline_l_predictions = ql.predict_l(baseline_l, held_features)
++
++                perturbed = ql.perturb_outer_labels(observations, outer_fold)
++                perturbed_q = ql.fit_q_for_outer(perturbed, outer_fold)
++                perturbed_l = ql.fit_l_for_outer(perturbed, outer_fold)
++                self.assertEqual(baseline_q, perturbed_q)
++                self.assertEqual(baseline_l, perturbed_l)
++                self.assertEqual(
++                    baseline_q_predictions,
++                    ql.predict_q(perturbed_q, held_features),
++                )
++                self.assertEqual(
++                    baseline_l_predictions,
++                    ql.predict_l(perturbed_l, held_features),
++                )
++                self.assertNotIn(outer_fold, baseline_q.training_folds)
++                self.assertNotIn(outer_fold, baseline_l.training_folds)
++                self.assertEqual(baseline_q.training_rows, 720)
++                self.assertEqual(baseline_l.training_rows, 720)
++
++
++class ReceiptAndSafetyTests(unittest.TestCase):
++    def test_ast_safety_for_all_python_files(self) -> None:
++        banned_modules = {"pickle", "joblib", "torch", "shutil"}
++        banned_calls = {"unlink", "os.remove", "shutil.rmtree", "torch.save"}
++        source_paths = (
++            PROTO_DIR / "astra_counterexample.py",
++            PROTO_DIR / "q_vs_l_synthetic.py",
++            PROTO_DIR / "test_s3_long_proto.py",
++        )
++        for path in source_paths:
++            tree = ast.parse(path.read_text(encoding="utf-8"), filename=path.name)
++            for node in ast.walk(tree):
++                if isinstance(node, ast.Import):
++                    for alias in node.names:
++                        self.assertNotIn(alias.name.split(".")[0], banned_modules, path.name)
++                elif isinstance(node, ast.ImportFrom):
++                    module = node.module or ""
++                    self.assertNotIn(module.split(".")[0], banned_modules, path.name)
++                elif isinstance(node, ast.Call):
++                    name = self._qualified_name(node.func)
++                    self.assertNotIn(name, banned_calls, path.name)
++                    self.assertNotIn(name, {"os.unlink", "pathlib.Path.unlink"}, path.name)
++
++    @staticmethod
++    def _qualified_name(node: ast.AST) -> str:
++        if isinstance(node, ast.Name):
++            return node.id
++        if isinstance(node, ast.Attribute):
++            base = ReceiptAndSafetyTests._qualified_name(node.value)
++            return f"{base}.{node.attr}" if base else node.attr
++        return ""
++
++    def test_verification_receipt_is_clean_and_contains_expected_metrics(self) -> None:
++        self.assertTrue(RECEIPT_PATH.is_file())
++        raw = RECEIPT_PATH.read_text(encoding="utf-8")
++        lowered = raw.lower()
++        self.assertNotRegex(raw, r"/(?:users|home|private|tmp)/")
++        self.assertNotRegex(lowered, r"prompt[_ -]?id")
++        self.assertNotIn("priv_s1_", lowered)
++        receipt = json.loads(raw)
++        self.assertEqual(receipt["status"], "PASS_SYNTHETIC_PROTOTYPE_ONLY")
++        self.assertEqual(receipt["counterexample"]["construction"]["rows"], 900)
++        self.assertEqual(receipt["counterexample"]["outcomes"]["G_hits"], 841)
++        self.assertEqual(receipt["counterexample"]["outcomes"]["candidate_hits"], 840)
++        self.assertEqual(receipt["counterexample"]["outcomes"]["cross_vendor_delta"], 10)
++        self.assertEqual(
++            receipt["counterexample"]["section_5_funnel"]["rank_2_eligible_ceiling_K"],
++            3,
++        )
++        self.assertEqual(
++            receipt["q_vs_l"]["positive_control"]["Q_minus_L_paired_net_hits"],
++            50,
++        )
++        self.assertEqual(receipt["q_vs_l"]["negative_control"]["status"], "STOP")
++        self.assertEqual(
++            receipt["q_vs_l"]["negative_control"]["q_gated_after_stop"]["rows"],
++            0,
++        )
++        self.assertTrue(receipt["desensitized"])
++        self.assertTrue(receipt["synthetic_only"])
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

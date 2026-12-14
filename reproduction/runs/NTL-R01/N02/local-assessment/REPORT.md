@@ -72,3 +72,9 @@ PB115 环境为 Python 3.12.13、NumPy 2.3.5、pandas 2.3.3、scikit-learn 1.8.0
 ## 全路径私有 rehearsal 包（2026-12-06 09:50 CST）
 
 已准备 `deploy-rehearsal/`：cell 3 注入 200 条固定随机 train-text 查询，让原 FAST_COMMIT 门槛关闭；Stage1/PB115/Stage3 原预测代码不变。V1 上限 40%，最多处理 80 行，超过 50 行最低门槛。当前未推送/运行；只用于 NO_SCORE 全流程时长验证。见 `local-assessment/fullpath-rehearsal-package-audit.json`。
+
+## 200 行 Kaggle full-path 运行（2026-12-06）
+
+该候选现已在 Kaggle 完成，专用验证器检查 36 项全部通过。200 行官方训练文本进入原预测链路，Stage1 无模型成员失败；PB115/V1 选择并完成 80 行，Flash 的 6 段和 GLM-5.3 的 19 段都完成且无 shrink；Stage3 和最终 Parquet 契约通过。完整日志约 3,899.7 秒，Stage1 约 2,399.2 秒，V1 约 1,475.3 秒。最终 200 个 ID 与固定 train sample 对齐，远端回拉 Notebook cell source 与本地候选一致。
+
+产物位于 `../kaggle-v1/rehearsal-fullpath-200/`，验收脚本和 JSON 分别为 `validate_fullpath_rehearsal.py`、`fullpath-rehearsal-validation.json`。这只是工程路径与耗时验证，训练文本不用于自评分，结论保持 `PASS / NO_SCORE`。

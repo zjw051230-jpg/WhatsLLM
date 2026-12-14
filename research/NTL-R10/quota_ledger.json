@@ -1,0 +1,83 @@
+{
+  "experiment": "NTL-R10",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "snapshot_timestamp_iso": "2026-12-12T23:22:20+0800",
+  "oai_account_switches_performed": 0,
+  "active_oai_account": "oai_acct_1",
+  "oai_snapshot": {
+    "active": {
+      "label": "oai_acct_1",
+      "hourly_remaining_pct": 93,
+      "weekly_remaining_pct": 99
+    },
+    "standby": [
+      {
+        "label": "oai_acct_2",
+        "hourly_remaining_pct": 100,
+        "weekly_remaining_pct": 89
+      },
+      {
+        "label": "oai_acct_3",
+        "hourly_remaining_pct": 100,
+        "weekly_remaining_pct": 71
+      }
+    ]
+  },
+  "google_antigravity_snapshot": [
+    {
+      "label": "google_acct_1",
+      "gemini_5h_pct": 73,
+      "gemini_weekly_pct": 7
+    },
+    {
+      "label": "google_acct_2",
+      "gemini_5h_pct": null,
+      "gemini_weekly_pct": 100
+    },
+    {
+      "label": "google_acct_3",
+      "gemini_5h_pct": null,
+      "gemini_weekly_pct": 0
+    }
+  ],
+  "codex_dispatches_complete": [
+    {
+      "task_id": "ntl-r10-astra-design-v1",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "role": "Design memo & registry"
+    },
+    {
+      "task_id": "ntl-r10-sol-design-review-v1",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "role": "Independent design review (APPROVED)"
+    },
+    {
+      "task_id": "ntl-r10-luna-contracts..evaluate",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "role": "6 atomic modules + Fix 1..Fix 13"
+    },
+    {
+      "task_id": "ntl-r10-sol-prerun-v1..v5",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "role": "Pre-run independent audit (14 findings closed)"
+    },
+    {
+      "task_id": "ntl-r10-sol-final-r10-v1..v3",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "role": "Independent raw-OOF final audit -> PASS (0H/0M/0L)"
+    },
+    {
+      "task_id": "ntl-r10-astra-postmortem-r10",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "role": "Deep scientific post-mortem & R11/R12 guidance"
+    }
+  ],
+  "paid_topups_or_reset_credits_used": false
+}

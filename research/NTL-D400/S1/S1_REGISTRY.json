@@ -1,0 +1,337 @@
+{
+  "experiment_id": "NTL-D400-S1",
+  "schema_version": 1,
+  "status": "LOCKED_PRE_SCORE",
+  "lock_date": "2026-12-14",
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "NEW_PAID_SPEND_USD": 0,
+  "training_permission": "READY_PENDING_AUTH",
+  "scoring_permission": "READY_PENDING_AUTH",
+  "r12_production_status": "NOT_AUTHORIZED",
+  "current_admitted_complete_prompts_N": 0,
+  "data_status": "WAITING_A400",
+  "at_lock": {
+    "stage": "Design only, no new scores or fits. N is the supplied admission count, not a live source audit.",
+    "prepared": [
+      "D0"
+    ],
+    "Dk": "BLOCKED_N_LT_50",
+    "current_gpu_hours": 0,
+    "current_fits": 0,
+    "current_scores": 0,
+    "basis": "S1 goal section 4. Original D400 goal shows PROPOSED. No separate signed D400 registry located in project research. If a conflicting prior signature surfaces, stop and reconcile before use.",
+    "history": "R11 PARTIAL. E1 NO_GO. E2 closed to launch. No R12 or R13 activation."
+  },
+  "s1_scientific_config_sha256": "cb3dc2a3dd338961de32e7ed73325f0417b9578d36c612e718645f1a88a96d62",
+  "allowed_runtime_fill_fields": [
+    "s1_snapshot_sha256",
+    "s1_manifest_sha256",
+    "s1_nested_tiers_sha256",
+    "s1_run_matrix_sha256",
+    "training_authorization_sha256",
+    "execution_lock_sha256",
+    "sealed_predictions_manifest_sha256",
+    "scoring_authorization_sha256"
+  ],
+  "s1_snapshot_sha256": null,
+  "s1_manifest_sha256": null,
+  "s1_nested_tiers_sha256": null,
+  "s1_run_matrix_sha256": null,
+  "training_authorization_sha256": null,
+  "execution_lock_sha256": null,
+  "sealed_predictions_manifest_sha256": null,
+  "scoring_authorization_sha256": null,
+  "signature_contract": {
+    "projection": "Remove only top-level s1_scientific_config_sha256 and the eight exact top-level keys in allowed_runtime_fill_fields. Include allowlist, slot definitions, all status fields and every other value. Reject duplicate keys, nonfinite numbers, missing or extra fields, altered allowlist or projection.",
+    "canonical_bytes": "UTF-8 bytes of Python json.dumps(projection, sort_keys=True, separators=(',',':'), ensure_ascii=False, allow_nan=False), no BOM or trailing newline. Lowercase SHA-256 hex.",
+    "verify": "Pin digest and ordered allowlist independently in ASTRA_HARD_CLASSES.md. Check both and exact projected bytes against original. This integrity lock grants no authority.",
+    "binding": "Original immutable. Only on separately authorized runtime copies fill these nulls once with verified lowercase 64-hex digests of evidence bytes. First six required before fitting. Last two additionally required before scoring. No circular self-binding. Never infer permission from a digest. Log live state separately. New cutoff or changed N after binding requires a new version and new paired lock before any scores.",
+    "slot_definitions": {
+      "s1_snapshot_sha256": "Cutoff A snapshot bytes with actual N. D0-only uses an explicit empty external snapshot.",
+      "s1_manifest_sha256": "Admission, actual served versions, source rights, exclusions and cluster evidence bound to snapshot. D0-only certifies no external use.",
+      "s1_nested_tiers_sha256": "Frozen components, strata, feasible and skipped tiers, membership and aggregate coverage, including empty plan if applicable.",
+      "s1_run_matrix_sha256": "Approved compute and pre-score k decision, costs and caps, arm/fold/seed schedule, slot and validation order, data ancestry and exclusions.",
+      "training_authorization_sha256": "Verified approval for this experiment, data, compute, actions and budget.",
+      "execution_lock_sha256": "Pre-fit lock binding scientific hash and preceding evidence, code, dependencies, deterministic backend, safe model revision and tokenizer hashes, labels, synthetic tests and evaluator.",
+      "sealed_predictions_manifest_sha256": "After fits, before label join. Controlled alignment, all locked predictions, failures, run accounting and training ancestry linked to execution lock.",
+      "scoring_authorization_sha256": "Separate verified permission covering sealed scope, scoring ledger and independent replay."
+    }
+  },
+  "primary": "BA18(Dk) - BA18(D0)",
+  "hypothesis": "At fixed recipe and update count, replacing repeated official positions with admitted complete external answers improves 18-way recall on excluded official prompts. This tests the joint source and diversity change, not a universal official-only ceiling.",
+  "separation": {
+    "S1": "One primary pair only. Dk is the largest feasible nonzero tier prelocked by admission, atomic clusters and approved compute. No public pool, P1/P2, historical votes or hard-class intervention.",
+    "D400": {
+      "primary": "B-Public minus A400",
+      "condition": "Requires 400/400 admitted complete groups and separate approval. No partial substitute.",
+      "recipe": "A400 uses 400 core replacement positions/class/epoch. B uses 320 core plus up to 80 public, same-class core backfill, rotate all 400 core prompts per seed across three epochs. Disclose public share and repeats. Official:external 2:1. Two-seed logit mean then softmax, 10000 paired prompt draws. Extra pretraining separate.",
+      "reuse": "At N=400 compare S1 D400 and A400 item by item. Reuse only if explicitly permitted and identical data, recipe, split, randomness, visibility and evidence. Never pool conclusions."
+    },
+    "R12": {
+      "registry": "research/NTL-R12/EXPERIMENT_REGISTRY.json",
+      "scientific_config_sha256": "e697cb316efb4c540383a90deaf2c8a536266619abcb82d71c8c87aa049dc6e2",
+      "status": "WAITING_A400",
+      "primary": "P minus R",
+      "official_to_external_mass": "1:2",
+      "reduction": "mean of two per-seed probability vectors after within-seed fusion",
+      "paired_prompt_draws": 2000,
+      "gates": [
+        "hits(P)-hits(R)>=9",
+        "each seed hits(P)-hits(R)>0",
+        "at least 4/5 folds have seed-averaged probability winner net>=0",
+        "LL(P)-LL(R)<=0.02",
+        "paired BA18(P)-BA18(R) 95% lower bound>0",
+        "P_hits >= D_hits"
+      ],
+      "policy": "Original six gates only for R12. Even 399 fails admission. Return to original process only."
+    }
+  },
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "dev50_projection_sha256": "9f2444495407d019be8881f3b6fd33e87a1d88b9e9f48f518e8c43dee9e3ad2f",
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "seeds": [
+    20261207,
+    20261208
+  ],
+  "outer_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "data": {
+    "official": "Controlled R06 Dev50 projection only. Verify both pinned digests via authorized interface. Reuse frozen prompt folds without regeneration.",
+    "prompts": 50,
+    "rows": 900,
+    "classes": 18,
+    "rows_per_class": 50,
+    "per_fold": {
+      "official_train_prompts": 40,
+      "official_train_rows": 720,
+      "official_validation_prompts": 10,
+      "official_validation_rows": 180
+    },
+    "checks": "Exactly one row per canonical label per prompt. No overlap of prompt or constrained component across training and validation. Fitter sees only training labels. No fitted transform, calibration or selection on outer validation. One excluded prediction per official row per arm and seed.",
+    "admission": "N counts independent deduplicated admitted A prompts at one immutable cutoff of the designated 400. Require all 18 distinct approved exact versions once per prompt, complete final answers, provenance and rights for this use, channel, date, system and generation settings, no fallback ambiguity, truncation or conflict. Confirm actual served version from linked receipts. No silent reassignment. Unknown means quarantine.",
+    "exclusion": "Controller-approved exclusion proof against protected sets without opening them. Check exact, normalized, near and template overlap across approved sources, retained candidates and official boundary. Freeze audited component edges and normalization policy before selection. No prior predictions, proxies, partial groups, quarantined material or supplements."
+  },
+  "tier_selection": {
+    "candidate_queue_by_N": {
+      "0..49": [
+        "D0"
+      ],
+      "50..99": [
+        "D0",
+        "D50"
+      ],
+      "100..199": [
+        "D0",
+        "D50",
+        "D100"
+      ],
+      "200..399": [
+        "D0",
+        "D50",
+        "D100",
+        "D200"
+      ],
+      "400": [
+        "D0",
+        "D50",
+        "D100",
+        "D200",
+        "D400"
+      ]
+    },
+    "step_1": "Resolve duplicate cells by verified original direct source before verified routed source, then immutable source record order. Reject unresolved conflicting labels. Collapse duplicate prompts, quarantine duplicate answers across keys and unresolved exclusions. Form connected components of retained prompt constraints, never split a component or its 18-way groups.",
+    "step_2": "Stratum per prompt = frozen A domain x quartile of exact prompt Unicode code-point length within admitted external training pool only (linear quartiles, ties to lower bin). Freeze before any fit. Mixed clusters contribute their full vector of stratum counts. No Dev50 validation lengths. Evaluation bins defined separately.",
+    "step_3": "Order components by ascending SHA-256 of canonical JSON array ['S1-v1', sorted list of member exact prompt SHA-256 hex strings], ties by that sorted list. Within component order by member hash. Use one common chain for every fold and seed.",
+    "step_4": "Enumerate candidate k descending. Require exact whole-component sum k and funding for D0 plus Dk, 10 fits each, within verified resource caps. For a given k choose nested exact sets for k and feasible smaller tiers. Among chains lexicographically maximize inclusion flags of smaller tiers in descending size order. Then lexicographically minimize, largest tier first, sum over strata h of abs(N*n_t,h - t*N_h) for each retained size t, with n_t,h selected and N_h available. Finally lexicographically prefer inclusion in component hash order, tiers largest first. Use exact integer feasibility and optimum certificates, never round or greedily split. No solver timeout as evidence of infeasibility.",
+    "step_5": "Lock first feasible k, full chain, coverage, skipped reasons and run matrix before fitting or score access. Schedule D0 and Dk first, then remaining nested tiers descending as budget permits, descriptive only. No feasible primary means no comparison. D0 alone needs separate approval. Never choose or downgrade k by outcome, failed fit or observed costs after lock.",
+    "report": "For every tier give actual unique prompts, answers, repeats, cluster counts, domain, length, source, version and channel distributions or explicit unavailable reason. No individual identifiers."
+  },
+  "budget": {
+    "epochs": 3,
+    "fixed_per_class": 40,
+    "replacement_per_class": 400,
+    "positions_per_class_per_epoch": 440,
+    "positions_per_epoch": 7920,
+    "positions_per_fit": 23760,
+    "tiers": {
+      "D0": {
+        "external_prompts": 0,
+        "external_unique_rows": 0,
+        "replacement_source": "same official training fold",
+        "replacement_unique_per_class": 40,
+        "repeats_per_replacement_row_per_epoch": 10,
+        "unique_training_rows_per_fold": 720
+      },
+      "D50": {
+        "external_prompts": 50,
+        "external_unique_rows": 900,
+        "replacement_source": "admitted A",
+        "replacement_unique_per_class": 50,
+        "repeats_per_replacement_row_per_epoch": 8,
+        "unique_training_rows_per_fold": 1620
+      },
+      "D100": {
+        "external_prompts": 100,
+        "external_unique_rows": 1800,
+        "replacement_source": "admitted A",
+        "replacement_unique_per_class": 100,
+        "repeats_per_replacement_row_per_epoch": 4,
+        "unique_training_rows_per_fold": 2520
+      },
+      "D200": {
+        "external_prompts": 200,
+        "external_unique_rows": 3600,
+        "replacement_source": "admitted A",
+        "replacement_unique_per_class": 200,
+        "repeats_per_replacement_row_per_epoch": 2,
+        "unique_training_rows_per_fold": 4320
+      },
+      "D400": {
+        "external_prompts": 400,
+        "external_unique_rows": 7200,
+        "replacement_source": "admitted A",
+        "replacement_unique_per_class": 400,
+        "repeats_per_replacement_row_per_epoch": 1,
+        "unique_training_rows_per_fold": 7920
+      }
+    },
+    "mass": {
+      "fixed_to_replacement": "2:1",
+      "fixed_per_class": "1/27",
+      "replacement_per_class": "1/54",
+      "total_per_class": "1/18",
+      "w_fixed": "2/(3*18*40) = 1/1080",
+      "w_replace": "1/(3*18*400) = 1/21600",
+      "single_position_ratio": "20:1",
+      "D0": "Both blocks official. Each of 720 distinct rows occurs once fixed and ten times replacement per epoch, combined mass 1/720.",
+      "loss": "Full epoch sum w_i CE_i. Per update sum (7920/36)*w_i*CE_i across 36 positions, accumulated by summation. No per-batch, microbatch, class or source renormalization, no second weighting. Mean of update losses at fixed parameters equals epoch objective."
+    },
+    "fits_per_arm": 10,
+    "primary_fits": 20,
+    "maximum_fits": 50,
+    "primary_training_positions": 475200,
+    "maximum_training_positions": 1188000,
+    "resource_lock": "Before tier binding use prior records or separately approved train-only timing to freeze finite GPU-hour, token, disk and wall caps, hardware, fit cost upper bounds and evidence. No unapproved pilot. No local training. Require current device authorization and safety checks. No overrun, paid spend, remote deletion or interference. Stop on contention."
+  },
+  "recipe": {
+    "basis": "R11-L architecture and optimizer settings from research/NTL-R11/EXPERIMENT_REGISTRY.json. S1 fixes its own 36-position packing, streams and schedule for 7920 positions. No R11 data, state, pair objective or vote.",
+    "backbone": "microsoft/deberta-v3-large",
+    "init": "Each arm/fold/seed starts fresh from identical authorized SHA-256 checked base safetensors and tokenizer. No historical head, adapter, continuation, p0 fusion or executable deserialization.",
+    "max_tokens": 512,
+    "tokenization": "Verbatim single passage. Right truncate including specials, right pad to 512. Stop on empty body. No augmentations.",
+    "lora": {
+      "blocks_zero_based_inclusive": [
+        12,
+        23
+      ],
+      "targets": [
+        "query_proj",
+        "value_proj"
+      ],
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0,
+      "init": "Base frozen, base dropout off. In ascending layer then listed target order draw A Kaiming uniform a=sqrt(5), B zero, scale 2. Train only 393216 adapter and 36882 head parameters."
+    },
+    "head": "Final layer, attended nonspecial body. Concatenate FP32 mean and sqrt(population variance + 1e-6). Nonaffine LayerNorm eps 1e-5, dropout 0.1 training only, linear 2048 to 18 with bias. Initialize weights then bias uniform +/-1/sqrt(2048).",
+    "loss": "18-class cross entropy, no smoothing, full-epoch weights only",
+    "optimizer": {
+      "name": "AdamW",
+      "lr_lora": 0.0001,
+      "lr_head": 0.0005,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "bias_decay": 0,
+      "clip_global_norm_after_accumulation": 1,
+      "micro_batch": 4,
+      "accumulation": 9,
+      "effective_batch": 36,
+      "updates_per_epoch": 220,
+      "updates_per_fit": 660,
+      "warmup_updates": 66,
+      "schedule": "Step j=1..660. Multiply each peak rate by j/66 through step 66 then (1+cos(pi*(j-66)/594))/2. No resets, early stopping or checkpoint selection. Use final state.",
+      "precision": "BF16 encoder matmuls. FP32 master weights, head, pooling, loss and accumulated gradients. FP64 evaluation. Pin deterministic backend and software before fit."
+    },
+    "randomness": "H(parts) = SHA-256 of canonical JSON array parts. Use first 8 bytes big endian mod 2^63 of H(['S1',seed,fold,stream]) for separate CPU torch generators for init and head dropout. Same order and mask shape across arms. Record digests.",
+    "positions": "For each epoch 1..3 sort all (block,class_index,slot) by H(['S1',seed,fold,epoch,block,class_index,slot]), ties by tuple. Blocks F and R with zero-based slots 0..39 and 0..399. Same positions across tiers, no drops. For each block/class assign rows by complete cycles of its eligible pool. Sort each cycle by H(['row',seed,fold,epoch,block,class_index,cycle,index]), ties by index. Zero-based cycle and pool index, official by frozen projection order restricted to training and class, external by component then member order. No cross-row inputs.",
+    "inference": {
+      "batch_size": 1,
+      "input": "One unmodified passage only, eval mode. No prompt, prompt_id, order, metadata, routing, same-topic relation, batch statistics, quota, calibration or reranking."
+    }
+  },
+  "preflight": "Before real fits verify synthetic 18-class counts, mass and actual accumulated CE gradients against full logical update at fixed parameters, masks and padding, FP32 atol 1e-6 rtol 1e-5. Include uneven source mixtures. Verify matching initialization, steps, exclusion, row keys, single-passage isolation, rank and draw digest. Any mismatch blocks execution.",
+  "evaluation": {
+    "seal": "Freeze validation order, training lineage and exclusion proofs. Seal planned outputs and failures before label access. One authorized scoring process or verified shared ledger. Never retry uncertain joins. Independent read-only recalculation on sealed controlled predictions, disclose shared model limitations. No intermediate score exposure.",
+    "reduction": "Align by frozen row key. For each of 900 OOF rows average two raw 18-logit vectors in FP64 then stable softmax once. Individual seeds use their own softmax. Never stack seeds. Reject nonfinite logits, invalid probabilities, wrong label order or alignment. Winner by largest logit, ties by lowest canonical index.",
+    "metrics": {
+      "BA18": "Mean of 18 class recalls. Equals hits/900 only on full balanced Dev50. Use hits and actual denominator for slices, BA18 unavailable if any class missing.",
+      "LL": "Mean natural negative log probability via stable FP64 logsumexp minus true logit, no clipping.",
+      "Macro-F1": "Mean over 18 of 2TP/(2TP+FP+FN), zero for zero denominator. Report all class supports, recalls, predicted counts and confusion matrices.",
+      "deltas": "Dk minus D0. Report paired hits and net, BA18, LL, Macro-F1, class recalls overall, per seed, per fold on combined logits and by fold x seed, with dispersion. Same descriptive tables for any locked secondary vs D0.",
+      "switches": "rescues wrong to correct, losses correct to wrong, W->W different wrong labels, unchanged same winner. Sum 900 pooled. Assert rescues - losses == net_hits and sum of per-class TP deltas == net_hits.",
+      "leave_best_prompt_out": "Subtract the maximum prompt net hits from total net, tie smallest rank. Report remaining net and BA delta over 882, count positive prompts.",
+      "length": "Unicode code-point length of untruncated passage. Linear quartiles 0.25,0.5,0.75 on 720 official training rows per fold only, common across arms. Equal cut goes to lower bin. Pool OOF by bin, report thresholds, counts, hits, net, LL, recalls, BA18 when defined and switches.",
+      "resources": "Per arm, fold, seed and epoch record actual unique prompts and rows by source, repetitions, positions, updates, raw and retained nonpadding tokens, truncation, padding, GPU-hours, time, failures, totals and caps. Report net hits per combined primary GPU-hour and hours per positive net hit, undefined for invalid denominators.",
+      "history": "Per arm report hits minus 411 (p0 LL 1.630415) and minus 406 (C9 LL 1.698715). 420 and 423 historical only. No access to old predictions, paired historical claims or p0 replacement."
+    }
+  },
+  "bootstrap": {
+    "unit": "whole prompt, paired, all 18 rows together",
+    "order": "Sort 50 unique raw string prompt_id values once by Unicode code points without normalization or numeric coercion. Assign integer ranks 0..49. Never stringify or sort ranks again.",
+    "rng": "numpy.random.Generator(numpy.random.PCG64(20261207))",
+    "seed": 20261207,
+    "draws": 10000,
+    "prompts_per_draw": 50,
+    "replacement": true,
+    "indices": "One integers(0,50,size=(10000,50),dtype=int64) call shared across arms, seeds and metrics. SHA-256 of little-endian int64 C-order bytes.",
+    "draws_sha256_le_i8_C": "6c6e6736e16b5568c896665fbb4fcb8e690e6172462069c66ed44745339dfb15",
+    "statistics": "For each draw sum sampled prompt integer net hits and separately summed row NLL differences including multiplicities. Divide each by 900. Report paired percentile 95% CIs for delta BA18 and delta LL, plus net sign counts. No row resampling.",
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "method": "linear",
+    "limits": "Conditional on fixed OOF, excludes refit variability and adaptive Dev50 reuse. No independent generalization claim."
+  },
+  "continuation_gate": {
+    "all_required_unrounded": true,
+    "min_net_hits": 9,
+    "both_seed_net_hits_strictly_positive": true,
+    "min_nonnegative_combined_folds": 4,
+    "max_delta_LL": 0.02,
+    "min_delta_BA18_CI_low_exclusive": 0,
+    "contamination_count": 0,
+    "recalculation_blockers": 0,
+    "decision": "Valid complete primary evidence only. All pass permits recommending further research only. Any miss means no expansion. CI containing zero means insufficient evidence. LL-only improvement supports probability quality only. No secondary rescue, selection, imputation, extrapolation, submission or automatic launch."
+  },
+  "hard_stop": "Any authorization, resource, integrity, contamination, isolation, digest or replay failure blocks affected action and conclusion. Disclose incomplete and failed arms separately. No protected data, historical predictions, new generation, GPU or remote work at registration. Output aggregate evidence only. Keep all individual data, identifiers, model files and controlled predictions out of public or shared reports."
+}

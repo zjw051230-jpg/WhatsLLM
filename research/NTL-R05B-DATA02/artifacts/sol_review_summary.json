@@ -1,0 +1,44 @@
+{
+  "audit_rounds": [
+    {
+      "cached_input_tokens": 2211584,
+      "elapsed_sec": 353,
+      "input_tokens": 2302792,
+      "output_tokens": 13866,
+      "reasoning_output_tokens": 1878,
+      "risks_or_blockers": [
+        "1. The local admission gate accepted the real candidate after six evidence keys were removed and an arbitrary True key was added. The validator pins only three required keys and permits unknown keys with approved-looking values. [track_a_train.py](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data01/track_a_train.py:240)",
+        "2. The Dev loader materializes complete text/model fields before the partition check. A synthetic held-out row reproduced that parse order. The audit used saved Dev OOFs and read official train.csv only as opaque bytes for hashing. The real loader test and fresh Dev cold-start comparison remain unverified. [lockbox.py](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/lockbox.py:263) [csv_utils.py](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/csv_utils.py:47)",
+        "3. Fold and experiment manifests carry both scope tags, but all three OOF Parquets and all 15 model-state JSON files lack them. [run_b03_data02.py](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/experiments/r05b_data02/run_b03_data02.py:567) [artifacts.py](/Users/zhangjiawei/Documents/\u9879\u76ee\u6587\u6863/WhatsLLM/src/whatsllm/baselines/artifacts.py:141)"
+      ],
+      "status": "FAILED",
+      "summary": "overall_status: FAIL. The fresh read-only NTL-R05B-DATA02 audit reproduced all three OOF analyses and found three blockers in checklist enforcement, Dev loading, and artifact scope tagging.",
+      "task_id": "ntl-r05b-data02-sol-review-v1",
+      "thread_id": "01a25721-8a4a-7253-ac67-4e88b01b3acb",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 3099136,
+      "elapsed_sec": 134,
+      "input_tokens": 3212498,
+      "output_tokens": 19303,
+      "reasoning_output_tokens": 3152,
+      "risks_or_blockers": [],
+      "status": "OK",
+      "summary": "overall_status: PASS. The targeted NTL-R05B-DATA02 v2 re-check verified all three fixes. Zero blockers remain.",
+      "task_id": "ntl-r05b-data02-sol-review-v2",
+      "thread_id": "01a25721-8a4a-7253-ac67-4e88b01b3acb",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    }
+  ],
+  "final_verdict": "PASS",
+  "goal": "NTL-R05B-DATA02",
+  "open_blockers": 0,
+  "unit_tests_passed": 108
+}

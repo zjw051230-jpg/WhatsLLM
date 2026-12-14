@@ -1,0 +1,75 @@
+{
+  "source_id": "prvsiyan_passages_clean_new_local_mirror",
+  "upstream_url": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+  "live_kaggle_version_audited": "Version 14 (Data Explorer 163.23 MB, 30 files; Card titles v15)",
+  "local_parquet_path": "data/curated/NTL-R05B-DATA01/passages_clean_new_candidate.parquet",
+  "local_parquet_sha256": "e03e9d9ecc90f96abdbaa61d2511bc4fcb7d5168886153db815d5b8258ccc12b",
+  "deduplicated_note": "Registered in both R03 passages_clean:new and R05B-DATA01 candidate pool; counted ONCE (137 complete 18-model groups = 2,466 rows).",
+  "complete_18model_groups": 137,
+  "total_rows": 2466,
+  "unique_raw_text_sha256": 2466,
+  "overlap_with_a400_raw_texts": 0,
+  "r03_official_quarantine_leaks": 0,
+  "max_shared_8grams_comp": 0,
+  "gemini_37_verified_vertex_ai_rows": 137,
+  "requested_equals_served_rows": 2466,
+  "kaggle_proxy_rows": 0,
+  "generation_window_utc": "2026-10-17T11:45:37.407Z .. 2026-10-17T13:31:45.443Z",
+  "scientific_caveats": [
+    "Per-generation target length N in (about N words) was drawn per prompt x model (14-18 distinct target_words per prompt_id; model mean target_words 106.52..123.55) from the competition train.csv word-count distribution [40, 250] (numbers only, no rows copied).",
+    "passes_funnel filters >=3 shared 8-word shingles against competition passages; R03 independently quarantined 25 near-duplicate prompt groups.",
+    "Live Kaggle metadata lists CC BY 4.0 for split=='new', notes a historical v4 CC BY-SA 4.0 changelog conflict, has no standalone LICENSE file in Data Explorer, and does not override upstream 6-provider API Terms.",
+    "MUST remain strictly separated from A400 (never backfilled into A400, never labeled Dk, never presented as B-Public vs A400)."
+  ],
+  "feasible_independent_contrast_tiers": {
+    "P50": {
+      "groups": 50,
+      "unique_external_rows": 900,
+      "repeats_per_epoch": 8,
+      "domains": {
+        "physics": 14,
+        "history": 2,
+        "biology": 15,
+        "psychology": 3,
+        "computer science": 5,
+        "mathematics": 5,
+        "creative prose": 3,
+        "philosophy": 3
+      }
+    },
+    "P100": {
+      "groups": 100,
+      "unique_external_rows": 1800,
+      "repeats_per_epoch": 4,
+      "domains": {
+        "physics": 27,
+        "history": 8,
+        "biology": 23,
+        "psychology": 4,
+        "computer science": 8,
+        "mathematics": 12,
+        "creative prose": 5,
+        "philosophy": 11,
+        "economics": 2
+      }
+    },
+    "P50_subset_of_P100": true,
+    "all_137_domains": {
+      "physics": 37,
+      "history": 12,
+      "biology": 28,
+      "psychology": 5,
+      "computer science": 12,
+      "mathematics": 14,
+      "creative prose": 7,
+      "philosophy": 15,
+      "economics": 6,
+      "other": 1
+    }
+  },
+  "status": {
+    "technical_provenance_status": "VERIFIED_LOCAL_AND_LIVE_KAGGLE_CARD (137/137 Vertex 3.7, 2466/2466 requested==served, 0 proxy, 0 R03 leak)",
+    "local_research_admission_status": "READY_PENDING_CONTROLLER_SIGN_OFF",
+    "competition_eligibility_status": "PENDING_UPSTREAM_API_TOS_AND_LICENSE_CLEARANCE"
+  }
+}

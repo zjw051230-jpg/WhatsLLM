@@ -1,0 +1,644 @@
+{
+  "experiment": "NTL-R11",
+  "r06_split_sha256": "2a9c9c6828d2c80d7a0b36a823b512304c79cd9ce66e872fa3b52efef9a15f00",
+  "outer_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    20261207,
+    20261208
+  ],
+  "backbone": "microsoft/deberta-v3-large",
+  "max_tokens": 512,
+  "lora": {
+    "blocks_zero_based": [
+      12,
+      23
+    ],
+    "targets": [
+      "query_proj",
+      "value_proj"
+    ],
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0
+  },
+  "head": {
+    "native_dim": 2048,
+    "pca_control_dim": 296,
+    "dropout": 0.1
+  },
+  "optimizer": {
+    "epochs": 3,
+    "lr_lora": 0.0001,
+    "lr_head": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "clip_grad_norm": 1.0
+  },
+  "arms_core": [
+    "C296",
+    "F",
+    "FM",
+    "L",
+    "M",
+    "X"
+  ],
+  "arms_optional": [
+    "P",
+    "N",
+    "SC"
+  ],
+  "swap_lambda": 0.25,
+  "swap_temperature": 1.0,
+  "primary": "M+p0",
+  "anchor_vote_count": 9,
+  "new_vote_count": 1,
+  "bootstrap": {
+    "seed": 20261207,
+    "draws": 2000,
+    "unit": "prompt"
+  },
+  "gates": {
+    "practical_hits": 420,
+    "max_ll_delta": 0.02,
+    "strong_hits": 423,
+    "nonnegative_folds": 4
+  },
+  "scope_tag": "LOCAL_RESEARCH_ONLY",
+  "submission_clearance": "NOT_SUBMISSION_CLEARED",
+  "schema_version": "ntl_r11_registry_v1",
+  "decision": "ACCEPT",
+  "status": "DESIGN_FROZEN_UNSCORED",
+  "execution_status": "GO",
+  "registry_revision": 2,
+  "previous_registry_sha256": "71e2baef85863fc617ef68e8cc89a9d2dbbcaf4759662973bafbb1573e8201b0",
+  "goal_doc_sha256": "db278a0976093ddd35c43ee19f952179103782094aa1065d2224c13b8f3cef38",
+  "preflight_sha256": "4a909ad0c8589ff5d15f6bf9922073ad74f5b4e10f0ec0fa39d35c2e4ea5ea68",
+  "preflight_remote_telemetry_sha256": "974a63de1f0d679328256df50e3e1418cef0e9289bbdd3c825b3de6fe80394a9",
+  "fp64_replays_status": "PASS",
+  "hypothesis": "Matching training passages by prompt improves unseen-prompt single-passage BA over both CE and partner-swapped cross-prompt controls.",
+  "canonical_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "groups": {
+    "G0": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "glm-5.3",
+      "glm-5.3-flash"
+    ],
+    "G1": [
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash"
+    ],
+    "G2": [
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "kimi-k3",
+      "qwen3.8-max"
+    ]
+  },
+  "group_indices": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      10
+    ],
+    [
+      5,
+      6,
+      7,
+      8
+    ],
+    [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  ],
+  "family_indices": {
+    "anthropic": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "google": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "zai": [
+      9,
+      10
+    ],
+    "openai": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "moonshot": [
+      16
+    ],
+    "alibaba": [
+      17
+    ]
+  },
+  "vendor_families": {
+    "anthropic": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5"
+    ],
+    "google": [
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash"
+    ],
+    "zai": [
+      "glm-5.3",
+      "glm-5.3-flash"
+    ],
+    "openai": [
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra"
+    ],
+    "moonshot": [
+      "kimi-k3"
+    ],
+    "alibaba": [
+      "qwen3.8-max"
+    ]
+  },
+  "within_group_edges": 48,
+  "edges": {
+    "order": "G0,G1,G2 then lexicographic canonical i<j, all pairs",
+    "counts": [
+      21,
+      6,
+      21
+    ],
+    "same_vendor": 27,
+    "cross_vendor": 21
+  },
+  "data": {
+    "dev_projection_sha256": "9f2444495407d019be8881f3b6fd33e87a1d88b9e9f48f518e8c43dee9e3ad2f",
+    "admission_manifest_sha256": "b694267a165dd04d09ff88556621f8929b879a5703ce2b8ec8eab5f57490a169",
+    "p1_sha256": "e03e9d9ecc90f96abdbaa61d2511bc4fcb7d5168886153db815d5b8258ccc12b",
+    "p2_sha256": "6318d497b96987c4efa6daffb7e5848205aa980c6af57a5a0c31d52f19d93af1",
+    "prompts_rows": {
+      "dev": [
+        50,
+        900
+      ],
+      "outer_train": [
+        40,
+        720
+      ],
+      "outer_eval": [
+        10,
+        180
+      ],
+      "inner_train": [
+        30,
+        540
+      ],
+      "P1": [
+        137,
+        2466
+      ],
+      "P2": [
+        69,
+        767
+      ]
+    },
+    "d2_fit_rows": {
+      "outer": 3953,
+      "double_excluded": 3773
+    },
+    "allow_only": "Frozen Dev projection, split and admitted D2 P1/P2. No added rows, historical 120-prompt models, predictions or calibrators. Historical OOF only for fixed arithmetic and diagnostics.",
+    "inference": "One verbatim passage only. No IDs, source, companions, batch statistics, routing or quotas."
+  },
+  "backbone_path_role": "remote_cached_deberta_v3_large",
+  "deberta_v3_large_bundle_sha256": "af1a24a1cb136e2e24f733c460c3b72abf2e8c47ef24abf54c8ef43f0fac8369",
+  "backbone_weight_sha256": "dd5b5d93e2db101aaf281df0ea1216c07ad73620ff59c5b42dccac4bf2eef5b5",
+  "backbone_verification": {
+    "status": "VERIFIED",
+    "config_sha256": "ddec8b81d079d218ce9e54fc0af5d1d5937d6d53b5d42e70c1f251a1cebc830d",
+    "tokenizer_sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+    "tokenizer_config_sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d",
+    "reason": "PREFLIGHT_REMOTE_TELEMETRY.json supplies the missing offline base hashes. Match all pins before use. No downstream weights."
+  },
+  "resource_tier": "REMOTE_L40_46GB_UP_TO_4",
+  "allowed_gpus": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "allowed_gpu_uuids": {
+    "0": "GPU-4e3abd3e-d64a-6769-8127-4bb3656d3f2f",
+    "1": "GPU-2c7aa8aa-778b-bfeb-63be-6b7c69a98e10",
+    "2": "GPU-75cd9486-7148-0a42-83bc-3eae3cd2b8a2",
+    "5": "GPU-58fe38d6-37a5-fad6-c356-5396d39b57d0"
+  },
+  "excluded_gpus": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "max_cpu_threads": 16,
+  "resources": {
+    "live_status": "PREFLIGHT_PASSED_RECHECK_EACH_LAUNCH",
+    "gpu_order": "0/1/2 first, 5 only if confirmed idle",
+    "jobs_per_gpu": 1,
+    "dispatch": "Every launch check physical UUID, nvidia-smi and compute apps, used VRAM <2000 MiB, no competing process or reservation. Bind explicitly. Monitor and checkpoint/exit own task on contention. Reduce CPU on contention.",
+    "scope": "Future authorized isolated R11 jobs only, no local training or extraction, no interference, reset, deletion, environment changes, downloads, external calls or submission. Safe numeric artifacts with SHA-256 only.",
+    "new_spend_usd": 0,
+    "transfer_bytes_exclusive": 10000000,
+    "target_hours": [
+      8,
+      10
+    ],
+    "max_hours": 12,
+    "closeout_minutes": 60,
+    "forecast": "1.25 * slowest pilot seconds per fit * remaining fits / stable concurrency plus CPU, verification and transfer. Update at completion events, reserve closeout. Preserve ~20% quota.",
+    "order": [
+      "contracts",
+      "fold 0 train-only pilot then reset",
+      "fresh frozen sweep + C296/F/FM",
+      "L/M/X s1",
+      "L/M/X s2",
+      "seal core predictions",
+      "P+N s1",
+      "P+N complete s2 if feasible",
+      "SC both seeds if feasible",
+      "seal all predictions before scoring",
+      "independent replay",
+      "package and stop"
+    ],
+    "cut_first": [
+      "SC",
+      "P+N s2",
+      "P+N s1"
+    ],
+    "partial": "Protect matched L/M/X s1 five folds. Missing folds or incomplete core = PARTIAL, no extrapolation or relaxed gates.",
+    "fits": {
+      "frozen_heads": 30,
+      "core_lora": 30,
+      "shared_P_N_per_seed": 10,
+      "SC": 10
+    },
+    "software": {
+      "torch": "2.11.0+cu130",
+      "cuda_available": true,
+      "bf16_supported": true,
+      "transformers": "5.4.0",
+      "peft": "0.18.1"
+    }
+  },
+  "arm_loss": {
+    "C296": "CE",
+    "F": "CE",
+    "FM": "CE+matched",
+    "L": "CE",
+    "M": "CE+matched",
+    "X": "CE+cross"
+  },
+  "features": {
+    "frozen_cache": "Reject R07 attention-only mask and pooling. One fresh label-free frozen sweep of 4133 allowed rows shared by C296/F/FM and F in P. Verify keys, hash, backend and train-row replay.",
+    "pool": "Right truncate including special tokens. Final layer, attention AND NOT special, concatenate FP32 mean and sqrt(population variance + 1e-6). Empty uses CLS and zero std. Log empties and truncation.",
+    "C296": "Centered unwhitened PCA on fit D2 only, reconstruct 296 -> 2048 and restore training mean.",
+    "readout": "Non-affine LayerNorm, head dropout, linear 2048 -> 18 with bias. Same pooling and readout at export."
+  },
+  "adapter": {
+    "root": "unwrapped AutoModel",
+    "module_names": [
+      "encoder.layer.12.attention.self.query_proj",
+      "encoder.layer.12.attention.self.value_proj",
+      "encoder.layer.13.attention.self.query_proj",
+      "encoder.layer.13.attention.self.value_proj",
+      "encoder.layer.14.attention.self.query_proj",
+      "encoder.layer.14.attention.self.value_proj",
+      "encoder.layer.15.attention.self.query_proj",
+      "encoder.layer.15.attention.self.value_proj",
+      "encoder.layer.16.attention.self.query_proj",
+      "encoder.layer.16.attention.self.value_proj",
+      "encoder.layer.17.attention.self.query_proj",
+      "encoder.layer.17.attention.self.value_proj",
+      "encoder.layer.18.attention.self.query_proj",
+      "encoder.layer.18.attention.self.value_proj",
+      "encoder.layer.19.attention.self.query_proj",
+      "encoder.layer.19.attention.self.value_proj",
+      "encoder.layer.20.attention.self.query_proj",
+      "encoder.layer.20.attention.self.value_proj",
+      "encoder.layer.21.attention.self.query_proj",
+      "encoder.layer.21.attention.self.value_proj",
+      "encoder.layer.22.attention.self.query_proj",
+      "encoder.layer.22.attention.self.value_proj",
+      "encoder.layer.23.attention.self.query_proj",
+      "encoder.layer.23.attention.self.value_proj"
+    ],
+    "projection_shape": [
+      1024,
+      1024
+    ],
+    "projection_count": 24,
+    "lora_params": 393216,
+    "head_params": 36882,
+    "init": "Seeded Kaiming uniform A (a=sqrt(5)), B=0, scale=2. Exact module set only. Backbone frozen with dropout off, gradients through adapters enabled."
+  },
+  "loss": {
+    "ce": "R10 compute_d2_class_weights per fit. Class mass 1/18, official:pooled external 2:1 within each class, uniform in cell, sole source gets all.",
+    "delta": "(s_i(a)-s_j(a))-(s_i(b)-s_j(b))",
+    "edge": "softplus(-delta/tau)/(9*(group_size-1))",
+    "incident_mass": "1/9",
+    "per_prompt_mass": 1,
+    "objective": "sum(t_n*CE_n) + lambda*sum(a_t*sum(edge_t)) for auxiliary arms. No within-step renormalization.",
+    "pairing": "Each epoch shuffle official and P1 separately, pair adjacent distinct complete prompts t,u. M/FM use (t_i,t_j),(u_i,u_j). X uses (t_i,u_j),(u_i,t_j), attributed to t,u respectively. Never permute labels.",
+    "aux_weights": "Official 2/3 split over 40 or 30 prompts, P1 1/3 over 136. Rotate one P1 singleton per epoch, CE only. All P2 CE only.",
+    "matched": "Same exclusion-set and seed, initialization, samples, order, padding, weights, edges, endpoint counts, steps and head dropout masks. Only X partner changes.",
+    "steps": "Each row CE once per epoch. Shuffle all logical steps. Each pair, singleton or P2 batch gets one update. Multiply step contribution by epoch step count, accumulate groups 14/8/14 before clipping. No stale or detached partners.",
+    "p2_batch_max": 36,
+    "step_counts_official_p1_singleton_p2": {
+      "outer": [
+        20,
+        68,
+        1,
+        22
+      ],
+      "double_excluded": [
+        15,
+        68,
+        1,
+        22
+      ]
+    },
+    "steps_per_epoch": [
+      111,
+      106
+    ]
+  },
+  "training": {
+    "streams": "Independent deterministic initialization, schedule, head dropout and PCA streams keyed by seed and sorted excluded folds. Shared across arms.",
+    "algorithm": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "bias_decay": 0,
+    "schedule": "Linear warmup ceil(0.1*updates) then cosine to zero, last checkpoint only. No outer selection.",
+    "updates_warmup": {
+      "outer": [
+        333,
+        34
+      ],
+      "double_excluded": [
+        318,
+        32
+      ]
+    },
+    "precision": "BF16 when supported, FP32 loss, pooling and master updates, FP64 metrics. Log and match backends."
+  },
+  "reference_metrics_s1": {
+    "R10-F02": {
+      "hits": 403,
+      "ll": 1.5987309106832999
+    },
+    "R10-H02_cond": {
+      "hits": 384,
+      "ll": 1.6906726777870784
+    },
+    "R10-P02": {
+      "hits": 399,
+      "ll": 1.6129217470923838
+    },
+    "r08_Row10_B8": {
+      "hits": 411,
+      "ll": 1.6304149365639862
+    },
+    "ref_C9": {
+      "hits": 406,
+      "ll": 1.6987145069241831
+    }
+  },
+  "fusion": {
+    "p0": "r08_Row10_B8",
+    "q": "softmax((logits_s1+logits_s2)/2)",
+    "rule": "softmax(0.9*log(p0)+0.1*log(q))",
+    "report": "Save raw logits for each seed. Report standalone and fixed fusion for each core arm pooled and per seed. Stable log_softmax, positive p0. No learned OOF weights."
+  },
+  "optional": {
+    "eligibility": "Only after complete core predictions sealed. Decide by time, capacity and verified assets before unblinding. Isolate missing secondary assets. No change to primary.",
+    "P_N": {
+      "default_seed": 20261207,
+      "extension_seed": 20261208,
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "reuse": "Exactly one M fit per unordered pair per admitted seed, shared by P and N. Predict j for outer k and k for outer j from the same checkpoint. 20 directed slices, four disjoint 180-row slices per outer fold. Use existing single-excluded M for outer evaluation only.",
+      "verify": "Match split, exclusion set, seed, fit IDs, weight, code, config, backend and parent hashes. Every learned ancestor excludes both folds for inner predictions. No single-excluded features for inner fits. Require complete 10/10 per seed, precommit s2 before scores, never splice seeds."
+    },
+    "P": {
+      "requires": "Verified p0, paired F/M representations and correct exclusions. P02 requires all 40 inner official prompts per edge.",
+      "features": "For F and M separately, fit centered unwhitened PCA on corresponding fit rows. Divide 296-D scores by global training sqrt(mean(Z^2)), no reconstruction.",
+      "controls": [
+        "P00",
+        "P01",
+        "P02_uniform",
+        "P02_mean",
+        "P02"
+      ],
+      "method": "R10 track_p_coupling on all 48 edges. P01 penalty 0.10, shared degree-scaled 0.10 and residual 0.50, clipped logits [-8,8], Kish/SE reliability, anchored Laplacian eta=1. p0 only in outer coupling.",
+      "mechanism_all": [
+        "P02 hits >= P01+5",
+        "LL strictly lower than P01, P02_uniform and P02_mean",
+        "hits >= R10-H02_cond",
+        "LL <= R10-H02_cond+0.02",
+        "nonconstant reliability in at least one group"
+      ],
+      "report": "Compare with same-carrier mean, R10-P02 and p0. Net correction only if rescues > losses vs p0. Single seed exploratory."
+    },
+    "N": {
+      "requires": "Verified hashes and full exclusion lineage of fresh_R08_Row10_standalone, M and fresh_R09-C02 for both outer and double-excluded predictions. Missing ancestor skips N. No B8, p0 or ordinary OOF in fit.",
+      "a": "equal geometric pool of standalone Row10 and M",
+      "c": "R09-C02",
+      "fit": "Per outer fold on 720 inner rows, softmax(A*log(a)+B*log(c)), mean NLL + 0.05*((A-1)^2+B^2)",
+      "A_bounds": [
+        0.1,
+        1.5
+      ],
+      "B_bounds": [
+        0,
+        0.25
+      ],
+      "controls": [
+        "fixed (1,0)",
+        "refit A with B=0",
+        "joint A,B"
+      ],
+      "gate": "Record bound hits. Joint minus refitted B=0 LL <0 in >=4/5 folds AND paired 95% upper bound <0 for panel complementarity."
+    },
+    "SC": {
+      "requires": "After P/N decisions, time for 5 folds x 2 seeds. Otherwise skip.",
+      "method": "Match M. Replace swap with supervised contrastive loss on unit pre-dropout features within each two-prompt group. Cosine/0.12, no self, one same-class other-prompt positive and 2*(m-1) negatives. Mean negative log-softmax over 18 anchors per prompt, same auxiliary masses and 0.25 coefficient.",
+      "gate": "Compare to both L and M, exploratory only."
+    }
+  },
+  "evaluation": {
+    "primary_metric": "18-class BA = hits/900",
+    "probability_floor_then_renormalize": 1e-12,
+    "report": "Goal §7 including macro-F1, FP64 LL, true-group conditional LL diagnostic, fold/class recall, switches, error partitions, length and cost. Report L-F, M-FM, M-L, M-X and prompt-paired (M-L)-(FM-F).",
+    "bootstrap": "Sorted historical prompts, shared PCG64 int64 draws [2000,50] with replacement. Sum integer prompt hit deltas, average prompt LL deltas. Paired quantiles 0.025/0.975, wins/ties/losses, no seed duplication.",
+    "draws_sha256_le_i8_c_order": "e55537e131209dcbb9afaa5983f1a8613c5b63abe3ce0e3320b493e0e87c28ec"
+  },
+  "go_no_go": {
+    "real_fit": "GO subject to data contract, tests and live dispatch checks. Fold 0 training-only pilot before formal fits, measure speed, memory, gradients and disk, then reinitialize. CPU heads only with proven matching cache.",
+    "anchor": "Replay keyed raw OOF against reference metrics at FP64 tolerance 1e-12. Without verified p0 allow standalone results only, no fusion or promotion.",
+    "practical_all": [
+      "M+p0 hits >=420",
+      "LL minus p0 <=0.02",
+      ">=4 folds with nonnegative hit delta",
+      "both individual M seed fusions beat p0 hits"
+    ],
+    "strong_all": [
+      "practical",
+      "hits >=423",
+      "paired 95% lower bound of delta BA vs p0 >0",
+      "complete controls",
+      "independent replay passes"
+    ],
+    "representation_all": [
+      "M standalone hits >= FM+10",
+      "M true-group conditional LL lower",
+      "both seeds gain hits over FM",
+      "disclose L-F"
+    ],
+    "matching_all": [
+      "standalone M beats L and X in hits pooled and for each seed",
+      "M+p0 beats L+p0 and X+p0",
+      "paired intervals touching zero give insufficient evidence"
+    ],
+    "fallback": "X >= M precludes alignment claim. Separate promotion from attribution. If score passes without attribution report 分数通过，增益来源未确定. LL-only gains are probability-quality evidence. Other arms exploratory. Retain p0/C9 if no upgrade.",
+    "acceptance": "Independent fresh read-only replay without main evaluator. No pass with unresolved high-risk lineage or metric issues. No submission or automatic continuation."
+  },
+  "test_plan": {
+    "swap": {
+      "delta": [
+        0,
+        4,
+        -4
+      ],
+      "expected": [
+        "ln 2",
+        "0.018150",
+        "4.018150"
+      ],
+      "exact": [
+        0.6931471805599453,
+        0.018149927917809738,
+        4.0181499279178094
+      ],
+      "fixtures": "All zero, then a=(2,0), b=(0,2), then exchange texts only. Compare unweighted edge against exact values in FP64 within 1e-12.",
+      "invariance": "Same 18-vector on both rows, independent row scalars, simultaneous endpoint and index reversal. Check finite differences and signed gradients. Distinct prompt class offsets can change X while M remains fixed."
+    },
+    "pairing": "Assert 48 distinct edges, total 1 and incident 1/9. For each epoch verify source isolation, X never self-pairs, exact labels, endpoints, weights and RNG parity. Singleton rotates, no singleton/P2 auxiliary gradients, CE exactly once and both masses sum to 1.",
+    "gradient": "Fixed parameters, identical padding and dropout masks. Full 36 vs 14/8/14 accumulated loss and every trainable gradient for M/X before clipping, FP32 atol 1e-6 rtol 1e-5. One update. Verify mean step loss equals epoch objective and any recomputation preserves RNG.",
+    "adapter": "Exact 24 unique Linear targets and shapes, counts 393216+36882. At step zero match frozen features/logits with identical head in eval. Nondegenerate backward 1 finite nonzero B and head gradients, A may be zero. Backward 2 require finite nonzero A and B gradients. Frozen base never receives gradients.",
+    "features": "Check right truncation, padding and special exclusion, population std epsilon, empty fallback, fresh-cache replay, fold-only PCA and reconstruction.",
+    "inference": "Same passage alone, repeated, reordered and with unrelated neighbors gives identical single-row scores under fixed deterministic execution. Reject metadata inputs.",
+    "fusion": "Mean raw logits then one vote. q=p0 reproduces positive p0 within 1e-12 FP64 and same hits/LL. Check unequal seeds against geometric pool.",
+    "contract": "Verify admission and split hashes, IDs, labels, prompt ownership, duplicates, zero exclusion overlap, 900 unique OOF rows, 50 per class, 180 per fold. Reject miskeyed or leaking ancestors and partial seeds.",
+    "optional": "Verify 10 pair hashes map twice to 20 slices. P00 unclipped identity max error <1e-12. N exercise A below 0.5 and both bounds. SC verify masks and counts.",
+    "evaluation": "Check reference replay, bootstrap hash and all-zero self comparison, rescues-losses=net hits, three error buckets sum to errors, no outer selection. Independent recalculation before acceptance."
+  }
+}

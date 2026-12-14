@@ -1,0 +1,95 @@
+{
+  "D1_b03_pub_w05__vs__D0_b03_official": {
+    "balanced_accuracy": {
+      "delta_first_minus_second": {
+        "ci95_high": 0.04768518518518511,
+        "ci95_low": 0.012011051958085892,
+        "mean": 0.029179774267963816
+      },
+      "first": 0.3523887332710862,
+      "second": 0.32320261437908493
+    },
+    "delta_direction": "first_experiment_minus_second_experiment",
+    "first_experiment": "D1_b03_pub_w05",
+    "log_loss": {
+      "delta_first_minus_second": {
+        "ci95_high": -0.18011259436688934,
+        "ci95_low": -0.3536236586044723,
+        "mean": -0.259921359602783
+      },
+      "first": 2.006688771597983,
+      "second": 2.267046980741944
+    },
+    "log_loss_clip_epsilon": 2.220446049250313e-16,
+    "log_loss_clipping_rule": "clip float64 probabilities to [eps, 1-eps], renormalize rows, then mean negative log true-class probability",
+    "method": "paired prompt-cluster bootstrap; draws missing any canonical class are unscoreable",
+    "n_prompt_clusters": 120,
+    "n_resamples": 2000,
+    "n_scoreable_draws": 2000,
+    "n_unscoreable_missing_class_draws": 0,
+    "second_experiment": "D0_b03_official",
+    "seed": 20261207
+  },
+  "D1_b03_pub_w10__vs__D0_b03_official": {
+    "balanced_accuracy": {
+      "delta_first_minus_second": {
+        "ci95_high": 0.04675925925925928,
+        "ci95_low": 0.009293397914721429,
+        "mean": 0.027338514976446373
+      },
+      "first": 0.35054077186430127,
+      "second": 0.32320261437908493
+    },
+    "delta_direction": "first_experiment_minus_second_experiment",
+    "first_experiment": "D1_b03_pub_w10",
+    "log_loss": {
+      "delta_first_minus_second": {
+        "ci95_high": -0.1570213538631582,
+        "ci95_low": -0.34041228955080166,
+        "mean": -0.24122775914234806
+      },
+      "first": 2.0248952057286154,
+      "second": 2.267046980741944
+    },
+    "log_loss_clip_epsilon": 2.220446049250313e-16,
+    "log_loss_clipping_rule": "clip float64 probabilities to [eps, 1-eps], renormalize rows, then mean negative log true-class probability",
+    "method": "paired prompt-cluster bootstrap; draws missing any canonical class are unscoreable",
+    "n_prompt_clusters": 120,
+    "n_resamples": 2000,
+    "n_scoreable_draws": 2000,
+    "n_unscoreable_missing_class_draws": 0,
+    "second_experiment": "D0_b03_official",
+    "seed": 20261207
+  },
+  "D1_b03_pub_w10__vs__D1_b03_pub_w05": {
+    "balanced_accuracy": {
+      "delta_first_minus_second": {
+        "ci95_high": 0.006481578742608257,
+        "ci95_low": -0.010196953781512605,
+        "mean": -0.0018412592915174428
+      },
+      "first": 0.35054077186430127,
+      "second": 0.3523887332710862
+    },
+    "delta_direction": "first_experiment_minus_second_experiment",
+    "first_experiment": "D1_b03_pub_w10",
+    "log_loss": {
+      "delta_first_minus_second": {
+        "ci95_high": 0.04533845811494817,
+        "ci95_low": -0.0014470393137359205,
+        "mean": 0.018693600460434966
+      },
+      "first": 2.0248952057286154,
+      "second": 2.006688771597983
+    },
+    "log_loss_clip_epsilon": 2.220446049250313e-16,
+    "log_loss_clipping_rule": "clip float64 probabilities to [eps, 1-eps], renormalize rows, then mean negative log true-class probability",
+    "method": "paired prompt-cluster bootstrap; draws missing any canonical class are unscoreable",
+    "n_prompt_clusters": 120,
+    "n_resamples": 2000,
+    "n_scoreable_draws": 2000,
+    "n_unscoreable_missing_class_draws": 0,
+    "second_experiment": "D1_b03_pub_w05",
+    "seed": 20261207
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "audit_rounds": [
+    {
+      "cached_input_tokens": 4339328,
+      "elapsed_sec": 553,
+      "input_tokens": 4462846,
+      "output_tokens": 18154,
+      "overall_status": "FAIL",
+      "reasoning_output_tokens": 4908,
+      "risks_or_blockers": [
+        "1. MEDIUM \u2014 src/whatsllm/experiments/r05a/analysis.py:90 and src/whatsllm/metrics.py:231. Bootstrap uses a 1e-15 floor while pooled log loss uses float64 epsilon. With the pooled scorer\u2019s clipping, the A3-versus-B03 95% interval changes from [-0.168400, -0.091122] to [-0.168524, -0.091642]. Share the clipping rule and regenerate the interval.",
+        "2. MEDIUM \u2014 src/whatsllm/experiments/r05a/a2_supcon.py:373 and :380. Resume checks file and split bindings, then accepts prior fold reports without validating hardware or dtype. A resumed run can mix MPS or CPU folds with CUDA folds. Bind the device model and dtype in the fold manifest and reject mismatches on resume.",
+        "3. LOW \u2014 src/whatsllm/experiments/r05a/a1_calibration.py:79 and tests/test_r05a_a1.py:35. Mean subtraction and the tolerance check leave residuals up to 1.77e-16 in the serialized TB vectors. Enforce literal zero under the declared summation rule and assert it after JSON reload.",
+        "4. INFO \u2014 tests/test_metrics_and_bootstrap.py:217 and src/whatsllm/baselines/common.py:48. The full suite requires writable synthetic fixture paths and a Dev access-log destination. Use isolated writable paths for both to verify the suite without touching project logs."
+      ],
+      "summary": "NTL-R05A did not clear the audit gate. Cold-start parity and the protected boundaries passed. The audit found inconsistent log-loss clipping, an A2 resume gap that can mix hardware, and nonzero A1 bias sums at floating-point precision. The read-only sandbox blocked full unit-suite verification.",
+      "task_id": "ntl-r05a-sol-review-v1",
+      "thread_id": "01a252e1-f6c1-7ea1-9a33-c6631c08b200",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 6474112,
+      "elapsed_sec": 186,
+      "input_tokens": 6632617,
+      "output_tokens": 25248,
+      "overall_status": "FAIL",
+      "reasoning_output_tokens": 5945,
+      "risks_or_blockers": [
+        "1. MEDIUM \u2014 src/whatsllm/experiments/r05a/a2_supcon.py:291 only compares report dtype when the field is present. Require checkpoint_dtype in the report, backfill it from the verified float32 tensors, and add a missing-report-field resume test."
+      ],
+      "summary": "The log-loss and A1 zero-sum fixes passed. One blocker remains. A2 resume still accepts a fold report with no checkpoint_dtype, contrary to the strict missing-field requirement.",
+      "task_id": "ntl-r05a-sol-review-v2",
+      "thread_id": "01a252e1-f6c1-7ea1-9a33-c6631c08b200",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    },
+    {
+      "cached_input_tokens": 7689216,
+      "elapsed_sec": 66,
+      "input_tokens": 7857999,
+      "output_tokens": 27341,
+      "overall_status": "PASS",
+      "reasoning_output_tokens": 6007,
+      "risks_or_blockers": [],
+      "summary": "NTL-R05A v3 sign-off passed. The remaining A2 resume issue is closed. Zero blockers.",
+      "task_id": "ntl-r05a-sol-review-v3",
+      "thread_id": "01a252e1-f6c1-7ea1-9a33-c6631c08b200",
+      "token_reporting_note": "output_tokens and reasoning_output_tokens reported separately; never summed",
+      "verified_effort": "medium",
+      "verified_model": "gpt-6.2-sol",
+      "verified_sandbox": "read-only"
+    }
+  ],
+  "final_verdict": "PASS",
+  "goal": "NTL-R05A",
+  "open_blockers": 0,
+  "unit_tests_passed": 70
+}

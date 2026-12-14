@@ -11,5 +11,7 @@
   "scoring_status": "NO_SCORE; assets may have seen train rows",
   "private_kernel_slug": "zhangjiaweii/ntl-r01-n05-fullpath-rehearsal-200",
   "private": true,
-  "pushed": false
+  "pushed": false,
+  "superseded_by_guarded_candidate_sha256": "61f8f3f8b41b97d8929f3898c8704455d660626ebaba070b4973d630a37828df",
+  "superseded_reason": "Cell 14 reset DATA to the public three-row test after cell 8 created the 200-row rehearsal; final ID checks would fail. This package remains unpushed and unchanged."
 }

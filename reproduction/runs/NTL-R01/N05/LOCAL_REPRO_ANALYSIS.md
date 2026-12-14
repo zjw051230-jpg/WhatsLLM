@@ -89,6 +89,6 @@
 
 ### 固定正则强度的特征消融
 
-原 LR54/LR115 对比同时改变特征数与 `C` 值。新增的成对 OOF 固定 `C=0.025` 或 `C=0.05`，在相同的五组 prompt 分折下比较 54 与 115 维特征：两种 C 下，LR115 的 balanced accuracy、macro-F1、log loss 和 GLM 二分类 balanced accuracy 都在 5/5 seeds 同向改善。该实验把“新增 61 维特征有额外读出价值”与 C 值变化区分开，但仍只针对预计算 PB115 特征上的 LR 头；不是完整 N05 无泄漏 OOF。方法、指标和复跑产物见 [固定 C 特征消融](local-assessment/FIXED_C_FEATURE_ABLATION.md)。
+原 LR54/LR115 对比同时改变特征数与 `C` 值。新增的成对 OOF 固定 `C=0.025` 或 `C=0.05`，在相同的五组 prompt 分折下比较 54 与 115 维特征：两种 C 下，LR115 的 balanced accuracy、macro-F1、log loss 和 GLM 二分类 balanced accuracy 都在 5/5 seeds 同向改善。固定 C 消除了原比较直接改变 C 的混杂，但扩维也改变 L2 正则化的有效几何；准确结论是现有预计算特征上的 LR115 读出有稳定预测增益，不是 61 个特征的独立因果效应，也不是完整 N05 无泄漏 OOF。方法、指标和复跑产物见 [固定 C 特征消融](local-assessment/FIXED_C_FEATURE_ABLATION.md)。
 
 复跑入口与结果文件索引见 [N05 README](README.md)、[本机评估脚本目录](local-assessment/)；本报告结论仅针对当前 latest fallback 与当前已有资产。
