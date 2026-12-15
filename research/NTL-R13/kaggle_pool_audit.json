@@ -1,0 +1,52 @@
+{
+  "quarantined_datasets": {
+    "markbarney_4models_597": "EXCLUDED_0_ROWS (generated on reconstructed train.csv prompts -> prompt-overlap risk)"
+  },
+  "isolation_threshold_tfidf_cosine": 0.2,
+  "total_admitted_rows": 22115,
+  "parquet_size_mb": 6.0,
+  "parquet_sha256": "cf1c5e257a34e5f0f6853cc6d2bdefac117a90ffba96075bf65a7bb0e993af6b",
+  "max_admitted_dev50_cos": 0.1998,
+  "per_source": {
+    "markbarney_writer_pool_12k": {
+      "raw": 12968,
+      "admitted": 12358,
+      "drop_dev50_prompt_sim_ge_020": 610
+    },
+    "lucasboesen_free_proxy_8k": {
+      "raw": 7906,
+      "drop_length": 7,
+      "admitted": 7684,
+      "drop_dev50_prompt_sim_ge_020": 215
+    },
+    "zeminglii_exact_route": {
+      "raw": 2162,
+      "admitted": 2073,
+      "drop_dev50_prompt_sim_ge_020": 89
+    },
+    "enaimaan_openai_10k": {
+      "raw": 9719,
+      "drop_invalid": 9719
+    }
+  },
+  "per_class_admitted": {
+    "claude-fable-5": 1927,
+    "claude-opus-4-6": 1966,
+    "claude-opus-4-8": 2012,
+    "claude-opus-5": 1938,
+    "claude-sonnet-5": 1991,
+    "gemini-3.1-pro-preview": 1441,
+    "gemini-3.6-flash": 1911,
+    "gemini-3.7-flash": 1246,
+    "gemini-3.8-flash": 1443,
+    "glm-5.3": 264,
+    "glm-5.3-flash": 257,
+    "gpt-5.5": 1092,
+    "gpt-5.6-luna": 595,
+    "gpt-5.6-sol": 503,
+    "gpt-5.6-terra": 535,
+    "gpt-6-astra": 1126,
+    "kimi-k3": 934,
+    "qwen3.8-max": 934
+  }
+}
